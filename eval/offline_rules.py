@@ -15,7 +15,9 @@ for it in items:
     got = json.loads(subprocess.run(["node", os.path.join(HERE, "prompt_cli.js"), "extract_zh", json.dumps({"zh": zh}, ensure_ascii=False)], capture_output=True, text=True, check=True).stdout)
     got_v = {round(float(x["value"]), 4) for x in got}
     weak_v = {round(float(x["value"]), 4) for x in got if x.get("weak")}
+    alt_v = {round(float(a), 4) for x in got for a in x.get("alts", [])}
     gold_v = set()
+    flat_extra = set()
     for k in it["gold"]["key_numbers"]:
         if k.get("derived"):
             continue  # 由折扣等推算出的数字，口述里并未出现，规则抽取不计分
@@ -23,11 +25,15 @@ for it in items:
             v = float(k["value"])
             # 金标准把“周”归一为天；口述里说“两周”时规则抽到的是 2，二者都算对
             alt = {round(v, 4)}
+            if isinstance(k.get("range_max"), (int, float)):
+                flat_extra.add(round(float(k["range_max"]), 4))
             if k.get("unit") == "days" and v % 7 == 0:
                 alt.add(round(v / 7, 4))
             gold_v.add(frozenset(alt))
-    hit = sum(1 for g in gold_v if g & got_v)
-    flat = set().union(*gold_v) if gold_v else set()
+    hit = sum(1 for g in gold_v if g & (got_v | alt_v))
+    flat = (set().union(*gold_v) if gold_v else set()) | flat_extra
+    # 约定：N% of price 与 (100-N)% off 等价
+    flat |= {round(100 - v, 4) for v in flat if 0 < v < 100}
     # 金标准里以字符串记录的日期（如 “CW12”“一月十号”）不计分，其中的数字不算误报
     import re as _re
     for k in it["gold"]["key_numbers"]:

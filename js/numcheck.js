@@ -72,6 +72,7 @@
     // 阿拉伯数字（可带 万/千/k/w 后缀）
     t.replace(/(\d(?:\d|,(?=\d{3}))*(?:\.\d+)?)\s*(万|千|百|[kKwW](?![a-zA-Z]))?/g, (m, n, suf, off) => {
       let v = parseFloat(n.replace(/,/g, ""));
+      if (t[off - 1] === "折" && out.length) { (out[out.length - 1].alts = out[out.length - 1].alts || []).push(v); return m; }  // “八折”的等价写法 80%
       if (suf === "万" || suf === "w" || suf === "W") v *= 10000;
       else if (suf === "千" || suf === "k" || suf === "K") v *= 1000;
       else if (suf === "百") v *= 100;
@@ -136,7 +137,7 @@
     const pool = B.slice();
     const missing = [], matched = [], curMismatch = [];
     A.forEach(a => {
-      const i = pool.findIndex(b => Math.abs(b.value - a.value) < 1e-6);
+      const i = pool.findIndex(b => [a.value, ...(a.alts || [])].some(v => Math.abs(b.value - v) < 1e-6));
       if (i >= 0) {
         const b = pool.splice(i, 1)[0];
         matched.push([a, b]);
