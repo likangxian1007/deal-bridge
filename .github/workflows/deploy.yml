@@ -1,0 +1,44 @@
+# 推送到 main 后自动部署到服务器；也可以在 Actions 页面手动运行。
+# 需要在仓库 Settings → Secrets and variables → Actions 中设置：
+#   SERVER_PASSWORD   服务器 root 密码
+#   DEEPSEEK_API_KEY  DeepSeek API Key
+# 可选：SERVER_HOST（默认 64.177.225.244）、ACCESS_CODE（网站访问口令，默认 db-da3090）
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "research/**", "eval/**", "**.md"]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.SERVER_HOST || '64.177.225.244' }}
+      SSHPASS: ${{ secrets.SERVER_PASSWORD }}
+      KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      CODE: ${{ secrets.ACCESS_CODE || 'db-da3090' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查密钥
+        run: |
+          test -n "$SSHPASS" || { echo "缺少 SERVER_PASSWORD"; exit 1; }
+          test -n "$KEY" || { echo "缺少 DEEPSEEK_API_KEY"; exit 1; }
+      - name: 上传代码
+        run: |
+          sudo apt-get install -y sshpass >/dev/null
+          SSH="sshpass -e ssh -o StrictHostKeyChecking=no root@$HOST"
+          $SSH "mkdir -p /root/deal-bridge"
+          tar czf - index.html css js server.py deploy $( [ -d research ] && echo research ) | $SSH "tar xzf - -C /root/deal-bridge"
+      - name: 安装并写入配置
+        run: |
+          SSH="sshpass -e ssh -o StrictHostKeyChecking=no root@$HOST"
+          $SSH "cd /root/deal-bridge && bash deploy/install.sh"
+          printf 'PORT=8080\nDB_API_BASE=https://api.deepseek.com\nDB_API_KEY=%s\nDB_ACCESS_CODE=%s\nDB_ALLOW_CLIENT_KEY=0\n' "$KEY" "$CODE" | $SSH "cat > /etc/dealbridge.env && chmod 600 /etc/dealbridge.env && systemctl restart dealbridge"
+          $SSH "command -v ufw >/dev/null && ufw allow 8080/tcp || true; command -v firewall-cmd >/dev/null && firewall-cmd --add-port=8080/tcp --permanent && firewall-cmd --reload || true"
+      - name: 健康检查
+        run: |
+          sleep 3
+          curl -fsS "http://$HOST:8080/api/health" && echo
+          curl -fsS -X POST "http://$HOST:8080/api/chat" -H 'Content-Type: application/json' -H "X-Access-Code: $CODE" \
+            -d '{"model":"deepseek-chat","messages":[{"role":"user","content":"Reply with JSON {\"ok\": true}"}],"response_format":{"type":"json_object"}}' | head -c 300
