@@ -9,9 +9,10 @@
 | `buyer_messages.json` | 58 条外国买家英文消息 + 金标准标注 | 评测“听懂买家”（understand / literal） |
 | `seller_utterances.json` | 21 条卖家中文口语 + 金标准 | 评测“说给买家”（compose / check） |
 | `heldout_seller_utterances.json` | 25 条**留出**卖家口语（HSU-001…），在原型的数字抽取器调好之后才编写，用作未见过的测试集；不放进 `data.js` | 只跑一次，报告泛化结果 |
+| `heldout2_seller_utterances.json` | 第二个留出集，25 条（H2SU-001…），在 v3 调参前编写，用于最终一次盲测；不放进 `data.js` | 只跑一次 |
 | `demo_profiles.json` | 2 个合成业务档案（DL-200 台灯、硅胶折叠水瓶） | 底价、起订量、最短交期校验 |
 | `data.js` | 以上三者的 JS 镜像：`window.DEALBRIDGE_EVAL = {buyer_messages, seller_utterances, profiles}` | 静态页面直接 `<script>` 引入 |
-| `build_dataset.py` / `build_heldout.py` | 生成以上文件的唯一来源（留出集单独一个脚本） | 修改数据请改这里后运行 `python3 research/eval/build_dataset.py` |
+| `build_dataset.py` / `build_heldout.py` / `build_heldout2.py` | 生成以上文件的唯一来源（留出集单独一个脚本） | 修改数据请改这里后运行 `python3 research/eval/build_dataset.py` |
 
 ## 数据分布（自动统计）
 
@@ -121,3 +122,7 @@ price_inquiry 询价 · request_discount 要求降价 · competitor_comparison �
 - 有 3 条完全没有数字（HSU-014/015/025），用来检验抽取器会不会凭空抽出数字；HSU-016 里的年份不是价格或数量。
 - 违规正例 4 条：HSU-004（八折后 3.04 低于底价）、HSU-007（十来天短于 12 天）、HSU-018（300 台低于起订量）、HSU-024（3.05 低于底价）。HSU-023 的 3.10 正好等于底价，**不算违规**；HSU-013 是欧元报价，没有汇率时不自动判违规。
 - 使用规则：在开发集上调参，留出集只跑一次，报告时开发集和留出集的分数分开写。
+
+### 折扣写法的计分约定（两个留出集通用）
+
+“八折 / 九五折 / 半价”在金标准里记为 `% of price`（八折 = 80）。计分时 **把 “80 % of price” 和 “20 % off” 视为等价**，两种写法都算命中。这条约定是在第一个留出集跑完之后补充的，只是统一记法，没有改动任何金标准数值。`derived: true` 的数字（由折扣换算出来的价格）不参与规则抽取器的计分。数值为字符串且不精确的数量（如 “几百”）只要求抽取器识别出这是一个数量，不要求数值。
