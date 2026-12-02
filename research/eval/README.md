@@ -8,9 +8,10 @@
 |---|---|---|
 | `buyer_messages.json` | 58 条外国买家英文消息 + 金标准标注 | 评测“听懂买家”（understand / literal） |
 | `seller_utterances.json` | 21 条卖家中文口语 + 金标准 | 评测“说给买家”（compose / check） |
+| `heldout_seller_utterances.json` | 25 条**留出**卖家口语（HSU-001…），在原型的数字抽取器调好之后才编写，用作未见过的测试集；不放进 `data.js` | 只跑一次，报告泛化结果 |
 | `demo_profiles.json` | 2 个合成业务档案（DL-200 台灯、硅胶折叠水瓶） | 底价、起订量、最短交期校验 |
 | `data.js` | 以上三者的 JS 镜像：`window.DEALBRIDGE_EVAL = {buyer_messages, seller_utterances, profiles}` | 静态页面直接 `<script>` 引入 |
-| `build_dataset.py` | 生成以上文件的唯一来源 | 修改数据请改这里后运行 `python3 research/eval/build_dataset.py` |
+| `build_dataset.py` / `build_heldout.py` | 生成以上文件的唯一来源（留出集单独一个脚本） | 修改数据请改这里后运行 `python3 research/eval/build_dataset.py` |
 
 ## 数据分布（自动统计）
 
@@ -112,3 +113,11 @@ price_inquiry 询价 · request_discount 要求降价 · competitor_comparison �
 8. **档案违规检出**：把 `profile_violations` 非空的条目当作正例，计算检出的精确率和召回率（报告时请注明正例很少，只能作为功能演示）。
 
 建议按 `phenomena` 和 `difficulty` 分组报告，这样能看出 DealBridge 的优势主要集中在哪些语言现象上。所有结果请注明：数据为合成，样本量小，结论仅供参考。
+
+## 留出集的补充约定
+
+- 用词刻意和开发集不同：一块二毛五、小两千、一千出头、八折、三十个点、十来天、半个月、1.5k、万把块、七八百个、下下周三、刀/欧/人民币混用。
+- “小两千”“一千出头”记为 2000 / 1000，并标 `approx: true`；“八折”记为 `{"type":"percent","value":80,"unit":"% of price"}`，换算后的价格单独记一条 `derived: true`。
+- 有 3 条完全没有数字（HSU-014/015/025），用来检验抽取器会不会凭空抽出数字；HSU-016 里的年份不是价格或数量。
+- 违规正例 4 条：HSU-004（八折后 3.04 低于底价）、HSU-007（十来天短于 12 天）、HSU-018（300 台低于起订量）、HSU-024（3.05 低于底价）。HSU-023 的 3.10 正好等于底价，**不算违规**；HSU-013 是欧元报价，没有汇率时不自动判违规。
+- 使用规则：在开发集上调参，留出集只跑一次，报告时开发集和留出集的分数分开写。
