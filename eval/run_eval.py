@@ -24,6 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BASE = os.environ.get("DB_API_BASE", "https://api.deepseek.com").rstrip("/")
 KEY = os.environ.get("DB_API_KEY", "")
+if not KEY and os.path.exists(os.path.expanduser("~/.dealbridge_key")):
+    KEY = open(os.path.expanduser("~/.dealbridge_key"), encoding="utf-8").read().strip()
 MODEL = os.environ.get("DB_MODEL", "deepseek-chat")
 
 STATE = {  # 与演示一致的卖家资料，让评测场景贴近真实使用
