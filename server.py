@@ -85,7 +85,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if urlparse(self.path).path == "/api/health":
             return self._json(200, {"ok": True, "serverKey": bool(API_KEY), "asrKey": bool(ASR_KEY or API_KEY),
-                                    "needCode": bool(ACCESS_CODE), "model": os.environ.get("DB_MODEL", "deepseek-chat")})
+                                    "needCode": bool(ACCESS_CODE), "version": "0.3", "model": os.environ.get("DB_MODEL", "deepseek-chat")})
         return super().do_GET()
 
     def do_POST(self):
