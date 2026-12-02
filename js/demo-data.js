@@ -189,6 +189,12 @@ DB.DEMO_OUTBOUND = [
     }
   };
 
+  const LIT_OUT = {
+    o1: "Um that, thank you like our samples ha, just, price words, if two thousand words, um, I lowest can give to three dollars two one, this already is very low, then delivery period words about is two weeks around.",
+    o2: "Logo this free words indeed cannot do, because open mold need money, but I can, just, mold fee give you hit a half fold, then uh, December 12 before definitely can deliver goods.",
+    o3: "OK no problem, formal invoice I today send you, receive deposit after immediately arrange production, then logistics number I definitely first time send you, rest assured."
+  };
+
   const REVIEW = {
     summary: "双方已就 2000 件订单的核心条款基本达成一致：单价 3.20 美元，定制 logo 的模具费由买家承担一半，买家准备明天电汇 30% 定金。交期方面，你承诺 12 月 12 日前发货。",
     terms: [
@@ -227,6 +233,10 @@ DB.DEMO_OUTBOUND = [
         const id = key.id || (DB.DEMO_OUTBOUND.find(m => m.text.trim() === String(key.text || "").trim()) || {}).id;
         if (O[id]) return clone(O[id]);
         return { polished_zh: key.text, reply: "(Demo mode only supports the sample replies. Connect an LLM API in Settings to polish any message.)", back: "（演示模式只支持示例口述，请在设置中接入大模型 API。）", alt_short: "", alt_formal: "", numbers: [], commitments: [], added_or_dropped: [], tone_note: "" };
+      }
+      if (task === "literal_out") {
+        const id = key.id || (DB.DEMO_OUTBOUND.find(m => m.text.trim() === String(key.text || "").trim()) || {}).id;
+        return { translation: LIT_OUT[id] || "(Demo mode: no literal translation for this text.)" };
       }
       if (task === "check") return { faithful: true, numbers_ok: true, polite: true, issues: [], fix: "" };
       if (task === "review") return clone(REVIEW);

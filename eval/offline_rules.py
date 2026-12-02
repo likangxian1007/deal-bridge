@@ -4,6 +4,8 @@
 输出每条的金标准数字、抽取结果与召回/精确率，便于在报告中说明规则的覆盖范围与盲点。"""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+STRICT = "--strict" in sys.argv
+sys.argv = [a for a in sys.argv if a != "--strict"]
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), "research/eval/seller_utterances.json")
 items = json.load(open(path, encoding="utf-8"))
 tp = fp = fn = 0
@@ -12,8 +14,11 @@ for it in items:
     zh = it.get("text_zh") or it.get("text")
     got = json.loads(subprocess.run(["node", os.path.join(HERE, "prompt_cli.js"), "extract_zh", json.dumps({"zh": zh}, ensure_ascii=False)], capture_output=True, text=True, check=True).stdout)
     got_v = {round(float(x["value"]), 4) for x in got}
+    weak_v = {round(float(x["value"]), 4) for x in got if x.get("weak")}
     gold_v = set()
     for k in it["gold"]["key_numbers"]:
+        if k.get("derived"):
+            continue  # 由折扣等推算出的数字，口述里并未出现，规则抽取不计分
         if isinstance(k["value"], (int, float)):
             v = float(k["value"])
             # 金标准把“周”归一为天；口述里说“两周”时规则抽到的是 2，二者都算对
@@ -29,7 +34,8 @@ for it in items:
         if not isinstance(k["value"], (int, float)):
             flat |= {float(x) for x in _re.findall(r"\d+(?:\.\d+)?", str(k.get("value")) + " " + str(k.get("raw", "")))}
             flat |= {float(json.loads(subprocess.run(["node", os.path.join(HERE, "prompt_cli.js"), "extract_zh", json.dumps({"zh": k.get("raw", "")}, ensure_ascii=False)], capture_output=True, text=True).stdout or "[]")[i]["value"]) for i in range(len(json.loads(subprocess.run(["node", os.path.join(HERE, "prompt_cli.js"), "extract_zh", json.dumps({"zh": k.get("raw", "")}, ensure_ascii=False)], capture_output=True, text=True).stdout or "[]")))}
-    extra = {v for v in got_v if v not in flat}
+    # “一个/一件”这类弱数字按设计是可选的：命中金标准算对，未命中不算误报（--strict 时计入误报）
+    extra = {v for v in got_v if v not in flat and (STRICT or v not in weak_v)}
     tp += hit; fn += len(gold_v) - hit; fp += len(extra)
     rows.append((it["id"], zh, sorted(flat), sorted(got_v), hit == len(gold_v) and not extra))
 for r in rows:

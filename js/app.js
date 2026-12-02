@@ -29,6 +29,10 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2400); };
   const msg = id => s.messages.find(m => m.id === id);
+  const isBase = () => s.condition === "baseline";
+  /* 研究方案（research/study/protocol.md）中的平衡题组 */
+  const SETS = { 1: { buyer: ["BM-001", "BM-003", "BM-025", "BM-040", "BM-047", "BM-052"], seller: ["SU-001", "SU-005", "SU-011", "SU-017"] },
+                 2: { buyer: ["BM-002", "BM-015", "BM-030", "BM-042", "BM-049", "BM-055"], seller: ["SU-008", "SU-010", "SU-013", "SU-018"] } };
   const lastThem = () => [...s.messages].reverse().find(m => m.from === "them");
 
   /* ---------------- 日志 ---------------- */
@@ -72,6 +76,8 @@
       </div>
       <div class="card"><h4>🧪 研究模式</h4>
         <label>参与者编号（匿名）</label><input data-s="participant" value="${esc(s.participant)}" placeholder="如 P01">
+        <label>实验条件</label><select data-cond="1"><option value="dealbridge" ${!isBase() ? "selected" : ""}>B：DealBridge 完整功能</option><option value="baseline" ${isBase() ? "selected" : ""}>A：基线（只有直译）</option></select>
+        ${window.DEALBRIDGE_EVAL ? `<label>载入题组（research/eval）</label><div class="row"><button class="small" data-act="loadSet" data-set="1">题组 1</button><button class="small" data-act="loadSet" data-set="2">题组 2</button></div>` : ""}
         <div class="muted">日志只记录编号，不记录真实姓名与公司。</div>
       </div>`;
   }
@@ -81,6 +87,7 @@
     if (d.m) { s.me[d.m] = e.target.value; save(); }
     if (d.s) { s[d.s] = e.target.value; save(); }
     if (d.b) { s.biz[d.b] = e.target.value; save(); }
+    if (d.cond) { s.condition = e.target.value; s.audit.push({ id: uid(), t: now(), task: "condition", value: s.condition }); save(); render(); toast(isBase() ? "已切换到基线条件：只提供直译" : "已切换到 DealBridge 完整功能"); }
     if (e.target.id === "draftEn" && s.draft) { s.draft.final = e.target.value; s.draft.numcheck = DB.Num.compare(s.draft.spoken, s.draft.final); save(); renderNumcheck(); renderSendState();
       const bt = $("#backtr"); if (bt && s.draft.final !== s.draft.backFor) { document.querySelectorAll(".checks, .issues").forEach(x => x.remove()); bt.innerHTML = '<span class="muted">你修改了英文，上面的回译已过期。点“重新回译并审校”核对新版本。</span>'; } }
   });
@@ -97,7 +104,7 @@
       <div class="msg them ${s.focus === m.id ? "focus" : ""}" data-act="focus" data-id="${m.id}">
         ${m.voice ? `<div class="voice">▶ <span class="wave">${"▮".repeat(Math.min(18, Math.max(6, Math.round((m.dur || 10) / 1.3))))}</span> ${m.dur ? `0:${String(m.dur).padStart(2, "0")}` : ""}</div>` : ""}
         <div class="txt">${esc(m.text)}</div>
-        ${m.analysis ? `<div class="gist">💡 ${esc(m.analysis.meaning)}</div>` : `<button class="small" data-act="understand" data-id="${m.id}" ${busy["u" + m.id] ? "disabled" : ""}>${busy["u" + m.id] ? '<span class="spin"></span> 分析中' : "🔍 听懂这条"}</button>`}
+        ${isBase() ? (m.literal ? `<div class="gist">🌐 ${esc(m.literal)}</div>` : `<button class="small" data-act="understand" data-id="${m.id}">🌐 翻译</button>`) : m.analysis ? `<div class="gist">💡 ${esc(m.analysis.meaning)}</div>` : `<button class="small" data-act="understand" data-id="${m.id}" ${busy["u" + m.id] ? "disabled" : ""}>${busy["u" + m.id] ? '<span class="spin"></span> 分析中' : "🔍 听懂这条"}</button>`}
         <div class="time">${m.t.slice(11, 16)}</div>
       </div>` : `
       <div class="msg me">
@@ -120,6 +127,7 @@
   function understandView() {
     const m = msg(s.focus) || lastThem();
     if (!m) return `<div class="muted pad">收到对方消息后，这里会告诉你：他真正的意思、潜台词、语气，以及每个俚语的真实含义。</div>`;
+    if (isBase()) return `<div class="pad"><h4>机器翻译</h4>${m.literal ? `<p class="big-meaning" style="font-weight:400">${esc(m.literal)}</p>` : `<button class="primary" data-act="understand" data-id="${m.id}">翻译这条</button>`}<div class="row"><button class="primary" data-act="replyTo" data-id="${m.id}">🗣 回复这条</button></div></div>`;
     if (!m.analysis) return `<div class="pad"><p class="muted">这条消息还没分析。</p><button class="primary" data-act="understand" data-id="${m.id}" ${busy["u" + m.id] ? "disabled" : ""}>${busy["u" + m.id] ? '<span class="spin"></span> 分析中…' : "🔍 听懂这条"}</button></div>`;
     const a = m.analysis, t = a.tone || {};
     const inGloss = term => s.glossary.some(g => g.term.toLowerCase() === term.toLowerCase());
@@ -148,7 +156,9 @@
   function draftView() {
     const d = s.draft;
     if (!d) return `<div class="muted pad">在下方“我要回复”里用中文说或写你想表达的意思，点“整理并翻译”，草稿会出现在这里。<br><br>发送前你需要：核对回译、确认数字、勾选承诺。AI 不会替你发出任何消息。</div>`;
-    if (d.loading) return `<div class="pad"><span class="spin"></span> 正在整理你的口述并改写成英文…</div>`;
+    if (d.loading) return `<div class="pad"><span class="spin"></span> 正在处理…</div>`;
+    if (d.baseline) return `<div class="pad"><h4>机器翻译结果（可修改）</h4><textarea id="draftEn" rows="6">${esc(d.final)}</textarea>
+      <div class="row send"><button id="btnSend" class="primary" data-act="send">发送</button><button class="ghost" data-act="copy">📋 复制</button><button class="ghost" data-act="discard">放弃</button></div><div id="sendHint" class="muted"></div></div>`;
     const r = d.result;
     return `<div class="pad">
       <div class="sec"><h4>① 你的意思（整理后）</h4><div class="muted">原话：${esc(d.spoken)}</div><p>${esc(r.polished_zh)}</p></div>
@@ -171,7 +181,7 @@
   }
   const guard = en => DB.Num.guard(en, s.biz).map(x => x.text);
   function renderNumcheck() {
-    const box = $("#numcheck"); if (!box || !s.draft?.numcheck) return;
+    const box = $("#numcheck"); if (!box || !s.draft?.numcheck || s.draft.baseline) return;
     const n = s.draft.numcheck;
     const g = guard(s.draft.final); s.draft.guard = g;
     const gb = $("#guard"); if (gb) gb.innerHTML = g.length ? g.map(x => `<span class="chk bad">⛔ ${esc(x)}</span>`).join(" ") + `<label class="commit"><input type="checkbox" id="guardAck" ${s.draft.guardAck ? "checked" : ""}> 我知道，这次确实要突破底线</label>` : `<span class="chk">✓ 未发现低于底线的价格或过短的交期</span>`;
@@ -184,6 +194,7 @@
   }
   function renderSendState() {
     const d = s.draft, b = $("#btnSend"); if (!b || !d?.result) return;
+    if (d.baseline) { b.disabled = !d.final.trim(); return; }
     const commits = d.result.commitments || [];
     const needAck = commits.filter((_, i) => !d.ack[i]).length;
     const numBad = d.numcheck && !d.numcheck.ok && !d.numAck;
@@ -214,6 +225,10 @@
   function renderSamples() {
     const used = new Set(s.messages.map(m => m.demoId));
     $("#sampleIn").innerHTML = DB.DEMO_INBOUND.filter(m => !used.has(m.id)).slice(0, 4).map(m => `<button class="small ghost" data-act="sampleIn" data-id="${m.id}" title="${esc(m.text)}">${m.voice ? "🎤" : "💬"} 示例 ${m.id.slice(1)}</button>`).join("");
+    if (s.studySet && window.DEALBRIDGE_EVAL) {
+      $("#sampleOut").innerHTML = SETS[s.studySet].seller.map(id => { const it = window.DEALBRIDGE_EVAL.seller_utterances.find(x => x.id === id); return it ? `<button class="small ghost" data-act="taskOut" data-id="${id}" title="${esc(it.text_zh)}">回复任务 ${id.slice(3)}</button>` : ""; }).join("");
+      return;
+    }
     $("#sampleOut").innerHTML = DB.DEMO_OUTBOUND.map(m => `<button class="small ghost" data-act="sampleOut" data-id="${m.id}" title="${esc(m.text)}">示例口述 ${m.id.slice(1)}</button>`).join("");
   }
 
@@ -221,6 +236,7 @@
   async function understand(id) {
     const m = msg(id); if (!m || busy["u" + id]) return;
     busy["u" + id] = true; s.focus = id; atab = "understand"; render();
+    if (isBase()) { await literal(m); m.baseline = true; busy["u" + id] = false; save(); render(); return; }
     try {
       const r = await DB.callLLM("understand", DB.PROMPTS.understand(s, m.text), { id: m.demoId, text: m.text });
       m.analysis = r.data; m.analyzedAt = now();
@@ -246,6 +262,17 @@
     const opts = { register: $("#optReg").value, length: $("#optLen").value, extra: s.replyTo ? `这是对对方这条消息的回复：“${msg(s.replyTo)?.text || ""}”` : "" };
     const sample = DB.DEMO_OUTBOUND.find(x => x.text === spoken);
     s.draft = { id: uid(), spoken, loading: true, startedAt: now(), replyTo: s.replyTo || lastThem()?.id || null }; atab = "draft"; render();
+    if (isBase()) {
+      try {
+        const r = await DB.callLLM("literal_out", DB.PROMPTS.literal_out(s, spoken), { id: sample?.id, text: spoken });
+        const d = s.draft; const en = r.data.translation || "";
+        d.result = { polished_zh: spoken, reply: en, back: "", commitments: [], added_or_dropped: [], tone_note: "" };
+        d.final = en; d.backFor = en; d.loading = false; d.ack = {}; d.baseline = true;
+        d.numcheck = DB.Num.compare(spoken, en);  // 只记录，不展示，用于分析基线下的数字错误
+        d.audit = logAI("compose_baseline", r, { spoken, numcheckOk: d.numcheck.ok, numIssues: d.numcheck.missing.length + d.numcheck.extra.length }).id;
+      } catch (e) { toast("翻译失败：" + e.message); s.draft = null; }
+      save(); render(); return;
+    }
     try {
       const r = await DB.callLLM("compose", DB.PROMPTS.compose(s, spoken, opts), { id: sample?.id, text: spoken });
       const d = s.draft;
@@ -267,6 +294,7 @@
     const d = s.draft; if (!d?.result) return;
     const a = s.audit.find(x => x.id === d.audit);
     const er = editRatio(d.result.reply, d.final);
+    if (a && d.baseline) a.numcheckFinal = DB.Num.compare(d.spoken, d.final).ok;
     if (a) Object.assign(a, { action: er === 0 ? "send_as_is" : "send_edited", editRatio: er, sentAt: now(), guardHits: (d.guard || []).length, guardAck: !!d.guardAck, composeToSendSec: Math.round((Date.now() - new Date(d.startedAt)) / 1000), numAck: !!d.numAck });
     const replyTo = msg(d.replyTo);
     s.messages.push({ id: uid(), from: "me", text: d.spoken, en: d.final, back: d.backFor === d.final ? d.result.back : (d.back2 || ""), t: now(), edited: er, replyTo: d.replyTo,
@@ -292,6 +320,7 @@
       case "focus": if (e.target.closest("button")) return; s.focus = d.id; atab = "understand"; save(); render(); break;
       case "understand": understand(d.id); break;
       case "sampleIn": { const m = DB.DEMO_INBOUND.find(x => x.id === d.id); addIncoming(m.text, { voice: m.voice, dur: m.dur, demoId: m.id }); break; }
+      case "taskOut": { $("#spoken").value = window.DEALBRIDGE_EVAL.seller_utterances.find(x => x.id === d.id).text_zh; s.taskId = d.id; break; }
       case "sampleOut": { $("#spoken").value = DB.DEMO_OUTBOUND.find(x => x.id === d.id).text; break; }
       case "toggleLiteral": showLiteral = !showLiteral; renderAssist(); if (showLiteral) literal(msg(d.id)); break;
       case "addGloss": if (!s.glossary.some(g => g.term.toLowerCase() === d.term.toLowerCase())) { s.glossary.push({ term: d.term, meaning: d.meaning, t: now() }); s.audit.push({ id: uid(), t: now(), task: "glossary_add", term: d.term }); save(); render(); toast(`「${d.term}」已加入词库`); } break;
@@ -307,6 +336,14 @@
       case "review": await doReview(); break;
       case "acceptProfile": s.profile.style = s.review.profile_update.style; s.audit.push({ id: uid(), t: now(), task: "profile_update" }); save(); render(); toast("已更新对方画像"); break;
       case "exportReview": exportReview(); break;
+      case "loadSet": {
+        const E = window.DEALBRIDGE_EVAL, set = SETS[d.set];
+        s.studySet = +d.set;
+        set.buyer.forEach(id => { const it = E.buyer_messages.find(x => x.id === id); if (it) s.messages.push({ id: uid(), from: "them", text: it.text, t: now(), evalId: id, voice: it.channel === "voice_transcript" }); });
+        s.audit.push({ id: uid(), t: now(), task: "load_set", value: d.set, condition: s.condition });
+        const p = (E.profiles || []).find(x => x.product_key === "led_desk_lamp_DL-200");
+        save(); render(); toast(`已载入题组 ${d.set}：${set.buyer.length} 条买家消息、${set.seller.length} 个回复任务`); break;
+      }
     }
   });
   function startDraftDirect(en, zh) {

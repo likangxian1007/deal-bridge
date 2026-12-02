@@ -67,6 +67,14 @@ ${text}
     };
   },
 
+  /* 对照组：中文直接翻译成英文（模拟常见软件的“翻译后发送”） */
+  literal_out(st, text) {
+    return {
+      system: "你是翻译引擎。只输出 JSON。",
+      user: `把下面中文逐句直译成英文，不润色、不增删。输出 {"translation": "..."}\n${text}`
+    };
+  },
+
   /* ② 说给对方：口语整理 + 跨语言改写 + 回译 */
   compose(st, spoken, opts) {
     return {
