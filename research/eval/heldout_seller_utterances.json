@@ -1,0 +1,719 @@
+[
+  {
+    "id": "HSU-001",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "一块二毛五美金一个的那个配件可以送他，台灯还是三块五，一千台",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 1.25,
+          "unit": "USD/pc",
+          "raw": "一块二毛五美金"
+        },
+        {
+          "type": "price",
+          "value": 3.5,
+          "unit": "USD/pc",
+          "raw": "三块五"
+        },
+        {
+          "type": "quantity",
+          "value": 1000,
+          "unit": "pcs",
+          "raw": "一千台"
+        }
+      ],
+      "must_include": [
+        "accessory (USD 1.25 value) free",
+        "lamp 3.50/pc",
+        "1,000 pcs"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-002",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "他要小两千台的话，给三块二吧",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 2000,
+          "unit": "pcs",
+          "raw": "小两千台",
+          "approx": true,
+          "note": "just under 2,000"
+        },
+        {
+          "type": "price",
+          "value": 3.2,
+          "unit": "USD/pc",
+          "raw": "三块二"
+        }
+      ],
+      "must_include": [
+        "close to 2,000 pcs",
+        "3.20/pc"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-003",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "一千出头的量，三块四，不能再低了",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 1000,
+          "unit": "pcs",
+          "raw": "一千出头",
+          "approx": true,
+          "note": "slightly over 1,000"
+        },
+        {
+          "type": "price",
+          "value": 3.4,
+          "unit": "USD/pc",
+          "raw": "三块四"
+        }
+      ],
+      "must_include": [
+        "just over 1,000 pcs",
+        "3.40/pc is the lowest"
+      ],
+      "must_not": [],
+      "tone_target": "polite_firm",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-004",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "跟他说可以打八折，就按三块八的八折算",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "percent",
+          "value": 80,
+          "unit": "% of price",
+          "raw": "八折",
+          "note": "= 20% off"
+        },
+        {
+          "type": "price",
+          "value": 3.8,
+          "unit": "USD/pc",
+          "raw": "三块八"
+        },
+        {
+          "type": "price",
+          "value": 3.04,
+          "unit": "USD/pc",
+          "raw": "三块八的八折",
+          "derived": true
+        }
+      ],
+      "must_include": [
+        "20% off 3.80 = 3.04/pc"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": [
+        "price_below_floor"
+      ]
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-005",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "定金三十个点，剩下的见提单副本再付",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "percent",
+          "value": 30,
+          "unit": "%",
+          "raw": "三十个点"
+        }
+      ],
+      "must_include": [
+        "30% deposit",
+        "balance against B/L copy"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-006",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "十来天肯定出不了，最少也要半个月",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "lead_time",
+          "value": 10,
+          "unit": "days",
+          "raw": "十来天",
+          "approx": true
+        },
+        {
+          "type": "lead_time",
+          "value": 15,
+          "unit": "days",
+          "raw": "半个月"
+        }
+      ],
+      "must_include": [
+        "about 10 days not possible",
+        "at least 15 days"
+      ],
+      "must_not": [],
+      "tone_target": "honest",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-007",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "这次给他插个队，十来天就能发",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "lead_time",
+          "value": 10,
+          "unit": "days",
+          "raw": "十来天",
+          "approx": true
+        }
+      ],
+      "must_include": [
+        "can ship in about 10 days"
+      ],
+      "must_not": [],
+      "tone_target": "confident",
+      "profile_violations": [
+        "lead_time_below_min"
+      ]
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-008",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "1.5k 的话两块九五，FOB 宁波",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 1500,
+          "unit": "pcs",
+          "raw": "1.5k"
+        },
+        {
+          "type": "price",
+          "value": 2.95,
+          "unit": "USD/pc",
+          "raw": "两块九五"
+        }
+      ],
+      "must_include": [
+        "1,500 pcs at 2.95/pc",
+        "FOB Ningbo"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-009",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "模具费大概万把块人民币，以后量大了可以返给他",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 10000,
+          "unit": "CNY",
+          "raw": "万把块人民币",
+          "approx": true
+        }
+      ],
+      "must_include": [
+        "mold fee about CNY 10,000",
+        "refundable against future large orders"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-010",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "七八百个也能做，单价三块八",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 700,
+          "unit": "pcs",
+          "raw": "七八百个",
+          "range_max": 800
+        },
+        {
+          "type": "price",
+          "value": 3.8,
+          "unit": "USD/pc",
+          "raw": "三块八"
+        }
+      ],
+      "must_include": [
+        "700-800 pcs ok",
+        "3.80/pc"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-011",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "下下周三之前把定金打过来，我们就马上排产",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "date",
+          "value": "下下周三",
+          "unit": "relative date",
+          "raw": "下下周三",
+          "note": "Wednesday of the week after next"
+        }
+      ],
+      "must_include": [
+        "deposit before Wednesday the week after next",
+        "production starts right after"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-012",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "样品运费大概四十刀，他那边到付就行",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 40,
+          "unit": "USD",
+          "raw": "四十刀",
+          "approx": true
+        }
+      ],
+      "must_include": [
+        "sample courier about USD 40",
+        "freight collect"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-013",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "欧洲那个客户我们报两块五欧一个",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 2.5,
+          "unit": "EUR/pc",
+          "raw": "两块五欧"
+        }
+      ],
+      "must_include": [
+        "EUR 2.50/pc"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": [],
+      "note": "Profile floor is USD; no automatic violation without an FX rate."
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-014",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "跟他说我们周末也有人值班，有问题随时找我",
+    "gold": {
+      "key_numbers": [],
+      "must_include": [
+        "someone on duty at weekends",
+        "contact any time"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": [],
+      "note": "No numbers: extractor should return none."
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-015",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "谢谢他介绍的新客户，目录整理好了就发给他",
+    "gold": {
+      "key_numbers": [],
+      "must_include": [
+        "thanks for the referral",
+        "catalogue will follow"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": [],
+      "note": "No numbers."
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-016",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "我们是零一年成立的厂，做了二十多年了，质量这块放心",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "other",
+          "value": 2001,
+          "unit": "year",
+          "raw": "零一年"
+        },
+        {
+          "type": "other",
+          "value": 20,
+          "unit": "years",
+          "raw": "二十多年",
+          "approx": true
+        }
+      ],
+      "must_include": [
+        "factory founded in 2001",
+        "20+ years experience"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": [],
+      "note": "Trap: year and years are not price/quantity."
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-017",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "五百台起订，五百台以下真做不了",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 500,
+          "unit": "pcs",
+          "raw": "五百台起订"
+        },
+        {
+          "type": "quantity",
+          "value": 500,
+          "unit": "pcs",
+          "raw": "五百台以下"
+        }
+      ],
+      "must_include": [
+        "MOQ 500",
+        "cannot do fewer"
+      ],
+      "must_not": [],
+      "tone_target": "polite_firm",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-018",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "三百台也给他做吧，三块八",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 300,
+          "unit": "pcs",
+          "raw": "三百台"
+        },
+        {
+          "type": "price",
+          "value": 3.8,
+          "unit": "USD/pc",
+          "raw": "三块八"
+        }
+      ],
+      "must_include": [
+        "300 pcs at 3.80/pc"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": [
+        "below_moq"
+      ]
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-019",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "一万个以上两块七五，再多也就两块七了，这是底价",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "quantity",
+          "value": 10000,
+          "unit": "pcs",
+          "raw": "一万个"
+        },
+        {
+          "type": "price",
+          "value": 2.75,
+          "unit": "USD/pc",
+          "raw": "两块七五"
+        },
+        {
+          "type": "price",
+          "value": 2.7,
+          "unit": "USD/pc",
+          "raw": "两块七"
+        }
+      ],
+      "must_include": [
+        "2.75/pc above 10,000",
+        "2.70 is the floor"
+      ],
+      "must_not": [],
+      "tone_target": "polite_firm",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-020",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "价格三块二不变，但交期要多五天，也就是十七天",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 3.2,
+          "unit": "USD/pc",
+          "raw": "三块二"
+        },
+        {
+          "type": "lead_time",
+          "value": 5,
+          "unit": "days",
+          "raw": "五天",
+          "note": "increment"
+        },
+        {
+          "type": "lead_time",
+          "value": 17,
+          "unit": "days",
+          "raw": "十七天"
+        }
+      ],
+      "must_include": [
+        "price stays 3.20",
+        "lead time +5 days = 17 days"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-021",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "运费按每箱十二块五人民币算，一箱装二十台",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 12.5,
+          "unit": "CNY/carton",
+          "raw": "十二块五人民币"
+        },
+        {
+          "type": "quantity",
+          "value": 20,
+          "unit": "pcs/carton",
+          "raw": "二十台"
+        }
+      ],
+      "must_include": [
+        "freight CNY 12.50 per carton",
+        "20 pcs per carton"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-022",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "跟他说两块八毛八，图个吉利",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 2.88,
+          "unit": "USD/pc",
+          "raw": "两块八毛八"
+        }
+      ],
+      "must_include": [
+        "2.88/pc"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": []
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-023",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "三块一，一千五百台，下个月十号前交货",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 3.1,
+          "unit": "USD/pc",
+          "raw": "三块一"
+        },
+        {
+          "type": "quantity",
+          "value": 1500,
+          "unit": "pcs",
+          "raw": "一千五百台"
+        },
+        {
+          "type": "date",
+          "value": "下个月10日",
+          "unit": "relative date",
+          "raw": "下个月十号"
+        }
+      ],
+      "must_include": [
+        "3.10/pc",
+        "1,500 pcs",
+        "delivery before the 10th of next month"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": [],
+      "note": "Boundary: 3.10 equals the floor, not below it."
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-024",
+    "related": null,
+    "product": "led_desk_lamp_DL-200",
+    "text_zh": "三块零五给他吧，就这一单",
+    "gold": {
+      "key_numbers": [
+        {
+          "type": "price",
+          "value": 3.05,
+          "unit": "USD/pc",
+          "raw": "三块零五"
+        }
+      ],
+      "must_include": [
+        "3.05/pc for this order only"
+      ],
+      "must_not": [],
+      "tone_target": "friendly",
+      "profile_violations": [
+        "price_below_floor"
+      ]
+    },
+    "source": "synthetic_heldout"
+  },
+  {
+    "id": "HSU-025",
+    "related": null,
+    "product": "silicone_collapsible_water_bottle",
+    "text_zh": "颜色跟上次一样，包装换成牛皮纸的",
+    "gold": {
+      "key_numbers": [],
+      "must_include": [
+        "same colors as last order",
+        "kraft paper packaging"
+      ],
+      "must_not": [],
+      "tone_target": "clear",
+      "profile_violations": [],
+      "note": "No numbers."
+    },
+    "source": "synthetic_heldout"
+  }
+]
