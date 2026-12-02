@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商桥 DealBridge</title>
+<meta name="description" content="面向跨境电商卖家的语音沟通助手：听懂外商的俚语与潜台词，把你的中文口述整理成得体的英文，并在发送前核对数字与承诺。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">🌉 商桥 <span>DealBridge</span></div>
+  <span class="tagline">听懂外商的弦外之音，说出得体的生意话</span>
+  <div class="spacer"></div>
+  <span id="modePill" class="pill"></span>
+  <button id="btnGuide" class="ghost">❔ 怎么用</button>
+  <button id="btnLog" class="ghost">📋 日志</button>
+  <button id="btnExport" class="ghost">💾 导出</button>
+  <button id="btnNew" class="ghost">＋ 新对话</button>
+  <button id="btnSettings">⚙️ 设置</button>
+</header>
+
+<div class="layout">
+  <aside class="side" id="side"></aside>
+
+  <section class="chat">
+    <div class="chat-head" id="chatHead"></div>
+    <div class="thread" id="thread"></div>
+    <div class="composer">
+      <div class="comp-tabs">
+        <button class="ctab active" data-ctab="me">🗣 我要回复</button>
+        <button class="ctab" data-ctab="them">📥 收到对方消息</button>
+      </div>
+      <div id="compMe" class="comp-body">
+        <div class="row">
+          <button id="mic" class="mic" title="点击开始/结束说中文">🎙</button>
+          <textarea id="spoken" placeholder="点麦克风用中文随口说，或直接打字。可以啰嗦、可以有“嗯、那个”，AI 会帮你整理。"></textarea>
+        </div>
+        <div class="row opts">
+          <label>语气 <select id="optReg"><option>跟随对方的语气</option><option>友好亲切</option><option>正式专业</option><option>坚定但礼貌</option></select></label>
+          <label>长度 <select id="optLen"><option>适中</option><option>简短</option><option>详细</option></select></label>
+          <span id="sampleOut" class="samples"></span>
+          <div class="spacer"></div>
+          <button id="btnCompose" class="primary">✨ 整理并翻译</button>
+        </div>
+      </div>
+      <div id="compThem" class="comp-body hidden">
+        <div class="row">
+          <textarea id="incoming" placeholder="粘贴外商发来的文字消息，或上传/录制语音消息（会自动转写成文字）"></textarea>
+        </div>
+        <div class="row opts">
+          <label class="filebtn">🎧 上传语音<input type="file" id="audioFile" accept="audio/*" hidden></label>
+          <button id="recThem" class="ghost">⏺ 录对方的语音</button>
+          <span id="sampleIn" class="samples"></span>
+          <div class="spacer"></div>
+          <button id="btnReceive" class="primary">添加并分析</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="assist">
+    <div class="atabs">
+      <button class="atab active" data-atab="understand">🔍 听懂对方</button>
+      <button class="atab" data-atab="draft">✍️ 回复草稿</button>
+      <button class="atab" data-atab="review">📑 复盘</button>
+    </div>
+    <div id="assistBody" class="assist-body"></div>
+  </aside>
+</div>
+
+<div class="modal-bg" id="modal"><div class="modal" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/prompts.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/numcheck.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
