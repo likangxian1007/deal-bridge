@@ -82,7 +82,7 @@
     if (d.s) { s[d.s] = e.target.value; save(); }
     if (d.b) { s.biz[d.b] = e.target.value; save(); }
     if (e.target.id === "draftEn" && s.draft) { s.draft.final = e.target.value; s.draft.numcheck = DB.Num.compare(s.draft.spoken, s.draft.final); save(); renderNumcheck(); renderSendState();
-      const bt = $("#backtr"); if (bt && s.draft.final !== s.draft.backFor) bt.innerHTML = '<span class="muted">你修改了英文，上面的回译已过期。点“重新回译并审校”核对新版本。</span>'; }
+      const bt = $("#backtr"); if (bt && s.draft.final !== s.draft.backFor) { document.querySelectorAll(".checks, .issues").forEach(x => x.remove()); bt.innerHTML = '<span class="muted">你修改了英文，上面的回译已过期。点“重新回译并审校”核对新版本。</span>'; } }
   });
 
   /* ---------------- 中间：对话 ---------------- */
@@ -159,7 +159,7 @@
       <div class="sec"><h4>③ 回译核对</h4><p class="backtr" id="backtr">${esc(d.backFor === d.final ? r.back : (d.back2 || "（你修改了英文，点下面按钮重新回译）"))}</p>
         <button class="small ghost" data-act="reback" ${busy.reback ? "disabled" : ""}>${busy.reback ? '<span class="spin"></span>' : "🔁 重新回译并审校"}</button>
         ${(r.added_or_dropped || []).length ? `<div class="warnbox">⚠ 与原意的差异：<ul>${r.added_or_dropped.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-        ${d.check ? `<div class="checks"><span class="chk ${d.check.faithful ? "" : "bad"}">${d.check.faithful ? "✓" : "⚠"} 忠实原意</span><span class="chk ${d.check.numbers_ok ? "" : "bad"}">${d.check.numbers_ok ? "✓" : "⚠"} 数字一致</span><span class="chk ${d.check.polite ? "" : "bad"}">${d.check.polite ? "✓" : "⚠"} 措辞得体</span></div>${(d.check.issues || []).length ? `<ul class="issues">${d.check.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${d.check.fix ? `<div class="muted">建议：${esc(d.check.fix)}</div>` : ""}` : ""}
+        ${d.check && d.checkFor === d.final ? `<div class="checks"><span class="chk ${d.check.faithful ? "" : "bad"}">${d.check.faithful ? "✓" : "⚠"} 忠实原意</span><span class="chk ${d.check.numbers_ok ? "" : "bad"}">${d.check.numbers_ok ? "✓" : "⚠"} 数字一致</span><span class="chk ${d.check.polite ? "" : "bad"}">${d.check.polite ? "✓" : "⚠"} 措辞得体</span></div>${(d.check.issues || []).length ? `<ul class="issues">${d.check.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${d.check.fix ? `<div class="muted">建议：${esc(d.check.fix)}</div>` : ""}` : ""}
       </div>
       <div class="sec"><h4>④ 数字核对 <span class="muted">（规则比对，不靠 AI）</span></h4><div id="numcheck"></div><div id="guard" style="margin-top:6px"></div></div>
       <div class="sec"><h4>⑤ 我确认这些承诺</h4>
@@ -193,7 +193,7 @@
     const g = guard(s.draft.final); s.draft.guard = g;
     const gb = $("#guard"); if (gb) gb.innerHTML = g.length ? g.map(x => `<span class="chk bad">⛔ ${esc(x)}</span>`).join(" ") + `<label class="commit"><input type="checkbox" id="guardAck" ${s.draft.guardAck ? "checked" : ""}> 我知道，这次确实要突破底线</label>` : `<span class="chk">✓ 未发现低于底线的价格或过短的交期</span>`;
     if (!n.zh.length && !n.en.length) { box.innerHTML = `<div class="muted">两边都没有数字。</div>`; return; }
-    box.innerHTML = `${n.matched.map(([a, b]) => `<span class="chk">✓ ${esc(a.raw)} = ${esc(b.raw)}</span>`).join(" ")}
+    box.innerHTML = `${n.matched.filter(([a]) => !a.weak).map(([a, b]) => `<span class="chk">✓ ${esc(a.raw)} = ${esc(b.raw)}</span>`).join(" ")}
       ${n.missing.map(a => `<span class="chk bad">✗ 你说了「${esc(a.raw)}」，英文里没有对应数字</span>`).join(" ")}
       ${n.extra.map(b => `<span class="chk bad">✗ 英文里多出「${esc(b.raw)}」</span>`).join(" ")}
       ${n.curMismatch.map(([a, b]) => `<span class="chk bad">✗ 币种不一致：${esc(a.raw)}(${a.cur}) vs ${esc(b.raw)}(${b.cur})</span>`).join(" ")}
@@ -275,8 +275,9 @@
   }
   async function runCheck() {
     const d = s.draft; if (!d) return;
-    try { const r = await DB.callLLM("check", DB.PROMPTS.check(s, d.spoken, d.final), {}); d.check = r.data; logAI("check", r, { draft: d.id }); }
-    catch (e) { d.check = { faithful: true, numbers_ok: true, polite: true, issues: ["二次审校失败：" + e.message], fix: "" }; }
+    const checking = d.final;
+    try { const r = await DB.callLLM("check", DB.PROMPTS.check(s, d.spoken, checking), {}); d.check = r.data; d.checkFor = checking; logAI("check", r, { draft: d.id }); }
+    catch (e) { d.check = { faithful: true, numbers_ok: true, polite: true, issues: ["二次审校失败：" + e.message], fix: "" }; d.checkFor = checking; }
     save(); if (atab === "draft") renderAssist();
   }
   function send() {
