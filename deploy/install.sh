@@ -37,7 +37,6 @@ WorkingDirectory=$APP_DIR
 ExecStart=/usr/bin/python3 $APP_DIR/server.py
 Restart=always
 User=nobody
-AmbientCapabilities=
 
 [Install]
 WantedBy=multi-user.target

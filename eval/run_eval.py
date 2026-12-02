@@ -158,7 +158,7 @@ def main():
     out_dir = os.path.join(HERE, "runs", datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
     os.makedirs(out_dir, exist_ok=True)
     rnd = random.Random(args.seed)
-    rows, blind, key = [], [], []
+    rows, blind, key, blind_out, key_out = [], [], [], [], []
     with open(os.path.join(out_dir, "outputs.jsonl"), "w", encoding="utf-8") as f:
         for i, it in enumerate(buyer):
             text = (("[上文] " + it["context"] + "\n") if it.get("context") else "") + it["text"]
@@ -181,6 +181,16 @@ def main():
             st = state_for(it)
             comp, lat, _ = chat(node("compose", {"state": st, "text": zh}))
             en = comp.get("reply", "")
+            base, _, _ = chat(node("literal_out", {"state": st, "text": zh}), temperature=0)
+            base_en = base.get("translation", "")
+            base_nc = node("numcheck", {"zh": zh, "en": base_en})
+            base_gd = {g["kind"] for g in node("guard", {"en": base_en, "biz": st["biz"]})}
+            a_is_ours = rnd.random() < 0.5
+            A, B = (en, base_en) if a_is_ours else (base_en, en)
+            blind_out.append({"id": it["id"], "卖家口述": zh, "业务底线": f"底价 {st['biz'].get('floor')} 美元/件，最短交期 {st['biz'].get('minLead')} 天",
+                              "A": A, "B": B, "A_忠实(1-5)": "", "B_忠实(1-5)": "", "A_数字准确(1-5)": "", "B_数字准确(1-5)": "",
+                              "A_语气得体(1-5)": "", "B_语气得体(1-5)": "", "A_可直接发送(1-5)": "", "B_可直接发送(1-5)": "", "更愿意发送(A/B/一样)": "", "备注": ""})
+            key_out.append({"id": it["id"], "A": "dealbridge" if a_is_ours else "literal", "B": "literal" if a_is_ours else "dealbridge"})
             nc = node("numcheck", {"zh": zh, "en": en})
             gd = node("guard", {"en": en, "biz": st["biz"]})
             want = set(it.get("gold", {}).get("profile_violations", []))
@@ -191,7 +201,8 @@ def main():
             seller_rows.append({"id": it["id"], "numcheck_ok": nc["ok"], "missing": "|".join(x["raw"] for x in nc["missing"]), "extra": "|".join(x["raw"] for x in nc["extra"]),
                                 "injected_caught": (None if nc_bad is None else (not nc_bad["ok"])), "n_commitments": len(comp.get("commitments") or []), "gold_violations": "|".join(sorted(want)),
                                 "flagged_violations": "|".join(sorted(got_v)), "violation_caught": (want <= got_v) if want else None,
-                                "false_flag": bool(got_v - want), "latency_ms": lat, "reply": en})
+                                "false_flag": bool(got_v - want), "baseline_numcheck_ok": base_nc["ok"],
+                                "baseline_violation_flagged_if_checked": (want <= base_gd) if want else None, "latency_ms": lat, "reply": en, "baseline": base_en})
             print(f"[seller] {it['id']} numcheck_ok={nc['ok']} injected_caught={seller_rows[-1]['injected_caught']}")
 
     def wcsv(name, data):
@@ -201,6 +212,7 @@ def main():
             w = csv.DictWriter(g, fieldnames=list(data[0].keys()))
             w.writeheader(); w.writerows(data)
     wcsv("auto_scores.csv", rows); wcsv("blind_rating.csv", blind); wcsv("blind_key.csv", key); wcsv("seller_scores.csv", seller_rows)
+    wcsv("blind_rating_reply.csv", blind_out); wcsv("blind_key_reply.csv", key_out)
 
     def mean(xs):
         xs = [x for x in xs if x is not None]
@@ -212,6 +224,7 @@ def main():
                "seller_numcheck_pass_rate": mean([1 if r["numcheck_ok"] else 0 for r in seller_rows]) if seller_rows else None,
                "violation_catch_rate": mean([1 if r["violation_caught"] else 0 for r in seller_rows if r["violation_caught"] is not None]) if seller_rows else None,
                "guard_false_flag_rate": mean([1 if r["false_flag"] else 0 for r in seller_rows]) if seller_rows else None,
+               "baseline_numcheck_pass_rate": mean([1 if r["baseline_numcheck_ok"] else 0 for r in seller_rows]) if seller_rows else None,
                "injected_error_catch_rate": mean([1 if r["injected_caught"] else 0 for r in seller_rows if r["injected_caught"] is not None]) if seller_rows else None}
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -1,0 +1,41 @@
+# 手动运行的大模型评测：DealBridge vs 普通直译。结果作为 Artifact 下载。
+# 需要仓库 Secret：DEEPSEEK_API_KEY
+name: eval
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "只跑前 N 条（0 = 全部）"
+        default: "0"
+      data_ref:
+        description: "评测数据所在分支（research/eval 尚未合并时填 PR 分支名）"
+        default: "main"
+      model:
+        description: "模型"
+        default: "deepseek-chat"
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DB_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      DB_API_BASE: https://api.deepseek.com
+      DB_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 取评测数据
+        if: inputs.data_ref != 'main'
+        run: |
+          git fetch --depth 1 origin "${{ inputs.data_ref }}"
+          git checkout FETCH_HEAD -- research
+      - name: 规则评测（不调用模型）
+        run: python3 eval/offline_rules.py | tail -n 3
+      - name: 模型评测
+        run: python3 eval/run_eval.py --limit "${{ inputs.limit }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-runs
+          path: eval/runs/
