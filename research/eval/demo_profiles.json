@@ -1,0 +1,51 @@
+{
+  "note": "Synthetic demo profiles for evaluation; not real companies. Field names follow the prototype's s.biz (products, pricing, floor, minLead, moq, terms, policies).",
+  "profiles": [
+    {
+      "product_key": "led_desk_lamp_DL-200",
+      "products": "LED 护眼台灯 DL-200：5 档调光、3 种色温、USB-C 充电、CE/FCC 认证；可定制 logo（模具费 300 美元）",
+      "pricing": [
+        {
+          "min_qty": 500,
+          "usd": 3.8
+        },
+        {
+          "min_qty": 1000,
+          "usd": 3.5
+        },
+        {
+          "min_qty": 2000,
+          "usd": 3.2
+        }
+      ],
+      "floor": 3.1,
+      "minLead": 12,
+      "moq": 500,
+      "terms": "FOB Shenzhen, T/T 30% deposit / 70% before shipment",
+      "policies": "DOA 凭照片补发；样品 1 件免费，运费到付"
+    },
+    {
+      "product_key": "silicone_collapsible_water_bottle",
+      "products": "Silicone collapsible water bottle 600ml (LFGB/FDA)",
+      "pricing": [
+        {
+          "min_qty": 1000,
+          "usd": 3.2
+        },
+        {
+          "min_qty": 3000,
+          "usd": 2.95
+        },
+        {
+          "min_qty": 5000,
+          "usd": 2.75
+        }
+      ],
+      "floor": 2.7,
+      "minLead": 25,
+      "moq": 1000,
+      "terms": "FOB Ningbo, T/T 30% deposit / 70% against B/L copy",
+      "policies": "Trial orders 300-999 pcs at +0.20 USD/pc, existing colors only. Samples free, buyer pays courier."
+    }
+  ]
+}
