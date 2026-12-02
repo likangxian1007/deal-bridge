@@ -11,6 +11,8 @@ const a = JSON.parse(raw || "{}");
 const st = a.state || {};
 let out;
 if (task === "numcheck") out = window.DB.Num.compare(a.zh, a.en);
+else if (task === "extract_zh") out = window.DB.Num.extractZh(a.zh);
+else if (task === "guard") out = window.DB.Num.guard(a.en, a.biz);
 else if (task === "understand") out = window.DB.PROMPTS.understand(st, a.text);
 else if (task === "literal") out = window.DB.PROMPTS.literal(st, a.text);
 else if (task === "compose") out = window.DB.PROMPTS.compose(st, a.text, a.opts || { register: "跟随对方的语气", length: "适中" });

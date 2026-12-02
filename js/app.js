@@ -169,24 +169,7 @@
       <div id="sendHint" class="muted"></div>
     </div>`;
   }
-  /* 业务底线守护：英文草稿里的单价低于底线、交期短于最短交期时标红（纯规则） */
-  function guard(en) {
-    const out = [], floor = parseFloat(s.biz?.floor), minLead = parseFloat(s.biz?.minLead);
-    const t = String(en);
-    if (floor > 0) t.replace(/(?:\$|usd\s?)(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s?(?:usd|dollars?|bucks)/gi, (m, a, b, off) => {
-      const v = parseFloat(a || b), ctx = t.slice(off, off + m.length + 24).toLowerCase();
-      const isUnit = /per\s?(unit|piece|pc)|\/\s?(unit|pc|piece)|each|a piece|unit price/.test(ctx) || /price|unit|each|best i can do/.test(t.slice(Math.max(0, off - 30), off).toLowerCase());
-      if (isUnit && v < floor) out.push(`单价 ${m.trim()} 低于你的底线 ${floor} 美元`);
-      return m;
-    });
-    if (minLead > 0) t.replace(/(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(business\s+)?(days?|weeks?)/gi, (m, n, _b, unit) => {
-      const W = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-      const k = isNaN(n) ? W[n.toLowerCase()] : +n, days = /week/i.test(unit) ? k * 7 : k;
-      if (/lead|ship|deliver|production|ready|within|in about|about/i.test(t) && days < minLead) out.push(`交期「${m.trim()}」短于你填的最短交期 ${minLead} 天`);
-      return m;
-    });
-    return out;
-  }
+  const guard = en => DB.Num.guard(en, s.biz).map(x => x.text);
   function renderNumcheck() {
     const box = $("#numcheck"); if (!box || !s.draft?.numcheck) return;
     const n = s.draft.numcheck;

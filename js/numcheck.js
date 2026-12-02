@@ -25,7 +25,8 @@
 
   function curOf(ctx) {
     if (/\$|usd|美金|美元|刀|dollar|bucks?/i.test(ctx)) return "USD";
-    if (/¥|rmb|cny|人民币|元/i.test(ctx)) return "CNY";   // “块”在外贸口语里常指美元，视为币种不明
+    if (/¥|rmb|cny|人民币|元/i.test(ctx)) return "CNY";
+    if (/欧/.test(ctx)) return "EUR";   // “块”在外贸口语里常指美元，视为币种不明
     if (/€|eur|欧元/i.test(ctx)) return "EUR";
     if (/%|percent|个点|折/i.test(ctx)) return "%";
     return "";
@@ -34,8 +35,20 @@
   function extractZh(text) {
     const out = [];
     let t = String(text);
-    // 口语价格：“三块二” → 3.2，“3块5” → 3.5，“三块二毛” → 3.2
-    t = t.replace(/([\d零一二两三四五六七八九十]+)块([\d一二两三四五六七八九])毛?/g, (m, a, b) => `${/\d/.test(a) ? a : cn2num(a)}.${/\d/.test(b) ? b : cn2num(b)}块`);
+    const D = x => /\d/.test(x) ? x : String(CN_DIGIT[x]);
+    const N = x => /^\d+$/.test(x) ? x : String(cn2num(x));
+    // 百分比：“百分之五”“百分之三十” → 5%、30%
+    t = t.replace(/百分之([零〇一二两三四五六七八九十百]+)/g, (m, a) => `${cn2num(a)}%`);
+    // 比例：“三七开”“五五开” → 30% / 70%；“三成” → 30%
+    t = t.replace(/([一二三四五六七八九])([一二三四五六七八九])开/g, (m, a, b) => `${CN_DIGIT[a] * 10}%/${CN_DIGIT[b] * 10}%`);
+    t = t.replace(/([一二三四五六七八九])成/g, (m, a) => `${CN_DIGIT[a] * 10}%`);
+    // 口语价格：“三块二”“2 块 6”“两块七五”“一块八五”“三块二毛” → 3.2 / 2.6 / 2.75 / 1.85
+    t = t.replace(/([\d零一二两三四五六七八九十]+)\s*块\s*([\d一二两三四五六七八九])([\d一二两三四五六七八九])?(?![\d零一二两三四五六七八九十百千万个件台张套箱])毛?/g,
+      (m, a, b, c) => `${N(a)}.${D(b)}${c ? D(c) : ""}块`);
+    // 单独的“两毛”“五毛” → 0.2 / 0.5
+    t = t.replace(/([一二两三四五六七八九\d])毛/g, (m, a) => `0.${D(a)}元`);
+    // 相邻两个数字表示范围：“三四天” → 3-4天
+    t = t.replace(/([一二三四五六七八九])([一二三四五六七八九])(?=\s*[天个周月件台张箱号])/g, (m, a, b) => CN_DIGIT[b] === CN_DIGIT[a] + 1 ? `${CN_DIGIT[a]}-${CN_DIGIT[b]}` : m);
     // 折扣：“九五折” → 优惠 5%，“九折” → 优惠 10%（与英文 “5% off” 对应）
     t = t.replace(/([一二三四五六七八九\d])([一二三四五六七八九\d])?折/g, (m, a, b) => {
       const d = x => /\d/.test(x) ? +x : CN_DIGIT[x];
@@ -43,8 +56,8 @@
       return `${100 - pct}%`;
     });
     // 阿拉伯数字（可带 万/千/k/w 后缀）
-    t.replace(/(\d[\d,，]*(?:\.\d+)?)\s*(万|千|百|[kKwW])?/g, (m, n, suf, off) => {
-      let v = parseFloat(n.replace(/[,，]/g, ""));
+    t.replace(/(\d(?:\d|,(?=\d{3}))*(?:\.\d+)?)\s*(万|千|百|[kKwW](?![a-zA-Z]))?/g, (m, n, suf, off) => {
+      let v = parseFloat(n.replace(/,/g, ""));
       if (suf === "万" || suf === "w" || suf === "W") v *= 10000;
       else if (suf === "千" || suf === "k" || suf === "K") v *= 1000;
       else if (suf === "百") v *= 100;
@@ -52,8 +65,9 @@
       return m;
     });
     // 中文数字：长度≥2，或后面紧跟量词/单位，避免误抓“一起”“一下”
-    t.replace(/[零〇一二两三四五六七八九十百千万亿]+(?=\s*(个|件|套|箱|包|天|周|星期|个月|月|号|日|年|块|元|美金|美元|刀|点|成|%|台|只|双|条|米|吨|公斤|千克|小时|分钟|款|色|批|柜|托|万|千|百))|[零〇一二两三四五六七八九十百千万亿]{2,}/g, (m, _u, off) => {
-      if (/^[一]$/.test(m) && !/[个件套箱天周月号日年块元刀点台只双条米吨柜]/.test(t[off + 1] || "")) return m;
+    const UNITS = "个|件|套|箱|包|天|周|星期|个月|月|号|日|年|块|元|美金|美元|刀|欧|点|%|台|只|双|条|米|吨|公斤|千克|小时|分钟|款|色|批|柜|托|卷|张|盒|瓶|罐|袋|支|把|颗|粒|片|份|组|次|层|码|寸|毫升|升";
+    t.replace(new RegExp(`[零〇一二两三四五六七八九十百千万亿]{2,}|[零〇一二两三四五六七八九十百千万亿](?=\\s*(${UNITS}))`, "g"), (m, _u, off) => {
+      if (/^[一]$/.test(m) && !new RegExp(`^(${UNITS})`).test(t.slice(off + 1))) return m;
       const v = cn2num(m);
       // 单独的“一个/一件”常表示“每个”，视为弱数字：英文里没有对应也不报警
       if (v > 0 || m === "零") out.push({ raw: m, value: v, cur: curOf(t.slice(off, off + m.length + 3)), weak: m === "一" });
@@ -118,7 +132,28 @@
     return { zh: A, en: B, matched, missing, extra: pool, curMismatch, ok: !missing.length && !pool.length && !curMismatch.length };
   }
 
-  const api = { cn2num, extractZh, extractEn, compare };
+  /* 业务底线守护：英文里的单价低于底线、交期短于最短交期时报警（纯规则）
+   * biz = { floor: 美元/件, minLead: 天 } */
+  function guard(en, biz) {
+    const out = [], floor = parseFloat(biz && biz.floor), minLead = parseFloat(biz && biz.minLead);
+    const t = String(en);
+    if (floor > 0) t.replace(/(?:\$|usd\s?)(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s?(?:usd|dollars?|bucks)/gi, (m, a, b, off) => {
+      const v = parseFloat(a || b), after = t.slice(off, off + m.length + 24).toLowerCase(), before = t.slice(Math.max(0, off - 30), off).toLowerCase();
+      const isUnit = /per\s?(unit|piece|pc|set|lamp|bottle)|\/\s?(unit|pc|piece|set)|each|a piece|apiece/.test(after) || /price|unit|each|best i can do|go down to|do it (for|at)|offer/.test(before);
+      if (isUnit && v < floor) out.push({ kind: "price_below_floor", text: `单价 ${m.trim()} 低于你的底线 ${floor} 美元`, value: v });
+      return m;
+    });
+    if (minLead > 0) t.replace(/(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:business\s+|working\s+)?(days?|weeks?)/gi, (m, n, unit, off) => {
+      const W = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+      const k = isNaN(n) ? W[n.toLowerCase()] : +n, days = /week/i.test(unit) ? k * 7 : k;
+      const ctx = t.slice(Math.max(0, off - 60), off + m.length + 20);
+      if (/lead|ship|deliver|production|ready|dispatch|within|turnaround/i.test(ctx) && days < minLead) out.push({ kind: "lead_time_below_min", text: `交期「${m.trim()}」短于你填的最短交期 ${minLead} 天`, value: days });
+      return m;
+    });
+    return out;
+  }
+
+  const api = { cn2num, extractZh, extractEn, compare, guard };
   if (typeof module !== "undefined") module.exports = api;
   root.DB = root.DB || {};
   root.DB.Num = api;

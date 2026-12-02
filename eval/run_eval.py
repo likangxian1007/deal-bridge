@@ -33,6 +33,27 @@ STATE = {  # 与演示一致的卖家资料，让评测场景贴近真实使用
     "profile": {}, "me": {"level": "口语一般"}, "glossary": [], "messages": []}
 
 
+PROFILES = {}
+
+
+def load_profiles(path):
+    if not os.path.exists(path):
+        return
+    for p in json.load(open(path, encoding="utf-8"))["profiles"]:
+        pricing = p["pricing"]
+        if isinstance(pricing, list):
+            pricing = "；".join(f"{x['min_qty']} 件起 {x['usd']} 美元" for x in pricing)
+        PROFILES[p["product_key"]] = {"products": p["products"], "pricing": pricing, "floor": p["floor"], "minLead": p["minLead"],
+                                      "moq": str(p["moq"]), "terms": p["terms"], "policies": p["policies"]}
+
+
+def state_for(item):
+    st = json.loads(json.dumps(STATE))
+    if item.get("product") in PROFILES:
+        st["biz"] = PROFILES[item["product"]]
+    return st
+
+
 def node(task, args):
     r = subprocess.run(["node", os.path.join(HERE, "prompt_cli.js"), task, json.dumps(args, ensure_ascii=False)],
                        capture_output=True, text=True, check=True)
@@ -81,13 +102,25 @@ def nums_in(text):
     return out
 
 
+def gold_values(k):
+    """金标准数字可能是数值、区间或字符串（如日期 CW12）；返回可接受的数值集合"""
+    vals = set()
+    v = k.get("value")
+    if isinstance(v, (int, float)):
+        vals.add(round(float(v), 4))
+    if isinstance(k.get("range_max"), (int, float)):
+        vals.add(round(float(k["range_max"]), 4))
+    vals |= nums_in(k.get("raw", ""))  # 原文写法（如 “2 weeks” 中的 2）也算命中
+    return vals
+
+
 def score_buyer(item, ours):
     gold = item.get("gold", {})
-    kn = gold.get("key_numbers", [])
+    kn = [k for k in gold.get("key_numbers", []) if gold_values(k)]
     got = set()
     for n in ours.get("numbers", []) or []:
         got |= nums_in(n.get("text", "")) | nums_in(n.get("meaning", ""))
-    num_recall = (sum(1 for k in kn if round(float(k["value"]), 4) in got) / len(kn)) if kn else None
+    num_recall = (sum(1 for k in kn if gold_values(k) & got) / len(kn)) if kn else None
     terms = [t["term"].lower() for t in gold.get("terms", [])]
     ours_terms = " | ".join((x.get("term", "") for x in (ours.get("slang") or []) + (ours.get("trade_terms") or []))).lower()
     term_recall = (sum(1 for t in terms if t in ours_terms or any(w in ours_terms for w in t.split("/"))) / len(terms)) if terms else None
@@ -111,9 +144,11 @@ def main():
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--buyer", default=os.path.join(ROOT, "research/eval/buyer_messages.json"))
     ap.add_argument("--seller", default=os.path.join(ROOT, "research/eval/seller_utterances.json"))
+    ap.add_argument("--profiles", default=os.path.join(ROOT, "research/eval/demo_profiles.json"))
     args = ap.parse_args()
     if not KEY:
         sys.exit("请先设置环境变量 DB_API_KEY")
+    load_profiles(args.profiles)
     buyer = json.load(open(args.buyer, encoding="utf-8"))
     seller = json.load(open(args.seller, encoding="utf-8")) if os.path.exists(args.seller) else []
     if args.limit:
@@ -125,8 +160,8 @@ def main():
     with open(os.path.join(out_dir, "outputs.jsonl"), "w", encoding="utf-8") as f:
         for i, it in enumerate(buyer):
             text = (("[上文] " + it["context"] + "\n") if it.get("context") else "") + it["text"]
-            ours, lat1, _ = chat(node("understand", {"state": STATE, "text": text}))
-            lit, lat2, _ = chat(node("literal", {"state": STATE, "text": it["text"]}), temperature=0)
+            ours, lat1, _ = chat(node("understand", {"state": state_for(it), "text": text}))
+            lit, lat2, _ = chat(node("literal", {"state": state_for(it), "text": it["text"]}), temperature=0)
             sc = score_buyer(it, ours)
             rec = {"id": it["id"], "ours": ours, "literal": lit, "latency_ms": [lat1, lat2], "scores": sc}
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -140,15 +175,21 @@ def main():
             print(f"[{i + 1}/{len(buyer)}] {it['id']} num_recall={sc['key_number_recall']} term_recall={sc['term_recall']}")
         seller_rows = []
         for it in seller:
-            zh = it["text"]
-            comp, lat, _ = chat(node("compose", {"state": STATE, "text": zh}))
+            zh = it.get("text_zh") or it.get("text")
+            st = state_for(it)
+            comp, lat, _ = chat(node("compose", {"state": st, "text": zh}))
             en = comp.get("reply", "")
             nc = node("numcheck", {"zh": zh, "en": en})
+            gd = node("guard", {"en": en, "biz": st["biz"]})
+            want = set(it.get("gold", {}).get("profile_violations", []))
+            got_v = {g["kind"] for g in gd}
             bad = inject_error(en)
             nc_bad = node("numcheck", {"zh": zh, "en": bad}) if bad else None
             f.write(json.dumps({"id": it["id"], "compose": comp, "numcheck": nc, "injected": bad, "numcheck_injected_ok": (nc_bad or {}).get("ok")}, ensure_ascii=False) + "\n")
             seller_rows.append({"id": it["id"], "numcheck_ok": nc["ok"], "missing": "|".join(x["raw"] for x in nc["missing"]), "extra": "|".join(x["raw"] for x in nc["extra"]),
-                                "injected_caught": (None if nc_bad is None else (not nc_bad["ok"])), "n_commitments": len(comp.get("commitments") or []), "latency_ms": lat, "reply": en})
+                                "injected_caught": (None if nc_bad is None else (not nc_bad["ok"])), "n_commitments": len(comp.get("commitments") or []), "gold_violations": "|".join(sorted(want)),
+                                "flagged_violations": "|".join(sorted(got_v)), "violation_caught": (want <= got_v) if want else None,
+                                "false_flag": bool(got_v - want), "latency_ms": lat, "reply": en})
             print(f"[seller] {it['id']} numcheck_ok={nc['ok']} injected_caught={seller_rows[-1]['injected_caught']}")
 
     def wcsv(name, data):
@@ -167,6 +208,8 @@ def main():
                "term_recall": mean([r["term_recall"] for r in rows]),
                "mean_latency_ms": mean([r["latency_ms"] for r in rows]),
                "seller_numcheck_pass_rate": mean([1 if r["numcheck_ok"] else 0 for r in seller_rows]) if seller_rows else None,
+               "violation_catch_rate": mean([1 if r["violation_caught"] else 0 for r in seller_rows if r["violation_caught"] is not None]) if seller_rows else None,
+               "guard_false_flag_rate": mean([1 if r["false_flag"] else 0 for r in seller_rows]) if seller_rows else None,
                "injected_error_catch_rate": mean([1 if r["injected_caught"] else 0 for r in seller_rows if r["injected_caught"] is not None]) if seller_rows else None}
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

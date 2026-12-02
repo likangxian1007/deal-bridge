@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>DealBridge 架构</title>
+<style>
+body{margin:0;background:#fff;font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif;color:#1f2430}
+.wrap{width:1400px;padding:30px 36px}
+h1{font-size:26px;margin:0 0 4px;color:#0f6b5c} .sub{color:#6b7180;margin-bottom:22px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:14px;margin-bottom:16px;align-items:stretch}
+.lname{border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;text-align:center;padding:8px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;background:#faf8f3;border-radius:12px;padding:14px}
+.b{border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.35;min-width:110px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.b small{display:block;font-size:11.5px;opacity:.8;margin-top:2px}
+.ai{background:#e3f1ed;border:2px solid #0f6b5c}
+.rule{background:#fff4e5;border:2px dashed #d9822b}
+.hum{background:#e8eefc;border:2px solid #3b5bdb}
+.io{background:#fff;border:2px solid #c9c3b6}
+.ar{font-size:22px;color:#9a9383}
+.legend{display:flex;gap:18px;margin:6px 0 18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:4px;display:inline-block}
+.loop{margin-top:6px;border:2px dashed #0f6b5c;border-radius:12px;padding:12px 16px;font-size:14px;background:#f6fbf9}
+</style></head><body><div class="wrap">
+<h1>DealBridge 商桥：人机协作流程</h1>
+<div class="sub">AI 负责理解与草拟，规则负责数字与底线把关，卖家保留每一个对外决定</div>
+<div class="legend"><span><i class="sw" style="background:#e3f1ed;border:2px solid #0f6b5c"></i>大模型（AI）</span><span><i class="sw" style="background:#fff4e5;border:2px dashed #d9822b"></i>确定性规则</span><span><i class="sw" style="background:#e8eefc;border:2px solid #3b5bdb"></i>卖家（人）决策</span><span><i class="sw" style="background:#fff;border:2px solid #c9c3b6"></i>输入/输出</span></div>
+
+<div class="lane"><div class="lname" style="background:#e3f1ed">① 听懂对方<br><small style="font-weight:400;font-size:12px">理解辅助</small></div>
+<div class="flow">
+<div class="b io">外商语音 / 文字<small>WhatsApp、旺旺…</small></div><span class="ar">→</span>
+<div class="b ai">语音转写<small>浏览器 / SenseVoice</small></div><span class="ar">→</span>
+<div class="b ai">深度理解<small>意译 · 潜台词 · 语气<br>俚语卡 · 术语 · 数字</small></div><span class="ar">→</span>
+<div class="b ai">追问建议<small>不确定时先问清</small></div><span class="ar">→</span>
+<div class="b hum">卖家判断<small>是否追问 / 加入词库</small></div>
+<div class="b rule" style="margin-left:12px">普通直译对照<small>暴露字面误读</small></div>
+</div></div>
+
+<div class="lane"><div class="lname" style="background:#e8eefc">② 说给对方<br><small style="font-weight:400;font-size:12px">引导与把关</small></div>
+<div class="flow">
+<div class="b io">中文口述<small>可啰嗦、带口头禅</small></div><span class="ar">→</span>
+<div class="b ai">整理 + 改写<small>匹配对方语气<br>简短版 / 正式版</small></div><span class="ar">→</span>
+<div class="b ai">回译 + 二次审校<small>忠实 · 数字 · 得体</small></div><span class="ar">→</span>
+<div class="b rule">数字一致性核对<small>三块二 ↔ $3.20</small></div><span class="ar">→</span>
+<div class="b rule">业务底线守护<small>低于底价 / 交期过短</small></div><span class="ar">→</span>
+<div class="b hum">修改 + 逐条确认承诺<small>人点“确认发送”</small></div>
+</div></div>
+
+<div class="lane"><div class="lname" style="background:#fbeedf">③ 复盘<br><small style="font-weight:400;font-size:12px">回顾反馈</small></div>
+<div class="flow">
+<div class="b io">完整对话</div><span class="ar">→</span>
+<div class="b ai">条款清单<small>每条附原句证据</small></div><span class="ar">→</span>
+<div class="b ai">待解决 · 风险 · 下一步</div><span class="ar">→</span>
+<div class="b ai">词库 / 画像更新建议</div><span class="ar">→</span>
+<div class="b hum">卖家采纳或忽略</div>
+</div></div>
+
+<div class="loop">🔁 <b>上下文闭环</b>：卖家填写的<b>业务资料</b>（产品、阶梯价、底线、条款）＋ 采纳后的<b>个人俚语词库</b>＋<b>对方画像</b>，作为下一次理解与改写的上下文。这对应 SparkTales 中“个性/共性特征 → 生成 → 回顾 → 配置更新”的迭代闭环。</div>
+</div></body></html>
