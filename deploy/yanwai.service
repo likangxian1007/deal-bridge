@@ -1,0 +1,23 @@
+[Unit]
+Description=Yanwai Subtext chat server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=yanwai
+Group=yanwai
+WorkingDirectory=/srv/yanwai/app
+Environment=NODE_ENV=production
+# .env（在 /srv/yanwai/app/.env）里的值由 server/src/config.ts 自己读取
+ExecStart=/srv/yanwai/app/node_modules/.bin/tsx server/src/index.ts
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/yanwai/data
+
+[Install]
+WantedBy=multi-user.target

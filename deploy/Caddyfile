@@ -1,0 +1,18 @@
+# 由 deploy/update.sh 生成到 /etc/caddy/Caddyfile，__DOMAIN__ 换成 deploy.conf 里的 DOMAIN。
+# Caddy 自动申请并续期 Let's Encrypt 证书（麦克风权限要求 HTTPS）。
+
+# 落地页 + 站内文档（静态）
+__DOMAIN__ {
+	encode zstd gzip
+	redir /app https://app.__DOMAIN__/ 302
+	root * /srv/yanwai/site
+	try_files {path} {path}.html {path}/index.html
+	file_server
+	header /docs/assets/* Cache-Control "public, max-age=3600"
+}
+
+# 聊天应用：Web 界面、/api、/ws（WebSocket）、/audio 都由 Node 后端提供
+app.__DOMAIN__ {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8787
+}
