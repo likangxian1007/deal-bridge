@@ -1,11 +1,11 @@
 /* 言外 Subtext 文档站。DeepSeek 风格配色；浅色/深色两套令牌，切换写在 <html data-theme>。 */
 :root{
-  /* 与 docs/ui/tokens.css 的 deepseek / night 两套主题取值一致（主蓝 #4D6BFE，白底冷灰） */
+  /* 与 docs/ui/tokens.css 的 deepseek / night 两套主题取值一致（主蓝 #3F5CEB，白底冷灰） */
   --paper:#FFFFFF;--paper-2:#F3F5F9;--card:#FFFFFF;--card-2:#F7F8FB;
   --ink:#0F1115;--ink-2:#3B4150;--ink-3:#69707F;--ink-4:#9BA1AD;
   --line:#E2E5EC;--line-2:#EAEDF2;
-  --kk:#4D6BFE;--kk-soft:#E9EDFF;--kk-ink:#2E4BE0;
-  --mark:#4D6BFE;--mark-soft:#E9EDFF;--mark-ink:#2E4BE0;
+  --kk:#3F5CEB;--kk-soft:#E9EDFF;--kk-ink:#2E4BE0;
+  --mark:#3F5CEB;--mark-soft:#E9EDFF;--mark-ink:#2E4BE0;
   --hon:#0E9F6E;--hon-soft:#E3F6EE;--sub:#E0484D;--sub-soft:#FDECEC;--tone:#7A5AF8;--tone-soft:#F0EBFF;
   --warn:#B56A00;--ok:#0E9F6E;--warn-bg:#FFF3DC;--warn-line:rgba(181,106,0,.26);
   --nav-bg:rgba(255,255,255,.86);--chip-bg:#FFFFFF;
@@ -178,8 +178,16 @@ a.ss-link:hover{background:var(--paper-2)}
 .tbl td{padding:10px 14px;border-top:1px solid var(--line-2);vertical-align:top}
 .tbl tr:first-child td{border-top:0}
 .tbl tbody tr{transition:background-color .15s}
-.tbl tbody tr:hover{background:rgba(235,229,216,.45)}
+.tbl tbody tr:hover{background:var(--card-2)}
 .tbl td code{white-space:nowrap}
+
+/* screenshots: ![caption](/repo/path.jpg) on lines of their own */
+.prose img{max-width:100%;height:auto}
+.shots{display:grid;gap:12px;margin:0 0 1.4em}
+.shot{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);overflow:hidden;box-shadow:var(--sh-1)}
+.prose .shot-sc{display:block;overflow-x:auto;text-decoration:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:8px 14px;font-size:12.5px;line-height:1.5;color:var(--ink-3);border-top:1px solid var(--line-2)}
 .prose a{text-decoration-color:color-mix(in srgb,var(--kk) 35%,transparent)}
 
 /* callouts */
@@ -464,6 +472,18 @@ pre.numbered code{padding:0}
   .pal{margin-top:10px}
   .pal-foot span:not(.pal-count){display:none}
   .foot nav{margin-left:0}
+  /* wide screenshots scroll sideways at a readable size instead of shrinking to unreadable */
+  .shot img{width:auto;max-width:none;height:150px}
+  .shot figcaption::after{content:" · 左右滑动，点图看原图";color:var(--ink-4)}
+  /* front matter tables: cards → one card per row, each cell labelled with its column */
+  .tbl.stack{border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+  .tbl.stack table,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block;width:100%}
+  .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl.stack tr{margin:0 0 10px;padding:6px 0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);box-shadow:var(--sh-1)}
+  .tbl.stack tbody tr:hover{background:var(--card)}
+  .tbl.stack td{padding:5px 14px;border:0}
+  .tbl.stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-3)}
+  .tbl.stack td code{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

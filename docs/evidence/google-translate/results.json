@@ -1,0 +1,154 @@
+[
+ {
+  "id": "a1",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "王总，合同我发您邮箱了，您有空看一下。",
+  "gt": "왕 씨, 계약서를 이메일로 보내드렸습니다. 시간 되실 때 확인해 주세요.",
+  "mode": "经典"
+ },
+ {
+  "id": "a2",
+  "sl": "zh-CN",
+  "tl": "ja",
+  "src": "王总，合同我发您邮箱了，您有空看一下。",
+  "gt": "王様、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。",
+  "mode": "高级"
+ },
+ {
+  "id": "a3",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "张姐，这个你帮我看看呗。",
+  "gt": "장 언니, 이것 좀 봐주시겠어요?",
+  "mode": "经典"
+ },
+ {
+  "id": "a4",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "亲，这款还有货，今天下单明天发。",
+  "gt": "안녕하세요, 이 상품은 아직 재고가 있습니다. 오늘 주문하시면 내일 배송됩니다.",
+  "mode": "经典"
+ },
+ {
+  "id": "a5",
+  "sl": "zh-CN",
+  "tl": "ja",
+  "src": "亲，这款还有货，今天下单明天发。",
+  "gt": "こちらの商品はまだ在庫がございます。本日ご注文いただければ、明日発送いたします。",
+  "mode": "高级"
+ },
+ {
+  "id": "a6",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "李哥，周末一起吃个饭？",
+  "gt": "리, 이번 주말에 같이 밥 먹을래?",
+  "mode": "经典"
+ },
+ {
+  "id": "a7",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "部长，辛苦了！",
+  "gt": "장관님, 수고 많으셨습니다!",
+  "mode": "经典"
+ },
+ {
+  "id": "a8",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "老板，辛苦了！",
+  "gt": "Thanks for all your hard work, boss!",
+  "mode": "高级"
+ },
+ {
+  "id": "a9",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "收到，马上安排。",
+  "gt": "받았습니다. 즉시 처리하겠습니다.",
+  "mode": "经典"
+ },
+ {
+  "id": "a10",
+  "sl": "zh-CN",
+  "tl": "ja",
+  "src": "收到，马上安排。",
+  "gt": "承知いたしました。直ちに手配します。",
+  "mode": "高级"
+ },
+ {
+  "id": "a11",
+  "sl": "zh-CN",
+  "tl": "ja",
+  "src": "部长，这个方案我觉得不太行，要不再改改？",
+  "gt": "部長、この案はあまり良くないと思います。もう少し修正してみませんか？",
+  "mode": "高级"
+ },
+ {
+  "id": "a12",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "这批货克重不够，手感偏薄。",
+  "gt": "This batch of goods is underweight and feels too thin.",
+  "mode": "高级"
+ },
+ {
+  "id": "a13",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "能不能走信保？尾款见提单副本付。",
+  "gt": "Can we use credit insurance?The balance is to be paid upon presentation of a copy of the bill of lading.",
+  "mode": "高级"
+ },
+ {
+  "id": "a14",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "这个链接被限流了。",
+  "gt": "이 링크는 속도 제한이 걸려 있습니다.",
+  "mode": "经典"
+ },
+ {
+  "id": "profile-coding-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "访谈的编码我今晚做完。",
+  "gt": "I will finish coding the interviews tonight.",
+  "mode": "高级"
+ },
+ {
+  "id": "profile-coding-group-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "SNA 的结果我放进 dashboard 了，编码还差三份访谈。",
+  "gt": "I’ve added the SNA results to the dashboard; the coding still requires three more interviews.",
+  "mode": "高级"
+ },
+ {
+  "id": "tone-buzhang-delay-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "部长，这个需求下周一给不了，最快周三。",
+  "gt": "장관님, 다음 주 월요일까지는 이 요청을 처리해 드릴 수 없습니다. 가장 빨리 해드릴 수 있는 것은 수요일입니다.",
+  "mode": "经典"
+ },
+ {
+  "id": "tone-wangzong-price-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "王总，这个价格我们真的做不了，最低12块。",
+  "gt": "왕 씨, 이 가격으로는 정말 안 됩니다. 최저가는 12위안입니다.",
+  "mode": "经典"
+ },
+ {
+  "id": "profile-kezhong-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "这批货克重不够，手感偏薄。",
+  "gt": "이번 제품은 무게가 부족하고 너무 얇습니다.",
+  "mode": "经典"
+ }
+]

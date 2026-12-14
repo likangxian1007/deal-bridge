@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>言外 Subtext · 把言外之意，也翻过去</title>
-<meta name="description" content="言外是一个开源的多语种聊天应用：它认识会话里的每个人，母语、外语水平、彼此关系和各自的专业，把梗、术语、敬语和语气连同字面意思一起送到对方那边。">
+<meta name="description" content="言外是一个开源的多语种聊天应用：结合上下文和你们的关系调好称呼、敬语和语气；按你写下的背景翻准行业术语；按住说话，先听准、去掉口癖和说错重来的部分，再按对象翻译。">
 <meta property="og:title" content="言外 Subtext · 把言外之意，也翻过去">
-<meta property="og:description" content="跨语言、跨文化的聊天：个人档案、带上下文的翻译、原地解释、发送前检查与关键信息核对、误会提示、按住说话。开源，可自部署。">
+<meta property="og:description" content="跨语言、跨文化的聊天：按对象关系调语气与称呼，按个人档案翻准行业术语，按住说话先整理再翻译；另有发送前检查、关键信息核对和误会提示。开源，可自部署。">
 <meta name="theme-color" content="#F6F8FC">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233F5CEB'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,10 +19,10 @@
   --bg:#F6F8FC; --bg-2:#ECEFF5; --card:#FFFFFF; --card-2:#F7F8FB; --card-3:#EFF1F6;
   --ink:#0F1115; --ink-2:#3B4150; --ink-3:#69707F; --ink-4:#9BA1AD;
   --line:#E2E5EC; --line-2:#EAEDF2;
-  --brand:#4D6BFE; --brand-2:#3D5BF0; --brand-soft:#E9EDFF; --brand-ink:#2E4BE0; --on-brand:#FFFFFF;
+  --brand:#3F5CEB; --brand-2:#3350DD; --brand-soft:#E9EDFF; --brand-ink:#2E4BE0; --on-brand:#FFFFFF;
   --mine-bg:#EEF1FF; --mine-line:#DCE2FF;
   --kk:#2F4A8A; --jm:#14836A; --lc:#C0701A; --yk:#BE4677; --sy:#5B6B7F;
-  --m-slang:#4D6BFE; --m-slang-soft:#E3E9FF; --m-slang-ink:#2B45D4;
+  --m-slang:#3F5CEB; --m-slang-soft:#E3E9FF; --m-slang-ink:#2B45D4;
   --m-hon:#0E9C89; --m-hon-soft:#D9F2EC; --m-hon-ink:#0A7466;
   --m-sub:#E5484D; --m-sub-soft:#FDE6E6; --m-sub-ink:#BE2A30;
   --m-tone:#D07A1E; --m-tone-soft:#FBEBD6; --m-tone-ink:#9A570E;
@@ -113,8 +113,6 @@ h1 .mk{font-size:inherit}
 .msg.mine .body{text-align:right}
 .msg.mine .who{justify-content:flex-end}
 .msg.mine .bubble{background:var(--mine-bg);border-color:var(--mine-line);border-radius:16px 4px 16px 16px;text-align:left}
-.ctx-msg{opacity:.62}
-.ctx-msg .bubble{font-size:14px}
 
 /* marks — the signature: underline draws in, then the highlight fills */
 .mk{all:unset;cursor:pointer;position:relative;border-radius:3px;padding:0 1px;margin:0 -1px;
@@ -157,7 +155,7 @@ h1 .mk{font-size:inherit}
 /* segmented control */
 .seg{position:relative;display:inline-flex;max-width:100%;padding:3px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line-2);isolation:isolate;flex:none}
 .seg button{all:unset;cursor:pointer;position:relative;z-index:2;padding:6px 12px;font-size:13px;border-radius:999px;color:var(--ink-3);white-space:nowrap;transition:color .25s var(--e-out),opacity .25s var(--e-out)}
-.seg button[aria-pressed="true"]{color:var(--ink);font-weight:500}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{color:var(--ink);font-weight:500}
 .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:-1px}
 .seg button:disabled{cursor:not-allowed;opacity:.45}
 .seg .thumb{position:absolute;inset:3px;z-index:1;border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(13,19,37,.08),inset 0 0 0 1px var(--line);transition:clip-path .38s var(--e-spring)}
@@ -167,26 +165,64 @@ h1 .mk{font-size:inherit}
 .seg.dark .thumb{background:var(--d-hl);box-shadow:none}
 .seg.wrapok{flex-wrap:wrap;border-radius:16px}
 
+/* hero points */
+.pts{list-style:none;margin:-6px 0 30px;padding:0;display:grid;gap:4px;max-width:34em}
+.pts button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:9px 12px;margin:0 -12px;border-radius:14px;font-size:15px;line-height:1.6;color:var(--ink-2);transition:background-color .25s var(--e-out),color .25s var(--e-out)}
+.pts button:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.pts button.on{background:var(--card);box-shadow:var(--sh-1)}
+.pts button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pts .pn{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-3);border:1.5px solid var(--line);transition:background-color .25s var(--e-out),color .25s var(--e-out),border-color .25s var(--e-out)}
+.pts button.on .pn{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.pts .pt{min-width:0}
+.pts .pt b{display:block;color:var(--ink);font-weight:600;font-size:15.5px}
+
 /* hero demo */
-.hero-demo .dev-body{padding:18px 18px 8px;position:relative}
-.viewbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 18px;border-bottom:1px solid var(--line-2);background:var(--card-2)}
-.viewbar .lbl{font-size:12.5px;color:var(--ink-3)}
+.hero-demo .dev-head{padding:12px 14px}
+.hero-tabs{display:flex;width:100%}
+.hero-tabs button{flex:1 1 0;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.hx-body{padding:16px 18px 14px}
+.hx{display:flex;flex-direction:column;gap:10px}
+.hx-meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;flex-wrap:wrap;min-width:0}
+.hx-meta b{color:var(--ink);font-weight:600;font-size:13.5px;white-space:nowrap}
+.hx-meta span:last-child{min-width:0}
+.hx-mic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand)}
+.hx-mic svg{width:12px;height:12px}
+.hx-said{background:var(--mine-bg);border-color:var(--mine-line);border-radius:4px 16px 16px 16px}
+.hx-del{color:var(--ink-4);background:linear-gradient(var(--bad),var(--bad)) no-repeat 0 58%/0% 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v.on .hx-del{animation:strike .5s var(--e-out) .6s forwards}
+@keyframes strike{to{background-size:100% 1.5px}}
+.hx-fill{color:var(--ink-4)}
+.hx-ctx{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cchip{display:inline-flex;align-items:flex-start;gap:6px;max-width:100%;font-size:12px;line-height:1.5;padding:4px 10px;border-radius:12px;background:var(--m-hon-soft);color:var(--m-hon-ink)}
+.cchip.prof{background:var(--brand-soft);color:var(--brand-ink)}
+.cchip svg{width:13px;height:13px;flex:none;margin-top:2px}
+.cchip span{min-width:0;overflow-wrap:anywhere}
+.hx-out{border-radius:14px;padding:10px 14px 12px;border:1px solid var(--line-2);min-width:0}
+.hx-out.g{background:repeating-linear-gradient(-45deg,transparent 0 7px,color-mix(in srgb,var(--bad) 4%,transparent) 7px 14px),var(--card)}
+.hx-out.y{background:var(--card-2);border-color:var(--mine-line)}
+.hx-lab{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3);margin-bottom:3px;min-width:0}
+.hx-lab b{font-weight:600;white-space:nowrap}
+.hx-out.g .hx-lab b{color:var(--bad)}
+.hx-out.y .hx-lab b{color:var(--brand-ink)}
+.hx-lab .logo-mark{width:18px;height:18px;border-radius:6px;font-size:10px}
+.hx-lab .logo-mark::after{right:3px;bottom:3px;width:3px;height:3px}
+.hx-lab .tip{margin-left:auto;color:var(--ink-4);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hx-out p{margin:0;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}
+.hx-out.g p{color:var(--ink-2)}
+.hx-out.g .mk.t-bad{color:var(--bad)}
+.hx .ko{word-break:keep-all}
+.hx-clean{font-size:12.5px;color:var(--ink-3);margin-bottom:2px;overflow-wrap:anywhere}
+.hx-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 18px 14px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-3)}
+.hx-foot .chips{margin:0}
+.hx-foot-l{white-space:nowrap}
+.hx-proof{margin-left:auto;color:var(--brand-ink);text-decoration:none;white-space:nowrap}
+.hx-proof:hover{text-decoration:underline;text-underline-offset:3px}
 .stack{display:grid}
 .stack>.v{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .12s var(--e-out),transform .2s var(--e-out),visibility 0s linear .12s;min-width:0}
 .stack>.v.on{opacity:1;visibility:visible;transform:none;transition:opacity .24s var(--e-out) .12s,transform .38s var(--e-spring) .12s,visibility 0s .12s}
 .stack>.v.out{transform:translateY(-6px)}
-.focus-msg{margin-top:18px}
 .used{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-3)}
 .used .dot{width:4px;height:4px;border-radius:50%;background:var(--ink-4)}
-.levelbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 18px;border-bottom:1px solid var(--line-2);background:var(--card);transition:opacity .3s var(--e-out)}
-.levelbar .lbl{font-size:12.5px;color:var(--ink-3)}
-.levelbar .lbl b{color:var(--ink);font-weight:600}
-.dict-pop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px -18px 0;padding:12px 18px 14px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-3)}
-.dict-pop a{color:var(--brand-ink);text-decoration-color:var(--line);text-underline-offset:3px}
-.newdot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);flex:none}
-.hint-float{position:absolute;z-index:3;font-size:12px;color:var(--brand-ink);background:var(--brand-soft);border:1px solid var(--mine-line);border-radius:8px;padding:4px 9px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .3s var(--e-out),transform .4s var(--e-spring)}
-.hint-float.on{opacity:1;transform:none}
-.hint-float::before{content:"";position:absolute;right:18px;bottom:-5px;width:8px;height:8px;background:var(--brand-soft);border-right:1px solid var(--mine-line);border-bottom:1px solid var(--mine-line);transform:rotate(45deg)}
 
 /* note popover */
 .note{position:absolute;z-index:60;width:min(360px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-3);padding:14px 16px 12px;visibility:hidden;font-size:14px;color:var(--ink)}
@@ -204,15 +240,11 @@ h1 .mk{font-size:inherit}
 .note .n-why{margin-top:8px;display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--brand-ink);background:var(--brand-soft);border-radius:10px;padding:6px 9px;line-height:1.55}
 .note .n-why svg{width:13px;height:13px;flex:none;margin-top:3px}
 .note .n-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:12px;color:var(--ink-3)}
-.note .n-depth{transition:color .3s var(--e-out)}
-.note .n-depth.flash{color:var(--brand-ink)}
+.note .n-link{margin-left:auto;color:var(--brand-ink);text-underline-offset:3px;white-space:nowrap}
 .conf{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .conf i{display:inline-flex;gap:2px}
 .conf i b{width:5px;height:9px;border-radius:2px;background:var(--line)}
 .conf i b.f{background:var(--ok)}
-.n-share{all:unset;cursor:pointer;margin-left:auto;font-size:12px;color:var(--ink-2);padding:4px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
-.n-share:hover{border-color:var(--ink-3)}
-.n-share.done{border-color:transparent;background:var(--brand-soft);color:var(--brand-ink)}
 .note-arrow{position:absolute;top:-6px;width:11px;height:11px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
 .note.below-flip .note-arrow{top:auto;bottom:-6px;transform:rotate(225deg)}
 
@@ -245,6 +277,9 @@ h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.5vw,44px);line
 .ktag.cul{background:var(--m-hon-soft);color:var(--m-hon-ink)}
 .ktag.tone{background:var(--m-tone-soft);color:var(--m-tone-ink)}
 .ktag.term{background:var(--m-slang-soft);color:var(--m-slang-ink)}
+.gbad{font-style:normal;color:var(--bad);text-decoration:underline wavy color-mix(in srgb,var(--bad) 60%,transparent);text-underline-offset:4px;text-decoration-skip-ink:none}
+.sec-head p .proof{color:var(--brand-ink);text-decoration:none;white-space:nowrap;font-weight:500}
+.sec-head p .proof:hover{text-decoration:underline;text-underline-offset:3px}
 .lost-hint{display:none;font-size:12.5px;color:var(--ink-3);margin-top:4px}
 .bridge{margin-top:28px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:var(--brand-soft);color:var(--ink-2);font-size:15px}
 .bridge b{color:var(--ink)}
@@ -714,6 +749,8 @@ footer a:hover{color:var(--ink)}
   .stage{text-align:left;display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:0 8px 0 0}
   .stage .dotn{margin:0;grid-row:1/3}
   .dict-band{gap:20px}
+  /* 单栏时演示卡在首屏下方：入场不位移，免得刚滑到就点页签时和上面的文字之间忽大忽小 */
+  #heroDemo.rv{transform:none}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
@@ -759,7 +796,6 @@ footer a:hover{color:var(--ink)}
   .chip{padding:9px 13px}
   .orig-btn{padding:9px 6px;margin-top:2px}
   .tagchip{padding:8px 12px 8px 9px}
-  .n-share{padding:8px 13px}
   .note .n-x{width:40px;height:40px}
   .ibtn{width:40px;height:40px}
   .fbtn{padding:9px 13px}
@@ -772,7 +808,7 @@ footer a:hover{color:var(--ink)}
   .term-h .copy{padding:8px 12px}
   .mk{padding:2px 1px}
   .logo{min-height:40px}
-  .dict-pop a,.bridge a,.stage p a,.facts a{display:inline-block;padding:8px 4px;margin:-8px -4px}
+  .bridge a,.proof,.hx-proof,.stage p a,.facts a{display:inline-block;padding:8px 4px;margin:-8px -4px}
   .switch{width:44px;height:26px}
   .switch::before{content:"";position:absolute;inset:-9px -6px}
   .switch::after{width:22px;height:22px}
@@ -782,6 +818,7 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
+  .hx-del{animation:none!important;background-size:100% 1.5px}
 }
 
 .nav-act{display:flex;gap:8px;align-items:center;flex:none}
@@ -793,12 +830,12 @@ footer a:hover{color:var(--ink)}
     <div class="nav-top">
       <a class="logo" href="#top" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
       <nav class="nav-links" aria-label="页面导航">
-        <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#commerce">电商</a><a href="#voice">语音</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
+        <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#voice">语音</a><a href="#commerce">电商</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
       </nav>
       <div class="nav-act"><a class="btn btn-line btn-sm" data-repo href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="btn btn-ink btn-sm" href="/app/">打开言外</a></div>
     </div>
     <nav class="nav-links nav-row" aria-label="页面导航（窄屏）">
-      <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#commerce">电商</a><a href="#voice">语音</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
+      <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#voice">语音</a><a href="#commerce">电商</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
     </nav>
   </div>
 </header>
@@ -810,7 +847,12 @@ footer a:hover{color:var(--ink)}
     <div>
       <div class="eyebrow rv">跨语言 · 跨文化的聊天</div>
       <h1 id="h1" class="rv d1">把<button class="mk t-sub" data-note="brand" aria-expanded="false">言外之意</button>，<br>也翻过去。</h1>
-      <p class="lede rv d2">言外是一个多语种聊天应用。它认识会话里的每个人：母语、外语水平、彼此的关系，还有各自是做什么的。于是能把梗、术语、敬语和语气，连同字面意思一起，送到对方那边。</p>
+      <p class="lede rv d2">言外是一个多语种聊天应用。普通翻译只看眼前这一句；言外还看你在跟谁说、你是做什么的。</p>
+      <ol class="pts rv d2" id="heroPts" aria-label="言外做的三件事">
+        <li><button data-tab="tone" aria-controls="heroDemo"><span class="pn">1</span><span class="pt"><b>语气与称呼</b>结合上下文和你们的关系，调好称呼、敬语和语气。跟老板、客户、前辈说话，不刻板，更不失礼。</span></button></li>
+        <li><button data-tab="trade" aria-controls="heroDemo"><span class="pn">2</span><span class="pt"><b>你的行业</b>写下你的背景：做什么工作、卖什么产品。行业术语按你的意思翻，润色也更像行内人。</span></button></li>
+        <li><button data-tab="voice" aria-controls="heroDemo"><span class="pn">3</span><span class="pt"><b>语音</b>按住说话。先听准，去掉口癖和说错重来的部分，再按对象翻译。</span></button></li>
+      </ol>
       <div class="hero-cta rv d3">
         <a class="btn btn-ink" href="/app/">打开言外，直接试</a>
         <a class="btn btn-line" href="#profile">看它怎么认识你<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
@@ -821,37 +863,15 @@ footer a:hover{color:var(--ink)}
 
     <div class="device hero-demo rv d2" id="heroDemo">
       <div class="dev-head">
-        <div><div class="dev-title">首尔×上海 联合课题组</div><div class="dev-sub">群聊 · 4 位成员 · 中 / 韩 / 英 / 日</div></div>
-        <div class="faces" aria-hidden="true"><span class="av kk">kk</span><span class="av jm">지</span><span class="av lc">L</span><span class="av yk">ゆ</span></div>
-      </div>
-      <div class="viewbar">
-        <span class="lbl">以谁的身份看</span>
-        <div class="seg" id="viewerSeg" role="group" aria-label="切换视角">
-          <button data-v="kk">kk</button><button data-v="jm">지민</button><button data-v="lc">Lucas</button><button data-v="yk">Yuki</button>
+        <div class="seg hero-tabs" id="heroSeg" role="tablist" aria-label="切换演示">
+          <button role="tab" aria-controls="heroStack" data-v="tone">语气与称呼</button><button role="tab" aria-controls="heroStack" data-v="trade">你的行业</button><button role="tab" aria-controls="heroStack" data-v="voice">语音</button>
         </div>
       </div>
-      <div class="levelbar" id="levelBar">
-        <span class="lbl" id="levelLbl"></span>
-        <div class="seg" id="levelSeg" role="group" aria-label="对中文的熟悉程度">
-          <button data-v="0">入门</button><button data-v="1">日常</button><button data-v="2">流利</button>
-        </div>
-      </div>
-      <div class="dev-body" id="heroBody">
-        <div class="msg ctx-msg">
-          <span class="av jm" aria-hidden="true">지</span>
-          <div class="body"><div class="who"><b>지민</b><span id="ctxWho">上文</span></div>
-            <div class="stack" id="ctxStack"></div>
-          </div>
-        </div>
-        <div class="msg focus-msg">
-          <span class="av kk" aria-hidden="true">kk</span>
-          <div class="body">
-            <div class="who"><b>kk</b><span>中文 · 上海</span></div>
-            <div class="stack" id="focusStack"></div>
-          </div>
-        </div>
-        <div class="dict-pop"><span class="newdot" aria-hidden="true"></span><span>词典新收录 2 条：绝绝子、yyds</span><a href="#dict">去看看</a></div>
-        <div class="hint-float" id="heroHint">点带下划线的词，看解释</div>
+      <div class="dev-body hx-body"><div class="stack" id="heroStack" role="tabpanel" aria-label="对比：Google 翻译与言外" aria-live="polite"></div></div>
+      <div class="hx-foot">
+        <span class="hx-foot-l" id="heroCasesL">换个例子</span>
+        <div class="chips" id="heroCases" role="radiogroup" aria-labelledby="heroCasesL"></div>
+        <a class="hx-proof" href="docs/more/google-translate.html">Google 译文为 2026-12-15 实测 · 看截图 →</a>
       </div>
     </div>
   </div>
@@ -864,31 +884,31 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="kicker">The problem</div>
-      <h2 id="h-problem">逐句翻译，翻对了字，<br>翻丢了意思。</h2>
-      <p>现在的翻译只看单句、不管上下文，也不认识说话的人。网络梗、专业术语、语气、敬语和客套话最先丢掉，接收方按字面理解，误会就这样悄悄发生，而且双方都不知道。</p>
+      <h2 id="h-problem">字面都翻对了，<br>分寸和行话却丢了。</h2>
+      <p>Google 翻译已经能处理大部分网络梗，“绝绝子”会译成 Absolutely amazing。真正丢掉的，是光看一句话看不出来的东西：该怎么称呼对方、语气该多客气、这个词在你的行业里指什么，还有话里没明说的意思。对方按字面理解，误会就悄悄发生了。下面三条都是 Google 翻译网页版的实测输出。<a class="proof" href="docs/more/google-translate.html">看实测截图 →</a></p>
     </div>
     <div class="lost">
       <article class="lcard rv">
-        <div class="src"><div class="who"><span class="av yk xs" aria-hidden="true">ゆ</span><b>Yuki</b><span>日语 · 东京</span></div><q class="ja" lang="ja">グラフの色はちょっと検討させてください。</q></div>
-        <div class="row mt"><span class="lab">逐句翻译</span>图表的颜色，请让我考虑一下。</div>
-        <div class="row think"><span class="lab">Lucas 以为</span><p>她只是要点时间，不急。</p></div>
-        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag">言外之意</span>委婉地表示“我想改颜色”。</p><small>日本式的委婉说法，协作场合里常常是有不同意见。把握程度较高；也可能是：她还没想好。</small></div>
+        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>发给王总 · 日本合作公司的社长</span></div><q>王总，合同我发您邮箱了，您有空看一下。</q></div>
+        <div class="row mt"><span class="lab">Google 翻译（实测）· 中→日</span><span class="ja" lang="ja"><em class="gbad">王様</em>、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。</span></div>
+        <div class="row think"><span class="lab">王总以为</span><p>被叫成“国王陛下”：是在开玩笑，还是根本不会用敬语？</p></div>
+        <div class="row ours"><span class="lab">言外的译法</span><p><span class="ktag cul">称呼</span><span class="ja" lang="ja">王社長、契約書をメールでお送りしました。お手すきの際にご確認いただけますと幸いです。</span></p><small>“总”是公司老总，日语用「社長」；请对方确认也换成对客户更郑重的说法。依据：对方是合作公司的老总。</small></div>
       </article>
       <article class="lcard rv d1">
-        <div class="src"><div class="who"><span class="av jm xs" aria-hidden="true">지</span><b>지민</b><span>韩语 · 首尔</span></div><q class="ko" lang="ko">언제 밥 한번 먹어요 ㅎㅎ</q></div>
-        <div class="row mt"><span class="lab">逐句翻译</span>什么时候一起吃顿饭吧 呵呵</div>
-        <div class="row think"><span class="lab">kk 以为</span><p>学姐约我吃饭？要马上定时间吗？“呵呵”是不是有点敷衍？</p></div>
-        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag cul">文化</span>常见的客套寒暄，像中文的“改天请你吃饭”。</p><small>表达好感，不一定是真的约；想真约可以接着问具体时间。「ㅎㅎ」是轻轻的笑，语气友好，不是“呵呵”。</small></div>
+        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>发给海外买家 · 英语</span></div><q>这批货克重不够，手感偏薄。</q></div>
+        <div class="row mt"><span class="lab">Google 翻译（实测）· 中→英</span><span lang="en">This batch of goods is <em class="gbad">underweight</em> and feels too thin.</span></div>
+        <div class="row think"><span class="lab">买家以为</span><p>货缺斤少两了？要按重量对账、索赔？</p></div>
+        <div class="row ours"><span class="lab">言外的译法</span><p><span class="ktag term">术语</span><span lang="en">The fabric GSM on this batch is below spec, so it feels thin.</span></p><small>依据 kk 的档案：义乌服装面料外贸，主要走阿里国际站。克重是面料每平方米的克数（GSM），不是货物重量。</small></div>
       </article>
       <article class="lcard rv d2">
-        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>社会计算研究生</span></div><q>访谈的编码我今晚做完。</q></div>
-        <div class="row mt"><span class="lab">逐句翻译</span>I'll finish the encoding for the interviews tonight.</div>
-        <div class="row think"><span class="lab">Lucas 以为</span><p>他今晚要写程序处理数据？</p></div>
-        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag term">术语</span>译成 coding：质性研究里给访谈材料归类打标签。</p><small>依据 kk 的档案：社会计算方向研究生，常用词里有“编码”。不是写程序。</small></div>
+        <div class="src"><div class="who"><span class="av sy xs" aria-hidden="true">田</span><b>田中</b><span>日本客户 · 日语</span></div><q class="ja" lang="ja">前向きに検討させていただきます。</q></div>
+        <div class="row mt"><span class="lab">Google 翻译（实测）· 日→中</span>我们将积极考虑。</div>
+        <div class="row think"><span class="lab">kk 以为</span><p>有戏！先把样品备上，等对方回复。</p></div>
+        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag">言外之意</span>商务场合里，这常常是客气的“不”。</p><small>日本商务中常见的委婉推辞，把握中等。想确认，可以问一个具体的时间点；也可能是：对方真的会内部讨论。</small></div>
       </article>
     </div>
     <div class="lost-hint">左右滑动看三个例子 →</div>
-    <div class="bridge rv"><span><b>同一个词，谁说的、说给谁听，意思和该解释到多深都不一样。</b>所以言外先认识人。</span><a href="#profile">看个人档案 →</a></div>
+    <div class="bridge rv"><span><b>同一句话，谁说的、说给谁听，意思和该怎么说都不一样。</b>所以言外先认识人。</span><a href="#profile">看个人档案 →</a></div>
   </div>
 </section>
 
@@ -900,7 +920,7 @@ footer a:hover{color:var(--ink)}
         <div class="kicker">Who you are · 核心</div>
         <h2 id="h-profile">先认识你，<br>再翻你的话。</h2>
       </div>
-      <p>言外持续理解一个人是做什么的：身份、领域、常用术语的本意、说话风格。你说“编码”，它知道是质性研究的 coding；对方是同行，它就不多解释。每一条理解都写明来源，言外归纳出来的要你确认才生效，可以改、可以删，默认只有你自己看得到。</p>
+      <p>言外持续理解一个人是做什么的：身份、行业、常用术语的本意、说话风格。你做面料外贸，说“克重”，它译成 fabric GSM 而不是 underweight；说“走信保”，它知道是阿里国际站的 Trade Assurance。对方是同行，它就不多解释。每一条理解都写明来源，言外归纳出来的要你确认才生效，可以改、可以删，默认只有你自己看得到。</p>
     </div>
 
     <div class="dossier rv d1">
@@ -924,7 +944,7 @@ footer a:hover{color:var(--ink)}
         <div class="stack" id="labStack">
           <div class="v lp" data-v="a">
             <h4>同一个词，谁说的就按谁的本意翻</h4>
-            <p class="lp-d">说话人的档案决定这个词属于哪个领域。档案不清楚时，言外会照通用义翻，并说明“不确定他指的是哪个领域的含义”。</p>
+            <p class="lp-d">说话人的档案决定这个词属于哪个行业。档案不清楚时，言外只能照通用义翻，并说明“不确定他指的是哪个领域的含义”。</p>
             <div class="ctrl"><span class="lbl">词</span><div class="chips" id="wordChips" style="margin:0"></div></div>
             <div class="ctrl"><span class="lbl">说话人</span><div class="seg wrapok" id="spkSeg" role="group" aria-label="说话人的档案"><button data-v="0"></button><button data-v="1"></button></div></div>
             <div id="aOut"></div>
@@ -1060,65 +1080,19 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- ================= COMMERCE ================= -->
-<section id="commerce" aria-labelledby="h-com" style="padding-top:40px">
-  <div class="wrap">
-    <div class="sec-head split rv">
-      <div>
-        <div class="kicker">Cross-border trade · 第二个场景</div>
-        <h2 id="h-com">谈价格的时候，<br>数字一个都不能错。</h2>
-      </div>
-      <p>kk 兼职帮家里在义乌的小商品店做跨境电商，和首尔网店采购 박서연 一对一谈样品、起订量和单价。言外照样解释术语、提醒语气，另外多做一件事：把价格、币种、数量、日期在原文和译文之间逐项对齐。</p>
-    </div>
-    <div class="grid">
-      <div class="rv">
-        <div class="device" id="bizDemo">
-          <div class="dev-head">
-            <span class="av sy" aria-hidden="true">서</span>
-            <div><div class="dev-title">박서연</div><div class="dev-sub">私聊 · 首尔网店采购 · 正式商业伙伴 · 中文入门</div></div>
-          </div>
-          <div class="dev-body"><div class="thread" id="bizThread"></div></div>
-          <div class="composer" id="bizComposer">
-            <div class="fold ccfold" id="bzFold"><div><div class="ccard" id="bzCard" role="region" aria-label="发送前检查"></div></div></div>
-            <div class="chips" id="bizChips"></div>
-            <div class="composer-row">
-              <label class="sr" for="bizInput">输入消息</label>
-              <textarea id="bizInput" rows="2"></textarea>
-              <button class="send" id="bizSend" aria-label="发送"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="ledger sticky">
-        <div class="lg-card rv">
-          <p class="rulebig">改写可以让语气更好，<mark>但不许悄悄改动任何一个数字。</mark></p>
-          <p>价格、币种、数量、单位、日期 / 交期、贸易条款，渲染时逐项抽出来，在每份译文里对齐；任何一项对不上就标红，请以原文为准。改写如果为了语气引入了新条件（比如“400 个可以降到 ¥12”），会醒目标成“新增承诺”，你确认了才能用。</p>
-          <div class="extract"><span>价格</span><span>币种</span><span>数量</span><span>单位</span><span>日期 / 交期</span><span>FOB · EXW · 包邮</span></div>
-        </div>
-        <div class="lg-card rv d1">
-          <h4>外贸词，按外贸的意思翻</h4>
-          <p>词典预置一组外贸常用词，会话里还会继续积累。对方是同行只轻标，外行才展开解释。点开看看：</p>
-          <div class="terms" id="tradeTerms"></div>
-        </div>
-        <p class="fine rv d2">言外只管沟通本身：不接淘宝、阿里国际站等平台的接口，不替你下单或报价；翻译和核对不代替合同，对合同的法律效力不负责，正式条款请以双方确认的原文为准。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= VOICE ================= -->
 <section id="voice" class="voice" aria-labelledby="h-voice">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="kicker">Voice · 重点</div>
       <h2 id="h-voice">按住，随便说。<br>先听准，再整理，再翻过去。</h2>
-      <p>像发语音一样按住说话，中英韩日混着说也行。言外把这段话走完一条链：听准你说的每个词，去掉口癖和说错重来的部分，按每个接收方翻译，再把梗和文化说法换成对方熟悉的说法。</p>
+      <p>像发语音一样按住说话，中英韩日混着说也行。直接把转写丢给翻译，“下周二，不对，下周三”会被原样译成 “next Tuesday—no, wait, next Wednesday”（Google 翻译实测）。言外先听准你说的每个词，去掉口癖和说错重来的部分，再按每个接收方的语言和你们的关系翻译。</p>
     </div>
     <div class="pipe rv" id="pipe">
       <div class="stage" data-s="1"><span class="dotn">1</span><b>听准</b><p>SenseVoice 和 Whisper 双引擎识别，结果不一致处优先取命中热词的那个；档案和词典里的术语都是热词（<a href="#profile">在档案里试试</a>）。</p></div>
       <div class="stage" data-s="2"><span class="dotn">2</span><b>整理</b><p>去掉嗯、啊、那个和说错重来的部分，按场合调语气。删掉了什么都看得见，可以一键恢复。</p></div>
       <div class="stage" data-s="3"><span class="dotn">3</span><b>翻译</b><p>按每个接收方的语言、外语水平和你们的关系分别翻译，发出前照样走一遍发送前检查。</p></div>
-      <div class="stage" data-s="4"><span class="dotn">4</span><b>本地化</b><p>梗和文化说法换成对方熟悉的，比如“绝绝子”到韩语里是“대박”，并附上解释。</p></div>
+      <div class="stage" data-s="4"><span class="dotn">4</span><b>称呼与敬语</b><p>称呼和敬语按关系来，例如“部长”译成 <span class="ko nowrap" lang="ko">부장님</span> 而不是 <span class="ko nowrap" lang="ko">장관님</span>；对方可能不熟的说法附上解释。</p></div>
     </div>
     <div class="ttsnote rv"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.9v.1"/></svg><span><b>语音朗读是基础档：</b>接收方可以点开，用通用合成音色（Edge TTS）听自己母语的译文，界面会标明“未保留音色”。我们不做声音克隆，不模仿你的声音。</span></div>
     <div class="vgrid">
@@ -1151,6 +1125,52 @@ footer a:hover{color:var(--ink)}
           <div class="vtoggle"><button class="switch" id="origSw" role="switch" aria-checked="false" aria-labelledby="origLbl"></button><span id="origLbl">听原声（kk 说话的原样）</span></div>
         </div>
         <div class="vfoot" id="vfoot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMERCE ================= -->
+<section id="commerce" aria-labelledby="h-com">
+  <div class="wrap">
+    <div class="sec-head split rv">
+      <div>
+        <div class="kicker">Cross-border trade · 第二个场景</div>
+        <h2 id="h-com">谈价格的时候，<br>数字一个都不能错。</h2>
+      </div>
+      <p>kk 兼职帮家里在义乌做外贸，和首尔网店采购 박서연 一对一谈样品、起订量和单价。言外照样解释术语、提醒语气，另外多做一件事：把价格、币种、数量、日期在原文和译文之间逐项对齐。</p>
+    </div>
+    <div class="grid">
+      <div class="rv">
+        <div class="device" id="bizDemo">
+          <div class="dev-head">
+            <span class="av sy" aria-hidden="true">서</span>
+            <div><div class="dev-title">박서연</div><div class="dev-sub">私聊 · 首尔网店采购 · 正式商业伙伴 · 中文入门</div></div>
+          </div>
+          <div class="dev-body"><div class="thread" id="bizThread"></div></div>
+          <div class="composer" id="bizComposer">
+            <div class="fold ccfold" id="bzFold"><div><div class="ccard" id="bzCard" role="region" aria-label="发送前检查"></div></div></div>
+            <div class="chips" id="bizChips"></div>
+            <div class="composer-row">
+              <label class="sr" for="bizInput">输入消息</label>
+              <textarea id="bizInput" rows="2"></textarea>
+              <button class="send" id="bizSend" aria-label="发送"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ledger sticky">
+        <div class="lg-card rv">
+          <p class="rulebig">改写可以让语气更好，<mark>但不许悄悄改动任何一个数字。</mark></p>
+          <p>价格、币种、数量、单位、日期 / 交期、贸易条款，渲染时逐项抽出来，在每份译文里对齐；任何一项对不上就标红，请以原文为准。改写如果为了语气引入了新条件（比如“400 个可以降到 ¥12”），会醒目标成“新增承诺”，你确认了才能用。</p>
+          <div class="extract"><span>价格</span><span>币种</span><span>数量</span><span>单位</span><span>日期 / 交期</span><span>FOB · EXW · 包邮</span></div>
+        </div>
+        <div class="lg-card rv d1">
+          <h4>外贸词，按外贸的意思翻</h4>
+          <p>词典预置一组外贸常用词，会话里还会继续积累。对方是同行只轻标，外行才展开解释。点开看看：</p>
+          <div class="terms" id="tradeTerms"></div>
+        </div>
+        <p class="fine rv d2">言外只管沟通本身：不接淘宝、阿里国际站等平台的接口，不替你下单或报价；翻译和核对不代替合同，对合同的法律效力不负责，正式条款请以双方确认的原文为准。</p>
       </div>
     </div>
   </div>
@@ -1191,7 +1211,7 @@ footer a:hover{color:var(--ink)}
       <div class="rv">
         <div class="kicker">会话层的记忆</div>
         <h3>群词典：每个群自己的“黑话”</h3>
-        <p>新的梗和术语一出现就自动收录，之后按词典翻，同一个词每次译法一致。成员可以增删改；<b>人改过的条目会锁定</b>，AI 之后只能提建议。</p>
+        <p>新的术语、称呼和说法一出现就自动收录，之后按词典翻，同一个词每次译法一致。成员可以增删改；<b>人改过的条目会锁定</b>，AI 之后只能提建议。</p>
         <p style="color:var(--ink-3);font-size:13px">个人档案管“这个人的词是什么意思”，群词典管“这个群约定怎么翻”。</p>
       </div>
       <div class="device dict rv d1">
@@ -1229,7 +1249,7 @@ footer a:hover{color:var(--ink)}
       <div class="rr hl"><div><b>关键信息</b>抽取价格、数量、日期逐项核对；改写里绝不改动它们</div><div><b>承诺</b>对任何新增或变化的条件做最终确认</div></div>
       <div class="rr"><div><b>误会</b>发现可能的误会，私下提示，给一句澄清建议</div><div><b>澄清</b>要不要说、怎么说；提示只填入输入框，不自动发</div></div>
       <div class="rr"><div><b>语音</b>转写、清理、调语气，用通用音色朗读母语译文</div><div><b>确认</b>看得到删掉了什么，可以一键恢复；随时可以听原声</div></div>
-      <div class="rr"><div><b>词典</b>自动收录新梗和术语，建议修改</div><div><b>共识</b>增删改、锁定条目；人改过的 AI 不再覆盖</div></div>
+      <div class="rr"><div><b>词典</b>自动收录新术语和说法，建议修改</div><div><b>共识</b>增删改、锁定条目；人改过的 AI 不再覆盖</div></div>
     </div>
     <div class="ethic">
       <div class="rv"><b>它会不会偏向某种文化？</b>解释用“在 X 文化里常见的理解是…”的句式，并列多种解读，从接收方的文化出发做类比，不以中文或英文为基准。</div>
@@ -1281,7 +1301,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="#top"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
     <span>复旦大学「社会计算」课程项目 · 2026</span>
-    <nav aria-label="页脚"><a href="/app/">打开言外</a><a href="docs/">文档</a><a data-repo href="#" target="_blank" rel="noopener">GitHub</a><a href="#profile">个人档案</a><a href="#commerce">跨境电商</a><a href="#roles">人与 AI</a></nav>
+    <nav aria-label="页脚"><a href="/app/">打开言外</a><a href="docs/">文档</a><a data-repo href="#" target="_blank" rel="noopener">GitHub</a><a href="#profile">个人档案</a><a href="#voice">语音</a><a href="#commerce">跨境电商</a><a href="#roles">人与 AI</a></nav>
   </div>
 </footer>
 
@@ -1317,6 +1337,8 @@ const ICON = {
   warn: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2.2 12.5 11.5h-11z"/><path d="M7 6v2.6M7 10v.2"/></svg>',
   check: '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 5.2 2 2L8 3"/></svg>',
   play: '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>',
+  rel: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="5" cy="4.6" r="2"/><path d="M1.6 12c.3-2 1.6-3.2 3.4-3.2S8.1 10 8.4 12"/><circle cx="10" cy="5.4" r="1.6"/><path d="M9.6 8.9c1.6 0 2.6 1 2.8 3.1"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   stop: '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4.5" width="3.5" height="11" rx="1"/><rect x="11.5" y="4.5" width="3.5" height="11" rx="1"/></svg>'
 };
 const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>';
@@ -1329,7 +1351,8 @@ $$('[data-repo-name]').forEach(s => s.textContent = REPO.split('/').pop());
 /* ---------- signature: marks draw in ---------- */
 function ink(root, base = 0) {
   if (RM.matches || !root) return;
-  $$('.mk', root).forEach((m, i) => {
+  // 叠起来的面板里，没显示的那几块不画（切过去时 swapStack 会再画一次）
+  $$('.mk', root).filter(m => { const v = m.closest('.stack>.v'); return !v || v.classList.contains('on') || !root.contains(v) || v === root; }).forEach((m, i) => {
     m.classList.remove('draw'); void m.offsetWidth;
     m.style.setProperty('--ink-d', (base + i * 0.09).toFixed(2) + 's'); m.classList.add('draw');
   });
@@ -1347,7 +1370,7 @@ const secObs = new IntersectionObserver(es => es.forEach(e => {
   const a = $(`a[href="#${e.target.id}"]`, navRow);
   if (a && navRow.offsetParent) navRow.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: RM.matches ? 'auto' : 'smooth' });
 }), { rootMargin: '-45% 0px -50% 0px' });
-['problem', 'profile', 'features', 'commerce', 'voice', 'how', 'roles', 'open-source'].forEach(id => secObs.observe(document.getElementById(id)));
+['problem', 'profile', 'features', 'voice', 'commerce', 'how', 'roles', 'open-source'].forEach(id => secObs.observe(document.getElementById(id)));
 
 /* ---------- reveal ---------- */
 const rvObs = new IntersectionObserver(es => es.forEach(e => {
@@ -1371,7 +1394,8 @@ function Seg(el, onChange, initial) {
   };
   const set = (v, fire = true) => {
     if (v === value) return; value = v;
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    const attr = el.getAttribute('role') === 'tablist' ? 'aria-selected' : 'aria-pressed';
+    btns.forEach(b => { b.setAttribute(attr, String(b.dataset.v === v)); if (attr === 'aria-selected') b.tabIndex = b.dataset.v === v ? 0 : -1; });
     place(); if (fire) onChange && onChange(v);
   };
   btns.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
@@ -1408,15 +1432,15 @@ document.addEventListener('click', e => {
 });
 
 /* ================= NOTES (popover) ================= */
-const KIND = { slang: '网络梗', term: '术语', hon: '敬语', sub: '言外之意', cul: '文化', tone: '语气', brand: '关于名字', trade: '外贸术语' };
-const KCOL = { slang: 'slang', term: 'slang', trade: 'slang', hon: 'hon', cul: 'hon', sub: 'sub', brand: 'sub', tone: 'tone' };
+const KIND = { slang: '网络梗', term: '术语', hon: '称呼 · 敬语', sub: '言外之意', cul: '文化', tone: '语气', brand: '关于名字', trade: '外贸术语', miss: 'Google 译错了', clean: '语音整理' };
+const KCOL = { slang: 'slang', term: 'slang', trade: 'slang', hon: 'hon', cul: 'hon', sub: 'sub', brand: 'sub', tone: 'tone', miss: 'bad', clean: 'ok' };
 const confHtml = c => c ? `<span class="conf">把握 <i>${[1, 2, 3].map(i => `<b class="${i <= c ? 'f' : ''}"></b>`).join('')}</i> ${['', '低', '中', '高'][c]}</span>` : '';
 const whyHtml = (t, off) => `<div class="n-why" ${off ? 'style="background:var(--bad-soft);color:var(--bad)"' : ''}>${ICON.id}<span>${t}</span></div>`;
 function body(main, extra, conf, alt) {
   return `<div class="n-body">${main}</div>${extra ? `<div class="n-gloss n-plain">${extra}</div>` : ''}<div class="n-foot">${confHtml(conf)}${alt ? `<span>${alt}</span>` : ''}</div>`;
 }
 const NOTES = {
-  brand: { kind: 'brand', title: '为什么叫“言外”', html: () => `<div class="n-body">言外之意：说话人没有直接说出口、但希望对方听懂的部分，梗、语气、客套、敬语、委婉的拒绝……逐句翻译最先丢掉的，就是它。</div><div class="n-foot">像这样带下划线的词，都可以点开。</div>` },
+  brand: { kind: 'brand', title: '为什么叫“言外”', html: () => `<div class="n-body">言外之意：说话人没有直接说出口、但希望对方听懂的部分。该怎么称呼、语气多客气、行话指什么、委婉的拒绝……只看字面的翻译最先丢掉的，就是它。</div><div class="n-foot">像这样带下划线的词，都可以点开。</div>` },
   kkssi: { kind: 'hon', title: 'kk씨', html: () => body('「씨」是礼貌但带一点距离的称呼。前辈这样叫后辈，说明你们还不算很熟，不是冷淡。等熟了她可能会直接叫你的名字。', '读音 ssi。用于名字后面，不能单独用来称呼人。', 3) },
   bap: { kind: 'cul', title: '언제 밥 한번 먹어요', html: () => body('韩国常见的客套寒暄，类似中文的“改天请你吃饭”。表达好感，不一定是真的约饭；想真约，可以接着问具体时间。', '读音 eon-je bap han-beon meo-geo-yo。常用于分别、道谢或夸奖之后。', 2, '也可能是：她真的想约你') },
   hh: { kind: 'tone', title: 'ㅎㅎ', html: () => body('韩语里轻轻笑的拟声，语气友好、轻松，相当于“嘿嘿”。不要理解成中文网络里带点敷衍的“呵呵”。', '是 하하（哈哈）的缩写。', 3) }
@@ -1424,21 +1448,7 @@ const NOTES = {
 
 const note = $('#note'), noteInner = $('#noteInner'), noteKind = $('#noteKind'), noteTitle = $('#noteTitle'), noteArrow = $('#noteArrow');
 let noteAnchor = null, noteAnim = null, noteSrc = null;
-const shared = new Set();
-function noteContent(src) {
-  if (src.type === 'static') return NOTES[src.key];
-  const v = hero.viewer, n = HN[v][src.key];
-  const lvl = n.fixed ? 0 : hero.level[v];
-  const d = n.lv[lvl];
-  const langCls = VIEW[v].lang === 'en' ? 'en' : VIEW[v].lang;
-  const sk = v + ':' + src.key;
-  return { kind: n.kind, title: n.title, html: () =>
-    `<div class="n-body ${langCls}" lang="${VIEW[v].lang}">${d.t}</div>` +
-    `<div class="n-gloss">${d.g}</div>` +
-    `<div class="n-foot">${n.fixed ? '<span>不随熟悉度变化</span>' : `<span class="n-depth">解释深度：${LV[lvl]}</span>`}${confHtml(n.conf)}` +
-    `<button class="n-share ${shared.has(sk) ? 'done' : ''}" data-share="${sk}">${shared.has(sk) ? '已分享给群' : '分享给群'}</button></div>` +
-    (n.alt ? `<div class="n-foot" style="margin-top:4px"><span>也可能是：${n.alt}</span></div>` : '') };
-}
+const noteContent = src => NOTES[src.key];
 function placeNote() {
   if (!noteAnchor) return false;
   const r = noteAnchor.getBoundingClientRect(); const w = note.offsetWidth, h = note.offsetHeight;
@@ -1456,7 +1466,8 @@ function renderNote(swap) {
   const c = noteContent(noteSrc);
   noteKind.textContent = KIND[c.kind];
   const k = KCOL[c.kind];
-  note.style.setProperty('--mk-soft', `var(--m-${k}-soft)`); note.style.setProperty('--mk-ink', `var(--m-${k}-ink)`);
+  const plain = k === 'bad' || k === 'ok';
+  note.style.setProperty('--mk-soft', plain ? `var(--${k}-soft)` : `var(--m-${k}-soft)`); note.style.setProperty('--mk-ink', plain ? `var(--${k})` : `var(--m-${k}-ink)`);
   noteTitle.textContent = c.title;
   noteInner.innerHTML = c.html();
   if (swap) anim(noteInner, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 240 });
@@ -1466,7 +1477,6 @@ function openNote(anchor, src) {
   const wasOpen = !!noteAnchor;
   if (noteAnchor) noteAnchor.setAttribute('aria-expanded', 'false');
   noteAnchor = anchor; noteSrc = src; anchor.setAttribute('aria-expanded', 'true');
-  hideHint();
   renderNote(wasOpen);
   note.classList.add('on');
   const flip = placeNote();
@@ -1489,12 +1499,6 @@ $('#noteX').addEventListener('click', () => closeNote(true));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && noteAnchor) closeNote(true); });
 document.addEventListener('pointerdown', e => { if (noteAnchor && !note.contains(e.target) && !e.target.closest('.mk,.tagchip,[data-keep-note]')) closeNote(); });
 addEventListener('resize', () => placeNote());
-note.addEventListener('click', e => {
-  const b = e.target.closest('[data-share]'); if (!b) return;
-  const k = b.dataset.share; shared.has(k) ? shared.delete(k) : shared.add(k);
-  b.classList.toggle('done', shared.has(k)); b.textContent = shared.has(k) ? '已分享给群' : '分享给群';
-  anim(b, [{ transform: 'scale(.92)' }, { transform: 'none' }], { duration: 300, easing: E.spring });
-});
 document.addEventListener('click', e => {
   const m = e.target.closest('.mk[data-note]'); if (!m) return;
   if (!NOTES[m.dataset.note]) return;
@@ -1524,124 +1528,126 @@ function undoable(scope, label, restore) {
 $('#toastUndo').addEventListener('click', () => { const u = toastUndo; clearTimeout(toastTimer); hideToast(); u && u(); });
 
 /* ================= HERO ================= */
-const LV = ['入门', '日常', '流利'];
-const VIEW = {
-  kk: { name: 'kk', lang: 'zh', ctx: '大家准备发表资料辛苦了！明天开会前我们再对一遍吧。', meta: '你发出的原文 · 言外已为 3 位接收方分别翻译', parts: ['我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds'] },
-  jm: { name: '지민', lang: 'ko', ctx: '<span class="ko" lang="ko">다들 발표 자료 준비하느라 수고하셨습니다! 내일 회의 전에 한 번 더 맞춰봐요.</span>',
-    parts: ['방금 Lucas가 만든 PPT 봤는데 완전 ', { k: 'jjz', t: '대박이에요' }, '! 데이터 페이지는 진짜 ', { k: 'yyds', t: '레전드' }, '예요.'], tags: [{ k: 'hon', t: '敬语 · 已按해요체译出' }] },
-  lc: { name: 'Lucas', lang: 'en', ctx: 'Thanks for all your hard work on the presentation, everyone! Let\'s go over it together once more before tomorrow\'s meeting.',
-    parts: ['I just went through the slides you made, Lucas — ', { k: 'jjz', t: 'absolutely amazing' }, '! That data page is ', { k: 'yyds', t: 'the GOAT' }, '.'] },
-  yk: { name: 'Yuki', lang: 'ja', ctx: '<span class="ja" lang="ja">皆さん、発表資料の準備お疲れさまでした！明日の会議の前にもう一度すり合わせましょう。</span>',
-    parts: ['Lucasが作ったスライド、今見たけど', { k: 'jjz', t: '最高すぎる' }, '！データのページは', { k: 'yyds', t: '神' }, '。'] }
+// 三个卖点各一个页签；Google 译文全部来自 docs/evidence/google-translate（2026-12-15 实测），一字不改
+const PROOF = '<a class="n-link" href="docs/more/google-translate.html">看实测截图</a>';
+const miss = (main, extra) => `<div class="n-body">${main}</div>${extra ? `<div class="n-gloss n-plain">${extra}</div>` : ''}<div class="n-foot"><span>Google 翻译网页版 · 2026-12-15 实测</span>${PROOF}</div>`;
+const mkb = (k, cls, t) => `<button class="mk ${cls}" data-note="${k}" aria-expanded="false">${t}</button>`;
+const bad = (k, t) => mkb(k, 't-bad', t);
+const PROF = 'kk 的档案：义乌服装面料外贸，主要走阿里国际站';
+const DEL = '<span class="hx-del">下周二，不对，</span>';
+const HX = {
+  tone: [
+    { id: 'bz', chip: '部长 · 韩语', dir: '中文 → 韩语', ctx: ['rel', '对方：韩国客户公司的部长，比你年长、职位高'], src: '部长，这个需求下周一给不了，最快周三。',
+      g: ['ko', `${bad('g-bz1', '장관님')}, 다음 주 월요일까지는 이 요청을 ${bad('g-bz2', '처리해 드릴 수 없습니다')}. 가장 빨리 해드릴 수 있는 것은 수요일입니다.`],
+      y: ['ko', `${mkb('y-bz1', 't-hon', '부장님')}, 이 건은 다음 주 월요일까지는 ${mkb('y-bz2', 't-tone', '어려울 것 같습니다')}. 빠르면 수요일에 드릴 수 있습니다.`] },
+    { id: 'wz', chip: '王总 · 日语', dir: '中文 → 日语', ctx: ['rel', '对方：日本合作公司的社长，正式商业伙伴'], src: '王总，合同我发您邮箱了，您有空看一下。',
+      g: ['ja', `${bad('g-wz', '王様')}、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。`],
+      y: ['ja', `${mkb('y-wz1', 't-hon', '王社長')}、契約書をメールでお送りしました。${mkb('y-wz2', 't-tone', 'お手すきの際にご確認いただけますと幸いです')}。`] },
+    { id: 'sd', chip: '收到 · 韩语', dir: '中文 → 韩语', ctx: ['rel', '对方：韩国公司的上级，刚给你派了活'], src: '收到，马上安排。',
+      g: ['ko', `${bad('g-sd', '받았습니다')}. 즉시 처리하겠습니다.`],
+      y: ['ko', `${mkb('y-sd', 't-hon', '네, 알겠습니다')}. 바로 진행하겠습니다.`] }
+  ],
+  trade: [
+    { id: 'kz', chip: '克重 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '这批货克重不够，手感偏薄。',
+      g: ['en', `This batch of goods is ${bad('g-kz', 'underweight')} and feels too thin.`],
+      y: ['en', `The ${mkb('y-kz', '', 'fabric GSM')} on this batch is below spec, so it feels thin.`] },
+    { id: 'xb', chip: '信保 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '能不能走信保？尾款见提单副本付。',
+      g: ['en', `Can we use ${bad('g-xb', 'credit insurance')}?The balance is to be paid upon presentation of a copy of the bill of lading.`],
+      y: ['en', `Can we place this through ${mkb('y-xb1', '', 'Trade Assurance')}? Balance due against a copy of the ${mkb('y-xb2', '', 'B/L')}.`] },
+    { id: 'xl', chip: '限流 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '这个链接被限流了。',
+      g: ['en', `This ${bad('g-xl1', 'link')} has been ${bad('g-xl2', 'rate-limited')}.`],
+      y: ['en', `This ${mkb('y-xl1', '', 'listing')} is being ${mkb('y-xl2', '', 'throttled by the platform')} (its traffic/exposure has been cut).`] }
+  ],
+  voice: [
+    { id: 'v1', chip: '改口 · 英语', voice: 1, dir: '语音转写 → 英语', ctx: ['rel', '对方：海外客户，正式商业伙伴'], src: `我们${DEL}下周三交货。`, clean: '我们下周三交货。',
+      g: ['en', `We’ll make the delivery ${bad('g-v1', 'next Tuesday—no, wait,')} next Wednesday.`],
+      y: ['en', `We’ll deliver ${mkb('y-v1', 't-ok', 'next Wednesday')}.`] },
+    { id: 'v2', chip: '改口 · 韩语', voice: 1, dir: '语音转写 → 韩语', ctx: ['rel', '对方：韩国客户，正式商业伙伴'], src: `我们${DEL}下周三交货。`, clean: '我们下周三交货。',
+      g: ['ko', `${bad('g-v2', '다음 주 화요일에 배송해 드릴게요. 아니,')} 다음 주 수요일에 배송해 드릴게요.`],
+      y: ['ko', `${mkb('y-v2a', 't-ok', '다음 주 수요일에')} ${mkb('y-v2b', 't-hon', '납품하겠습니다')}.`] },
+    { id: 'v3', chip: '加量 · 英语', voice: 1, dir: '语音转写 → 英语', ctx: ['rel', '对方：海外客户，正在谈价'], src: '价格的话<span class="hx-fill">嗯</span>就按上次说的那个来吧然后数量再加<span class="hx-del">一百个不对加</span>两百个', clean: '价格就按上次说的，数量再加两百个。',
+      g: ['en', `…let’s add ${bad('g-v3', 'another 100... no, make that')} 200 more.`],
+      y: ['en', `Price as we agreed last time, and ${mkb('y-v3', 't-ok', 'add 200 more units')}.`] }
+  ]
 };
-const HN = {
-  jm: {
-    jjz: { kind: 'slang', title: '绝绝子 → 대박', conf: 3, alt: '反讽，但上文在夸 PPT，可能性很低', lv: [
-      { t: '“绝绝子”(쥐에쥐에쯔)는 2020년 이후 유행한 중국 인터넷 유행어예요. “끝내준다, 최고다”라는 뜻의 진심 어린 칭찬이고, 비꼬는 말이 아니에요. 아주 가벼운 말투라서 친구끼리만 쓰고 공식적인 자리에서는 안 써요.', g: '“绝绝子”是 2020 年后流行的中文网络用语，意思是“好到极致”，是真心夸，不是讽刺。非常口语，只在朋友间用，正式场合不用。' },
-      { t: '“绝绝子”: 강한 칭찬. 한국어의 “대박”과 비슷해요.', g: '“绝绝子”：强烈夸赞，像韩语的“대박”。' },
-      { t: '绝绝子 = 대박.', g: '一行简短提示。' }] },
-    yyds: { kind: 'slang', title: 'yyds → 레전드', conf: 3, lv: [
-      { t: 'yyds는 “永远的神(영원한 신)”의 병음 첫 글자예요. “최강, 레전드”라는 뜻이에요. 직역하면 종교적으로 들려서 “레전드”로 옮겼어요.', g: 'yyds 是“永远的神”的拼音首字母，意思是“最强”。直译在韩语里像宗教用语，所以译成“레전드”。' },
-      { t: 'yyds = 永远的神. “레전드”와 같은 뜻이에요.', g: 'yyds 就是“永远的神”，和“레전드”一个意思。' },
-      { t: 'yyds = 永远的神.', g: '一行简短提示。' }] },
-    hon: { kind: 'hon', title: '为什么用해요체', fixed: true, lv: [
-      { t: 'kk 님은 지민 님의 후배예요. 그래서 원문의 편한 말투를 반말로 옮기지 않고, 친근한 해요체로 옮겼어요.', g: 'kk 是지민的后辈，所以原文随意的口吻没有直接译成平语，而是用了亲近的해요体。发送者 kk 也能看到这条说明。' }] }
-  },
-  lc: {
-    jjz: { kind: 'slang', title: '绝绝子 → absolutely amazing', conf: 3, alt: 'Could be ironic in other contexts — unlikely here, since kk is praising your slides', lv: [
-      { t: '“绝绝子” (jué jué zi) is Chinese internet slang from around 2020 meaning “so good it’s unreal.” It’s sincere, strong praise — not sarcasm. Very casual: friends use it, but you wouldn’t write it in a report. e.g. 这家店绝绝子！ = “This place is amazing!”', g: '“绝绝子”是 2020 年前后流行的网络用语，意思是“好到不真实”。真心的强烈夸赞，不是讽刺；朋友间用，报告里不用。附例句。' },
-      { t: 'Slang for “amazing / unreal” — sincere, casual praise.', g: '网络用语，“太绝了”，真心而口语的夸奖。' },
-      { t: 'Slang: strong praise.', g: '网络梗：强烈夸赞。' }] },
-    yyds: { kind: 'slang', title: 'yyds → the GOAT', conf: 3, lv: [
-      { t: 'yyds = 永远的神 (yǒngyuǎn de shén), literally “forever a god,” written with pinyin initials. It means the best of all time. Translated as “the GOAT” because “eternal god” would sound religious in English.', g: 'yyds 是“永远的神”的拼音首字母，意思是史上最强。译成 the GOAT，因为直译 eternal god 在英语里像宗教用语。' },
-      { t: 'Pinyin initials of 永远的神 — like “the GOAT.”', g: '“永远的神”的拼音首字母，相当于 the GOAT。' },
-      { t: '= 永远的神.', g: '一行简短提示。' }] }
-  },
-  yk: {
-    jjz: { kind: 'slang', title: '绝绝子 → 最高すぎる', conf: 3, lv: [
-      { t: '「绝绝子」（ジュエジュエズ）は2020年ごろから流行した中国のネットスラングで、「最高すぎる」という意味です。皮肉ではなく本気のほめ言葉。とてもくだけた言い方なので、友だち同士でだけ使います。', g: '“绝绝子”是 2020 年前后流行的中文网络用语，意思是“好到极致”。真心夸，不是讽刺；很随意，只在朋友间用。' },
-      { t: '「绝绝子」：強いほめ言葉。「最高すぎる」に近い。', g: '“绝绝子”：强烈夸赞，接近日语的「最高すぎる」。' },
-      { t: '绝绝子 ＝ 最高。', g: '一行简短提示。' }] },
-    yyds: { kind: 'slang', title: 'yyds → 神', conf: 3, lv: [
-      { t: 'yydsは「永远的神（永遠の神）」のピンインの頭文字。「最強」という意味で、日本語のほめ言葉の「神」とほぼ同じ使い方です。', g: 'yyds 是“永远的神”的拼音首字母，意思是“最强”，和日语夸人用的「神」几乎一样。' },
-      { t: 'yyds ＝ 永远的神。日本語の「神」と同じ。', g: 'yyds 就是“永远的神”，同日语的「神」。' },
-      { t: '＝ 永远的神。', g: '一行简短提示。' }] }
-  }
-};
-const hero = { viewer: 'lc', level: { jm: 1, lc: 0, yk: 0 } };
-const ctxStack = $('#ctxStack'), focusStack = $('#focusStack'), heroBody = $('#heroBody');
-function renderParts(v) {
-  const d = VIEW[v]; let n = 0;
-  const inner = d.parts.map(p => typeof p === 'string' ? esc(p) : `<button class="mk" data-hk="${p.k}" aria-expanded="false">${esc(p.t)}<sup>${++n}</sup></button>`).join('');
-  let html = `<div class="bubble ${d.lang === 'zh' ? '' : d.lang}" lang="${d.lang === 'zh' ? 'zh-CN' : d.lang}">${inner}</div>`;
-  if (d.tags) html += `<div class="used" style="margin-top:8px">${d.tags.map(t => `<button class="tagchip" data-hk="${t.k}" aria-expanded="false">${t.t}</button>`).join('')}</div>`;
-  if (v !== 'kk') {
-    html += `<div class="fold" id="hf-${v}"><div><div class="orig">我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds</div></div></div>
-      <button class="orig-btn" aria-expanded="false" data-fold="hf-${v}">原文 · 中文${CHEV}</button>
-      <div class="used"><span>结合了</span><span>上文 1 条</span><span class="dot"></span><span>${d.name} 的档案</span><span class="dot"></span><span>群词典 2 条</span></div>`;
-  } else html += `<div class="used"><span>${d.meta}</span></div>`;
-  return html;
-}
-Object.keys(VIEW).forEach(v => {
-  const c = document.createElement('div'); c.className = 'v'; c.dataset.v = v; c.innerHTML = `<div class="bubble">${VIEW[v].ctx}</div>`; ctxStack.appendChild(c);
-  const f = document.createElement('div'); f.className = 'v'; f.dataset.v = v; f.innerHTML = renderParts(v); focusStack.appendChild(f);
+const CLEAN = '言外先整理再翻译：说错重来的部分去掉，只留改口后的意思。删掉了什么你都看得见，可以一键恢复。';
+Object.assign(NOTES, {
+  'g-bz1': { kind: 'miss', title: '장관님 = 政府部长', html: () => miss('「장관님」是政府里的部长（部长级官员）。公司里的“部长”在韩语里是「부장님」，这里把客户公司的职位翻成了政府官职。') },
+  'g-bz2': { kind: 'miss', title: '처리해 드릴 수 없습니다', html: () => miss('字面是“无法为您处理”。对上级客户直接说“做不了”，在韩国职场显得生硬。') },
+  'y-bz1': { kind: 'hon', title: '부장님', html: () => body('公司里的部长是「부장」，加「님」表示尊敬，是称呼客户公司部长的标准说法。') + whyHtml('依据：对方是韩国客户公司的部长，比你年长、职位高') },
+  'y-bz2': { kind: 'tone', title: '어려울 것 같습니다', html: () => body('“恐怕有困难”：韩国职场对上级表达“做不到”的常用委婉说法，后面紧跟替代方案（最快周三）。') },
+  'g-wz': { kind: 'miss', title: '王様 = 国王陛下', html: () => miss('日语里「王様」是“国王、王上”。“王总”的“王”被当成了国王，对方读到的是“国王陛下，合同已发到您邮箱”。') },
+  'y-wz1': { kind: 'hon', title: '王社長', html: () => body('“总”指公司老总，日语用「社長」。姓 + 社長，是称呼客户公司老总的标准说法。') + whyHtml('依据：对方是日本合作公司的社长') },
+  'y-wz2': { kind: 'tone', title: 'お手すきの際に…幸いです', html: () => body('“您方便的时候确认一下就太好了”：对客户请托时更郑重、也不催促的说法。') },
+  'g-sd': { kind: 'miss', title: '받았습니다 = 东西收到了', html: () => miss('「받았습니다」是“（东西）收到了”，像在说快递签收了。回上级的“收到”，意思是“知道了、明白了”。') },
+  'y-sd': { kind: 'hon', title: '네, 알겠습니다', html: () => body('“好的，明白了”：韩国职场回上级“收到”的说法，接着「바로 진행하겠습니다」表示马上去办。') + whyHtml('依据：对方是你的上级') },
+  'g-kz': { kind: 'miss', title: 'underweight', html: () => miss('“克重不够”被理解成货物缺斤少两。在面料行业，克重是每平方米布的克数（GSM），决定布料厚薄。', '对照：句子里自带“面料”时（“这个面料的克重是多少？”），Google 能译成 fabric weight。可平时说话不会每句都带上背景。') },
+  'y-kz': { kind: 'term', title: '克重 → fabric GSM', html: () => body('GSM = grams per square metre，面料厚薄的指标。“不够”译成 below spec：低于约定的规格。', '', 3) + whyHtml('依据 ' + PROF) },
+  'g-xb': { kind: 'miss', title: 'credit insurance', html: () => miss('“信保”被译成信用保险。在阿里国际站上，“走信保”是走 Trade Assurance（信用保障订单）。', '对照：“我们支持信保下单。”这种自带“下单”线索的句子，Google 能译对 Trade Assurance。') },
+  'y-xb1': { kind: 'trade', title: '信保 → Trade Assurance', html: () => body('阿里国际站的信用保障服务：买家通过平台下单付款，由平台担保交易。', '', 3) + whyHtml('依据 ' + PROF) },
+  'y-xb2': { kind: 'trade', title: '提单 → B/L', html: () => body('Bill of Lading，提单。“见提单副本付尾款”是外贸常见的付款条件：卖家发货拿到提单后发副本给买家，买家付清尾款。') },
+  'g-xl1': { kind: 'miss', title: 'link', html: () => miss('电商里说的“链接”是一个商品页（listing），不是网址。') },
+  'g-xl2': { kind: 'miss', title: 'rate-limited', html: () => miss('rate-limited 是接口被限速，技术用语。电商说的“限流”，是平台压低了这个商品的曝光和流量。') },
+  'y-xl1': { kind: 'term', title: '链接 → listing', html: () => body('商品页。跨境平台上的卖家都这么叫。') + whyHtml('依据 ' + PROF) },
+  'y-xl2': { kind: 'term', title: '限流 → throttled by the platform', html: () => body('平台在给这个商品限流：搜索排名和曝光被压低。括号里补一句解释，免得对方以为是技术故障。') },
+  'g-v1': { kind: 'miss', title: '口误原样翻过去了', html: () => miss('说错的“下周二”和改口一起被翻给了客户。对方可能只记住了前半句。') },
+  'y-v1': { kind: 'clean', title: '只留下周三', html: () => body(CLEAN) },
+  'g-v2': { kind: 'miss', title: '两个日期各说一遍', html: () => miss('“周二送货。不，周三送货”被翻成两句完整的话，客户很容易记错。') },
+  'y-v2a': { kind: 'clean', title: '只留下周三', html: () => body(CLEAN) },
+  'y-v2b': { kind: 'hon', title: '납품하겠습니다', html: () => body('对客户用「납품」（向客户交货）和郑重的합쇼체，比「배송해 드릴게요」更像正式的商务回复。') + whyHtml('依据：对方是韩国客户，正式商业伙伴') },
+  'g-v3': { kind: 'miss', title: '数量改口留在译文里', html: () => miss('“加一百个，不对，加两百个”原样译出。谈价格时，这种改口最容易让对方按错的数字下单。') },
+  'y-v3': { kind: 'clean', title: '只留两百个', html: () => body('整理时去掉了“嗯”和说错的“一百个，不对”，数量只留最终的两百个。关键数字发送前还会再核对一遍。') }
 });
-$('#levelSeg').dataset.keepNote = '';
-const levelSeg = Seg($('#levelSeg'), v => {
-  hero.level[hero.viewer] = +v;
-  if (noteAnchor && noteSrc && noteSrc.type === 'hero') {
-    renderNote(true); placeNote();
-    const d = $('.n-depth', note); if (d) { d.classList.add('flash'); setTimeout(() => d.classList.remove('flash'), 700); }
-  }
-}, '0');
-function showViewer(v) {
-  hero.viewer = v; closeNote();
-  swapStack(ctxStack, v); swapStack(focusStack, v);
-  $('#ctxWho').textContent = v === 'jm' ? '上文 · 你发出的' : '上文';
-  const lbl = $('#levelLbl');
-  if (v === 'kk') { lbl.innerHTML = '<b>kk</b> 是发送者：看到原文，不标注'; levelSeg.btns.forEach(b => b.disabled = true); }
-  else { lbl.innerHTML = `<b>${VIEW[v].name}</b> 的中文水平（解释写多细）`; levelSeg.btns.forEach(b => b.disabled = false); levelSeg.set(String(hero.level[v]), false); }
-  $('#levelBar').style.opacity = v === 'kk' ? .55 : 1;
+const heroStack = $('#heroStack'), heroCases = $('#heroCases'), heroDemo = $('#heroDemo');
+const heroCur = { tab: 'tone', pick: { tone: 'bz', trade: 'kz', voice: 'v1' } };
+const langAttr = l => `lang="${l}" class="${l}"`;
+function hxHtml(c) {
+  return `<div class="hx-src">
+      <div class="hx-meta">${c.voice ? `<span class="hx-mic" aria-hidden="true">${ICON.mic}</span>` : '<span class="av kk xs" aria-hidden="true">kk</span>'}<b>${c.voice ? 'kk 按住说的' : 'kk 写的'}</b><span>${c.dir}</span></div>
+      <div class="bubble hx-said">${c.src}</div>
+      <div class="hx-ctx"><span class="cchip ${c.ctx[0]}">${c.ctx[0] === 'prof' ? ICON.id : ICON.rel}<span>${c.ctx[1]}</span></span></div>
+    </div>
+    <div class="hx-out g"><div class="hx-lab"><b>Google 翻译（实测）</b><span class="tip">点红线看错在哪</span></div><p ${langAttr(c.g[0])}>${c.g[1]}</p></div>
+    <div class="hx-out y"><div class="hx-lab"><span class="logo-mark" aria-hidden="true">言</span><b>言外</b><span class="tip">点下划线看为什么</span></div>${c.clean ? `<div class="hx-clean">先整理：${c.clean}</div>` : ''}<p ${langAttr(c.y[0])}>${c.y[1]}</p></div>`;
 }
-Seg($('#viewerSeg'), showViewer, 'lc');
-showViewer('lc');
-focusStack.addEventListener('click', e => { const m = e.target.closest('[data-hk]'); if (m) openNote(m, { type: 'hero', key: m.dataset.hk }); });
-// reserve the tallest state so opening “原文” never pushes the hero copy around
-heroBody.style.display = 'flex'; heroBody.style.flexDirection = 'column';
-$('.dict-pop', heroBody).style.marginTop = 'auto'; $('.focus-msg', heroBody).style.marginBottom = '16px';
-let reserveW = 0;
-function reserveHero() {
-  const w = heroBody.offsetWidth; if (!w || w === reserveW) return; reserveW = w;
-  heroBody.style.minHeight = '';
-  const folds = $$('.fold', heroBody), was = folds.map(f => f.classList.contains('open'));
-  heroBody.classList.add('measuring'); folds.forEach(f => f.classList.add('open'));
-  const h = heroBody.offsetHeight;
-  folds.forEach((f, i) => f.classList.toggle('open', was[i])); void heroBody.offsetHeight;
-  heroBody.classList.remove('measuring');
-  heroBody.style.minHeight = h + 'px';
+Object.values(HX).flat().forEach(c => { const v = document.createElement('div'); v.className = 'v hx'; v.dataset.v = c.id; v.innerHTML = hxHtml(c); heroStack.appendChild(v); });
+function heroShow(id, animate) {
+  closeNote();
+  const on = swapStack(heroStack, id);
+  $$('.chip', heroCases).forEach(b => { const hit = b.dataset.c === id; b.classList.toggle('on', hit); b.setAttribute('aria-checked', String(hit)); b.tabIndex = hit ? 0 : -1; });
+  if (!on || !animate) return;
+  $$(':scope > *', on).forEach((r, i) => anim(r, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 100 + i * 80, fill: 'backwards' }));
+  ink(on, .34);
 }
-new ResizeObserver(reserveHero).observe($('#heroDemo'));
-if (document.fonts) document.fonts.ready.then(() => { reserveW = 0; reserveHero(); });
-const heroHint = $('#heroHint'); let hintTimer;
-function showHint() {
-  const m = $('.v.on .mk', focusStack); if (!m || noteAnchor) return;
-  const host = heroBody.getBoundingClientRect(), r = m.getBoundingClientRect();
-  const bub = m.closest('.bubble').getBoundingClientRect();
-  heroHint.style.left = 'auto';
-  heroHint.style.right = Math.max(8, host.right - bub.right) + 'px';
-  heroHint.style.top = (bub.top - host.top - heroHint.offsetHeight - 8) + 'px';
-  heroHint.classList.add('on'); m.classList.add('pulse');
-  hintTimer = setTimeout(hideHint, 5200);
+function renderCaseChips(tab, animate) {
+  heroCases.innerHTML = HX[tab].map(c => `<button class="chip" role="radio" data-c="${c.id}" aria-checked="false">${c.chip}</button>`).join('');
+  if (animate) anim(heroCases, [{ opacity: 0, transform: 'translateX(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
 }
-function hideHint() { heroHint.classList.remove('on'); $$('.mk.pulse').forEach(m => m.classList.remove('pulse')); clearTimeout(hintTimer); }
-setTimeout(showHint, 1600);
+function syncPts() { $$('#heroPts button').forEach(b => { const on = b.dataset.tab === heroCur.tab; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); }
+const heroSeg = Seg($('#heroSeg'), tab => { heroCur.tab = tab; renderCaseChips(tab, true); heroShow(heroCur.pick[tab], true); syncPts(); }, 'tone');
+heroCases.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const bs = $$('.chip', heroCases); let i = bs.findIndex(b => b.dataset.c === heroCur.pick[heroCur.tab]);
+  i = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length; bs[i].focus(); bs[i].click(); e.preventDefault();
+});
+heroCases.addEventListener('click', e => {
+  const b = e.target.closest('[data-c]'); if (!b || b.dataset.c === heroCur.pick[heroCur.tab]) return;
+  heroCur.pick[heroCur.tab] = b.dataset.c; heroShow(b.dataset.c, true);
+});
+$('#heroPts').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  heroSeg.set(b.dataset.tab);
+  const r = heroDemo.getBoundingClientRect();
+  if (r.top > innerHeight - 180 || r.bottom < 120) heroDemo.scrollIntoView({ block: 'start', behavior: RM.matches ? 'auto' : 'smooth' });
+});
+renderCaseChips('tone'); heroShow('bz'); syncPts();
 
 /* ================= PROFILE ================= */
 let FACTS = [
   { id: 'f1', kind: '身份', text: '复旦大学研究生，社会计算方向', src: 'self', st: 'ok' },
   { id: 'f2', kind: '在做的事', text: '跨文化沟通研究；最近在做访谈和问卷编码', src: 'self', st: 'ok' },
   { id: 'f3', kind: '常用术语', text: 'SNA（社会网络分析）、编码（质性研究的 coding）、信效度、被试', src: 'ai', from: '首尔×上海 联合课题组', st: 'ok' },
-  { id: 'f4', kind: '在做的事', text: '兼职帮家里在义乌的小商品店做跨境电商', src: 'self', st: 'ok' },
+  { id: 'f4', kind: '在做的事', text: '兼职帮家里在义乌做外贸：服装面料，主要走阿里国际站', src: 'self', st: 'ok' },
   { id: 'f5', kind: '常用术语', text: 'MOQ、打样、交期、包邮等外贸词', src: 'ai', from: '与 박서연 的私聊', st: 'wait' },
   { id: 'f6', kind: '说话风格', text: '和同辈聊天很口语，爱用网络梗；私聊随意，正式场合会切换语气', src: 'ai', from: '首尔×上海 联合课题组', st: 'wait' }
 ];
@@ -1732,12 +1738,12 @@ $('#lab').addEventListener('pointerout', e => { const c = e.target.closest('[dat
 /* -- lab notes -- */
 const UNSURE = '言外在 kk 的档案里找不到可用的领域信息，只能按通用义翻。不确定他指的是写程序、数据编码，还是质性研究的编码；读者可以私下问言外，或直接问 kk。';
 Object.assign(NOTES, {
-  'a-code': { kind: 'term', title: '编码 → coding', html: () => body('coding 在这里是质性研究里的编码：按主题给访谈材料归类、打标签，不是写程序。', '', 3) + whyHtml('依据 kk 的档案：常用术语里有“编码（质性研究的 coding）”') },
-  'a-unsure': { kind: 'term', title: '编码 → encoding（不确定）', html: () => body(UNSURE, '', 1) },
+  'a-kz': { kind: 'term', title: '克重 → fabric GSM', html: () => body('克重是面料每平方米的克数（GSM），决定布料厚薄。“不够”译成 below spec：低于约定的规格，不是货物缺斤少两。', '', 3) + whyHtml('依据 kk 的档案：义乌服装面料外贸，主要走阿里国际站') },
+  'a-kz-u': { kind: 'term', title: '克重 → underweight（不确定）', html: () => body('不知道说话人做哪一行，“克重不够”只能按字面理解成货物分量不足。Google 翻译实测也是这样译的。读者可以私下问言外，或直接问 kk。', '', 1) },
+  'a-xb': { kind: 'trade', title: '信保 → Trade Assurance', html: () => body('阿里国际站的信用保障订单：买家通过平台下单付款，由平台担保交易。B/L 是提单，“见提单副本付尾款”是外贸常见的付款条件。', '', 3) + whyHtml('依据 kk 的档案：主要走阿里国际站') },
   'a-pr0': { kind: 'term', title: 'PR → 풀 리퀘스트', html: () => body('PR = pull request，代码合并请求。说话人做软件开发，按工程里的意思翻。') + whyHtml('依据说话人的档案：做软件开发') },
   'a-pr1': { kind: 'term', title: 'PR → 홍보', html: () => body('PR = public relations，公关、宣传。说话人做公关，按公关里的意思翻，译成“홍보 자료”。') + whyHtml('依据说话人的档案：做公关') },
-  'a-bp0': { kind: 'term', title: '발표 → presentation', html: () => body('발표 在这里是课堂 / 学术汇报，不是“发表论文”，也不是“公告”。', '', 3) + whyHtml('依据 지민 的档案：传播学硕士生，在课题组里说这句') },
-  'a-bp1': { kind: 'term', title: '발표 → announcement（不确定）', html: () => body('발표 可以是发表、公布、汇报。不知道说话人的领域时，言外按通用义翻，并说明不确定是哪一种。', '', 1) },
+  'a-xb-u': { kind: 'term', title: '信保 → credit insurance（不确定）', html: () => body('不知道说话人在哪个平台做生意，“信保”只能按字面理解成信用保险。Google 翻译实测也是这样译的。', '', 1) },
   'b-sna': { kind: 'term', title: 'SNA（给 Lucas）', html: () => body('Social Network Analysis，社会网络分析。用 Lucas 熟悉的领域打比方：就是一张 network graph 背后的统计，谁和谁相连、谁处在中心。', 'Lucas 看到的是英文版解释，这里显示中文对照。', 3) + whyHtml('依据 Lucas 的档案：做数据可视化 → 用他领域里的类比；译名来自群词典') },
   'b-code': { kind: 'term', title: 'code（给 Lucas）', html: () => body('这里的 code 是质性研究的编码：按主题给访谈记录打标签、归类，不是写程序。', 'Lucas 中文入门，给了完整一句解释。', 3) + whyHtml('依据 kk 的档案：常用术语里有“编码（质性研究的 coding）”') },
   'b-code-ko': { kind: 'term', title: '코딩（给 지민）', html: () => body('코딩 = 质性研究的编码（按主题给访谈材料归类），不是写程序。지민 中文日常，给一句话提示。', '', 3) + whyHtml('依据 kk 的档案：常用术语里有“编码（质性研究的 coding）”') },
@@ -1745,22 +1751,24 @@ Object.assign(NOTES, {
 });
 /* -- lab A: speaker profile disambiguates -- */
 const WORDS = {
-  code: { label: '编码', by: ['kk', 'kk'], say: '访谈的编码我今晚做完。', sayNote: 'kk 发给 Lucas（中文原文）', reader: ['lc', 'L', 'Lucas 读到'], spk: ['kk · 社会计算研究生', '档案里没有他的领域'],
-    out: i => (i === 0 && active('f3'))
-      ? { t: 'I’ll finish <button class="mk" data-note="a-code" aria-expanded="false">coding</button> the interviews tonight.', lang: 'en', why: why('kk 的档案 · 常用术语：编码（质性研究的 coding）', 'f3') }
-      : { t: 'I’ll finish the <button class="mk t-bad" data-note="a-unsure" aria-expanded="false">encoding</button> for the interviews tonight.', lang: 'en',
-          n: i === 0 ? 'kk 档案里“常用术语”这一条已被删除或标为不对，言外不再确定“编码”指哪个领域，只能按通用义翻，并在解释里提醒 Lucas。' : '说话人的档案里没有领域信息，言外按通用义翻，并在解释里说明：不确定他指的是哪个领域的“编码”。',
-          why: i === 0 ? why('kk 的档案 · 常用术语：这一条不可用', null, true) : '' } },
+  kz: { label: '克重', by: ['kk', 'kk'], say: '这批货克重不够，手感偏薄。', sayNote: 'kk 发给海外买家（中文原文）', reader: ['sy', 'B', '海外买家读到'], spk: ['kk · 服装面料外贸', '档案里没有他的行业'],
+    out: i => (i === 0 && active('f4'))
+      ? { t: 'The <button class="mk" data-note="a-kz" aria-expanded="false">fabric GSM</button> on this batch is below spec, so it feels thin.', lang: 'en', why: why('kk 的档案 · 在做的事：义乌服装面料外贸', 'f4') }
+      : { t: 'This batch of goods is <button class="mk t-bad" data-note="a-kz-u" aria-expanded="false">underweight</button> and feels too thin.', lang: 'en',
+          n: i === 0 ? 'kk 档案里“在做的事”这一条已被删除或标为不对，言外不再知道他做面料，“克重”只能按字面翻成货物分量不足，并在解释里提醒对方。' : '说话人的档案里没有行业信息，“克重”只能按字面翻成货物分量不足（Google 翻译实测也是这样）。买家很可能以为货缺斤少两。',
+          why: i === 0 ? why('kk 的档案 · 在做的事：这一条不可用', null, true) : '' } },
+  xb: { label: '信保', by: ['kk', 'kk'], say: '能不能走信保？尾款见提单副本付。', sayNote: 'kk 发给海外买家（中文原文）', reader: ['sy', 'B', '海外买家读到'], spk: ['kk · 主要走阿里国际站', '档案里没有他的平台'],
+    out: i => (i === 0 && active('f4'))
+      ? { t: 'Can we place this through <button class="mk" data-note="a-xb" aria-expanded="false">Trade Assurance</button>? Balance due against a copy of the B/L.', lang: 'en', why: why('kk 的档案 · 在做的事：主要走阿里国际站', 'f4') }
+      : { t: 'Can we use <button class="mk t-bad" data-note="a-xb-u" aria-expanded="false">credit insurance</button>? The balance is to be paid upon presentation of a copy of the bill of lading.', lang: 'en',
+          n: i === 0 ? 'kk 档案里“在做的事”这一条已被删除或标为不对，言外不知道他走阿里国际站，“信保”只能按字面翻成信用保险。' : '说话人的档案里没有平台信息，“信保”只能按字面翻成信用保险（Google 翻译实测也是这样）。',
+          why: i === 0 ? why('kk 的档案 · 在做的事：这一条不可用', null, true) : '' } },
   pr: { label: 'PR', by: null, say: 'PR 我明天发你。', sayNote: '同一句中文，两个不同的人说', reader: null, spk: ['做软件开发的人', '做公关的人'],
     out: i => i === 0
       ? { t: '<span class="ko" lang="ko"><button class="mk" data-note="a-pr0" aria-expanded="false">PR(풀 리퀘스트)</button>은 내일 보내 드릴게요.</span>', why: why('说话人的档案：做软件开发 → pull request') }
       : { t: '<span class="ko" lang="ko"><button class="mk" data-note="a-pr1" aria-expanded="false">홍보 자료(PR)</button>는 내일 보내 드릴게요.</span>', why: why('说话人的档案：做公关 → public relations') } },
-  bp: { label: '발표', by: ['jm', '지'], say: '<span class="ko" lang="ko">다들 발표 자료 준비하느라 수고하셨습니다!</span>', sayNote: '지민 发到课题组（韩语原文）', reader: ['lc', 'L', 'Lucas 读到'], spk: ['지민 · 传播学硕士，在课题组里', '档案里没有她的领域'],
-    out: i => i === 0
-      ? { t: 'Thanks for all your hard work on the <button class="mk" data-note="a-bp0" aria-expanded="false">presentation</button>, everyone!', lang: 'en', why: why('지민 的档案：传播学硕士生 · 课题组语境') }
-      : { t: 'Thanks for all your hard work on the <button class="mk t-bad" data-note="a-bp1" aria-expanded="false">announcement</button> materials, everyone!', lang: 'en', n: '발표 可以是发表、公布、汇报。不认识说话人时只能按通用义猜，课堂汇报被翻成了“公告材料”。' } }
 };
-const lab = { word: 'code', spk: '0', rcv: 'lc', hw: 'on' };
+const lab = { word: 'kz', spk: '0', rcv: 'lc', hw: 'on' };
 const wordChips = $('#wordChips');
 Object.entries(WORDS).forEach(([k, w]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = w.label; b.dataset.w = k; b.onclick = () => { if (lab.word === k) return; lab.word = k; lab.spk = '0'; spkSeg.set('0', false); syncWord(); renderA(true); }; wordChips.appendChild(b); });
 const spkSeg = Seg($('#spkSeg'), v => { lab.spk = v; renderA(true); }, '0');
@@ -1821,7 +1829,8 @@ function renderHotwords() {
   const on = lab.hw === 'on';
   const chips = [];
   Object.entries(HW).forEach(([fid, ws]) => { const f = fact(fid); if (!f || f.st === 'no' || f._new) return; ws.forEach(w => chips.push(`<span class="${!on ? '' : f.st === 'ok' ? 'on' : 'pend'}" title="${f.st === 'ok' ? '来自你的档案' : '这条档案待你确认，暂不使用'}">${w}${f.st === 'wait' && on ? ' · 待确认' : ''}</span>`)); });
-  dict.filter(d => !d._new).slice(0, 4).forEach(d => chips.push(`<span class="${on ? 'on' : ''}" title="来自群词典">${esc(d.term)}</span>`));
+  const hwSeen = new Set(Object.values(HW).flat());
+  dict.filter(d => !d._new && !hwSeen.has(d.term)).slice(0, 4).forEach(d => chips.push(`<span class="${on ? 'on' : ''}" title="来自群词典">${esc(d.term)}</span>`));
   $('#hwChips').innerHTML = `<span style="border:0;padding-left:0">${on ? '热词' : '未使用热词'}</span>` + chips.join('');
   let hit = 0, miss = 0;
   const lines = UTT.map(u => `<div class="ln"><small>${u.by}${on ? '' : ' · 通用识别'}</small>${u.toks.map(t => {
@@ -2177,20 +2186,20 @@ function pushBiz(s) {
 renderBiz();
 
 /* ================= DICTIONARY (compact) ================= */
-const TYPES = ['网络梗', '文化·敬语', '术语', '言外之意', '语气'];
+const TYPES = ['术语', '文化·敬语', '言外之意', '语气', '网络梗'];
 let dict = [
-  { id: 1, term: '绝绝子', type: '网络梗', gloss: '好到极致，强烈夸赞', src: 'AI 自动收录' },
-  { id: 2, term: 'yyds', type: '网络梗', gloss: '永远的神，最强', src: 'AI 自动收录' },
-  { id: 3, term: '수고하셨습니다', type: '文化·敬语', gloss: '辛苦了（礼貌认可，不是真的说你累）', src: 'AI 自动收录' },
   { id: 4, term: '발표', type: '术语', gloss: '课堂汇报 presentation，不是“发表论文”', src: 'kk 手动修改', locked: true },
-  { id: 5, term: '検討させてください', type: '言外之意', gloss: '委婉表示想改 / 有异议', src: 'AI 自动收录' },
   { id: 6, term: 'SNA', type: '术语', gloss: '社会网络分析 Social Network Analysis', src: 'Lucas 手动添加', locked: true },
-  { id: 7, term: '선배', type: '文化·敬语', gloss: '前辈 / 学长学姐，需用敬语', src: 'AI 自动收录' }
+  { id: 7, term: '선배', type: '文化·敬语', gloss: '前辈 / 学长学姐，需用敬语', src: 'AI 自动收录' },
+  { id: 3, term: '수고하셨습니다', type: '文化·敬语', gloss: '辛苦了（礼貌认可，不是真的说你累）', src: 'AI 自动收录' },
+  { id: 5, term: '検討させてください', type: '言外之意', gloss: '委婉表示想改 / 有异议', src: 'AI 自动收录' },
+  { id: 1, term: '绝绝子', type: '网络梗', gloss: '好到极致，强烈夸赞', src: 'AI 自动收录' },
+  { id: 2, term: 'yyds', type: '网络梗', gloss: '永远的神，最强', src: 'AI 自动收录' }
 ];
 const QUEUE = [
-  { term: 'ㅎㅎ', type: '语气', gloss: '轻轻的笑，友好、轻松（不是“呵呵”）', src: 'AI 自动收录' },
+  { term: 'kk씨', type: '文化·敬语', gloss: '礼貌但带距离的称呼，还不太熟', src: 'AI 自动收录' },
   { term: 'not bad I guess', type: '语气', gloss: '美式自谦的轻描淡写，其实挺满意', src: 'AI 自动收录' },
-  { term: 'kk씨', type: '文化·敬语', gloss: '礼貌但带距离的称呼，还不太熟', src: 'AI 自动收录' }
+  { term: 'ㅎㅎ', type: '语气', gloss: '轻轻的笑，友好、轻松（不是“呵呵”）', src: 'AI 自动收录' }
 ];
 let nid = 100, dQ = '', editing = null, dErr = null, freshId = null;
 const dlist = $('#dlist');

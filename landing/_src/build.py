@@ -30,7 +30,7 @@ ICONS = {
  'SEARCH': '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>',
 }
 # take the exact GitHub path from the original file to avoid typos
-orig = (B.parent / 'bak' / 'index.before.html').read_text(encoding='utf-8')
+orig = (B.parent / 'index.html').read_text(encoding='utf-8')
 ICONS['GH'] = re.search(r'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3\.58.*?</svg>', orig).group(0)
 for k, v in ICONS.items():
     body = body.replace('@@%s@@' % k, v)
@@ -69,12 +69,12 @@ def page(alt=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
-<meta name="description" content="言外是一个开源的多语种聊天应用：它认识会话里的每个人，母语、外语水平、彼此关系和各自的专业，把梗、术语、敬语和语气连同字面意思一起送到对方那边。">
+<meta name="description" content="言外是一个开源的多语种聊天应用：结合上下文和你们的关系调好称呼、敬语和语气；按你写下的背景翻准行业术语；按住说话，先听准、去掉口癖和说错重来的部分，再按对象翻译。">
 <meta property="og:title" content="言外 Subtext · 把言外之意，也翻过去">
-<meta property="og:description" content="跨语言、跨文化的聊天：个人档案、带上下文的翻译、原地解释、发送前检查与关键信息核对、误会提示、按住说话。开源，可自部署。">
+<meta property="og:description" content="跨语言、跨文化的聊天：按对象关系调语气与称呼，按个人档案翻准行业术语，按住说话先整理再翻译；另有发送前检查、关键信息核对和误会提示。开源，可自部署。">
 <meta name="theme-color" content="{theme}">
 {'<meta name="color-scheme" content="dark">' if alt else ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233F5CEB'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@ def page(alt=False):
         b = b.replace('<a class="doc" href="docs/">文档</a>\n      </nav>', '<a class="doc" href="docs/">文档</a>\n      </nav>', 1)
     return head + b + '\n<script>\n' + js + '</script>\n</body>\n</html>\n'
 
-out = B.parent / 'deal-bridge' / 'landing'
+out = B.parent
 (out / 'index.html').write_text(page(False), encoding='utf-8')
 (out / 'index-alt.html').write_text(page(True), encoding='utf-8')
 print('ok', len(page(False)), len(page(True)))
