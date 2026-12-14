@@ -932,6 +932,94 @@
 .xp-back span {
   color: var(--ink-2);
 }
+/* 帮我回 · 写: who reads it, in which register (spec §6.1) */
+.xp-to {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.xp-av {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-acc);
+  background: var(--acc);
+}
+.xp-to-t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.xp-to-t b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.xp-to-t small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.xp-untr {
+  color: var(--bad);
+  background: var(--bad-wash);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+/* 普通机翻 vs 言外 */
+.xp-cmp {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px dashed var(--acc-line);
+  padding-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.xp-cmp-h,
+.xp-cmp-r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  gap: 10px;
+  padding: 3px 0;
+}
+.xp-cmp-h {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.xp-cmp-r dt,
+.xp-cmp-r dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.xp-cmp-r dt {
+  color: var(--ink-2);
+}
+.xp-cmp-r .plain {
+  color: var(--ink-3);
+}
+.xp-cmp-r .ours {
+  color: var(--acc-deep);
+  font-weight: 500;
+}
+.xp-problem > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.xp-problem .ob {
+  margin-left: 6px;
+}
 .xp-foot {
   display: flex;
   gap: 8px;

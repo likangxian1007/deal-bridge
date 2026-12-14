@@ -24,6 +24,9 @@ import {
   type KeyFactKind,
   type Message,
   type PrecheckResult,
+  type ReplyContrast,
+  type ReplyRegister,
+  type ReplyRegisterKey,
   type User,
 } from '../../../shared/types.js';
 
@@ -201,6 +204,8 @@ interface ReplyOut {
   rewrite_translation?: string | null;
   register_note?: string | null;
   meaning_check?: { kept?: unknown; changed?: unknown; warning?: string | null; new_commitments?: unknown } | null;
+  contrasts?: unknown;
+  rewrite_contrasts?: unknown;
 }
 
 /** Chinese characters leaking into a translation whose language does not use them (e.g. 「确实」 inside Korean). */
@@ -227,6 +232,92 @@ async function repairTranslation(text: string, lang: string): Promise<string> {
 
 const strs = (v: unknown) => (Array.isArray(v) ? v.map((x) => String(x ?? '').trim()).filter(Boolean) : []);
 
+/** Chinese fragments left inside a translation into a language that does not use Chinese characters. */
+export const untranslatedSpans = (text: string, lang: string): string[] =>
+  hasStrayHan(text, lang) ? [...new Set(text.match(/[\u4e00-\u9fff][\u4e00-\u9fff\s，、0-9]*/g)?.map((s) => s.trim()) ?? [])] : [];
+
+// ---- register: decided here, from the contact, before the model is called (docs/ui/spec.md §6.1)
+
+const BUSINESS_RE = /客户|买家|买手|采购|供应|合作|生意|老板|社长|代表|经理|部长|대표|사장|부장|바이어|거래|고객|구매|client|customer|buyer|supplier|vendor|partner|business/i;
+
+type RegisterSpec = { label: string; prompt: string };
+const REGISTERS: Record<ReplyRegisterKey, Record<'ko' | 'ja' | 'other', RegisterSpec>> = {
+  business: {
+    ko: { label: '商务敬语（합쇼체）', prompt: 'Korean business honorifics: 합쇼체 (-습니다 / -습니까), address with title + 님 where the draft addresses them: Chinese 「朴总 / 王总」 (head of a company) is 박 대표님 / 왕 대표님, never 박 총; 「部长」 is 부장님, never 장관님.' },
+    ja: { label: '商务敬语（尊敬語・謙譲語）', prompt: 'Japanese business keigo: です・ます with 尊敬語 / 謙譲語, address with name + 様 where the draft addresses them.' },
+    other: { label: '正式商务语气', prompt: 'a formal business register.' },
+  },
+  'to-senior': {
+    ko: {
+      label: '前后辈之间的 해요체 · 称「선배님」',
+      prompt:
+        'Korean 해요체 (-어요 / -아요) of a junior (후배) writing to a senior (선배) at school or in a research group: warm and respectful, NOT business language (no chains of 합쇼체, no 대표님 / 고객님 phrasing); address them as 선배님 (or name + 선배님) where the draft addresses them.',
+    },
+    ja: { label: '对前辈的です・ます · 称「先輩」', prompt: 'Japanese です・ます of a 後輩 to a 先輩 (not business keigo); address them as 先輩 or name + 先輩 where the draft addresses them.' },
+    other: { label: '对前辈的礼貌口吻，不用商务腔', prompt: 'polite and warm, as a junior to a senior at school; not business-like.' },
+  },
+  polite: {
+    ko: { label: '礼貌体（해요체）', prompt: 'Korean 해요체 (polite, -어요 / -아요).' },
+    ja: { label: '礼貌体（です・ます）', prompt: 'Japanese です・ます (polite).' },
+    other: { label: '礼貌语气', prompt: 'a polite, neutral register.' },
+  },
+  casual: {
+    ko: { label: '朋友之间的口语（반말）', prompt: 'Korean 반말 between close friends / peers.' },
+    ja: { label: '朋友之间的口语（タメ口）', prompt: 'Japanese casual speech (タメ口) between close friends.' },
+    other: { label: '朋友之间的口语', prompt: 'a casual register between close friends.' },
+  },
+};
+
+/**
+ * The register follows the recipient: a business contact (client / buyer / partner… in their profile) gets business
+ * honorifics; a senior the sender knows from school gets 해요체 + 선배님; close peers get casual speech; anyone else
+ * the polite register. Pure, so the UI line and the model instruction can never disagree.
+ */
+export function replyRegister(contact: Pick<ExternalContact, 'name' | 'persona' | 'relation'> | undefined, lang: string, context = ''): ReplyRegister & { prompt: string } {
+  const rel = contact?.relation;
+  const relWhy = rel ? `你是 TA 的${RELATION_LABEL[rel.kind]} · ${CLOSENESS_LABEL[rel.closeness]}` : '';
+  let key: ReplyRegisterKey;
+  let why: string;
+  if (BUSINESS_RE.test(`${contact?.persona ?? ''} ${context}`)) {
+    key = 'business';
+    why = ['档案里是生意往来', relWhy].filter(Boolean).join(' · ');
+  } else if (rel?.kind === 'junior') {
+    key = rel.closeness === 'formal' ? 'polite' : 'to-senior';
+    why = relWhy;
+  } else if (rel && rel.closeness === 'close') {
+    key = 'casual';
+    why = relWhy;
+  } else {
+    key = 'polite';
+    why = relWhy || '没设关系，按礼貌体';
+  }
+  const spec = REGISTERS[key][lang === 'ko' || lang === 'ja' ? lang : 'other'];
+  return { key, label: spec.label, why, prompt: spec.prompt };
+}
+
+/**
+ * Keep only comparisons that hold for this exact text and translation: the span is in the sender's text and
+ * `ours` is verbatim in the translation (and differs from the plain version). Anything else is dropped.
+ */
+export function pickContrasts(list: unknown, source: string, translation: string): ReplyContrast[] {
+  if (!Array.isArray(list) || !source || !translation) return [];
+  const seen = new Set<string>();
+  const out: ReplyContrast[] = [];
+  for (const x of list) {
+    if (!x || typeof x !== 'object') continue;
+    const o = x as Record<string, unknown>;
+    const span = String(o.span ?? '').trim();
+    const plain = String(o.plain ?? '').trim();
+    const ours = String(o.ours ?? '').trim();
+    if (!span || !plain || !ours || plain === ours || seen.has(span)) continue;
+    if (!source.includes(span) || !translation.includes(ours)) continue;
+    seen.add(span);
+    out.push({ span: span.slice(0, 60), plain: plain.slice(0, 120), ours });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
 export async function externalReply(p: {
   sender: User;
   contact?: ExternalContact;
@@ -238,6 +329,7 @@ export async function externalReply(p: {
   const { sender, contact, draft, targetLang } = p;
   const key = contact?.id ?? 'contact';
   const draftLang = guessLang(draft);
+  const register = replyRegister(contact, targetLang, p.context);
   const user = [
     `## Sender (the 言外 user)`,
     describeMember(sender, []),
@@ -245,6 +337,7 @@ export async function externalReply(p: {
     '',
     contactBlock(sender, contact, { theirLang: targetLang }),
     `The contact reads ${langName(targetLang)}: translate into ${langName(targetLang)}.`,
+    `## Register for BOTH translations (decided from the relation and profile; follow it exactly)\n${register.prompt}`,
     '',
     historyBlock(contact),
     p.theirMessage?.trim() ? `## The message the sender is replying to\n${p.theirMessage.trim()}` : '',
@@ -270,6 +363,8 @@ export async function externalReply(p: {
   }
   const risk = (['none', 'low', 'medium', 'high'] as const).find((r) => r === out?.risk) ?? 'none';
   const rewrite = typeof out?.rewrite === 'string' && out.rewrite.trim() ? out.rewrite.trim() : undefined;
+  // Everything below derives from this one answer: the comparison, "TA 会读到" and the copied text are the same
+  // strings, and a comparison that does not match the final translation is dropped (docs/ui/spec.md §6.1).
   const [draftTranslation, rewriteTranslation] = await Promise.all([
     repairTranslation(String(out?.draft_translation ?? '').trim() || (targetLang === draftLang ? draft : ''), targetLang),
     rewrite ? repairTranslation(String(out?.rewrite_translation ?? '').trim(), targetLang).then((t) => t || undefined) : Promise.resolve(undefined),
@@ -289,6 +384,10 @@ export async function externalReply(p: {
   }
   const draftMissing = draftTranslation ? numberDiff(draft, draftTranslation).missing : extractNumbers(draft);
   const rewriteMissing = rewrite ? (rewriteTranslation ? numberDiff(rewrite, rewriteTranslation).missing : extractNumbers(rewrite)) : undefined;
+  const contrasts = {
+    draft: pickContrasts(out?.contrasts, draft, draftTranslation),
+    ...(rewrite && rewriteTranslation ? { rewrite: pickContrasts(out?.rewrite_contrasts, rewrite, rewriteTranslation) } : {}),
+  };
 
   return {
     draft,
@@ -303,7 +402,17 @@ export async function externalReply(p: {
     registerNotes: out?.register_note ? { [key]: String(out.register_note) } : undefined,
     contactId: contact?.id,
     targetLang,
-    translation: { lang: targetLang, draft: draftTranslation, rewrite: rewriteTranslation, draftMissing, rewriteMissing },
+    register: { key: register.key, label: register.label, why: register.why },
+    contrasts,
+    translation: {
+      lang: targetLang,
+      draft: draftTranslation,
+      rewrite: rewriteTranslation,
+      draftMissing,
+      rewriteMissing,
+      draftUntranslated: untranslatedSpans(draftTranslation, targetLang),
+      ...(rewriteTranslation ? { rewriteUntranslated: untranslatedSpans(rewriteTranslation, targetLang) } : {}),
+    },
   };
 }
 

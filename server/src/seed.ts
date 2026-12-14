@@ -1,4 +1,5 @@
-// Demo data (docs/design.md §3). kk exports apparel fabric from Yiwu through Alibaba.com; the demo leads with what
+// Demo data (docs/design.md §3). kk is a Fudan graduate student who also helps the family's fabric export business in
+// Yiwu (Alibaba.com store, Korean buyers) — docs/ui/spec.md §6 「kk 的统一人设」. The demo leads with what
 // plain machine translation gets wrong (docs/evidence/google-translate on branch positioning/tone-profile-voice):
 //   1. tone, forms of address and honorifics from the relationship (朴总 → 박 대표님, 部长 → 부장님, 收到 → 알겠습니다),
 //   2. the speaker's own background and trade terms (克重 = GSM, 信保 = Trade Assurance, 链接被限流 = listing exposure cut),
@@ -63,7 +64,7 @@ function tradeGlossary(now: number): GlossaryEntry[] {
 }
 
 /** Bump when the demo seed gains new scenarios; older dbs are backed up and reseeded on boot. */
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 export function seedDemo(): Message[] {
   const now = Date.now();
@@ -74,14 +75,15 @@ export function seedDemo(): Message[] {
       avatar: '柯',
       color: '#E4572E',
       nativeLang: 'zh',
-      region: '中国·义乌',
-      culture: '义乌做服装面料外贸，95 后；对客户和上级说话正式，朋友之间随意',
+      region: '中国·上海 / 义乌',
+      culture: '复旦研究生，同时帮家里在义乌做面料外贸；对前辈和客户说话客气，和同辈聊天口语',
+      // spec §6 order: who (复旦读研) → what (家里的面料生意) → trade terms → joint project; pending ones follow below
       persona: facts([
-        ['role', '义乌服装面料外贸，主要走阿里国际站', 'contacts'],
+        ['role', '复旦研究生，同时帮家里在义乌做面料外贸', 'contacts'],
+        ['project', '课余帮家里在义乌的面料外贸生意：管阿里国际站店铺，对接韩国客户', 'contacts'],
         ['domain', '服装面料：克重（GSM）、成分、门幅、色牢度、打样', 'contacts'],
         ['term', '「信保」指阿里国际站的信用保障订单（Trade Assurance）；「链接」指商品页', 'contacts'],
-        ['project', '在复旦读在职研究生，和首尔的同学做跨文化沟通课题', 'contacts'],
-        ['style', '对客户和上级说话正式；朋友私聊随意，偶尔用网络梗', 'self'],
+        ['project', '和首尔、东京的同学做联合课题（跨文化沟通）', 'contacts'],
       ]),
       levels: { en: 'fluent', ko: 'beginner' },
       relations: {
@@ -187,6 +189,7 @@ export function seedDemo(): Message[] {
     kind: 'dm',
     title: 'kk × 박서연 · 亚麻面料报价',
     memberIds: ['u_kk', 'u_seoyeon'],
+    memberRoles: { u_kk: '面料供应商', u_seoyeon: '服装品牌采购' },
     createdAt: now,
     glossary: tradeGlossary(now),
     settings,
@@ -197,6 +200,7 @@ export function seedDemo(): Message[] {
     kind: 'dm',
     title: 'kk × 이준호 · 色卡与交期',
     memberIds: ['u_kk', 'u_junho'],
+    memberRoles: { u_kk: '面料供应商', u_junho: '品牌采购部长' },
     createdAt: now,
     glossary: [],
     settings,
@@ -207,6 +211,7 @@ export function seedDemo(): Message[] {
     kind: 'dm',
     title: 'kk × Yuki · 雪纺面料询价',
     memberIds: ['u_kk', 'u_yuki'],
+    memberRoles: { u_kk: '面料供应商', u_yuki: '东京面料买手' },
     createdAt: now,
     glossary: [],
     settings,
@@ -261,6 +266,11 @@ export function seedDemo(): Message[] {
   store.putConversation(japan);
   store.putConversation(group);
   store.putConversation(dm);
+
+  // 帮我回 (docs/ui/spec.md §6.1): two contacts kk talks to in KakaoTalk, so the register visibly follows the
+  // recipient — 서연 (a client) gets business 합쇼체, 지민 (kk's senior in the research group) gets 해요체 + 선배님.
+  store.putExternalContact({ id: 'xc_seoyeon', ownerId: 'u_kk', name: '서연', nativeLang: 'ko', relation: rel('junior', 'formal'), persona: '首尔服装品牌 Soye 的代表，家里面料生意的客户', createdAt: now });
+  store.putExternalContact({ id: 'xc_jimin', ownerId: 'u_kk', name: '지민', nativeLang: 'ko', relation: rel('junior', 'friendly'), persona: '课题组前辈，首尔大学传播学硕士生', createdAt: now - 1 });
 
   // The conversation list is newest first, so c_trade (written last) opens first for kk and 박서연.
   const selfCorrection = '我们下周二，不对，下周三交货。';
@@ -335,6 +345,24 @@ export function seedDemo(): Message[] {
       visibleTo: 'self',
       fromConvId: 'c_trade',
       evidenceMsgIds: [byText('朴总').id, byText('信保').id],
+    }),
+    makeFact({
+      kind: 'term',
+      text: '研究里常说：SNA、编码（质性研究的 coding）、信效度、被试',
+      source: 'inferred',
+      status: 'pending',
+      visibleTo: 'self',
+      fromConvId: 'c_group',
+      evidenceMsgIds: [byText('编码').id],
+    }),
+    makeFact({
+      kind: 'style',
+      text: '对前辈和客户写得很客气，和同辈聊天很口语',
+      source: 'inferred',
+      status: 'pending',
+      visibleTo: 'self',
+      fromConvId: 'c_group',
+      evidenceMsgIds: [byText('编码').id, byText('朴总').id],
     }),
   );
   store.putUser(kk);

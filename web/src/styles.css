@@ -4925,7 +4925,11 @@ html.rm *::after {
   .composer .mic {
     margin-left: auto;
   }
+  /* the tag says who the other person is (服装品牌采购 / 面料供应商): keep it, let it shrink last */
   .chat-head .biz-tag {
-    display: none;
+    flex: none;
+    max-width: 72%;
+    overflow: hidden;
+    text-overflow: ellipsis; /* kk-allow: counterpart tag in a narrow header */
   }
 }

@@ -57,7 +57,7 @@ export function Welcome() {
         <ol className="wl-pts">
           <li>
             <span className="wl-pt-n" aria-hidden="true">
-              礼
+              敬
             </span>
             <span className="wl-pt-t">
               <b>语气与称呼</b>
@@ -72,7 +72,7 @@ export function Welcome() {
             </span>
             <span className="wl-pt-t">
               <b>你的背景与行业术语</b>
-              <span>档案写着“义乌面料外贸、走阿里国际站”，「克重」就译成 GSM，「信保」就是 Trade Assurance，不是“信用保险”。</span>
+              <span>kk 是复旦研究生，同时帮家里在义乌做面料外贸；档案里写着这条，所以「克重」译成 GSM，「信保」就是 Trade Assurance，不是“信用保险”。</span>
             </span>
           </li>
           <li>

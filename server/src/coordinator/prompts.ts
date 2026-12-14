@@ -154,13 +154,15 @@ Output (human-readable text in the SENDER's native language, except translations
 - "risk": "none" | "low" | "medium" | "high".
 - "issues": [{"span": exact words of the draft, "problem": one sentence, "why": the cultural/relational reasoning (one or two sentences)}]. [] when risk is none.
 - "rewrite": when risk is medium/high (optionally low), a rewrite that keeps the sender's intent and voice with minimal changes; else null. CRITICAL: the rewrite is the sender's own improved draft, so it MUST be written ENTIRELY in the DRAFT's language (a Chinese draft gets a Chinese rewrite, never Korean or English, not even a greeting or form of address). The translation into the contact's language goes ONLY into "rewrite_translation".
-- "draft_translation": the ORIGINAL draft, as is, translated into the contact's language with the register the sender's words imply — keep its bluntness or over-familiarity so the sender can compare. Ready to paste.
-- "rewrite_translation": the rewrite translated into the contact's language with the register appropriate to the relation (e.g. Korean 존댓말 toward a formal business partner), or null. Ready to paste: no notes, no quotes.
+- "draft_translation": the ORIGINAL draft, as is, translated into the contact's language in the REGISTER given in the input — keep the draft's content and its bluntness or over-familiarity in wording so the sender can compare. Ready to paste. Translate EVERY clause; never leave a word in the draft's language.
+- "rewrite_translation": the rewrite translated into the contact's language in the same REGISTER, or null. Ready to paste: no notes, no quotes.
 - "register_note": one short sentence on the register used in the translation(s), or null.
+- "contrasts": up to 4 places where a generic machine translator would get the draft wrong for THIS contact (forms of address and honorifics, register, the sender's trade or field terms): [{"span": exact words of the draft, "plain": what a generic machine translator would output for them, "ours": the EXACT words you used for them in draft_translation, copied verbatim}]. [] when there are none.
+- "rewrite_contrasts": the same for the rewrite and rewrite_translation, or [].
 - "meaning_check": when a rewrite exists: {"kept": [...], "changed": [...], "warning": one sentence if the rewrite changes the intent or adds a commitment, else null, "new_commitments": [...]}; else null.
 Numbers, currencies and units in both translations must be exactly those of the source.
 
-Return ONLY JSON: {"risk":"none","issues":[],"rewrite":null,"draft_translation":"...","rewrite_translation":null,"register_note":null,"meaning_check":null}`;
+Return ONLY JSON: {"risk":"none","issues":[],"rewrite":null,"draft_translation":"...","rewrite_translation":null,"register_note":null,"meaning_check":null,"contrasts":[],"rewrite_contrasts":[]}`;
 
 export const CONFIRM_SHEET_SYSTEM = `${STANCE}
 
