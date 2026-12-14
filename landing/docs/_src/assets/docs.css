@@ -1,11 +1,11 @@
 /* 言外 Subtext 文档站。DeepSeek 风格配色；浅色/深色两套令牌，切换写在 <html data-theme>。 */
 :root{
-  /* 与 docs/ui/tokens.css 的 deepseek / night 两套主题取值一致（主蓝 #4D6BFE，白底冷灰） */
+  /* 与 docs/ui/tokens.css 的 deepseek / night 两套主题取值一致（主蓝 #3F5CEB，白底冷灰） */
   --paper:#FFFFFF;--paper-2:#F3F5F9;--card:#FFFFFF;--card-2:#F7F8FB;
   --ink:#0F1115;--ink-2:#3B4150;--ink-3:#69707F;--ink-4:#9BA1AD;
   --line:#E2E5EC;--line-2:#EAEDF2;
-  --kk:#4D6BFE;--kk-soft:#E9EDFF;--kk-ink:#2E4BE0;
-  --mark:#4D6BFE;--mark-soft:#E9EDFF;--mark-ink:#2E4BE0;
+  --kk:#3F5CEB;--kk-soft:#E9EDFF;--kk-ink:#2E4BE0;
+  --mark:#3F5CEB;--mark-soft:#E9EDFF;--mark-ink:#2E4BE0;
   --hon:#0E9F6E;--hon-soft:#E3F6EE;--sub:#E0484D;--sub-soft:#FDECEC;--tone:#7A5AF8;--tone-soft:#F0EBFF;
   --warn:#B56A00;--ok:#0E9F6E;--warn-bg:#FFF3DC;--warn-line:rgba(181,106,0,.26);
   --nav-bg:rgba(255,255,255,.86);--chip-bg:#FFFFFF;
