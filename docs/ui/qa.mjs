@@ -25,6 +25,7 @@ const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); 
 
 const d = await page(1440, 900);
 await shot(d, 'desktop-01-group-kk');
+await step('own mark (biz first screen)', async () => { await d.click('.row.out .mk[data-mark=kezhong]'); await shot(d, 'desktop-01b-own-mark'); await d.keyboard.press('Escape'); await d.click('[data-conv=group]'); await d.waitForTimeout(900); });
 await step('mark popover', async () => { await d.click('.row .tx .mk >> nth=0'); await shot(d, 'desktop-02-explain'); await d.keyboard.press('Escape'); });
 await step('orig toggle', async () => { await d.click('[data-act=orig] >> nth=0'); await d.waitForTimeout(500); await d.click('[data-act=orig] >> nth=0'); });
 await step('fan', async () => { await d.click('[data-act=fan] >> nth=0'); await shot(d, 'desktop-03-fan'); await d.click('[data-act=fan] >> nth=0'); });
