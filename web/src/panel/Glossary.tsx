@@ -132,7 +132,7 @@ export function Glossary({ conv }: { conv: Conversation }) {
         {shown.length === 0 && !form && (
           <div className="empty-s">
             {entries.length === 0
-              ? '词典还是空的。聊天里出现的梗、术语和专有名词，言外会自动收进来；你也可以手动加，加过的词条会人工锁定。'
+              ? '词典还是空的。聊天里出现的行业术语、专有名词和网络用语，言外会自动收进来；你也可以手动加，加过的词条会人工锁定。'
               : '没有符合条件的词条。'}
           </div>
         )}
@@ -375,7 +375,7 @@ function EntryForm({ conv, langs, me, entry, onDone, onBefore }: { conv: Convers
       <div className="row2">
         <label className="field">
           词条
-          <input className="inp" value={term} onChange={(e) => setTerm(e.target.value)} autoFocus placeholder="例如 yyds、수고하셨습니다" lang={entry?.lang ?? me?.nativeLang} />
+          <input className="inp" value={term} onChange={(e) => setTerm(e.target.value)} autoFocus placeholder="例如 信保、克重、수고하셨습니다" lang={entry?.lang ?? me?.nativeLang} />
         </label>
         <label className="field">
           类型

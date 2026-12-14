@@ -175,7 +175,7 @@ export function JoinPage({ token, onJoined }: { token: string; onJoined: (userId
               </ul>
               <p className="jn-how">
                 <Seal />
-                每个人用自己最顺手的语言说话，读到的是写给自己的那一版；梗、术语和没说出口的意思，言外 会在旁边批注。你只看得到加入之后的新消息。
+                每个人用自己最顺手的语言说话，读到的是写给自己的那一版；称呼、语气、术语和没说出口的意思，言外 会在旁边批注。你只看得到加入之后的新消息。
               </p>
 
               {known && !known.guest && (

@@ -1,19 +1,56 @@
-// Demo data (docs/design.md §3): a Fudan × Seoul joint project group, a one-to-one chat, and a
-// cross-border e-commerce chat (kk sells for the family shop in Yiwu, 박서연 buys for a Seoul online shop).
+// Demo data (docs/design.md §3). kk exports apparel fabric from Yiwu through Alibaba.com; the demo leads with what
+// plain machine translation gets wrong (docs/evidence/google-translate on branch positioning/tone-profile-voice):
+//   1. tone, forms of address and honorifics from the relationship (朴总 → 박 대표님, 部长 → 부장님, 收到 → 알겠습니다),
+//   2. the speaker's own background and trade terms (克重 = GSM, 信保 = Trade Assurance, 链接被限流 = listing exposure cut),
+//   3. voice (a spoken self-correction is cleaned before it is translated),
+// plus indirect refusals (前向きに検討させていただきます / ちょっと難しいですね). Memes are a side feature, in the
+// research group further down the list.
 // Seed messages are rendered live by 言外 on first boot, so the demo shows real model output.
 import { newId, store } from './store.js';
 import { makeFact } from './coordinator/persona.js';
 import { makeInvite } from './invites.js';
-import type { Conversation, GlossaryEntry, Message, PersonaFact, Relation, User } from '../../shared/types.js';
+import type { AnnotationKind, Conversation, GlossaryEntry, Message, PersonaFact, Relation, User, VoiceInfo } from '../../shared/types.js';
 
 const rel = (kind: Relation['kind'], closeness: Relation['closeness']): Relation => ({ kind, closeness });
 
 type FactSeed = [PersonaFact['kind'], string, PersonaFact['visibleTo']?];
 const facts = (list: FactSeed[]): PersonaFact[] => list.map(([kind, text, visibleTo]) => makeFact({ kind, text, visibleTo: visibleTo ?? 'self' }));
 
-/** Trade terms preloaded in the e-commerce chat (design §7.6). */
+type TermSeed = [term: string, lang: string, meanings: Record<string, string>, extra?: { kind?: AnnotationKind; aliases?: string[] }];
+
+/**
+ * Preset glossary entries, kept in the given order: the panel lists entries newest first, so each later entry is
+ * stamped a millisecond older (industry terms first, memes last).
+ */
+function presetGlossary(now: number, terms: TermSeed[]): GlossaryEntry[] {
+  return terms.map(([term, lang, meanings, extra], i) => {
+    const at = now - i;
+    return {
+      id: newId(),
+      term,
+      lang,
+      kind: extra?.kind ?? 'term',
+      meanings,
+      source: 'ai',
+      preset: true,
+      version: 1,
+      history: [{ version: 1, term, meanings, editedBy: 'ai', at }],
+      createdBy: 'ai',
+      createdAt: at,
+      updatedAt: at,
+      ...(extra?.aliases ? { aliases: extra.aliases } : {}),
+    };
+  });
+}
+
+/** Fabric and Alibaba.com terms first, then general trade terms (design §7.6). */
 function tradeGlossary(now: number): GlossaryEntry[] {
-  const terms: [string, string, Record<string, string>][] = [
+  return presetGlossary(now, [
+    ['克重', 'zh', { zh: '面料克重（GSM）：每平方米面料的克数，决定厚薄和手感；不是“货物重量不够”', ko: '원단 평량(GSM): 1㎡당 원단 무게(g). 두께감과 촉감을 결정하며 “물건 무게 부족”이라는 뜻이 아님', en: 'Fabric weight (GSM, grams per square metre): sets how thick the fabric feels; not “the goods are underweight”' }, { aliases: ['GSM', '평량'] }],
+    ['信保', 'zh', { zh: '阿里国际站的信用保障订单（Trade Assurance）：平台担保的下单和付款方式，不是“信用保险”', ko: '알리바바닷컴 Trade Assurance(신용보장 주문): 플랫폼이 보증하는 주문·결제 방식. “신용보험”이 아님', en: 'Alibaba.com Trade Assurance: an order and payment protected by the platform — not “credit insurance”' }, { aliases: ['信用保障', 'Trade Assurance'] }],
+    ['限流', 'zh', { zh: '电商平台压低某个商品页的曝光和流量；不是接口限速', ko: '플랫폼이 상품 페이지의 노출·유입을 줄이는 것. API 속도 제한이 아님', en: 'The platform cuts a listing’s exposure and traffic — not API rate-limiting' }],
+    ['链接', 'zh', { zh: '电商里的“链接”指商品页（listing）', ko: '이커머스에서 말하는 “링크”는 상품 페이지(리스팅)', en: 'In e-commerce, a “link” means a product listing page' }],
+    ['提单', 'zh', { zh: '海运提单（B/L）：船公司签发的货物收据和物权凭证，常凭副本付尾款', ko: '선하증권(B/L): 선사가 발행하는 화물 인수증이자 권리증권. 사본을 보고 잔금을 치르는 경우가 많음', en: 'Bill of lading (B/L): the carrier’s receipt and title document; the balance is often paid against a copy' }, { aliases: ['B/L', '提单副本'] }],
     ['MOQ', 'en', { zh: '最小起订量（Minimum Order Quantity），一次下单的最少数量', ko: '최소 주문 수량(Minimum Order Quantity), 한 번에 주문해야 하는 최소 수량', en: 'Minimum Order Quantity — the smallest quantity accepted per order' }],
     ['FOB', 'en', { zh: '离岸价（Free On Board）：卖方负责把货装上出口港的船，之后的运费和风险由买方承担', ko: '본선인도조건(FOB): 판매자가 수출항 선박에 선적할 때까지 책임, 이후 운임·위험은 구매자 부담', en: 'Free On Board — the seller delivers the goods onto the vessel at the export port; freight and risk pass to the buyer from there' }],
     ['EXW', 'en', { zh: '工厂交货（Ex Works）：买方到卖方工厂/仓库提货，之后一切费用和风险由买方承担', ko: '공장인도조건(EXW): 구매자가 판매자의 공장·창고에서 물건을 인수하고 이후 모든 비용과 위험을 부담', en: 'Ex Works — the buyer collects the goods at the seller’s factory or warehouse and bears all later costs and risk' }],
@@ -22,25 +59,11 @@ function tradeGlossary(now: number): GlossaryEntry[] {
     ['交期', 'zh', { zh: '交货期：从下单到交货（或发货）需要的时间', ko: '납기: 주문부터 납품(또는 출고)까지 걸리는 기간', en: 'Lead time — time from order to delivery (or shipment)' }],
     ['包邮', 'zh', { zh: '卖家承担运费', ko: '무료 배송: 판매자가 배송비를 부담', en: 'Free shipping — the seller pays the shipping cost' }],
     ['起订量', 'zh', { zh: '最小起订量，同 MOQ', ko: '최소 주문 수량, MOQ와 같은 뜻', en: 'Minimum order quantity, same as MOQ' }],
-  ];
-  return terms.map(([term, lang, meanings]) => ({
-    id: newId(),
-    term,
-    lang,
-    kind: 'term',
-    meanings,
-    source: 'ai',
-    preset: true,
-    version: 1,
-    history: [{ version: 1, term, meanings, editedBy: 'ai', at: now }],
-    createdBy: 'ai',
-    createdAt: now,
-    updatedAt: now,
-  }));
+  ]);
 }
 
 /** Bump when the demo seed gains new scenarios; older dbs are backed up and reseeded on boot. */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 export function seedDemo(): Message[] {
   const now = Date.now();
@@ -51,18 +74,73 @@ export function seedDemo(): Message[] {
       avatar: '柯',
       color: '#E4572E',
       nativeLang: 'zh',
-      region: '中国·上海',
-      culture: '复旦研究生，95 后，常用网络流行语',
+      region: '中国·义乌',
+      culture: '义乌做服装面料外贸，95 后；对客户和上级说话正式，朋友之间随意',
       persona: facts([
-        ['role', '复旦社会计算方向研究生，做跨文化沟通研究', 'contacts'],
-        ['domain', '社会网络分析（SNA）、质性研究（访谈）、问卷调查', 'contacts'],
-        ['term', '常用词：SNA（社会网络分析）、信效度、被试', 'contacts'],
-        ['project', '兼职帮家里义乌的小商品店做跨境电商，对接韩国网店', 'self'],
-        ['term', '外贸常用词：MOQ、打样、交期', 'self'],
-        ['style', '爱用网络梗，私聊随意；正式场合会切换语气', 'self'],
+        ['role', '义乌服装面料外贸，主要走阿里国际站', 'contacts'],
+        ['domain', '服装面料：克重（GSM）、成分、门幅、色牢度、打样', 'contacts'],
+        ['term', '「信保」指阿里国际站的信用保障订单（Trade Assurance）；「链接」指商品页', 'contacts'],
+        ['project', '在复旦读在职研究生，和首尔的同学做跨文化沟通课题', 'contacts'],
+        ['style', '对客户和上级说话正式；朋友私聊随意，偶尔用网络梗', 'self'],
       ]),
       levels: { en: 'fluent', ko: 'beginner' },
-      relations: { u_jimin: rel('junior', 'friendly'), u_lucas: rel('peer', 'friendly'), u_yuki: rel('peer', 'friendly'), u_seoyeon: rel('peer', 'formal') },
+      relations: {
+        u_seoyeon: rel('junior', 'formal'),
+        u_junho: rel('junior', 'formal'),
+        u_yuki: rel('peer', 'formal'),
+        u_jimin: rel('junior', 'friendly'),
+        u_lucas: rel('peer', 'friendly'),
+      },
+      createdAt: now,
+    },
+    {
+      id: 'u_seoyeon',
+      name: '박서연',
+      avatar: '서',
+      color: '#D17A22',
+      nativeLang: 'ko',
+      region: '서울',
+      culture: '서울 여성의류 온라인 브랜드 대표. 비즈니스에서는 정중하고 완곡하게 협상하는 편',
+      persona: facts([
+        ['role', '서울 여성의류 온라인 브랜드 대표', 'contacts'],
+        ['domain', '한국 시장용 의류 원단 소싱', 'contacts'],
+        ['term', '자주 쓰는 말: 단가, 원단, 납기, 발주서', 'self'],
+      ]),
+      levels: { zh: 'beginner', en: 'daily' },
+      relations: { u_kk: rel('senior', 'formal'), u_junho: rel('senior', 'friendly') },
+      createdAt: now,
+    },
+    {
+      id: 'u_junho',
+      name: '이준호',
+      avatar: '준',
+      color: '#4F6D9A',
+      nativeLang: 'ko',
+      region: '서울',
+      culture: '박서연 대표 회사의 구매부 부장. 일정과 품질을 꼼꼼히 챙기는 편',
+      persona: facts([
+        ['role', '서울 여성의류 브랜드 구매부 부장', 'contacts'],
+        ['domain', '원단 발주와 품질 관리', 'contacts'],
+      ]),
+      levels: { en: 'daily' },
+      relations: { u_kk: rel('senior', 'formal'), u_seoyeon: rel('junior', 'friendly') },
+      createdAt: now,
+    },
+    {
+      id: 'u_yuki',
+      name: 'Yuki',
+      avatar: 'ゆ',
+      color: '#B5589E',
+      nativeLang: 'ja',
+      region: '日本·東京',
+      culture: '東京のアパレル会社の生地バイヤー。断るときも婉曲に伝えるタイプ',
+      persona: facts([
+        ['role', '東京のアパレル会社で生地の仕入れを担当', 'contacts'],
+        ['domain', 'レディースアパレル向けの生地調達', 'contacts'],
+        ['style', '話し方は慎重で、断るときも婉曲に伝える', 'self'],
+      ]),
+      levels: { en: 'fluent', zh: 'beginner' },
+      relations: { u_kk: rel('peer', 'formal') },
       createdAt: now,
     },
     {
@@ -72,14 +150,14 @@ export function seedDemo(): Message[] {
       color: '#3D7DCA',
       nativeLang: 'ko',
       region: '韩国·首尔',
-      culture: '首尔大学研究生，交换项目里高一届，习惯用敬语',
+      culture: '首尔大学研究生，联合课题里高一届，习惯用敬语',
       persona: facts([
         ['role', '서울대학교 언론정보학(커뮤니케이션) 석사과정', 'contacts'],
         ['domain', '미디어 심리학', 'contacts'],
         ['style', '후배에게도 존댓말을 쓰는 편, 꼼꼼하게 일정을 챙김', 'self'],
       ]),
       levels: { zh: 'daily', en: 'daily' },
-      relations: { u_kk: rel('senior', 'friendly'), u_lucas: rel('senior', 'friendly'), u_yuki: rel('senior', 'friendly') },
+      relations: { u_kk: rel('senior', 'friendly'), u_lucas: rel('senior', 'friendly') },
       createdAt: now,
     },
     {
@@ -96,52 +174,49 @@ export function seedDemo(): Message[] {
         ['term', 'Often says viz, dashboard', 'contacts'],
       ]),
       levels: { zh: 'beginner' },
-      relations: { u_kk: rel('peer', 'friendly'), u_jimin: rel('junior', 'friendly'), u_yuki: rel('peer', 'friendly') },
-      createdAt: now,
-    },
-    {
-      id: 'u_yuki',
-      name: 'Yuki',
-      avatar: 'ゆ',
-      color: '#B5589E',
-      nativeLang: 'ja',
-      region: '日本·東京',
-      culture: '東京の大学からの交換留学生。異議は婉曲に伝えるタイプ',
-      persona: facts([
-        ['role', '早稲田大学 社会学専攻', 'contacts'],
-        ['domain', 'インタビュー調査（質的調査）が得意', 'contacts'],
-        ['style', '話し方は慎重で、反対意見は婉曲に伝える', 'self'],
-      ]),
-      levels: { en: 'fluent', zh: 'beginner' },
-      relations: { u_kk: rel('peer', 'friendly'), u_jimin: rel('junior', 'friendly'), u_lucas: rel('peer', 'friendly') },
-      createdAt: now,
-    },
-    {
-      id: 'u_seoyeon',
-      name: '박서연',
-      avatar: '서',
-      color: '#D17A22',
-      nativeLang: 'ko',
-      region: '서울',
-      culture: '서울 온라인 쇼핑몰 구매 담당. 비즈니스에서는 정중하고 완곡하게 협상하는 편',
-      persona: facts([
-        ['role', '서울 온라인 쇼핑몰 구매 담당(바이어)', 'contacts'],
-        ['domain', '한국 시장용 생활잡화 소싱', 'contacts'],
-        ['term', '자주 쓰는 말: MOQ, 단가, 샘플, 납기', 'self'],
-      ]),
-      levels: { zh: 'beginner', en: 'daily' },
-      relations: { u_kk: rel('peer', 'formal') },
+      relations: { u_kk: rel('peer', 'friendly'), u_jimin: rel('junior', 'friendly') },
       createdAt: now,
     },
   ];
   users.forEach((u) => store.putUser(u));
 
   const settings = { precheck: true, discloseAiRewrite: true, autoCollectGlossary: true, condition: 'B' as const };
+  // kk sells linen to 박서연's brand in Seoul: price, payment, listing, fabric weight, delivery date
+  const trade: Conversation = {
+    id: 'c_trade',
+    kind: 'dm',
+    title: 'kk × 박서연 · 亚麻面料报价',
+    memberIds: ['u_kk', 'u_seoyeon'],
+    createdAt: now,
+    glossary: tradeGlossary(now),
+    settings,
+  };
+  // the same client's purchasing manager: 部长 is 부장님 here, not a government minister
+  const manager: Conversation = {
+    id: 'c_trade_junho',
+    kind: 'dm',
+    title: 'kk × 이준호 · 色卡与交期',
+    memberIds: ['u_kk', 'u_junho'],
+    createdAt: now,
+    glossary: [],
+    settings,
+  };
+  // a Tokyo buyer who says no the Japanese business way
+  const japan: Conversation = {
+    id: 'c_trade_yuki',
+    kind: 'dm',
+    title: 'kk × Yuki · 雪纺面料询价',
+    memberIds: ['u_kk', 'u_yuki'],
+    createdAt: now,
+    glossary: [],
+    settings,
+  };
+  // side scenario: kk's research group, where the casual talk and the one meme live
   const group: Conversation = {
     id: 'c_group',
     kind: 'group',
     title: '首尔×上海 联合课题组',
-    memberIds: ['u_kk', 'u_jimin', 'u_lucas', 'u_yuki'],
+    memberIds: ['u_kk', 'u_jimin', 'u_lucas'],
     createdAt: now,
     glossary: [
       {
@@ -163,6 +238,10 @@ export function seedDemo(): Message[] {
         createdAt: now,
         updatedAt: now,
       },
+      ...presetGlossary(now - 1, [
+        ['수고하셨습니다', 'ko', { zh: '韩语里对辛苦付出的客套致意，相当于“大家辛苦了”，不需要回应“不辛苦”', ko: '수고에 대한 인사', en: 'A Korean courtesy for effort, like “thanks for all the hard work”; no literal reply needed' }, { kind: 'culture' }],
+        ['绝绝子', 'zh', { zh: '网络流行语，表示“太好了、绝了”', ko: '중국 인터넷 유행어로 “최고다, 대박”이라는 뜻', en: 'Chinese internet slang for “absolutely amazing”' }, { kind: 'slang' }],
+      ]),
     ],
     settings,
     // F15: an active invite link, so the demo can show joining by link / QR right away
@@ -177,63 +256,85 @@ export function seedDemo(): Message[] {
     glossary: [],
     settings,
   };
-  const trade: Conversation = {
-    id: 'c_trade',
-    kind: 'dm',
-    title: 'kk × 박서연 · 样品与起订量',
-    memberIds: ['u_kk', 'u_seoyeon'],
-    createdAt: now,
-    glossary: tradeGlossary(now),
-    settings,
-  };
+  store.putConversation(trade);
+  store.putConversation(manager);
+  store.putConversation(japan);
   store.putConversation(group);
   store.putConversation(dm);
-  store.putConversation(trade);
 
-  const scripted: [string, string, string][] = [
+  // The conversation list is newest first, so c_trade (written last) opens first for kk and 박서연.
+  const selfCorrection = '我们下周二，不对，下周三交货。';
+  const scripted: [string, string, string, VoiceInfo?][] = [
     ['c_group', 'u_jimin', '다들 발표 자료 준비하느라 수고하셨습니다! 내일 회의 전에 한 번 더 맞춰봐요.'],
-    ['c_group', 'u_kk', '我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds'],
+    ['c_group', 'u_kk', '访谈稿的编码我今晚弄完，SNA 那张图明天跟 Lucas 对一下 dashboard 👌'],
+    ['c_group', 'u_kk', '对了，Lucas 做的那版 PPT 绝绝子！'],
     ['c_group', 'u_lucas', "Haha thanks!! Honestly the data page was kinda rushed, but it's not bad I guess 😅"],
-    ['c_group', 'u_yuki', 'データのページ、とても良いと思います。ただ、グラフの色はちょっと検討させてください。'],
-    ['c_group', 'u_kk', '对了，访谈稿的编码我今晚弄完，SNA 那张图明天跟 Lucas 对一下 dashboard 👌'],
     ['c_dm_kk_jimin', 'u_jimin', 'kk씨, 오늘 발표 진짜 잘했어요! 언제 밥 한번 먹어요 ㅎㅎ'],
-    ['c_trade', 'u_kk', '您好！样品已经顺丰寄出，单价 ¥12.5/个，MOQ 500 个，下单后 15 天交货。'],
-    ['c_trade', 'u_seoyeon', '샘플 잘 받았습니다. 품질은 괜찮은데, MOQ 500개는 저희한테 좀 부담스럽네요. 300개로 가능할까요? 단가도 조금만 조정해 주시면 좋겠습니다.'],
+    ['c_trade_yuki', 'u_kk', 'Yuki 您好！雪纺面料的样布已经寄出，MOQ 1000 米，单价 ¥15/米。'],
+    ['c_trade_yuki', 'u_yuki', 'サンプルありがとうございます。ただ、MOQ 1000メートルはちょっと難しいですね。'],
+    ['c_trade_yuki', 'u_kk', '那 800 米可以吗？单价不变。'],
+    ['c_trade_yuki', 'u_yuki', 'ご提案ありがとうございます。社内で前向きに検討させていただきます。'],
+    ['c_trade_junho', 'u_junho', 'kk 씨, 다음 주 월요일 바이어 미팅 전까지 컬러 스와치 카드를 받아볼 수 있을까요?'],
+    ['c_trade_junho', 'u_kk', '部长，这个需求下周一给不了，最快周三。'],
+    ['c_trade_junho', 'u_junho', '네, 그럼 수요일 오전까지 꼭 부탁드립니다. 받는 대로 발주 진행하겠습니다.'],
+    ['c_trade_junho', 'u_kk', '收到，马上安排。'],
+    ['c_trade', 'u_seoyeon', '사장님, 보내주신 린넨 원단 샘플 잘 받았습니다. 단가를 미터당 10위안까지 맞춰주실 수 있을까요?'],
+    ['c_trade', 'u_kk', '朴总，这个价格我们真的做不了，最低12块。'],
+    ['c_trade', 'u_seoyeon', '알겠습니다. 그럼 12위안으로 진행하겠습니다. 결제는 어떻게 하면 될까요?'],
+    ['c_trade', 'u_kk', '能不能走信保？尾款见提单副本付。'],
+    ['c_trade', 'u_seoyeon', '네, 좋습니다. 그런데 요즘 사장님 상품 페이지가 알리바바 검색에 잘 안 나오던데요?'],
+    ['c_trade', 'u_kk', '这个链接被限流了，不影响您下单。'],
+    ['c_trade', 'u_seoyeon', '다행이네요. 그리고 샘플 원단이 생각보다 얇게 느껴졌어요.'],
+    ['c_trade', 'u_kk', '您说得对，这批货克重不够，手感偏薄。'],
+    ['c_trade', 'u_seoyeon', '그럼 다시 생산하면 언제 받을 수 있을까요?'],
+    [
+      'c_trade',
+      'u_kk',
+      '我们下周三交货。',
+      {
+        durationMs: 3400,
+        rawTranscript: selfCorrection,
+        cleanedText: '我们下周三交货。',
+        removedSpans: [{ start: 2, end: 9, text: selfCorrection.slice(2, 9), reason: 'false-start' }],
+        level: 'smooth',
+      },
+    ],
   ];
   const t0 = now - scripted.length * 90_000;
-  const msgs = scripted.map(([convId, authorId, text], i) =>
+  const msgs = scripted.map(([convId, authorId, text, voice], i) =>
     store.addMessage({
       id: newId(),
       convId,
       authorId,
       createdAt: t0 + i * 90_000,
       original: { text },
-      sentVia: 'typed',
+      sentVia: voice ? 'voice' : 'typed',
+      ...(voice ? { voice } : {}),
       renderings: {},
     }),
   );
 
   // 言外's own suggestions about kk, waiting for kk to confirm (only kk sees them)
-  const codingMsg = msgs[4];
+  const byText = (s: string) => msgs.find((m) => m.original.text.includes(s))!;
   const kk = store.user('u_kk')!;
   kk.persona!.push(
     makeFact({
       kind: 'term',
-      text: '常把「编码」指质性研究的 coding（给访谈材料编码），不是写程序',
+      text: '说「限流」时指阿里国际站压低商品页的曝光，不是接口限速',
       source: 'inferred',
       status: 'pending',
       visibleTo: 'self',
-      fromConvId: 'c_group',
-      evidenceMsgIds: [codingMsg.id],
+      fromConvId: 'c_trade',
+      evidenceMsgIds: [byText('限流').id],
     }),
     makeFact({
       kind: 'project',
-      text: '最近在整理课题的访谈稿，并和 Lucas 一起做 SNA 可视化',
+      text: '正在和首尔一家女装品牌谈亚麻面料订单',
       source: 'inferred',
       status: 'pending',
       visibleTo: 'self',
-      fromConvId: 'c_group',
-      evidenceMsgIds: [codingMsg.id],
+      fromConvId: 'c_trade',
+      evidenceMsgIds: [byText('朴总').id, byText('信保').id],
     }),
   );
   store.putUser(kk);

@@ -428,13 +428,13 @@ function fenceBlock(lang, info, body, ctx) {
     const ref = info.trim();
     const sn = snippet(ref, ctx.page.route, { context: false, max: 80 });
     if (!sn) return `<pre class="code"><code>${esc(body)}</code></pre>`;
-    return `<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>${esc(sn.label)}</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption>${sn.html}</figure>`;
+    return `<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span title="${esc(sn.label)}">${esc(sn.label)}</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption>${sn.html}</figure>`;
   }
   if (lang === 'flow') return flowBlock(body, ctx);
   if (lang === 'render') return renderBlock(body, ctx);
   const title = info.match(/title="([^"]+)"/)?.[1];
   return `<figure class="codefig">${
-    title || lang ? `<figcaption>${title ? `<span>${esc(title)}</span>` : `<span class="lang">${esc(lang)}</span>`}<button type="button" class="copy" aria-label="复制代码">复制</button></figcaption>` : ''
+    title || lang ? `<figcaption>${title ? `<span title="${esc(title)}">${esc(title)}</span>` : `<span class="lang">${esc(lang)}</span>`}<button type="button" class="copy" aria-label="复制代码">复制</button></figcaption>` : ''
   }<pre class="code"><code>${highlight(body, lang)}</code></pre></figure>`;
 }
 

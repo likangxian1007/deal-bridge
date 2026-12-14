@@ -28,18 +28,16 @@ const insights: any[] = [];
 const yuki = await listen('u_yuki', (ev) => {
   if (ev.type === 'insight') insights.push(ev.insight);
 });
-const lucas = await listen('u_lucas', (ev) => {
-  if (ev.type === 'insight') insights.push(ev.insight);
-});
 const kk = await listen('u_kk', (ev) => {
+  if (ev.type === 'insight') insights.push(ev.insight);
   if (ev.type === 'message' || ev.type === 'message:update') {
-    const r = ev.message.renderings?.u_kk;
-    if (ev.message.authorId === 'u_lucas' && r?.text) console.log(ts(), `[kk sees${r.refining ? ' (quick)' : ''}]`, r.text, r.annotations?.map((a: any) => `${a.kind}:${a.anchor}`).join(', '));
+    const r = ev.message.renderings?.u_yuki;
+    if (ev.message.authorId === 'u_kk' && r?.text) console.log(ts(), `[Yuki sees${r.refining ? ' (quick)' : ''}]`, r.text, r.annotations?.map((a: any) => `${a.kind}:${a.anchor}`).join(', '));
   }
 });
 
-console.log('--- 1. Lucas replies to Yuki (misunderstanding expected)');
-lucas.send(JSON.stringify({ type: 'send', convId: 'c_group', clientId: 'x1', text: 'Sure, take your time! No rush 😊' }));
+console.log('--- 1. kk takes Yuki\'s 前向きに検討させていただきます as a yes (misunderstanding expected)');
+kk.send(JSON.stringify({ type: 'send', convId: 'c_trade_yuki', clientId: 'x1', text: '太好了！那我先按 800 米给您排产。' }));
 for (let i = 0; i < 40 && insights.filter((x) => x.kind === 'misunderstanding').length < 2; i++) await sleep(500);
 for (const i of insights.filter((x) => x.kind === 'misunderstanding')) console.log(ts(), `[hint → ${i.userId} as ${i.role}, ${i.confidence}]`, i.answer, '\n   suggestion:', i.suggestion, '\n   preview:', i.suggestionPreview);
 
@@ -74,5 +72,5 @@ console.log(
   ),
 );
 
-for (const ws of [yuki, lucas, kk, kk2]) ws.close();
+for (const ws of [yuki, kk, kk2]) ws.close();
 process.exit(0);
