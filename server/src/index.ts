@@ -4,14 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { config, llmConfigured, ROOT } from './config.js';
-import { loadStore, logEvent, newId, readEvents, resetStore, saveNow, store } from './store.js';
+import { backupDb, getSeedVersion, loadStore, logEvent, newId, readEvents, resetStore, saveNow, setSeedVersion, store } from './store.js';
 import { attach, broadcastConversation, broadcastMessage, broadcastToConv, broadcastUser, detach, publicUser, sendInsight, sendTo, viewMessage, withoutSecret } from './hub.js';
 import { ask, cancelRender, onMessage, precheck, renderMessage } from './coordinator/index.js';
 import { PERSONA_KINDS, makeFact, setFactStatus } from './coordinator/persona.js';
 import { claimedUserIds, issueToken, presentedToken, tokenOk, userByToken } from './auth.js';
 import { capabilities, voiceRouter } from './voice/index.js';
 import { registerProviders } from './voice/providers/index.js';
-import { ensureSeedInvite, seedDemo } from './seed.js';
+import { ensureSeedInvite, SEED_VERSION, seedDemo } from './seed.js';
 import { InviteError, findInvite, guestInputError, guestKeyOk, invitePreview, inviteState, joinViaInvite, makeGuest, makeInvite, revokeInvite } from './invites.js';
 import { OcrUnavailable, isImageDataUrl, ocr, ocrAvailable } from './ocr.js';
 import { confirmSheet, externalReply, interpretExternal, rememberExternal, sheetSpan } from './coordinator/external.js';
@@ -64,8 +64,16 @@ function actingUserId(req: express.Request, res: express.Response): string {
 // ---------------------------------------------------------------- boot data
 async function seedIfEmpty() {
   const existed = loadStore();
-  if (existed || !config.seedDemo) return;
+  if (!config.seedDemo) return;
+  if (existed) {
+    // a db made from an older demo seed lacks the new scenarios (persona, c_trade…): back it up and reseed
+    if (getSeedVersion() >= SEED_VERSION || process.env.RESEED_ON_UPGRADE === '0') return;
+    const bak = backupDb(`seed${getSeedVersion()}`);
+    console.log(`[seed] demo seed upgraded to v${SEED_VERSION}; old data kept at ${bak}`);
+    resetStore();
+  }
   const msgs = seedDemo();
+  setSeedVersion(SEED_VERSION);
   saveNow();
   if (!llmConfigured()) return;
   // render seed messages in order so each sees the previous context

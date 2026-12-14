@@ -39,6 +39,9 @@ function tradeGlossary(now: number): GlossaryEntry[] {
   }));
 }
 
+/** Bump when the demo seed gains new scenarios; older dbs are backed up and reseeded on boot. */
+export const SEED_VERSION = 2;
+
 export function seedDemo(): Message[] {
   const now = Date.now();
   const users: User[] = [

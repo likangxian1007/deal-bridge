@@ -18,6 +18,21 @@ interface DB {
   personaTombstones?: Record<string, string[]>;
   /** F16: light profiles of people the users chat with in other apps, by id */
   externalContacts?: Record<string, ExternalContact>;
+  /** version of the demo seed this db was created from (absent = 1) */
+  seedVersion?: number;
+}
+
+export const getSeedVersion = () => db.seedVersion ?? 1;
+export function setSeedVersion(v: number) {
+  db.seedVersion = v;
+  save();
+}
+/** Move db.json aside (kept as a backup) so the next boot starts from a fresh seed. */
+export function backupDb(tag: string): string | null {
+  if (!fs.existsSync(dbFile())) return null;
+  const to = path.join(config.dataDir, `db.${tag}-${Date.now()}.json`);
+  fs.copyFileSync(dbFile(), to);
+  return to;
 }
 
 const dbFile = () => path.join(config.dataDir, 'db.json');
