@@ -36,6 +36,9 @@ export function inAppBrowser(): string | null {
 
 export const absUrl = (path: string) => new URL(path, location.origin).toString();
 
+/** where the chat app lives: `/` under vite dev, `/app/` behind the server's Caddy (landing page owns `/`) */
+export const APP_HOME = import.meta.env.DEV ? '/' : '/app/';
+
 /** read an image file as a data: URL (screenshots for F16) */
 export function fileToDataUrl(f: Blob): Promise<string> {
   return new Promise((res, rej) => {

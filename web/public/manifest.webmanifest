@@ -3,7 +3,7 @@
   "short_name": "言外",
   "description": "跨语言、跨文化的聊天：读到写给自己的那一版，梗、术语和言外之意都有批注。",
   "lang": "zh-CN",
-  "start_url": "/",
+  "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
@@ -13,12 +13,12 @@
     { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ],
   "share_target": {
-    "action": "/share",
+    "action": "/app/share",
     "method": "GET",
     "enctype": "application/x-www-form-urlencoded",
     "params": { "title": "title", "text": "text", "url": "url" }
   },
   "shortcuts": [
-    { "name": "在别的软件里聊？", "short_name": "外部消息", "url": "/share", "icons": [{ "src": "/icon.svg", "sizes": "any" }] }
+    { "name": "在别的软件里聊？", "short_name": "外部消息", "url": "/app/share", "icons": [{ "src": "/icon.svg", "sizes": "any" }] }
   ]
 }

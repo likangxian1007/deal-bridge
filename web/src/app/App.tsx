@@ -1,3 +1,4 @@
+import { APP_HOME } from '../platform/util';
 // Layout and routing: rail | chat | right panel, with 「我」 as its own page.
 // ≥1180 three columns · 820–1179 the panel becomes a drawer · <820 one screen at a time, the panel a bottom sheet.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -44,11 +45,11 @@ function remembered(): string | null {
 }
 
 // F16 PWA share_target lands on /share?title=&text=&url=: keep the text for the 「在别的软件里聊？」 page
-if (location.pathname === '/share') {
+if (/\/share\/?$/.test(location.pathname)) {
   const p = urlParams();
   const text = [p.get('title'), p.get('text'), p.get('url')].filter(Boolean).join('\n').trim();
   setUI({ shared: { text, at: Date.now() }, page: 'external', pane: 'chat' });
-  history.replaceState(null, '', '/' + (p.get('as') ? `?as=${encodeURIComponent(p.get('as')!)}` : ''));
+  history.replaceState(null, '', APP_HOME + (p.get('as') ? `?as=${encodeURIComponent(p.get('as')!)}` : ''));
 }
 
 const joinToken = () => /^\/join\/([\w-]+)\/?$/.exec(location.pathname)?.[1] ?? null;
@@ -61,7 +62,7 @@ export function App() {
         <JoinPage
           token={token}
           onJoined={(userId, convId) => {
-            history.replaceState(null, '', `/?as=${encodeURIComponent(userId)}&conv=${encodeURIComponent(convId)}`);
+            history.replaceState(null, '', `${APP_HOME}?as=${encodeURIComponent(userId)}&conv=${encodeURIComponent(convId)}`);
             setToken(null);
           }}
         />
