@@ -4,8 +4,8 @@
 
 ```
 浏览器 ──HTTPS──► Caddy（自动申请 Let's Encrypt 证书）
-                   ├─ <域名>/          → /srv/yanwai/site   落地页 + /docs 文档站（静态）
-                   └─ app.<域名>/      → 127.0.0.1:8787     Node 后端：Web 界面、/api、/ws、/audio
+                   ├─ /  /docs/                    → /srv/yanwai/site   落地页 + 文档站（静态）
+                   └─ /app/ /api /ws /audio /join  → 127.0.0.1:8787     Node 后端：聊天界面和接口
                                          systemd 服务 yanwai，以 yanwai 用户运行
 ```
 
@@ -15,7 +15,7 @@
 | `/srv/yanwai/app/.env` | 模型 key 等配置，不进 git |
 | `/srv/yanwai/data` | 聊天数据、录音、评估事件（`DATA_DIR`），更新不会动它 |
 | `/srv/yanwai/site` | 落地页和文档站的构建产物 |
-| `/srv/yanwai/deploy.conf` | `DOMAIN=...` |
+| `/srv/yanwai/deploy.conf` | `DOMAIN=...`（公网 IP 或域名） |
 
 ## 首次安装
 
@@ -30,7 +30,7 @@ REPO=git@github-yanwai:likangxian1007/deal-bridge.git bash /srv/yanwai/app/deplo
 
 仓库公开后也可以一条命令：`curl -fsSL https://raw.githubusercontent.com/likangxian1007/deal-bridge/main/deploy/setup.sh | sudo bash`。
 
-不设 `DOMAIN` 时用 `<公网IP>.sslip.io`：免费、无需注册，指向本机 IP，Caddy 能为它签正式证书（麦克风权限要求 HTTPS）。有自己的域名就 `DOMAIN=chat.example.com`，并把 `chat.example.com` 和 `app.chat.example.com` 都解析到服务器。Web 界面还没合入时，`app.<域名>/` 显示一个说明页，`/api`、`/ws` 照常可用。
+一个地址提供全部内容：`https://<地址>/` 落地页，`/docs/` 文档，`/app/` 聊天应用。不设 `DOMAIN` 时直接用服务器公网 IP：Caddy 向 Let's Encrypt 申请 IP 证书（短期证书，自动续期），所以纯 IP 也是 HTTPS，麦克风能用。以后换成域名：把域名解析到服务器，改 `/srv/yanwai/deploy.conf` 里的 `DOMAIN=chat.example.com`，再跑一次 `sudo yanwai-update`。Web 界面还没构建出来时，`/app/` 显示一个说明页。
 
 ## 更新
 

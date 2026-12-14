@@ -2,7 +2,7 @@
 # 言外 Subtext：一台全新 Ubuntu/Debian 服务器上的首次安装（只需跑一次，root 身份）。
 #   curl -fsSL https://raw.githubusercontent.com/likangxian1007/deal-bridge/main/deploy/setup.sh | sudo bash
 # 可选环境变量：
-#   DOMAIN=chat.example.com   不给就用 <公网IP>.sslip.io（免费域名，自动 HTTPS）
+#   DOMAIN=chat.example.com   不给就直接用公网 IP（自动申请 IP 证书，HTTPS）
 #   BRANCH=main
 #   LLM_API_KEY=sk-...        不给就在终端里问；也可以之后手动写进 /srv/yanwai/app/.env
 # 之后每次更新：sudo yanwai-update
@@ -31,14 +31,13 @@ fi
 
 if [ ! -f $BASE/deploy.conf ]; then
   if [ -z "${DOMAIN:-}" ]; then
-    IP=$(curl -fsS4 https://api.ipify.org || hostname -I | awk '{print $1}')
-    DOMAIN="${IP//./-}.sslip.io"
+    DOMAIN=$(curl -fsS4 https://api.ipify.org || hostname -I | awk '{print $1}')
   fi
   echo "DOMAIN=$DOMAIN" > $BASE/deploy.conf
 fi
 # shellcheck disable=SC1091
 . $BASE/deploy.conf
-echo "域名：$DOMAIN（应用在 app.$DOMAIN）"
+echo "访问地址：https://$DOMAIN/（聊天应用在 /app/）"
 
 if [ ! -f $APP/.env ]; then
   echo "==> 写入 .env"
