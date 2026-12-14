@@ -1,7 +1,10 @@
 /* ================================================================
    言外 · 主题令牌（tokens.css）
    三套主题共用同一组语义变量；组件只引用变量，不写死颜色。
-   默认：data-theme="deepseek"（主蓝 #4D6BFE，白底冷灰）
+   默认：data-theme="deepseek"（主蓝 #3F5CEB，白底冷灰）
+   与 prototype.html 里的三个 [data-theme] 块逐字一致；改一处要同步另一处。
+   所有文字色（含 --ink-4 时间戳、--bad/--warn/--ok 状态色）在各自主题的面上对比度 ≥ 4.5，
+   由 qa-layout.mjs 的 contrast 检查兜底。
    ================================================================ */
 :root,[data-theme="deepseek"]{
   color-scheme:light;
@@ -10,14 +13,14 @@
   --surface:#FFFFFF; --surface-2:#F7F8FB; --surface-3:#EFF1F6;
   --in-bg:#F3F5F9; --in-line:transparent;
   /* 文字 */
-  --ink:#0F1115; --ink-2:#3B4150; --ink-3:#69707F; --ink-4:#9BA1AD; --ink-hover:#262A33;
+  --ink:#0F1115; --ink-2:#3B4150; --ink-3:#565C6B; --ink-4:#646A79; --ink-hover:#262A33;
   /* 线 */
   --line:#E2E5EC; --line-2:#D3D8E2; --line-soft:#EAEDF2; --line-strong:#B4BCCB;
   --hover:rgba(15,23,42,.05); --hover-soft:rgba(15,23,42,.03); --scroll:rgba(15,23,42,.18);
   /* 强调：言外（AI）的颜色 */
-  --acc:#4D6BFE; --acc-deep:#2E4BE0; --acc-wash:#E9EDFF; --acc-wash-2:#F5F7FF; --acc-line:rgba(77,107,254,.42); --on-acc:#FFFFFF;
+  --acc:#3F5CEB; --acc-deep:#2E4BE0; --acc-wash:#E9EDFF; --acc-wash-2:#F5F7FF; --acc-line:rgba(77,107,254,.42); --on-acc:#FFFFFF;
   /* 状态 */
-  --ok:#0E9F6E; --ok-wash:#E3F6EE; --warn:#B56A00; --warn-wash:#FFF3DC; --bad:#E0484D; --bad-wash:#FDECEC;
+  --ok:#0B7F58; --ok-wash:#E3F6EE; --warn:#8F5500; --warn-wash:#FFF3DC; --bad:#C9353B; --bad-wash:#FDECEC;
   /* 自己发出的气泡 */
   --own-bg:#EEF1FF; --own-fg:#0F1115; --own-line:#DCE2FF; --own-acc:#2E4BE0; --own-wave:#4D6BFE; --own-play:#0F1115; --own-play-fg:#FFFFFF;
   /* 成员色（头像） */
@@ -30,7 +33,7 @@
   --sh-pop:0 24px 56px -24px rgba(15,23,42,.32),0 6px 16px -8px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.06);
   --sh-own:none; --sh-dock:0 12px 32px -20px rgba(15,23,42,.30),0 1px 2px rgba(15,23,42,.05); --sh-edge:-14px 0 32px -20px rgba(15,23,42,.35); --sh-knob:0 1px 3px rgba(15,23,42,.28);
   /* 字与形 */
-  --btn-pri:#4D6BFE; --btn-pri-fg:#FFFFFF; --btn-pri-hover:#3D5BF0;
+  --btn-pri:#3F5CEB; --btn-pri-fg:#FFFFFF; --btn-pri-hover:#3350DD;
   --f-ai:var(--f-ui); --f-seal:var(--f-ui); --seal-r-sm:5px; --seal-r-md:9px; --seal-r-lg:12px; --r-bubble:20px; --r-card:18px; --noise-op:0;
 }
 [data-theme="night"]{
@@ -38,10 +41,10 @@
   --bg:#0E1014; --bg-rail:#121419; --bg-deep:#1D2129;
   --surface:#171A21; --surface-2:#14171D; --surface-3:#1E222B;
   --in-bg:#1B1F27; --in-line:#232833;
-  --ink:#ECEEF3; --ink-2:#C3C8D3; --ink-3:#8E95A3; --ink-4:#646B79; --ink-hover:#FFFFFF;
+  --ink:#ECEEF3; --ink-2:#C3C8D3; --ink-3:#A2A9B6; --ink-4:#8C93A2; --ink-hover:#FFFFFF;
   --line:#272B35; --line-2:#333846; --line-soft:#21252E; --line-strong:#4A5161;
   --hover:rgba(255,255,255,.06); --hover-soft:rgba(255,255,255,.03); --scroll:rgba(255,255,255,.16);
-  --acc:#6D86FF; --acc-deep:#A9B8FF; --acc-wash:#1E2750; --acc-wash-2:#161C33; --acc-line:rgba(109,134,255,.5); --on-acc:#FFFFFF;
+  --acc:#6D86FF; --acc-deep:#A9B8FF; --acc-wash:#1E2750; --acc-wash-2:#161C33; --acc-line:rgba(109,134,255,.5); --on-acc:#0B0D12;
   --ok:#34C38F; --ok-wash:#12302A; --warn:#E5A53D; --warn-wash:#33270F; --bad:#FF6B70; --bad-wash:#3A1C20;
   --own-bg:#232D58; --own-fg:#ECEEF3; --own-line:#2E3A6E; --own-acc:#B3C0FF; --own-wave:#8DA0FF; --own-play:#ECEEF3; --own-play-fg:#232D58;
   --c-kk:#5A78D6; --c-jimin:#2E9F80; --c-lucas:#C98431; --c-yuki:#C85C8A; --c-seoyeon:#7D8CA3; --on-av:#FFFFFF;
@@ -51,7 +54,7 @@
   --sh-2:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.6);
   --sh-pop:0 24px 56px -24px rgba(0,0,0,.7),0 6px 16px -8px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07);
   --sh-own:none; --sh-dock:0 12px 32px -18px rgba(0,0,0,.7); --sh-edge:-14px 0 32px -20px rgba(0,0,0,.8); --sh-knob:0 1px 3px rgba(0,0,0,.5);
-  --btn-pri:#6D86FF; --btn-pri-fg:#FFFFFF; --btn-pri-hover:#8196FF;
+  --btn-pri:#6D86FF; --btn-pri-fg:#0B0D12; --btn-pri-hover:#8196FF;
   --f-ai:var(--f-ui); --f-seal:var(--f-ui); --seal-r-sm:5px; --seal-r-md:9px; --seal-r-lg:12px; --r-bubble:18px; --r-card:16px; --noise-op:0;
 }
 [data-theme="paper"]{
@@ -59,18 +62,18 @@
   --bg:#F2EEE5; --bg-rail:#E9E3D6; --bg-deep:#E1D9C8;
   --surface:#FCFAF5; --surface-2:#F7F3EA; --surface-3:#EFE9DC;
   --in-bg:#FCFAF5; --in-line:rgba(40,32,20,.13);
-  --ink:#1C1A17; --ink-2:#4D483F; --ink-3:#7F776A; --ink-4:#A9A191; --ink-hover:#34302A;
+  --ink:#1C1A17; --ink-2:#45403A; --ink-3:#5B5449; --ink-4:#696255; --ink-hover:#34302A;
   --line:rgba(40,32,20,.13); --line-2:rgba(40,32,20,.22); --line-soft:rgba(40,32,20,.11); --line-strong:rgba(40,32,20,.34);
   --hover:rgba(40,32,20,.065); --hover-soft:rgba(40,32,20,.03); --scroll:rgba(40,32,20,.2);
   --acc:#B5462B; --acc-deep:#943720; --acc-wash:#F5E3D8; --acc-wash-2:#FBF1EA; --acc-line:rgba(181,70,43,.46); --on-acc:#FFF6F0;
-  --ok:#3E7457; --ok-wash:#E2EDE4; --warn:#97620F; --warn-wash:#F4E7CC; --bad:#A3261F; --bad-wash:#F6DCD8;
+  --ok:#3A6C51; --ok-wash:#E2EDE4; --warn:#7E500A; --warn-wash:#F4E7CC; --bad:#A3261F; --bad-wash:#F6DCD8;
   --own-bg:var(--own); --own-fg:#F7F3EB; --own-line:transparent; --own-acc:#F2B9A6; --own-wave:#F7F3EB; --own-play:#F7F3EB; --own-play-fg:var(--own);
   --c-kk:#2E4C7A; --c-jimin:#3B6F61; --c-lucas:#8D6026; --c-yuki:#874A66; --c-seoyeon:#5C6B3A; --on-av:#FBF8F1;
   --head-bg:rgba(242,238,229,.9); --rail-hover:rgba(255,255,255,.42); --rail-card:rgba(252,250,245,.55); --scrim:rgba(32,24,14,.3);
   --toast-bg:#1C1A17; --toast-fg:#FCFAF5; --toast-acc:#F6C9B9;
   --sh-1:0 1px 0 rgba(70,50,25,.05),0 1px 3px rgba(70,50,25,.06);
   --sh-2:0 8px 20px -10px rgba(60,40,20,.30),0 2px 5px rgba(60,40,20,.07);
-  --sh-pop:0 24px 52px -18px rgba(50,32,14,.38),0 6px 14px -4px rgba(50,32,14,.12),0 0 0 1px rgba(40,32,20,.11);
+  --sh-pop:0 24px 52px -18px rgba(50,32,14,.38),0 6px 14px -4px rgba(50,32,14,.12),0 0 0 1px var(--line);
   --sh-own:0 1px 0 rgba(0,0,0,.06),0 2px 8px -4px rgba(30,20,10,.35); --sh-dock:0 14px 34px -20px rgba(60,40,20,.42),0 1px 0 rgba(70,50,25,.05); --sh-edge:-14px 0 32px -20px rgba(40,30,20,.5); --sh-knob:0 1px 3px rgba(40,30,20,.3);
   --btn-pri:#1C1A17; --btn-pri-fg:#FCFAF5; --btn-pri-hover:#34302A;
   --f-ai:var(--f-serif); --f-seal:var(--f-serif); --seal-r-sm:4px; --seal-r-md:6px; --seal-r-lg:8px; --r-bubble:17px; --r-card:19px; --noise-op:.06;
