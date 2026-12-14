@@ -763,3 +763,5 @@ footer a:hover{color:var(--ink)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
 }
+
+.nav-act{display:flex;gap:8px;align-items:center;flex:none}
