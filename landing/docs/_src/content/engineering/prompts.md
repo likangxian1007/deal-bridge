@@ -22,13 +22,13 @@ order: 160
 
 渲染、发送前检查、误会检测、私下问答这四个面向用户的提示词都以 `${STANCE}` 开头（[[server/src/coordinator/prompts.ts:13]]、[[server/src/coordinator/prompts.ts:37]]、[[server/src/coordinator/prompts.ts:53]]、[[server/src/coordinator/prompts.ts:66]]）。它规定了言外是谁、不做什么：
 
-- **隐形**：不是聊天成员，从不在聊天里发言。对应设计里"不做群里会说话的机器人"的结论（[[docs/design.md:72]]）。
+- **隐形**：不是聊天成员，从不在聊天里发言。对应设计里"不做群里会说话的机器人"的结论（[[docs/design.md:98]]）。
 - **有据**：判断要基于对话上下文和成员自填的档案、关系。
 - **文化对称**：没有默认文化，用"在 X 文化里通常意味着……"的句式，给出其他读法，如实说明把握程度。
 - **不加不减**：不添加说话人没表达的礼貌、情绪或内容，不软化也不加重，保留说话人的口吻、emoji 和语气强度。
 - **服从词典**：遵循群词典，成员锁定的条目必须照用。
 
-滚动摘要的提示词 `SUMMARY_SYSTEM` 没有带 `STANCE`（[[server/src/coordinator/prompts.ts:73-75]]），因为摘要是言外的内部记忆，不直接给人看。语音整理的 `POLISH_SYSTEM` 也是独立写的，但同样要求"不添加新内容"（[[server/src/voice/polish-prompt.ts:7]]）。
+滚动摘要的提示词 `SUMMARY_SYSTEM` 没有带 `STANCE`（[[server/src/coordinator/prompts.ts:73-75]]），因为摘要是言外的内部记忆，不直接给人看。语音整理的 `POLISH_SYSTEM` 也是独立写的，但同样要求"不添加新内容"（[[server/src/voice/polish-prompt.ts:13]]）。
 
 ## 各能力的输出契约
 
@@ -41,7 +41,7 @@ order: 160
 | 误会检测 | [[server/src/coordinator/prompts.ts:53-64]] | `suspected`、`confidence`、`about_message_id`、`topic`、`misreader_id`、`speaker_id`、`to_misreader`、`to_speaker` | [[server/src/coordinator/index.ts:406-428]] |
 | 私下问答 | [[server/src/coordinator/prompts.ts:66-71]] | `answer`、`suggestion` | [[server/src/coordinator/index.ts:499-502]] |
 | 滚动摘要 | [[server/src/coordinator/prompts.ts:73-75]] | `summary` | [[server/src/coordinator/index.ts:572-583]] |
-| 语音整理 | [[server/src/voice/polish-prompt.ts:4-11]] | `text`、`removed[]`、`notes` | [[server/src/voice/index.ts:82-94]] |
+| 语音整理 | [[server/src/voice/polish-prompt.ts:5-19]] | `text`、`removed[]`、`notes` | [[server/src/voice/index.ts:97-115]] |
 
 另外有一个写在调用处的短提示词：快速首译只要求返回 `recipient_id → 译文` 的映射（[[server/src/coordinator/index.ts:286-287]]）。降级直译和实验对照组用 `chat` 而不是 `chatJSON`，提示词要求"只输出译文"，直接取纯文本（[[server/src/coordinator/index.ts:308-317]]、[[server/src/coordinator/index.ts:352-358]]）。
 
@@ -89,13 +89,13 @@ order: 160
 ]}
 ```
 
-同样的"模型引用、代码定位"在别处也用了：发送前检查的 `span` 要求是草稿里的原话（[[server/src/coordinator/prompts.ts:44]]）；语音整理要求被删片段"按它在原始转写里出现的样子"逐条列出，位置由 `locateRemoved` 计算（[[server/src/voice/polish-prompt.ts:9]]，见 [语音整理与语音对语音](/engineering/voice)）。
+同样的"模型引用、代码定位"在别处也用了：发送前检查的 `span` 要求是草稿里的原话（[[server/src/coordinator/prompts.ts:44]]）；语音整理要求被删片段"按它在原始转写里出现的样子"逐条列出，位置由 `locateRemoved` 计算（[[server/src/voice/polish-prompt.ts:17]]，见 [语音整理与语音对语音](/engineering/voice)）。
 
 这样做的代价：同一个短语在译文里出现多次时，`indexOf` 总是标到第一次出现的位置。
 
 ## 文化对称
 
-设计目标 G5 要求"不把任何一种文化当默认基准"（[[docs/design.md:63]]），具体做法见设计文档的伦理取舍一节（[[docs/design.md:273]]）。提示词里落实为几处具体要求：
+设计目标 G5 要求"不把任何一种文化当默认基准"（[[docs/design.md:89]]），具体做法见设计文档的伦理取舍一节（[[docs/design.md:357]]）。提示词里落实为几处具体要求：
 
 - **从读者的文化出发解释**。渲染要求"从读者的文化立场写解释，有对应说法时和读者文化里的对应说法比较"（[[server/src/coordinator/prompts.ts:28]]）；日常水平读者的标注策略也要求类比读者母语里的说法（[[server/src/coordinator/context.ts:112]]）。同一句中文，给韩国读者和给美国读者的解释是两套类比，而不是一份以中文为基准的说明。
 - **给其他读法，但不编造**。言外之意和语气类标注必须至少附一个真正说得通的其他读法；其他类别只在语境里确实可能时才加，"不要编造牵强的反讽读法"（[[server/src/coordinator/prompts.ts:26]]）。私下问答同样要求不确定时给出多种读法和把握程度（[[server/src/coordinator/prompts.ts:69]]）。
@@ -104,6 +104,6 @@ order: 160
 
 ## 设计取舍
 
-- **"不加不减"与"调语气"的边界**。`STANCE` 禁止软化或加重，但发送前检查会给改写、语音整理会按场合轻调语气。区别在于这两处都发生在**发送前**、改的是说话人自己的草稿，结果要经说话人确认：发送前检查附带意思守恒检查，语音整理在调了语气时用 `notes` 告诉说话人（[[server/src/voice/polish-prompt.ts:10]]）。这对应设计的规则：AI 改写只在发送前、经发送者点选后生效（[[docs/design.md:147]]）。发送后的渲染只翻译和加注，不改语气。
+- **"不加不减"与"调语气"的边界**。`STANCE` 禁止软化或加重，但发送前检查会给改写、语音整理会按场合轻调语气。区别在于这两处都发生在**发送前**、改的是说话人自己的草稿，结果要经说话人确认：发送前检查附带意思守恒检查，语音整理在调了语气时用 `notes` 告诉说话人（[[server/src/voice/polish-prompt.ts:18]]）。这对应设计的规则：AI 改写只在发送前、经发送者点选后生效（[[docs/design.md:182]]）。发送后的渲染只翻译和加注，不改语气。
 - **阈值写两遍**。把握程度、去重这类关键约束在提示词里说一次，在代码里再强制一次。提示词让模型少产出噪音，代码保证模型不听话时也不会打扰用户。
 - **共享前缀的成本**。`STANCE` 每次调用都要重复发送，换来的是四种能力口径一致。如果以后要压 token，这段是最不该删的。

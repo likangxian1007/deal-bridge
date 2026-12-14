@@ -27,7 +27,7 @@ order: 200
 ```code server/src/coordinator/context.ts:52-63
 ```
 
-这段文本进入 `memoryBlock()` 的固定位置 [[server/src/coordinator/context.ts:92-93]]，而完整渲染 [[server/src/coordinator/index.ts:119]]、误会检测 [[server/src/coordinator/index.ts:397]]、私下问答 [[server/src/coordinator/index.ts:485]]、发送前检查 [[server/src/coordinator/index.ts:535]] 和语音整理 [[server/src/voice/index.ts:69]] 都调用 `memoryBlock()`。所以每发一条消息，整本词典至少随完整渲染和误会检测发出两次。
+这段文本进入 `memoryBlock()` 的固定位置 [[server/src/coordinator/context.ts:92-93]]，而完整渲染 [[server/src/coordinator/index.ts:119]]、误会检测 [[server/src/coordinator/index.ts:397]]、私下问答 [[server/src/coordinator/index.ts:485]]、发送前检查 [[server/src/coordinator/index.ts:535]] 和语音整理 [[server/src/voice/index.ts:80]] 都调用 `memoryBlock()`。所以每发一条消息，整本词典至少随完整渲染和误会检测发出两次。
 
 词典段的长度大致与"未删除条目数 × 成员语言数"成正比。成员加一门语言，每个条目都多一段释义。
 

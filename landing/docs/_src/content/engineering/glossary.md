@@ -96,7 +96,7 @@ order: 90
 
 每行形如 `- "SNA" [term, member-locked: MUST follow] zh: 社会网络分析 | ko: ...`。人工锁定的条目带 `member-locked: MUST follow` 标记，与公共立场提示里的「遵循群词典，成员锁定的条目具有约束力」相呼应 [[server/src/coordinator/prompts.ts:11]]。
 
-这段文本放在 `memoryBlock()` 的「Group glossary (agreed meanings; follow them)」一节 [[server/src/coordinator/context.ts:92-93]]。个性化渲染、发送前检查、误会检测、私下问答 [[server/src/coordinator/index.ts:119]] [[server/src/coordinator/index.ts:535]] [[server/src/coordinator/index.ts:397]] [[server/src/coordinator/index.ts:485]] 和语音整理 [[server/src/voice/index.ts:69]] 都调用 `memoryBlock()`，因此词典对言外的所有能力同时生效。
+这段文本放在 `memoryBlock()` 的「Group glossary (agreed meanings; follow them)」一节 [[server/src/coordinator/context.ts:92-93]]。个性化渲染、发送前检查、误会检测、私下问答 [[server/src/coordinator/index.ts:119]] [[server/src/coordinator/index.ts:535]] [[server/src/coordinator/index.ts:397]] [[server/src/coordinator/index.ts:485]] 和语音整理 [[server/src/voice/index.ts:80]] 都调用 `memoryBlock()`，因此词典对言外的所有能力同时生效。
 
 渲染时模型可以在标注上填 `glossary_term`，服务端按名字找到未删除的条目，写入标注的 `glossaryId` [[server/src/coordinator/index.ts:191-192]] [[server/src/coordinator/index.ts:209]]，客户端可以从标注跳到词条。
 

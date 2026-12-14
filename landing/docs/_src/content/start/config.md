@@ -68,7 +68,7 @@ order: 30
 | 带标注的完整个性化渲染 [[server/src/coordinator/index.ts:138]] | 首屏快译 [[server/src/coordinator/index.ts:293]] |
 | 误会检测 [[server/src/coordinator/index.ts:408]] | 发送前检查 [[server/src/coordinator/index.ts:545]] |
 | 私下问答 [[server/src/coordinator/index.ts:499]] | 滚动摘要 [[server/src/coordinator/index.ts:575]] |
-| | 语音整理 [[server/src/voice/index.ts:85]] |
+| | 语音整理 [[server/src/voice/index.ts:105]] |
 | | 完整渲染失败后的降级直译 [[server/src/coordinator/index.ts:355]] |
 | | 实验条件 A / B' 的基线翻译 [[server/src/coordinator/index.ts:314]] |
 

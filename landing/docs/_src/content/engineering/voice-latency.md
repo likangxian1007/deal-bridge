@@ -11,25 +11,25 @@ order: 203
 
 ## 主分支：链路和每一段的耗时
 
-主分支没有注册任何语音服务 [[server/src/voice/providers/index.ts:5-10]]，所以能力探测总是返回浏览器识别、浏览器朗读 [[server/src/voice/index.ts:35-45]]，`/transcribe` 返回 501 [[server/src/voice/index.ts:136]]。
+主分支没有注册任何语音服务 [[server/src/voice/providers/index.ts:5-10]]，所以能力探测总是返回浏览器识别、浏览器朗读 [[server/src/voice/index.ts:35-45]]，`/transcribe` 返回 501 [[server/src/voice/index.ts:157]]。
 
 | 段 | 在哪里做 | 耗时取决于 | 出处 |
 |---|---|---|---|
 | 识别 | 浏览器 `SpeechRecognition` | 浏览器和系统，边说边出字 | [[server/src/voice/index.ts:1-2]] |
-| 整理 | 服务端，快模型一次调用 | 提示词长度，最多 45 秒一次、失败再试一次 | [[server/src/voice/index.ts:63-95]] |
+| 整理 | 服务端，快模型一次调用 | 提示词长度，最多 45 秒一次、失败再试一次 | [[server/src/voice/index.ts:63-116]] |
 | 发送前检查 | 服务端，快模型 | 同上，见 [延迟与两段式渲染](/engineering/latency#发送前检查的缓存) | [[server/src/coordinator/index.ts:545]] |
 | 渲染 | 服务端，与文字消息相同 | 两段式渲染 | [[server/src/coordinator/index.ts:123]] |
-| 朗读 | 浏览器 `speechSynthesis` | 浏览器，几乎即时 | [[server/src/voice/index.ts:100-101]] |
+| 朗读 | 浏览器 `speechSynthesis` | 浏览器，几乎即时 | [[server/src/voice/index.ts:121-122]] |
 
 ### 整理这一步会随会话变慢
 
-整理的输入不只是这段转写，而是完整的会话记忆：成员、关系、词典、摘要、最近 20 条原文 [[server/src/voice/index.ts:68-81]]。用户松手之后要等这一次调用返回才能看到整理结果，而它的输入长度跟着会话一起涨。词典越大，按住说话的体验越慢，见 [词条变多之后](/engineering/glossary-scale) 和 [长对话的上下文](/engineering/context-length)。
+整理的输入不只是这段转写，而是完整的会话记忆：成员、关系、词典、摘要、最近 20 条原文 [[server/src/voice/index.ts:78-96]]。用户松手之后要等这一次调用返回才能看到整理结果，而它的输入长度跟着会话一起涨。词典越大，按住说话的体验越慢，见 [词条变多之后](/engineering/glossary-scale) 和 [长对话的上下文](/engineering/context-length)。
 
 整理真正需要的上下文其实很少：说话人和听者的关系（决定语气）、词典里的词条名（决定专有名词怎么写）、最近一两条消息（决定指代）。
 
 ### 朗读要等完整渲染
 
-合成挂在渲染结束后的钩子上 [[server/src/voice/index.ts:128]]，渲染结束指的是完整渲染完成或降级完成之后 [[server/src/coordinator/index.ts:162-163]]。快速首译到了也不会触发合成。所以接上语音服务以后，接收方要等完整渲染加上合成两段时间才能听到语音；完整渲染失败时，合成用的是降级直译 [[server/src/voice/index.ts:106]]。
+合成挂在渲染结束后的钩子上 [[server/src/voice/index.ts:149]]，渲染结束指的是完整渲染完成或降级完成之后 [[server/src/coordinator/index.ts:162-163]]。快速首译到了也不会触发合成。所以接上语音服务以后，接收方要等完整渲染加上合成两段时间才能听到语音；完整渲染失败时，合成用的是降级直译 [[server/src/voice/index.ts:127]]。
 
 ### 能力探测没有缓存
 
@@ -39,11 +39,11 @@ order: 203
 
 ### 识别没有热词
 
-浏览器识别拿不到群里的名字和术语。服务端识别接口留了提示参数，但只有成员语言、用户和会话 id [[server/src/voice/provider.ts:4-8]]，语言来自成员母语的去重 [[server/src/voice/index.ts:140]]。人名、课题缩写、群内梗最容易被听错。
+浏览器识别拿不到群里的名字和术语。服务端识别接口留了提示参数，但只有成员语言、用户和会话 id [[server/src/voice/provider.ts:4-8]]，语言来自成员母语的去重 [[server/src/voice/index.ts:161]]。人名、课题缩写、群内梗最容易被听错。
 
 ### 整理可能误删
 
-整理提示词要求"不添加内容，保留名字、数字和态度" [[server/src/voice/polish-prompt.ts:7]]，但识别听错的词在模型看来可能就是口癖或说错重来，会被删掉。为了让说话人能发现并恢复，模型必须逐条列出删了什么，服务端再把这些片段定位回原始转写 [[server/src/voice/index.ts:48-61]]：
+整理提示词要求"不添加内容，保留名字、数字和态度" [[server/src/voice/polish-prompt.ts:13]]，但识别听错的词在模型看来可能就是口癖或说错重来，会被删掉。为了让说话人能发现并恢复，模型必须逐条列出删了什么，服务端再把这些片段定位回原始转写 [[server/src/voice/index.ts:48-61]]：
 
 ```code server/src/voice/index.ts:48-61
 ```
@@ -55,11 +55,11 @@ order: 203
 
 ### 语气调整可能改变意思
 
-整理会按听者关系轻微调整礼貌程度 [[server/src/voice/polish-prompt.ts:8]]，并用一句话告诉说话人改了什么 [[server/src/voice/polish-prompt.ts:10]]。这句话是提示，不是校验：服务端不比较整理前后的意思是否一致。
+整理会按听者关系轻微调整礼貌程度 [[server/src/voice/polish-prompt.ts:15]]，并用一句话告诉说话人改了什么 [[server/src/voice/polish-prompt.ts:18]]。这句话是提示，不是校验：服务端不比较整理前后的意思是否一致。
 
 ### 整理失败时
 
-`/polish` 出错返回 502 [[server/src/voice/index.ts:154-156]]。是否退回原始转写由客户端决定，服务端不替它做。
+`/polish` 出错返回 502 [[server/src/voice/index.ts:175-177]]。是否退回原始转写由客户端决定，服务端不替它做。
 
 ## feat/voice 分支：双引擎识别和服务端朗读
 
@@ -91,7 +91,7 @@ async function reachable(): Promise<boolean> {
 ```
 
 - **探活带缓存。** 结果缓存 5 秒，单次探活最多 800 毫秒。sidecar 没启动时，页面最多多等 0.8 秒，之后 5 秒内直接走浏览器。
-- **识别超时 60 秒，合成超时 180 秒。** 合成每个接收方一次，主分支的 `synthesizeForMessage()` 对所有接收方并行 [[server/src/voice/index.ts:104-122]]。
+- **识别超时 60 秒，合成超时 180 秒。** 合成每个接收方一次，主分支的 `synthesizeForMessage()` 对所有接收方并行 [[server/src/voice/index.ts:125-143]]。
 - **两个引擎串行跑。** sidecar 的 `transcribe()` 先跑 SenseVoice，再跑 Whisper，识别耗时是两者之和。显存或 CPU 紧张时设 `VOICE_DUAL_ASR=0` 只用 SenseVoice；成员语言都不在 SenseVoice 支持范围（中英日韩粤）时只跑 Whisper。
 - **冷启动。** 模型在第一次使用时加载，加载过程有锁；启动时默认在后台线程预加载（`VOICE_PRELOAD`）。预加载完成之前到达的第一段录音要等模型加载。
 - **推理没有排队。** 识别在线程池里执行（`asyncio.to_thread`），锁只保护模型加载，几个人同时录音会同时占用同一块显卡，没有并发上限。
@@ -125,7 +125,7 @@ function vocabFor(convId: string): string[] {
 - **流式识别和增量整理。** 现在是松手后整段处理。边说边识别、按句整理可以把等待分摊到说话过程里。调研文档把真正的同声传译列为不在本项目范围内。
 - **用首译先合成。** 快速首译到了就先合成一版，完整渲染到了再替换。代价是接收方可能先听到一个后来被改掉的说法，语音不像文字那样能"跳一下"而不被注意。
 - **按相关性选热词。** 对最近几条消息和说话人档案做匹配，选出最可能出现的词，而不是取前 N 个。
-- **音频文件清理。** 原始录音 [[server/src/voice/index.ts:163-164]] 和合成音频 [[server/src/voice/index.ts:115-116]] 都写进 `data/audio/`，没有任何清理。会话越多，目录越大。
+- **音频文件清理。** 原始录音 [[server/src/voice/index.ts:184-185]] 和合成音频 [[server/src/voice/index.ts:136-137]] 都写进 `data/audio/`，没有任何清理。会话越多，目录越大。
 - **整理前后意思校验。** 对数字、日期、名字做确定性比对，整理后丢了数字就提示说话人。开发分支的 `keyfacts.ts` 已经有一套数字抽取和比对，可以复用，见 [个人档案的规模与边界](/engineering/persona-scale#同一分支里的确定性核对)。
 
 ## 设计取舍

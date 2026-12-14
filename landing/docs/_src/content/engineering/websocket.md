@@ -5,7 +5,7 @@ group: 参考
 order: 180
 ---
 
-聊天的实时部分全部走一条 WebSocket：客户端用它发消息、发"正在输入"，服务端用它推送新消息、译文的逐步完成、言外的私下提示、会话和词典的变化、在线状态。协议的类型定义在 `shared/types.ts`，前后端共用 [[shared/types.ts:291-318]]；服务端的处理逻辑在 `server/src/index.ts` 的连接回调里 [[server/src/index.ts:383-430]]，推送和按观看者过滤在 `server/src/hub.ts`。
+聊天的实时部分全部走一条 WebSocket：客户端用它发消息、发"正在输入"，服务端用它推送新消息、译文的逐步完成、言外的私下提示、会话和词典的变化、在线状态。协议的类型定义在 `shared/types.ts`，前后端共用 [[shared/types.ts:292-319]]；服务端的处理逻辑在 `server/src/index.ts` 的连接回调里 [[server/src/index.ts:383-430]]，推送和按观看者过滤在 `server/src/hub.ts`。
 
 每一帧都是一个 JSON 文本，顶层有一个 `type` 字段区分种类。
 
@@ -65,7 +65,7 @@ WebSocket 和 HTTP 共用同一个端口，路径固定为 `/ws` [[server/src/in
 
 ## 客户端帧
 
-客户端只有三种帧 [[shared/types.ts:293-306]]。
+客户端只有三种帧 [[shared/types.ts:294-307]]。
 
 | type | 字段 | 作用 |
 |---|---|---|
@@ -122,7 +122,7 @@ WebSocket 和 HTTP 共用同一个端口，路径固定为 `/ws` [[server/src/in
 
 ## 服务端帧
 
-服务端可能推送十种帧 [[shared/types.ts:308-318]]。
+服务端可能推送十种帧 [[shared/types.ts:309-319]]。
 
 | type | 内容 | 什么时候发 | 发给谁 |
 |---|---|---|---|
@@ -162,7 +162,7 @@ WebSocket 和 HTTP 共用同一个端口，路径固定为 `/ws` [[server/src/in
 3. `message:update`：快模型的首屏译文到了，`status: "done"`、`refining: true`，还没有标注 [[server/src/coordinator/index.ts:140-150]]。
 4. `message:update`：带标注的完整译文到了，或者失败后的降级直译（`fallback: true`）[[server/src/coordinator/index.ts:151-162]]。
 
-第 3 步不一定出现：如果完整渲染先返回，快译结果会被丢弃。语音消息在全部译文完成后，若配置了服务端合成，还会再来一帧带 `tts.audioUrl` 的 `message:update` [[server/src/voice/index.ts:123-124]]。
+第 3 步不一定出现：如果完整渲染先返回，快译结果会被丢弃。语音消息在全部译文完成后，若配置了服务端合成，还会再来一帧带 `tts.audioUrl` 的 `message:update` [[server/src/voice/index.ts:144-145]]。
 
 如果言外顺手往词典里收录了新词，还会穿插一帧 `conversation` [[server/src/coordinator/index.ts:276-279]]；如果判断出可能的误会，被提示的人会各自收到一帧 `insight`。
 

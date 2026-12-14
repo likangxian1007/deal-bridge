@@ -86,7 +86,7 @@ order: 150
 | 滚动摘要 | 快 | `off` | 800 | [[server/src/coordinator/index.ts:572-578]] |
 | 渲染失败时的降级直译 | 快 | `off` | 800 | [[server/src/coordinator/index.ts:352-358]] |
 | 实验对照组 A / B' 的翻译 | 快 | `off` | 800 | [[server/src/coordinator/index.ts:308-317]] |
-| 语音整理 | 快 | `off` | 1500 | [[server/src/voice/index.ts:82-88]] |
+| 语音整理 | 快 | `off` | 1500 | [[server/src/voice/index.ts:103-107]] |
 
 划分的依据是"谁在等"：
 

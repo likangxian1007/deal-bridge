@@ -11,7 +11,7 @@ order: 170
 
 ## 通用约定
 
-- **请求体**：全局挂了 `express.json`，JSON 体上限 2 MB [[server/src/index.ts:24]]。语音上传和转写两条路由单独用 `express.raw` 收二进制，上限 25 MB [[server/src/voice/index.ts:134]]。
+- **请求体**：全局挂了 `express.json`，JSON 体上限 2 MB [[server/src/index.ts:24]]。语音上传和转写两条路由单独用 `express.raw` 收二进制，上限 25 MB [[server/src/voice/index.ts:155]]。
 - **错误格式**：统一是 `{"error": "原因"}`，由一个小工具函数写出 [[server/src/index.ts:26]]。少数 409 冲突会额外带上 `current` 字段（服务器上的当前版本）。
 - **身份**：没有登录和鉴权。调用方在请求体或查询串里自报 `userId`，服务端大多只检查这个用户是否存在，有的接口连这一步也没有。
 - **ID 格式**：12 位小写字母加数字 [[server/src/store.ts:9]]。用户 ID 前缀 `u_`，会话 ID 前缀 `c_`，消息、词条、提示没有前缀。
@@ -45,11 +45,11 @@ order: 170
 | POST | `/api/events` | 写一条评估事件 | | [[server/src/index.ts:336-341]] |
 | GET | `/api/events` | 导出评估事件 | | [[server/src/index.ts:343-355]] |
 | POST | `/api/demo/reset` | 清空并重建演示数据 | | [[server/src/index.ts:357-366]] |
-| GET | `/api/voice/capabilities` | 语音能力 | | [[server/src/voice/index.ts:131]] |
-| POST | `/api/voice/transcribe` | 服务端语音识别 | | [[server/src/voice/index.ts:134-147]] |
-| POST | `/api/voice/polish` | 语音转写整理 | | [[server/src/voice/index.ts:149-157]] |
-| POST | `/api/voice/upload` | 上传原始录音 | | [[server/src/voice/index.ts:160-167]] |
-| POST | `/api/voice/tts` | 重新合成语音 | `message:update` | [[server/src/voice/index.ts:170-178]] |
+| GET | `/api/voice/capabilities` | 语音能力 | | [[server/src/voice/index.ts:152]] |
+| POST | `/api/voice/transcribe` | 服务端语音识别 | | [[server/src/voice/index.ts:155-168]] |
+| POST | `/api/voice/polish` | 语音转写整理 | | [[server/src/voice/index.ts:170-178]] |
+| POST | `/api/voice/upload` | 上传原始录音 | | [[server/src/voice/index.ts:181-188]] |
+| POST | `/api/voice/tts` | 重新合成语音 | `message:update` | [[server/src/voice/index.ts:191-199]] |
 | GET | `/audio/*` | 录音与合成音频文件 | | [[server/src/index.ts:370]] |
 
 ## 系统
@@ -93,7 +93,7 @@ order: 170
 
 ### GET /api/bootstrap?userId=
 
-客户端启动时拉的完整快照。`userId` 不存在返回 404 `user not found`。返回 `Bootstrap` [[shared/types.ts:328-336]]：
+客户端启动时拉的完整快照。`userId` 不存在返回 404 `user not found`。返回 `Bootstrap` [[shared/types.ts:329-337]]：
 
 | 字段 | 内容 |
 |---|---|
@@ -220,7 +220,7 @@ order: 170
 
 ### POST /api/events
 
-请求体 `{name, userId, convId?, messageId?, data?}`。缺 `name` 或 `userId` 返回 400 `name and userId required`。`name` 不校验是否属于 `EvalEventName` 列表 [[shared/types.ts:255-276]]。
+请求体 `{name, userId, convId?, messageId?, data?}`。缺 `name` 或 `userId` 返回 400 `name and userId required`。`name` 不校验是否属于 `EvalEventName` 列表 [[shared/types.ts:255-278]]。
 
 服务端写入时会自动补上时间戳、匿名用户编号（`P-` 加 `userId` 的 SHA-1 前 8 位）、会话的实验条件和任务编号 [[server/src/store.ts:102-116]]。
 
@@ -249,11 +249,11 @@ order: 170
 
 ### POST /api/voice/transcribe?convId=&userId=
 
-请求体是原始音频字节，`Content-Type` 写音频的 MIME，缺省按 `audio/webm` 处理。服务端会把会话成员的母语作为语言提示传给 provider [[server/src/voice/index.ts:140-142]]。没有 provider 返回 501 `no server ASR provider; use browser recognition`；provider 出错返回 502。成功返回 provider 的识别结果（文本、语言、情绪、韵律等，结构见 [[server/src/voice/provider.ts:10-17]]）。
+请求体是原始音频字节，`Content-Type` 写音频的 MIME，缺省按 `audio/webm` 处理。服务端会把会话成员的母语作为语言提示传给 provider [[server/src/voice/index.ts:161-163]]。没有 provider 返回 501 `no server ASR provider; use browser recognition`；provider 出错返回 502。成功返回 provider 的识别结果（文本、语言、情绪、韵律等，结构见 [[server/src/voice/provider.ts:10-17]]）。
 
 ### POST /api/voice/polish
 
-请求体 `{convId, userId, raw, level?, emotion?, prosody?}`。`raw` 是原始转写，`level` 为 `raw` / `smooth` / `concise`。缺 `raw` 返回 400 `raw is required`；会话或用户不存在、模型失败都返回 502 [[server/src/voice/index.ts:149-157]]。
+请求体 `{convId, userId, raw, level?, emotion?, prosody?}`。`raw` 是原始转写，`level` 为 `raw` / `smooth` / `concise`。缺 `raw` 返回 400 `raw is required`；会话或用户不存在、模型失败都返回 502 [[server/src/voice/index.ts:170-178]]。
 
 成功返回的结构如下。以冒烟脚本里的原始转写 `嗯……那个，明天的 meeting 我们，呃，……` 为例，模型说删掉了"呃"，服务端在原文里找到它的位置：
 
@@ -266,15 +266,15 @@ order: 170
 }
 ```
 
-`removedSpans` 是服务端把模型返回的删除片段重新定位回原始转写后的偏移量，供前端逐段恢复 [[server/src/voice/index.ts:48-61]]。整理用快模型，关闭推理 [[server/src/voice/index.ts:82-88]]。
+`removedSpans` 是服务端把模型返回的删除片段重新定位回原始转写后的偏移量，供前端逐段恢复 [[server/src/voice/index.ts:48-61]]。整理用快模型，关闭推理 [[server/src/voice/index.ts:103-107]]。
 
 ### POST /api/voice/upload?convId=&userId=
 
-请求体是原始录音字节。按 `Content-Type` 决定扩展名（wav / ogg / m4a / mp3，其余一律 webm），保存为 `data/audio/rec-<随机ID>.<扩展名>`，记一条 `voice.recorded` 事件，返回 `{"audioUrl": "/audio/rec-....webm"}` [[server/src/voice/index.ts:160-167]]。客户端随后把这个 URL 放进 `send` 帧的 `voice.audioUrl`。
+请求体是原始录音字节。按 `Content-Type` 决定扩展名（wav / ogg / m4a / mp3，其余一律 webm），保存为 `data/audio/rec-<随机ID>.<扩展名>`，记一条 `voice.recorded` 事件，返回 `{"audioUrl": "/audio/rec-....webm"}` [[server/src/voice/index.ts:181-188]]。客户端随后把这个 URL 放进 `send` 帧的 `voice.audioUrl`。
 
 ### POST /api/voice/tts
 
-请求体 `{"messageId": "..."}`。消息不存在返回 404 `message not found`；没有合成 provider 返回 501。否则为这条语音消息的每个接收方重新合成母语音频，完成后推送 `message:update` 并返回 `{"ok": true}` [[server/src/voice/index.ts:170-178]]。只对 `sentVia` 为 `voice` 的消息生效，文字消息会直接跳过 [[server/src/voice/index.ts:99]]。
+请求体 `{"messageId": "..."}`。消息不存在返回 404 `message not found`；没有合成 provider 返回 501。否则为这条语音消息的每个接收方重新合成母语音频，完成后推送 `message:update` 并返回 `{"ok": true}` [[server/src/voice/index.ts:191-199]]。只对 `sentVia` 为 `voice` 的消息生效，文字消息会直接跳过 [[server/src/voice/index.ts:120]]。
 
 ### GET /audio/*
 

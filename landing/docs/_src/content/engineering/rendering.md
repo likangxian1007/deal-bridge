@@ -148,7 +148,7 @@ kk 如果还拿不准"改天吃饭"是不是真的约，可以对这条消息[�
 
 ## 后续钩子
 
-无论走哪条分支，渲染结束、推送之后都会调用 `afterRender`，逐个执行注册的钩子，钩子的异常只记日志 [[server/src/coordinator/index.ts:368-372]]。钩子通过 `onRendered` 注册 [[server/src/coordinator/index.ts:29-34]]，目前唯一的使用者是语音模块：语音消息渲染完成后为每个接收方合成母语语音 [[server/src/voice/index.ts:128]]。合成用的是 `done` 状态的译文，`same-lang` 的接收方用原文 [[server/src/voice/index.ts:106]]。所以带 `fallback` 的降级译文也会被合成成语音。详见 [语音](/engineering/voice)。
+无论走哪条分支，渲染结束、推送之后都会调用 `afterRender`，逐个执行注册的钩子，钩子的异常只记日志 [[server/src/coordinator/index.ts:368-372]]。钩子通过 `onRendered` 注册 [[server/src/coordinator/index.ts:29-34]]，目前唯一的使用者是语音模块：语音消息渲染完成后为每个接收方合成母语语音 [[server/src/voice/index.ts:149]]。合成用的是 `done` 状态的译文，`same-lang` 的接收方用原文 [[server/src/voice/index.ts:127]]。所以带 `fallback` 的降级译文也会被合成成语音。详见 [语音](/engineering/voice)。
 
 ## 重试与编辑后重新渲染
 

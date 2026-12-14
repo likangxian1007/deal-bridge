@@ -55,7 +55,7 @@ order: 20
 | 降级直译、实验对照条件 | 快模型 | `off` | [[server/src/coordinator/index.ts:314-315]] |
 | 发送前检查 | 快模型 | `off` | [[server/src/coordinator/index.ts:545]] |
 | 滚动摘要 | 快模型 | `off` | [[server/src/coordinator/index.ts:575-576]] |
-| 语音整理 | 快模型 | `off` | [[server/src/voice/index.ts:85-86]] |
+| 语音整理 | 快模型 | `off` | [[server/src/voice/index.ts:105-106]] |
 
 原则是：用户在等、且任务相对机械的（首译、发送前检查、语音整理）用快模型并关掉推理；需要读懂上下文做判断的（完整标注、误会、问答）用主模型。换模型和本地部署的配置见 [模型接入](/engineering/models)。
 
@@ -70,7 +70,7 @@ order: 20
 
 - **ID**：`nanoid` 的自定义字母表，12 位小写字母和数字 [[server/src/store.ts:9]]。短、URL 安全，放进提示词里也不占多少 token（每条消息在上下文里都带着 `[id]`）。
 - **语言识别**：没有引入语言检测库，而是按 Unicode 区段数字符：谚文、假名、汉字、拉丁、西里尔、泰文、阿拉伯文各计一类，按比例判定 [[server/src/coordinator/lang.ts:2-27]]。它只用来在模型回答之前先决定谁需要翻译，模型返回的 `source_lang` 会覆盖它（见 [个性化渲染](/engineering/rendering)）。
-- **语音**：ASR / TTS / 音色克隆抽象成可插拔的 `VoiceProvider` 接口 [[server/src/voice/provider.ts:27-33]]，当前没有注册任何实现 [[server/src/voice/providers/index.ts:5-10]]，前端退回浏览器自带的 SpeechRecognition 和 speechSynthesis（见 [语音提供方接口](/engineering/voice-provider)）。
+- **语音**：ASR / TTS / 音色克隆抽象成可插拔的 `VoiceProvider` 接口 [[server/src/voice/provider.ts:27-42]]，当前没有注册任何实现 [[server/src/voice/providers/index.ts:5-10]]，前端退回浏览器自带的 SpeechRecognition 和 speechSynthesis（见 [语音提供方接口](/engineering/voice-provider)）。
 - **测试**：单元测试用 Node 自带的 `node:test`，由 `tsx --test` 运行，覆盖语言识别、JSON 容错解析和语音删除片段定位 [[server/test/unit.test.ts:7-31]]；另有一个需要真实模型和运行中服务器的端到端冒烟脚本 [[server/scripts/smoke.ts:1-2]]，见 [测试](/engineering/testing)。
 
 ## 设计取舍

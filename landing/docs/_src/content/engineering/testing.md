@@ -11,7 +11,7 @@ order: 190
 
 ## 命令一览
 
-根目录的 `package.json` 用 npm workspaces 把命令转发给 `server` 包 [[package.json:14-20]]，真正的定义在 `server/package.json` [[server/package.json:6-12]]。
+根目录的 `package.json` 用 npm workspaces 把命令转发给 `server` 包 [[package.json:14-21]]，真正的定义在 `server/package.json` [[server/package.json:6-12]]。
 
 | 命令 | 实际执行 | 需要模型 | 需要运行中的服务器 |
 |---|---|---|---|

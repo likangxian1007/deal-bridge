@@ -28,7 +28,7 @@ order: 30
 ```
 
 - `nativeLang` 是语言代码（`zh`、`ko`、`en`、`ja` 等），决定这个人收到的译文是什么语言，也决定谁需要翻译：与原文语言相同的成员不翻译（见 [个性化渲染](/engineering/rendering)）。
-- `levels` 记录对其他语言的水平，取值 `none / beginner / daily / fluent / native` [[shared/types.ts:4]]。查询时走 `levelOf`：母语恒为 `native`，没填的语言视为 `none` [[shared/types.ts:366-370]]。这个水平决定标注密度和解释深度（见 [会话记忆](/engineering/memory)）。
+- `levels` 记录对其他语言的水平，取值 `none / beginner / daily / fluent / native` [[shared/types.ts:4]]。查询时走 `levelOf`：母语恒为 `native`，没填的语言视为 `none` [[shared/types.ts:367-371]]。这个水平决定标注密度和解释深度（见 [会话记忆](/engineering/memory)）。
 - `relations[otherUserId]` 记录"我相对于对方是什么"，是单向的，各自填写。
 - `explainDepthOverride` 让用户覆盖默认的解释深度（更详细 / 更简略）。
 - `culture` 是自由文本，原样放进提示词。
@@ -83,7 +83,7 @@ order: 30
 - `error`：失败，`error` 字段写原因。
 - `same-lang`：接收方母语与原文语言相同，直接看原文，没有译文也没有标注。
 
-`register` 是语域标签（如 `해요체`），`registerNote` 是写给**发送者**看的透明说明（如"已按敬语译出，因为 지민 是你的前辈"）。`modelVersion` 记录生成它的模型，方便评估时区分。`tts` 由语音模块在渲染完成后补上 [[server/src/voice/index.ts:117]]。
+`register` 是语域标签（如 `해요체`），`registerNote` 是写给**发送者**看的透明说明（如"已按敬语译出，因为 지민 是你的前辈"）。`modelVersion` 记录生成它的模型，方便评估时区分。`tts` 由语音模块在渲染完成后补上 [[server/src/voice/index.ts:138]]。
 
 推送时服务端按观看者过滤：作者看得到全部 Rendering（用于"对方视角预览"），接收方只拿到自己那一份 [[server/src/hub.ts:36-45]]，详见 [实时推送与可见性](/engineering/realtime)。
 
@@ -154,7 +154,7 @@ Insight 只推送给 `userId` 本人 [[server/src/hub.ts:63-65]]，启动时也�
 
 语音消息发送时 `sentVia` 为 `voice`，`voice` 字段携带录音地址、原始转写 `rawTranscript`、整理后的 `cleanedText`，以及被删片段 `removedSpans`。每个被删片段记录它在**原始转写**里的起止位置和删除原因（口癖、说错重来、重复、其他），界面据此逐段恢复。位置由服务端在整理后计算 [[server/src/voice/index.ts:48-61]]，这个函数有单元测试覆盖 [[server/test/unit.test.ts:19-31]]。
 
-`emotion` 和 `prosody`（语速、音高、能量）由 ASR 提供方给出，合成语音时作为风格参数传给 TTS [[server/src/voice/index.ts:103]]。语音链路见 [语音](/engineering/voice)。
+`emotion` 和 `prosody`（语速、音高、能量）由 ASR 提供方给出，合成语音时作为风格参数传给 TTS [[server/src/voice/index.ts:124]]。语音链路见 [语音](/engineering/voice)。
 
 ## 派生物如何挂在消息 id 上
 
@@ -164,8 +164,8 @@ Insight 只推送给 `userId` 本人 [[server/src/hub.ts:63-65]]，启动时也�
 | 本条消息新收录的词条 | `Message.collected`（词条名列表）与 `GlossaryEntry.fromMessageId` | [[server/src/coordinator/index.ts:172-173]] [[server/src/coordinator/index.ts:270]] |
 | 分享给全群的标注 | `Message.sharedNotes` | [[server/src/index.ts:306]] |
 | 误会提示、私下问答 | `Insight.messageId` | [[server/src/coordinator/index.ts:436]] [[server/src/coordinator/index.ts:472]] |
-| 合成语音文件 | 文件名 `tts-<消息id>-<接收方id>` | [[server/src/voice/index.ts:115]] |
-| 评估事件 | `EvalEvent.messageId` | [[shared/types.ts:278-289]] |
+| 合成语音文件 | 文件名 `tts-<消息id>-<接收方id>` | [[server/src/voice/index.ts:136]] |
+| 评估事件 | `EvalEvent.messageId` | [[shared/types.ts:279-290]] |
 
 重新渲染（手动重试或编辑后）会整体覆盖 `renderings`，但不会动原文；已经收录的词条和已经发出的私下提示不会撤回。
 

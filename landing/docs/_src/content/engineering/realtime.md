@@ -17,7 +17,7 @@ WebSocket 挂在 HTTP 服务的 `/ws` 路径上 [[server/src/index.ts:380-381]]�
 - 用户存在时把这条连接登记到该用户名下，回 `{ type: 'ready', userId }` [[server/src/index.ts:394-396]]。
 - `hello` 之前收到的其他帧一律忽略 [[server/src/index.ts:399]]，无法解析的 JSON 也直接丢弃 [[server/src/index.ts:386-391]]。
 
-客户端可以发的帧只有三种：`hello`、`send`、`typing` [[shared/types.ts:293-306]]。服务端可以推的事件类型见 [[shared/types.ts:308-318]]。
+客户端可以发的帧只有三种：`hello`、`send`、`typing` [[shared/types.ts:294-307]]。服务端可以推的事件类型见 [[shared/types.ts:309-319]]。
 
 > [!warn] 没有鉴权
 > `hello` 里的 `userId` 是自报的，服务端只检查它是否存在。这是原型的设定，适合本地演示和受控的评估实验，不适合直接公开部署。
@@ -98,11 +98,11 @@ WebSocket 挂在 HTTP 服务的 `/ws` 路径上 [[server/src/index.ts:380-381]]�
 
 `send` 帧的处理在 [[server/src/index.ts:405-427]]。注意先广播再调用 `onMessage()` [[server/src/index.ts:424-426]]：所有人立刻看到新消息的原文，不必等模型。这一刻消息的 `renderings` 还是空对象 [[server/src/index.ts:421]]。
 
-之后同一条消息会被以 `message:update` 推送多次：`renderMessage()` 为每位接收方建好 `pending` 或 `same-lang` 槽位时 [[server/src/coordinator/index.ts:88-95]]，快速译文到达时 [[server/src/coordinator/index.ts:148]]，完整渲染完成时 [[server/src/coordinator/index.ts:162]]，语音合成完成时 [[server/src/voice/index.ts:124]]。标注被分享 [[server/src/index.ts:308]] 和作者编辑消息 [[server/src/index.ts:330]] 也会触发。每次都推完整消息，客户端按 id 覆盖。
+之后同一条消息会被以 `message:update` 推送多次：`renderMessage()` 为每位接收方建好 `pending` 或 `same-lang` 槽位时 [[server/src/coordinator/index.ts:88-95]]，快速译文到达时 [[server/src/coordinator/index.ts:148]]，完整渲染完成时 [[server/src/coordinator/index.ts:162]]，语音合成完成时 [[server/src/voice/index.ts:145]]。标注被分享 [[server/src/index.ts:308]] 和作者编辑消息 [[server/src/index.ts:330]] 也会触发。每次都推完整消息，客户端按 id 覆盖。
 
 ## clientId 回执
 
-客户端发送时自己生成一个 `clientId` [[shared/types.ts:298]]，先在本地显示一条乐观占位。服务端广播 `message` 事件时，只在发给作者的那一份里带上这个 `clientId` [[server/src/hub.ts:51-54]]。作者的客户端看到它，就知道这条服务端消息对应哪个占位，用真实的消息 id 替换掉。其他成员收到的事件里 `clientId` 为空，他们本来也没有占位。
+客户端发送时自己生成一个 `clientId` [[shared/types.ts:299]]，先在本地显示一条乐观占位。服务端广播 `message` 事件时，只在发给作者的那一份里带上这个 `clientId` [[server/src/hub.ts:51-54]]。作者的客户端看到它，就知道这条服务端消息对应哪个占位，用真实的消息 id 替换掉。其他成员收到的事件里 `clientId` 为空，他们本来也没有占位。
 
 后续的 `message:update` 不带 `clientId` [[server/src/hub.ts:54]]，此时客户端已经可以用消息 id 匹配。
 

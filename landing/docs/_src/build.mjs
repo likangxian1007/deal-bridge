@@ -171,6 +171,9 @@ function snippet(ref, page, { context = true, max = 60 } = {}) {
   if (context && a === b) {
     from = Math.max(1, a - 3);
     to = Math.min(lines.length, a + 5);
+  } else if (context && r.a) {
+    from = Math.max(1, a - 2);
+    to = Math.min(lines.length, b + 2);
   }
   if (to - from + 1 > max) to = from + max - 1;
   const code = lines.slice(from - 1, to);
@@ -180,10 +183,11 @@ function snippet(ref, page, { context = true, max = 60 } = {}) {
     .split('\n')
     .map((l, i) => {
       const n = from + i;
-      const hot = n >= a && n <= b && (a !== b || true) ? (r.a ? ' hot' : '') : '';
+      // 只有展示了上下文时才高亮，整段都是引用范围时不高亮
+      const hot = r.a && (from < a || to > b) && n >= a && n <= b ? ' hot' : '';
       return `<span class="ln${hot}" data-n="${n}">${l || ' '}</span>`;
     })
-    .join('\n');
+    .join('');
   const label = r.a ? (a === b ? `${r.file}:${a}` : `${r.file}:${a}–${b}`) : r.file;
   return { r, a, b, label, html: `<pre class="code numbered"><code>${body}</code></pre>` };
 }
@@ -712,7 +716,7 @@ ${sidebar(p.out, p)}
   <div class="prose">${p.html}</div>
   ${p.refs}
   <nav class="pn" aria-label="上一篇和下一篇">${prev ? `<a class="pv" href="${L(prev.out)}"><small>上一篇</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${L(next.out)}"><small>下一篇</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav>
-  <div class="edit">这一页有错或过时了？改 <code>${esc(p.src)}</code> 后重新运行 <code>node landing/docs/_src/build.mjs</code>。</div>
+  <div class="edit">本页按仓库代码核对，源文件 <code>${esc(p.src)}</code>。</div>
 </article>
 </main>
 <aside class="toc" aria-label="本页目录">${toc.length ? `<div class="toc-in"><div class="toc-h">本页目录</div><ol>${tocHtml}</ol><button type="button" class="totop">${ICON.arrow}回到顶部</button></div>` : ''}</aside>

@@ -76,7 +76,7 @@ Group chat "首尔×上海 联合课题组" with 4 members.
 | [误会检测](/engineering/misunderstanding) | `memoryBlock(conv, { upToId: m.id })` | [[server/src/coordinator/index.ts:397]] |
 | [私下问答](/engineering/ask) | `memoryBlock(conv)`，含最新消息 | [[server/src/coordinator/index.ts:485]] |
 | [发送前检查](/engineering/precheck) | `memoryBlock(conv)`，含最新消息 | [[server/src/coordinator/index.ts:535]] |
-| [语音整理](/engineering/voice) | `memoryBlock(conv)`，含最新消息 | [[server/src/voice/index.ts:69]] |
+| [语音整理](/engineering/voice) | `memoryBlock(conv)`，含最新消息 | [[server/src/voice/index.ts:80]] |
 | 快速首译 | 只用 `recentBlock(conv, m.id, 6)`，最近 6 条，不带档案和词典 | [[server/src/coordinator/index.ts:284]] |
 
 快速首译刻意不读完整记忆：它的目标是一两秒内给出一个能看的译文，提示词越短越快（见 [个性化渲染](/engineering/rendering)）。
@@ -102,7 +102,7 @@ Group chat "首尔×上海 联合课题组" with 4 members.
 
 几点细节：
 
-- 水平通过 `levelOf` 查询，没填过的语言一律按 `none` 处理 [[shared/types.ts:366-370]]。
+- 水平通过 `levelOf` 查询，没填过的语言一律按 `none` 处理 [[shared/types.ts:367-371]]。
 - 用户在档案里设置了 `explainDepthOverride` 时，在策略末尾追加一句"读者要求比默认更详细 / 更简略" [[server/src/coordinator/context.ts:117-118]]，具体怎么调由模型把握。
 - 这里的"原文语言"用的是本地按字符区段猜出的语言 `guess`，而不是模型返回的 `source_lang` [[server/src/coordinator/index.ts:84]] [[server/src/coordinator/index.ts:114]]，因为策略要在调用模型之前写进提示词。对于中英混写的消息，猜测结果以汉字为主时判为中文 [[server/src/coordinator/lang.ts:22]]。
 - 与原文语言相同母语的成员根本不在翻译目标里 [[server/src/coordinator/index.ts:75-77]]，所以 `native` 这一档只在成员把某门非母语的水平填成 `native` 时才会用到。

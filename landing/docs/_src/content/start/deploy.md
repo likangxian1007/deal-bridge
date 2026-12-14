@@ -56,7 +56,7 @@ WebSocket 挂在同一个 HTTP 服务器的 `/ws` 路径上 [[server/src/index.t
 对外提供服务时，一般在前面放 Nginx 或 Caddy 处理 HTTPS。有三点要配对：
 
 1. **`/ws` 必须转发协议升级**。WebSocket 握手是一个带 `Upgrade: websocket` 头的 HTTP 请求，Nginx 默认不转发这两个逐跳头，不配就连不上。
-2. **请求体上限**。普通 JSON 接口上限 2 MB [[server/src/index.ts:24]]，语音上传和转写接口上限 25 MB [[server/src/voice/index.ts:134]]、[[server/src/voice/index.ts:160]]。Nginx 默认只允许 1 MB，需要调大。
+2. **请求体上限**。普通 JSON 接口上限 2 MB [[server/src/index.ts:24]]，语音上传和转写接口上限 25 MB [[server/src/voice/index.ts:155]]、[[server/src/voice/index.ts:181]]。Nginx 默认只允许 1 MB，需要调大。
 3. **空闲超时**。服务端每 30 秒对每条 WebSocket 发一次 ping [[server/src/index.ts:433-435]]，代理的读超时只要大于 30 秒，空闲连接就不会被掐断。
 
 Nginx 示例：

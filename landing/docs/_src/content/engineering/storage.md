@@ -75,7 +75,7 @@ ID 由 nanoid 生成，12 位小写字母和数字 [[server/src/store.ts:9]]。
 
 写入用异步的 `fs.appendFile`，错误被忽略 [[server/src/store.ts:115]]，记录失败不会影响业务。并发写入时行的先后不严格保证，分析时应以 `at` 排序。
 
-事件记录的字段定义见 `EvalEvent` [[shared/types.ts:278-289]]。
+事件记录的字段定义见 `EvalEvent` [[shared/types.ts:279-290]]。
 
 ### 匿名编号
 
@@ -98,7 +98,7 @@ ID 由 nanoid 生成，12 位小写字母和数字 [[server/src/store.ts:9]]。
 
 ## 事件名列表
 
-事件名定义在 `EvalEventName` [[shared/types.ts:255-276]]，与设计文档 §13 对应，另多了 `presend.cancelled` 和 `annotation.shared`。下表标出每个事件在服务端代码里的记录位置；没有记录位置的，只能由客户端通过 `POST /api/events` 上报。
+事件名定义在 `EvalEventName` [[shared/types.ts:255-278]]，与设计文档 §13 对应，另多了 `presend.cancelled` 和 `annotation.shared`。下表标出每个事件在服务端代码里的记录位置；没有记录位置的，只能由客户端通过 `POST /api/events` 上报。
 
 | 事件 | 记录位置 | 说明 |
 |---|---|---|
@@ -112,7 +112,7 @@ ID 由 nanoid 生成，12 位小写字母和数字 [[server/src/store.ts:9]]。
 | `glossary.auto_added` | [[server/src/coordinator/index.ts:274]] | `userId` 为 `ai` |
 | `glossary.edited` | [[server/src/index.ts:229]] [[server/src/index.ts:251]] [[server/src/index.ts:283]] | `data.op` 为 `add` / `edit` / `remove` |
 | `glossary.reverted` | [[server/src/index.ts:271]] | `data.to` 为目标版本 |
-| `voice.recorded` | [[server/src/voice/index.ts:165]] | 上传录音时 |
+| `voice.recorded` | [[server/src/voice/index.ts:186]] | 上传录音时 |
 | `voice.restored_removed_span` | 客户端上报 | 恢复被整理掉的片段 |
 | `voice.sent` | [[server/src/index.ts:425]] | 语音消息发出时 |
 | `tts.played` / `tts.switched_to_original` | 客户端上报 | |

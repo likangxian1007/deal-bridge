@@ -87,7 +87,7 @@ order: 201
 - 误会检测：再带一次完整记忆 [[server/src/coordinator/index.ts:397]]；
 - 滚动摘要：大约每 8 条一次，输入是旧摘要加 8 条左右。
 
-也就是说，完整记忆每条消息至少发两次。发送前检查每个不同的草稿发一次 [[server/src/coordinator/index.ts:535]]，私下问答和语音整理各发一次 [[server/src/coordinator/index.ts:485]] [[server/src/voice/index.ts:69]]。记忆越长，这些调用的成本同比上涨。
+也就是说，完整记忆每条消息至少发两次。发送前检查每个不同的草稿发一次 [[server/src/coordinator/index.ts:535]]，私下问答和语音整理各发一次 [[server/src/coordinator/index.ts:485]] [[server/src/voice/index.ts:80]]。记忆越长，这些调用的成本同比上涨。
 
 ### 会话之间没有共享
 

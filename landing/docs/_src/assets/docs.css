@@ -477,3 +477,10 @@ pre.numbered code{padding:0}
 @media (min-width:1241px){.prose .flow{margin-left:-48px;margin-right:-48px}}
 
 .fcount,.meta,.idx-row .min,.tbl td{font-variant-numeric:tabular-nums}
+
+/* critic 返工：代码块标题栏在窄屏不挤压复制按钮；深色模式下代码块要有边界 */
+.codefig figcaption{min-width:0}
+.codefig figcaption>span:not(.lang){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{flex:none;white-space:nowrap}
+[data-theme="dark"] .codefig,[data-theme="dark"] .cref-pop{box-shadow:0 0 0 1px rgba(255,255,255,.09),var(--sh-2)}
+.ln{min-height:1.65em}

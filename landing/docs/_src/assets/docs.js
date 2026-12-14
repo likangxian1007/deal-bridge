@@ -243,6 +243,15 @@
         d.classList.toggle('on', i === k);
         d.setAttribute('aria-current', i === k ? 'step' : 'false');
       });
+      // 窄屏下图比可视区宽：把当前步骤的节点横移到视野中间
+      const sc = fig.querySelector('.flow-scroll');
+      const lit = st.nodes.map((id) => nodes.get ? nodes.get(id) : nodes[id]).filter(Boolean);
+      if (sc && lit.length && sc.scrollWidth > sc.clientWidth + 4) {
+        const sr = sc.getBoundingClientRect();
+        const xs = lit.map((el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2 - sr.left + sc.scrollLeft; });
+        const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+        sc.scrollTo({ left: Math.max(0, mid - sc.clientWidth / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
       if (count) count.textContent = String(k + 1).padStart(2, '0');
       if (prev) prev.disabled = k === 0 && !timer;
       if (next) next.disabled = k === n - 1 && !timer;
@@ -360,10 +369,11 @@
       const inT = e._t.indexOf(t);
       const inX = e._x.indexOf(t);
       if (inT < 0 && inX < 0) return 0;
-      if (inT >= 0) sc += 10 + (inT === 0 ? 6 : 0) + (e.h && (e.h.toLowerCase().indexOf(t) >= 0) ? 4 : 0);
+      // 标题命中的整页排在小节和正文前面
+      if (inT >= 0) sc += 10 + (inT === 0 ? 6 : 0) + (e.k === 0 ? 18 : 0) + (e.h && (e.h.toLowerCase().indexOf(t) >= 0) ? 4 : 0);
       if (inX >= 0) sc += 2 + Math.min(3, e._x.split(t).length - 1);
     }
-    return sc + (e.k === 0 ? 3 : 0);
+    return sc + (e.k === 0 ? 3 : 0) + (/^engineering\//.test(e.u || '') ? 2 : 0);
   }
   function hl(text, ts) {
     let out = esc(text);
@@ -371,7 +381,8 @@
       const re = new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
       out = out.replace(re, (m) => `<mark>${m}</mark>`);
     }
-    return out;
+    out = out.replace(/<\/mark><mark>/g, '');
+    return out.replace(/<\/mark><mark>/g, '');
   }
   function snippetAround(x, ts) {
     const lx = x.toLowerCase();

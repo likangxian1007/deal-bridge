@@ -18,9 +18,9 @@ order: 202
 | 误会检测 | 前 6 条里有别人的消息时 | 主模型 | `low` | 2000 | [[server/src/coordinator/index.ts:390-393]] [[server/src/coordinator/index.ts:408]] |
 | 滚动摘要 | 每滑出 8 条 | 快模型 | 关 | 800 | [[server/src/coordinator/index.ts:572-578]] |
 | 降级直译 | 完整渲染失败时，每个没拿到首译的接收方一次 | 快模型 | 关 | 800 | [[server/src/coordinator/index.ts:352-358]] |
-| 语音合成 | 语音消息渲染后，每个接收方一次 | 语音服务 | - | - | [[server/src/voice/index.ts:104-122]] |
+| 语音合成 | 语音消息渲染后，每个接收方一次 | 语音服务 | - | - | [[server/src/voice/index.ts:125-143]] |
 
-发送之前还有：发送前检查（快模型、关推理、2500）[[server/src/coordinator/index.ts:545]]，语音整理（快模型、关推理、1500）[[server/src/voice/index.ts:82-88]]。私下问答用主模型、`low`、1500 [[server/src/coordinator/index.ts:499]]。主模型和快模型由 `LLM_MODEL`、`LLM_FAST_MODEL` 配置，不配快模型时两者相同 [[server/src/config.ts:21-23]]。
+发送之前还有：发送前检查（快模型、关推理、2500）[[server/src/coordinator/index.ts:545]]，语音整理（快模型、关推理、1500）[[server/src/voice/index.ts:103-107]]。私下问答用主模型、`low`、1500 [[server/src/coordinator/index.ts:499]]。主模型和快模型由 `LLM_MODEL`、`LLM_FAST_MODEL` 配置，不配快模型时两者相同 [[server/src/config.ts:21-23]]。
 
 渲染、误会检测、摘要三件事在 `onMessage` 里同时启动，互不等待 [[server/src/coordinator/index.ts:594-598]]。
 
@@ -140,7 +140,7 @@ order: 202
 - 首次启动时，演示消息逐条渲染，每条等上一条完成 [[server/src/index.ts:35-41]]；
 - 同一个会话同时只跑一个摘要任务 [[server/src/coordinator/index.ts:561-569]]。
 
-其余调用都是"来一个发一个"。对照组的基线渲染对每个接收方并行调用 [[server/src/coordinator/index.ts:302-330]]，降级直译 [[server/src/coordinator/index.ts:349-364]] 和语音合成 [[server/src/voice/index.ts:104-122]] 也一样。
+其余调用都是"来一个发一个"。对照组的基线渲染对每个接收方并行调用 [[server/src/coordinator/index.ts:302-330]]，降级直译 [[server/src/coordinator/index.ts:349-364]] 和语音合成 [[server/src/voice/index.ts:125-143]] 也一样。
 
 模型服务返回 429（限流）时，`chat()` 把它和其他 HTTP 错误一样包装成 `LLMError` [[server/src/llm.ts:56-59]]，`chatJSON()` 随即原样重试 [[server/src/llm.ts:84-92]]，没有等待，也不读 `Retry-After`。
 
