@@ -1,0 +1,14 @@
+# 言外 voice sidecar. Install PyTorch for your GPU first (https://pytorch.org), then: pip install -r requirements.txt
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+numpy
+soundfile>=0.12
+librosa>=0.10
+imageio-ffmpeg>=0.5
+funasr>=1.1          # SenseVoiceSmall (mixed zh/en/ja/ko/yue + emotion + events)
+faster-whisper>=1.0  # Whisper large-v3, second opinion biased by the group glossary
+edge-tts>=6.1        # free neural TTS in 100+ languages
+torch
+torchaudio

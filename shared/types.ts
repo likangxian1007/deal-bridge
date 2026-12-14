@@ -516,6 +516,7 @@ export type EvalEventName =
   | 'voice.recorded'
   | 'voice.restored_removed_span'
   | 'voice.sent'
+  | 'voice.face'
   | 'tts.played'
   | 'tts.switched_to_original'
   | 'annotation.shared'

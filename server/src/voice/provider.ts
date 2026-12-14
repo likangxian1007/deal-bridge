@@ -33,6 +33,15 @@ export interface VoiceProvider {
   name: string;
   /** whether the provider is reachable right now (checked for /capabilities) */
   available?(): Promise<boolean>;
+  /** true when synthesize() speaks in the speaker's own voice (cloning); false = synthetic voice */
+  cloning?: boolean;
   transcribe?(audio: Buffer, mime: string, hints: TranscribeHints): Promise<TranscribeResult>;
   synthesize?(text: string, lang: string, opts: SynthesizeOptions): Promise<{ audio: Buffer; mime: string; voicePreserved?: boolean }>;
+  /**
+   * F17 face-to-face fast path. Forwards the client's multipart body (audio + meta JSON) unchanged and
+   * returns the provider's streaming NDJSON response (asr -> delta* -> check -> done).
+   */
+  face?(body: Buffer, contentType: string, signal?: AbortSignal): Promise<Response>;
+  /** fetch a file the provider produced (e.g. face-mode TTS); undefined when not found */
+  file?(name: string): Promise<{ data: Buffer; mime: string } | undefined>;
 }
