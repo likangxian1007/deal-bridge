@@ -225,6 +225,8 @@ function inline(src, ctx) {
     const short = sn.label.replace(/^(server\/src|shared|server)\//, '');
     return keep(`<button type="button" class="cref" data-ref="${id}" aria-expanded="false" title="${esc(sn.label)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>${esc(short)}</button>`);
   });
+  // inline images ![alt](/repo/path.jpg)
+  s = s.replace(/!\[([^\]\n]*)\]\(([^)\s]+)\)/g, (_, alt, src) => keep(imgTag(alt, src, ctx)));
   // links
   s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, text, href) => {
     const h = resolveHref(href, ctx);
@@ -262,6 +264,38 @@ function resolveHref(href, ctx) {
     return `${REPO_URL}/${isDir ? 'tree' : 'blob'}/main/${abs.replace(/\/$/, '')}`;
   }
   return href;
+}
+// images: a path starting with / is relative to the repo root (like code refs); inside a repo doc a
+// relative path is relative to that doc. Referenced files are copied to assets/img/<repo path>.
+const IMAGES = new Map(); // repo path -> output path
+function imageDims(abs) {
+  try {
+    const d = fs.readFileSync(abs);
+    if (d[0] === 0x89 && d[1] === 0x50) return [d.readUInt32BE(16), d.readUInt32BE(20)];
+    if (d[0] === 0xff && d[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < d.length && d[i] === 0xff) {
+        const m = d[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)];
+        i += 2 + d.readUInt16BE(i + 2);
+      }
+    }
+  } catch {}
+  return null;
+}
+function imgTag(alt, src, ctx) {
+  if (/^https?:/.test(src)) return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+  const rel = src.startsWith('/') ? src.slice(1) : ctx.page.repoFile ? path.posix.normalize(path.posix.join(path.posix.dirname(ctx.page.repoFile), src)) : src;
+  const abs = path.join(REPO, rel);
+  if (!fs.existsSync(abs)) {
+    warn(ctx.page.route, `missing image ${src}`);
+    return `<img src="${esc(src)}" alt="${esc(alt)}">`;
+  }
+  const out = `assets/img/${rel}`;
+  IMAGES.set(rel, out);
+  const dims = imageDims(abs);
+  const href = relHref(ctx.page.out, out);
+  return `<img src="${esc(href)}" alt="${esc(alt)}" loading="lazy" decoding="async"${dims ? ` width="${dims[0]}" height="${dims[1]}"` : ''}>`;
 }
 function relHref(fromOut, toOut) {
   const rel = path.posix.relative(path.posix.dirname(fromOut), toOut);
@@ -359,6 +393,17 @@ function blocks(src, ctx) {
       out.push(`<p class="entry-meta">${meta[1].split('·').map((x) => `<span>${inline(x.trim(), ctx)}</span>`).join('')}</p>`);
       continue;
     }
+    // a paragraph made only of images: screenshots, each with its alt text as caption, click to open full size
+    const imgs = para.map((l) => l.trim().match(/^!\[([^\]\n]*)\]\(([^)\s]+)\)$/));
+    if (imgs.every(Boolean)) {
+      const figs = imgs.map(([, alt, src]) => {
+        const tag = imgTag(alt, src, ctx);
+        const href = tag.match(/src="([^"]+)"/)[1];
+        return `<figure class="shot"><a class="shot-sc" href="${href}" target="_blank" rel="noopener" aria-label="打开原图：${esc(alt)}">${tag}</a>${alt ? `<figcaption>${inline(alt, ctx)}</figcaption>` : ''}</figure>`;
+      });
+      out.push(`<div class="shots">${figs.join('')}</div>`);
+      continue;
+    }
     out.push(`<p>${inline(text, ctx).replace(/\n/g, (m, o, s) => '')}</p>`.replace(/<\/?p>/g, (t) => t));
   }
   return out.join('\n');
@@ -402,8 +447,11 @@ function table(rows, ctx) {
   const align = cells(rows[1]).map((c) => (/^:-+:$/.test(c) ? 'center' : /-+:$/.test(c) ? 'right' : ''));
   const body = rows.slice(2).map(cells);
   const th = head.map((c, k) => `<th${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(c, ctx)}</th>`).join('');
-  const tb = body.map((r) => `<tr>${head.map((_, k) => `<td${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(r[k] ?? '', ctx)}</td>`).join('')}</tr>`).join('\n');
-  return `<div class="tbl"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
+  // front matter `tables: cards`: on narrow screens each row becomes a card, cells labelled by their header
+  const cards = ctx.page.tables === 'cards';
+  const label = (k) => (cards ? ` data-label="${esc(stripMd(head[k]))}"` : '');
+  const tb = body.map((r) => `<tr>${head.map((_, k) => `<td${label(k)}${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(r[k] ?? '', ctx)}</td>`).join('')}</tr>`).join('\n');
+  return `<div class="tbl${cards ? ' stack' : ''}"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
 }
 
 const CALLOUT = { note: '说明', tip: '建议', warn: '注意', warning: '注意', important: '注意', caution: '注意' };
@@ -519,9 +567,10 @@ for (const sec of ['start', 'engineering', 'more']) {
     const raw = fs.readFileSync(path.join(dir, f), 'utf8');
     const [meta, body] = readFront(raw);
     const slug = f.replace(/\.md$/, '');
-    const route = sec === 'more' ? `/${slug}` : `/${sec}/${slug}`;
-    const out = sec === 'more' ? `${slug}.html` : `${sec}/${slug}.html`;
-    addPage({ section: sec, slug, route, out, title: meta.title || slug, desc: meta.desc || '', group: meta.group || '', order: meta.order ?? 999, body, src: `landing/docs/_src/content/${sec}/${f}` });
+    // front matter `out: more/x.html` overrides the output path; the route is that path without .html
+    const out = meta.out || (sec === 'more' ? `${slug}.html` : `${sec}/${slug}.html`);
+    const route = meta.out ? '/' + meta.out.replace(/\.html$/, '') : sec === 'more' ? `/${slug}` : `/${sec}/${slug}`;
+    addPage({ section: sec, slug, route, out, title: meta.title || slug, desc: meta.desc || '', group: meta.group || '', order: meta.order ?? 999, tables: meta.tables || '', body, src: `landing/docs/_src/content/${sec}/${f}` });
   }
 }
 for (const d of REPO_DOCS) {
@@ -787,6 +836,7 @@ function homePage() {
     )
     .join('');
   const chips = [
+    ['Google 翻译实测', '/more/google-translate'],
     ['个性化渲染', '/engineering/rendering'],
     ['发送前检查', '/engineering/precheck'],
     ['本地运行', '/start/quickstart'],
@@ -836,6 +886,7 @@ function searchIndex() {
       const text = stripMd(parts[i + 2] || '')
         .replace(/^\s*>\s?\[![a-z]+\]/gim, '')
         .replace(/[|#>-]{2,}/g, ' ')
+        .replace(/\s\|\s/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 600);
@@ -852,7 +903,7 @@ function write(rel, content) {
   fs.writeFileSync(p, content);
 }
 // clean previously generated html (keep _src and assets sources)
-for (const d of ['start', 'engineering', 'design']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+for (const d of ['start', 'engineering', 'design', 'more', 'assets/img']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.rmSync(path.join(OUT, f));
 
 for (const p of pages) write(p.out, articlePage(p));
@@ -861,6 +912,10 @@ write('index.html', homePage());
 write('assets/search-index.js', searchIndex());
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['docs.css', 'docs.js']) fs.copyFileSync(path.join(SRC, 'assets', f), path.join(OUT, 'assets', f));
+for (const [rel, out] of IMAGES) {
+  fs.mkdirSync(path.dirname(path.join(OUT, out)), { recursive: true });
+  fs.copyFileSync(path.join(REPO, rel), path.join(OUT, out));
+}
 
 console.log(`built ${pages.length} pages + home + ${Object.keys(SEC_INDEX).length} section indexes @ ${BUILD.sha}`);
 if (warnings.length) {
