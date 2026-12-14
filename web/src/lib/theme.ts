@@ -4,10 +4,10 @@ import { setForcedReduce } from './motion';
 
 export type ThemeId = 'deepseek' | 'night' | 'paper' | 'auto';
 export const THEMES: { id: ThemeId; name: string; note: string; swatch: [string, string, string] }[] = [
-  { id: 'deepseek', name: 'DeepSeek 蓝', note: '白底冷灰，主蓝 #4D6BFE', swatch: ['#FFFFFF', '#4D6BFE', '#0F1115'] },
+  { id: 'deepseek', name: 'DeepSeek 蓝', note: '白底冷灰，主蓝 #3F5CEB', swatch: ['#FFFFFF', '#3F5CEB', '#0F1115'] },
   { id: 'night', name: '深海夜间', note: '深藏青，适合暗光', swatch: ['#0E1014', '#6D86FF', '#ECEEF3'] },
   { id: 'paper', name: '纸墨朱批', note: '暖纸底，衬线批注', swatch: ['#F2EEE5', '#B5462B', '#1C1A17'] },
-  { id: 'auto', name: '跟随系统', note: '白天 DeepSeek 蓝，夜里深海', swatch: ['#FFFFFF', '#4D6BFE', '#0E1014'] },
+  { id: 'auto', name: '跟随系统', note: '白天 DeepSeek 蓝，夜里深海', swatch: ['#FFFFFF', '#3F5CEB', '#0E1014'] },
 ];
 
 const KEY = 'yanwai.prefs';
