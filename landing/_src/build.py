@@ -30,7 +30,7 @@ ICONS = {
  'SEARCH': '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>',
 }
 # take the exact GitHub path from the original file to avoid typos
-orig = (B.parent / 'bak' / 'index.before.html').read_text(encoding='utf-8')
+orig = (B.parent / 'index.html').read_text(encoding='utf-8')
 ICONS['GH'] = re.search(r'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3\.58.*?</svg>', orig).group(0)
 for k, v in ICONS.items():
     body = body.replace('@@%s@@' % k, v)
@@ -88,7 +88,7 @@ def page(alt=False):
         b = b.replace('<a class="doc" href="docs/">文档</a>\n      </nav>', '<a class="doc" href="docs/">文档</a>\n      </nav>', 1)
     return head + b + '\n<script>\n' + js + '</script>\n</body>\n</html>\n'
 
-out = B.parent / 'deal-bridge' / 'landing'
+out = B.parent
 (out / 'index.html').write_text(page(False), encoding='utf-8')
 (out / 'index-alt.html').write_text(page(True), encoding='utf-8')
 print('ok', len(page(False)), len(page(True)))
