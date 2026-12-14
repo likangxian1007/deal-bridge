@@ -1,0 +1,24 @@
+{
+  "name": "yanwai-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Context-aware cross-cultural chat with an in-conversation AI coordinator (言外)",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "server"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w server",
+    "test": "npm run test -w server",
+    "smoke": "npm run smoke -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

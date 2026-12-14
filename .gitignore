@@ -2,7 +2,7 @@ node_modules/
 dist/
 .env
 .env.local
-data/*.json
+data/*
 !data/.gitkeep
 *.log
 .DS_Store
