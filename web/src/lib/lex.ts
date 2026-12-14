@@ -20,7 +20,7 @@ export const bcp47 = (l?: string) => (l ? BCP47[l] ?? l : 'zh-CN');
 
 /** One seal glyph per annotation kind (the vermilion superscript on markers). */
 export const KIND_GLYPH: Record<AnnotationKind, string> = { slang: '梗', term: '术', culture: '俗', tone: '语', honorific: '礼', subtext: '意' };
-export const KIND_ORDER: AnnotationKind[] = ['slang', 'term', 'culture', 'tone', 'honorific', 'subtext'];
+export const KIND_ORDER: AnnotationKind[] = ['honorific', 'tone', 'term', 'subtext', 'culture', 'slang'];
 
 /** How deep 言外 explains, by the reader's level in the source language (design §7.1). */
 export const DEPTH_BY_LEVEL: Record<Level, string> = {
@@ -34,10 +34,10 @@ export const DEPTH_SHORT: Record<Level, string> = { none: '详细', beginner: '�
 
 export const PERSONA_HINT: Record<PersonaKind, string> = {
   role: '你是谁、做什么工作或学习',
-  domain: '你的专业方向：决定你说的术语按哪个领域理解',
+  domain: '你的行业或专业，例如「服装面料外贸、走阿里国际站」：决定你说的术语按哪个领域理解',
   project: '最近在做的课题、生意或项目',
-  term: '你常说的词和它在你这里的本意，例如「编码 = 质性研究的 coding」',
-  style: '比如爱用梗、私聊随意、正式场合会切换语气',
+  term: '你常说的词和它在你这里的本意，例如「信保 = 阿里国际站的 Trade Assurance」',
+  style: '比如对客户和上级正式、朋友私聊随意',
 };
 export const PERSONA_KINDS: PersonaKind[] = ['role', 'domain', 'project', 'term', 'style'];
 

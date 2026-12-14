@@ -79,7 +79,7 @@ function Index({ conv }: { conv: Conversation }) {
         <span>点一下回到原句</span>
       </div>
       {notes.length === 0 ? (
-        <div className="empty-s">还没有批注。别人说到网络梗、术语、敬语或者话里有话的时候，言外会按你的语言水平在那句话下面画线。</div>
+        <div className="empty-s">还没有批注。别人话里有称呼和敬语、行业术语、委婉的拒绝或者网络用语的时候，言外会按你的语言水平在那句话下面画线。</div>
       ) : (
         <div className="idx">
           {notes.map(({ m, a }) => (

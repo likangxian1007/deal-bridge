@@ -57,7 +57,7 @@ export function Settings({ conv }: { conv: Conversation }) {
       <div className="set">
         <Switch on={s.precheck && full} disabled={!full} onChange={(v) => patch({ precheck: v })} title="发送前检查" desc="可能冒犯或被误解的话，发出前悄悄提醒你（只有你看得到）" />
         <Switch on={s.discloseAiRewrite} onChange={(v) => patch({ discloseAiRewrite: v })} title="公开「经 AI 调整语气」" desc="用了言外的改写时，让对方看到这个标识" />
-        <Switch on={s.autoCollectGlossary && full} disabled={!full} onChange={(v) => patch({ autoCollectGlossary: v })} title="自动收录词典" desc="出现新的梗和术语时，言外收进群词典（人改过的不会覆盖）" />
+        <Switch on={s.autoCollectGlossary && full} disabled={!full} onChange={(v) => patch({ autoCollectGlossary: v })} title="自动收录词典" desc="出现新的术语和说法时，言外收进群词典（人改过的不会覆盖）" />
       </div>
 
       <div className="p-h">

@@ -416,7 +416,7 @@ async function quickRender(conv: Conversation, m: Message, author: User, targets
   const ctx = recentBlock(conv, m.id, 6);
   const out = await chatJSON<Record<string, string>>({
     system:
-      'Translate the NEW chat message for each recipient, using the recent messages only as context. Keep the speaker\'s tone, emoji and register appropriate to the relation. Translate slang by meaning, not letters. Return ONLY JSON mapping recipient_id to translation.',
+      'Translate the NEW chat message for each recipient, using the recent messages only as context. Keep the speaker\'s tone, emoji and register appropriate to the relation, and address people by the title the relation calls for (e.g. Chinese 「王总」 to a Korean company head is 「왕 대표님」, never 「왕 씨」). Translate terms and slang by meaning, not letters. Return ONLY JSON mapping recipient_id to translation.',
     user: [
       `Recent messages:\n${ctx}`,
       `NEW message from ${author.name}${roleLine(author)}: ${m.original.text}`,
