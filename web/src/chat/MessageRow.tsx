@@ -450,8 +450,10 @@ function KeyFacts({ facts, own, recipient }: { facts: RenderedKeyFact[]; own: bo
     <div className={cx('kf', bad && 'has-bad')} role="group" aria-label="关键信息核对">
       <div className="kf-h">
         <Icon n="coin" />
-        关键信息 · 原文{facts.some((f) => f.target) ? ' → 译文' : ''}
-        {recipient && own ? ` · ${recipient.name} 读到的` : ''}
+        <span className="kf-ht">
+          关键信息 · 原文{facts.some((f) => f.target) ? ' → 译文' : ''}
+          {recipient && own ? ` · ${recipient.name} 读到的` : ''}
+        </span>
         <span className="pub-tag">双方可见</span>
       </div>
       {facts.map((f, i) => (

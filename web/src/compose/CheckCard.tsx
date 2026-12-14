@@ -119,7 +119,8 @@ export function CheckCard({
           {newCommits.length > 0 && (
             <>
               <div className="commit-h">
-                <span>⚠ 新增承诺 · 建议里出现了你原来没说的条件</span>
+                <Icon n="alert" />
+                <span>新增承诺 · 建议里出现了你原来没说的条件</span>
               </div>
               <ul>
                 {newCommits.map((c, k) => (

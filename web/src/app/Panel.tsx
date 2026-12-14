@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Conversation } from '../lib/types';
 import { useStore } from '../lib/store';
 import { useUI, setUI, closePanel, type PanelTab } from '../lib/ui';
@@ -67,6 +67,30 @@ export function Panel({ conv, wide, phone }: { conv: Conversation; wide: boolean
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, drawer, phone]);
+
+  // drawer: the chat behind it is inert, so focus moves in on open, Escape closes it, focus returns to the toggle
+  useEffect(() => {
+    if (!drawer || !open) return;
+    const el = ref.current;
+    // the sheet becomes visible a frame or two after open: keep trying for a few frames
+    let raf = 0;
+    let tries = 0;
+    const focusIn = () => {
+      if (!el || el.contains(document.activeElement)) return;
+      el.querySelector<HTMLElement>('[aria-selected="true"]')?.focus({ preventScroll: true });
+      if (!el.contains(document.activeElement) && ++tries < 20) raf = requestAnimationFrame(focusIn);
+    };
+    raf = requestAnimationFrame(focusIn);
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !document.querySelector('.pop:not(.leaving), .modal:not(.leaving)')) closePanel();
+    };
+    addEventListener('keydown', k);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('keydown', k);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.panel-tog')?.focus({ preventScroll: true }));
+    };
+  }, [drawer, open]);
 
   // tab indicator
   useLayoutEffect(() => {
