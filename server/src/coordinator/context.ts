@@ -132,11 +132,11 @@ export function explainPolicy(reader: User, sourceLang: string): string {
   const more = reader.explainDepthOverride === 'more';
   const less = reader.explainDepthOverride === 'less';
   const table: Record<string, string> = {
-    none: 'Reader cannot read the source language at all. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed (2-4 sentences), include an example and how to respond; include pronunciation (romanization) for short key phrases.',
+    none: 'Reader cannot read the source language at all. Annotate honorifics and forms of address, tone, terms, subtext, culture and slang. Explanations: detailed (2-4 sentences), include an example and how to respond; include pronunciation (romanization) for short key phrases.',
     beginner:
-      'Reader is a BEGINNER in the source language. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed with example, usage context and pronunciation (romanization).',
+      'Reader is a BEGINNER in the source language. Annotate honorifics and forms of address, tone, terms, subtext, culture and slang. Explanations: detailed with example, usage context and pronunciation (romanization).',
     daily:
-      'Reader has DAILY-level proficiency in the source language. Annotate slang/memes, culture-bound expressions and subtext only. Explanations: 1-2 sentences, compare to an equivalent expression in the reader’s native language when one exists.',
+      'Reader has DAILY-level proficiency in the source language. Annotate subtext, culture-bound expressions and slang/memes only. Explanations: 1-2 sentences, compare to an equivalent expression in the reader’s native language when one exists.',
     fluent: 'Reader is FLUENT in the source language. Annotate only subtext and strongly culture-bound expressions. Explanations: one short line.',
     native: 'Reader is native in the source language. Do not annotate, except group-specific terms.',
   };
