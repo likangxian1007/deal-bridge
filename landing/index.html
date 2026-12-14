@@ -7,7 +7,7 @@
 <meta name="description" content="言外是一个开源的多语种聊天应用：它认识会话里的每个人，母语、外语水平、彼此关系和各自的专业，把梗、术语、敬语和语气连同字面意思一起送到对方那边。">
 <meta property="og:title" content="言外 Subtext · 把言外之意，也翻过去">
 <meta property="og:description" content="跨语言、跨文化的聊天：个人档案、带上下文的翻译、原地解释、发送前检查与关键信息核对、误会提示、按住说话。开源，可自部署。">
-<meta name="theme-color" content="#F6F7FB">
+<meta name="theme-color" content="#F6F8FC">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,19 +15,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F7FB; --bg-2:#EDF0F7; --card:#FFFFFF; --card-2:#F5F7FC; --card-3:#ECF0F9;
-  --ink:#0D1325; --ink-2:#384056; --ink-3:#656E87; --ink-4:#9AA2B6;
-  --line:#DCE1EC; --line-2:#E9ECF4;
-  --brand:#4D6BFE; --brand-2:#3A57EE; --brand-soft:#E8EDFF; --brand-ink:#2B45D4; --on-brand:#FFFFFF;
-  --mine-bg:#E8EDFF; --mine-line:#D3DCFF;
-  --kk:#4D6BFE; --jm:#E5484D; --lc:#0E9C89; --yk:#D07A1E; --sy:#7C4DDB;
+  /* 颜色逐字对齐 docs/ui/tokens.css 的 deepseek 主题（--bg=bg-rail，--card=surface，--brand=acc，--brand-ink=acc-deep，--mine=own，人物色=c-*）；--m-* 标注色是落地页专用 */
+  --bg:#F6F8FC; --bg-2:#ECEFF5; --card:#FFFFFF; --card-2:#F7F8FB; --card-3:#EFF1F6;
+  --ink:#0F1115; --ink-2:#3B4150; --ink-3:#69707F; --ink-4:#9BA1AD;
+  --line:#E2E5EC; --line-2:#EAEDF2;
+  --brand:#4D6BFE; --brand-2:#3D5BF0; --brand-soft:#E9EDFF; --brand-ink:#2E4BE0; --on-brand:#FFFFFF;
+  --mine-bg:#EEF1FF; --mine-line:#DCE2FF;
+  --kk:#2F4A8A; --jm:#14836A; --lc:#C0701A; --yk:#BE4677; --sy:#5B6B7F;
   --m-slang:#4D6BFE; --m-slang-soft:#E3E9FF; --m-slang-ink:#2B45D4;
   --m-hon:#0E9C89; --m-hon-soft:#D9F2EC; --m-hon-ink:#0A7466;
   --m-sub:#E5484D; --m-sub-soft:#FDE6E6; --m-sub-ink:#BE2A30;
   --m-tone:#D07A1E; --m-tone-soft:#FBEBD6; --m-tone-ink:#9A570E;
-  --ok:#139A62; --ok-soft:#DCF3E8; --warn:#C96F12; --warn-soft:#FCEEDB; --warn-line:#F1D3A6; --bad:#E0393F; --bad-soft:#FDE4E4;
-  --d-bg:#0A0F1E; --d-card:#111a30; --d-card-2:#18223d; --d-line:#243051; --d-ink:#E9EDF8; --d-ink-2:#B3BCD4; --d-ink-3:#7E89A8; --d-ink-4:#4F5A79;
-  --d-accent:#7088FF; --d-accent-soft:rgba(112,136,255,.16); --d-on-accent:#0A0F1E; --d-hl:#F3F5FC;
+  --ok:#0E9F6E; --ok-soft:#E3F6EE; --warn:#B56A00; --warn-soft:#FFF3DC; --warn-line:#F1D3A6; --bad:#E0484D; --bad-soft:#FDECEC;
+  --d-bg:#0E1014; --d-card:#171A21; --d-card-2:#1E222B; --d-line:#272B35; --d-ink:#ECEEF3; --d-ink-2:#C3C8D3; --d-ink-3:#8E95A3; --d-ink-4:#646B79;
+  --d-accent:#6D86FF; --d-accent-soft:rgba(109,134,255,.16); --d-on-accent:#0E1014; --d-hl:#F3F5FC;
   --hero-glow:rgba(77,107,254,.10);
   --r-lg:20px; --r-md:14px; --r-sm:9px;
   --sh-1:0 1px 0 rgba(13,19,37,.04),0 1px 2px rgba(13,19,37,.05);
