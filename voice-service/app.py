@@ -30,7 +30,7 @@ import librosa
 import httpx
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response, JSONResponse, FileResponse, RedirectResponse
+from fastapi.responses import Response, JSONResponse, FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 HERE = Path(__file__).resolve().parent
@@ -190,17 +190,17 @@ def cjk_punct(t: str) -> str:
     return re.sub(r"(?<=[\u3400-\u9fff])\.(?!\d)", "。", t)
 
 
-def run_whisper(y: np.ndarray, vocab: list[str], langs: list[str]) -> dict:
+def run_whisper(y: np.ndarray, vocab: list[str], langs: list[str], language: str | None = None) -> dict:
     t = time.time()
     segs, info = whisper().transcribe(y, beam_size=5, vad_filter=True, condition_on_previous_text=False,
-                                      initial_prompt=whisper_prompt(vocab, langs) or None)
+                                      language=language, initial_prompt=whisper_prompt(vocab, langs) or None)
     text = cjk_punct("".join(s.text for s in segs).strip())
     return {"engine": "Whisper large-v3", "text": text, "lang": info.language, "ms": int((time.time() - t) * 1000)}
 
 
-def run_sensevoice(y: np.ndarray) -> dict:
+def run_sensevoice(y: np.ndarray, language: str = "auto") -> dict:
     t = time.time()
-    r = sensevoice().generate(input=y, cache={}, language="auto", use_itn=True, batch_size_s=60,
+    r = sensevoice().generate(input=y, cache={}, language=language, use_itn=True, batch_size_s=60,
                               merge_vad=True, merge_length_s=15)
     tagged = "".join(x.get("text", "") for x in r)
     res = parse_sensevoice(tagged)
@@ -418,6 +418,150 @@ async def pipeline(request: Request):
     return d
 
 
+# ---------------------------------------------------------------- F17 face-to-face ---------
+def face_asr(y: np.ndarray, src: str) -> dict:
+    """Speed path: the button already tells us the language, so one recogniser, language forced.
+    SenseVoice for zh/en/ja/ko/yue (~0.1-0.3 s on GPU); Whisper only for languages SenseVoice lacks."""
+    if src in SENSEVOICE_LANGS:
+        r = run_sensevoice(y, src)
+        return {"text": r["text"], "emotion": r.get("emotion"), "events": r.get("events") or [], "ms": r["ms"],
+                "engine": "SenseVoice"}
+    r = run_whisper(y, [], [src], language=src)
+    return {"text": r["text"], "emotion": None, "events": [], "ms": r["ms"], "engine": r["engine"]}
+
+
+def _line(obj: dict) -> bytes:
+    return (json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+@app.post("/face")
+async def face(request: Request, save: int = 0):
+    """F17 face-to-face mode. multipart: `audio` (any format) + `meta` JSON
+    {srcLang, tgtLang, relation?, speakerName?, listenerName?, speakerLang? (speaker's native language for `warn`,
+     default srcLang), mode: "full"|"lite", tts: bool, save?: bool,
+     text?: str (re-submit with a known transcript: skips ASR), gender?: "female"|"male"}.
+    Streams NDJSON: asr -> delta* -> check (full mode) -> done.  Raw audio is NOT kept unless save is set."""
+    t0 = time.perf_counter()
+    ms = lambda: int((time.perf_counter() - t0) * 1000)  # noqa: E731  (time since the request arrived ~ release)
+    form = await request.form()
+    try:
+        meta = json.loads(form.get("meta") or "{}")
+    except json.JSONDecodeError:
+        raise HTTPException(400, "meta must be JSON")
+    src, tgt = (meta.get("srcLang") or "").strip(), (meta.get("tgtLang") or "").strip()
+    if not src or not tgt:
+        raise HTTPException(400, "meta.srcLang and meta.tgtLang are required")
+    mode = meta.get("mode") if meta.get("mode") in ("full", "lite") else "full"
+    lite = mode == "lite"
+    want_tts = bool(meta.get("tts", True)) and not lite
+    keep = bool(save or meta.get("save"))
+    known = (meta.get("text") or "").strip()
+    up = form.get("audio")
+    data = await up.read() if up is not None and hasattr(up, "read") else b""
+    if not data and not known:
+        raise HTTPException(400, "audio is required (or meta.text for a re-submit)")
+    mime = getattr(up, "content_type", "") if up is not None else ""
+    y = decode_audio(data, mime) if data else None  # 415 here, before the stream starts
+
+    async def gen():
+        timings: dict = {}
+        recording = None
+        if keep and y is not None:  # consent-gated: only when the client explicitly asks
+            fid = _save(wav_bytes(y), "wav")
+            recording = f"/files/{fid}"
+        # 1. ASR -------------------------------------------------------------------------
+        if known:
+            a = {"text": known, "emotion": meta.get("emotion"), "events": [], "ms": 0, "engine": "client"}
+        elif y is None or len(y) < SR * 0.3:
+            a = {"text": "", "emotion": None, "events": [], "ms": 0, "engine": "SenseVoice"}
+        else:
+            try:
+                a = await asyncio.to_thread(face_asr, y, src)
+            except Exception as e:
+                yield _line({"stage": "error", "error": f"asr: {e}"[:300]})
+                yield _line({"stage": "done", "source": "", "translation": "", "warn": "", "pending": True,
+                             "timings": {"total": ms()}})
+                return
+        timings["asr"] = a["ms"]
+        yield _line({"stage": "asr", "text": a["text"], "lang": src, "emotion": a.get("emotion"),
+                     "events": a.get("events") or [], "engine": a["engine"], "ms": ms()})
+        if not a["text"].strip():
+            timings["total"] = ms()
+            yield _line({"stage": "done", "source": "", "translation": "", "warn": "", "empty": True,
+                         **({"recordingUrl": recording} if recording else {}), "timings": timings})
+            return
+        if not llm.configured():
+            yield _line({"stage": "error", "error": "LLM_API_KEY is not set"})
+            yield _line({"stage": "done", "source": a["text"], "translation": "", "warn": "", "pending": True,
+                         "timings": {**timings, "total": ms()}})
+            return
+        # prosody only feeds TTS; compute it in parallel with the LLM call
+        pros_task = (asyncio.create_task(asyncio.to_thread(lambda: pros.analyze(y, a["text"], src).dict()))
+                     if want_tts and y is not None else None)
+        tts_task = None
+
+        async def tts(text: str):
+            t = time.perf_counter()
+            p = None
+            if pros_task:
+                try:
+                    p = await pros_task
+                except Exception:
+                    p = None
+            audio, mime_, m = await synthesize(text, tgt, a.get("emotion"), p, meta.get("gender"))
+            fid = _save(audio, "wav" if mime_ == "audio/wav" else "mp3")
+            return {"audioUrl": f"/files/{fid}", "kept": m["kept"], "ms": int((time.perf_counter() - t) * 1000)}
+
+        # 2. one streamed LLM call: translation first, then {source, warn} ------------------
+        t_llm = time.perf_counter()
+        res = None
+        try:
+            async for kind, val in llm.face_stream(a["text"], src, tgt, meta.get("relation"), meta.get("speakerName"),
+                                                   meta.get("listenerName"), a.get("emotion"), lite=lite,
+                                                   speaker_lang=meta.get("speakerLang")):
+                if kind == "delta":
+                    if "firstDelta" not in timings:
+                        timings["firstDelta"] = ms()
+                    yield _line({"stage": "delta", "text": val})
+                elif kind == "translation":
+                    timings["translation"] = ms()
+                    if want_tts and val:
+                        tts_task = asyncio.create_task(tts(val))  # start speaking while the JSON tail arrives
+                elif kind == "meta":
+                    res = val
+        except Exception as e:
+            if tts_task:
+                tts_task.cancel()
+            yield _line({"stage": "error", "error": f"llm: {e}"[:300]})
+            yield _line({"stage": "done", "source": a["text"], "translation": "", "warn": "", "pending": True,
+                         "timings": {**timings, "total": ms()}})
+            return
+        timings["llm"] = int((time.perf_counter() - t_llm) * 1000)
+        timings.setdefault("translation", ms())
+        if not lite:  # the speaker's quick check: show it before TTS finishes
+            yield _line({"stage": "check", "source": res["source"], "warn": res["warn"], "ms": ms()})
+        # 3. optional TTS for the listener --------------------------------------------------
+        out = {"stage": "done", "source": res["source"], "translation": res["translation"], "warn": res["warn"],
+               "srcLang": src, "tgtLang": tgt, "mode": mode}
+        if want_tts and res["translation"]:
+            try:
+                tr = await (tts_task or tts(res["translation"]))
+                out.update(audioUrl=tr["audioUrl"], kept=tr["kept"])
+                timings["tts"] = tr["ms"]
+            except Exception as e:
+                out["ttsError"] = str(e)[:200]
+        if lite:
+            out["pending"] = True  # client re-submits later (mode=full, meta.text) to backfill polish/warn/TTS
+        if recording:
+            out["recordingUrl"] = recording
+        timings["total"] = ms()
+        out["timings"] = timings
+        yield _line(out)
+
+    return StreamingResponse(gen(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 @app.get("/files/{name}")
 async def files(name: str):
     p = OUT / Path(name).name
@@ -439,7 +583,18 @@ async def root():
 @app.on_event("startup")
 async def warm():
     if os.getenv("VOICE_PRELOAD", "1") == "1":
-        threading.Thread(target=lambda: (sensevoice(), DUAL_ASR and whisper()), daemon=True).start()
+        def _preload():
+            llm.warm()  # TLS context for the face-mode LLM client (~1.8 s on Windows, would block the event loop)
+            sensevoice()
+            try:  # one dummy pass so the first real utterance (face mode especially) does not pay CUDA warm-up
+                run_sensevoice(np.zeros(SR, dtype=np.float32), "zh")
+                librosa.resample(np.zeros(4410, dtype=np.float32), orig_sr=44100, target_sr=SR)
+                import edge_tts  # noqa: F401
+            except Exception:
+                pass
+            if DUAL_ASR:
+                whisper()
+        threading.Thread(target=_preload, daemon=True).start()
 
 
 if __name__ == "__main__":

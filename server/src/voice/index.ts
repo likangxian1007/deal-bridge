@@ -20,7 +20,7 @@ export function registerVoiceProvider(p: VoiceProvider) {
 
 const audioDir = () => path.join(config.dataDir, 'audio');
 
-async function activeProvider(cap: 'transcribe' | 'synthesize'): Promise<VoiceProvider | undefined> {
+async function activeProvider(cap: 'transcribe' | 'synthesize' | 'face'): Promise<VoiceProvider | undefined> {
   for (const p of providers) {
     if (!p[cap]) continue;
     try {
@@ -196,6 +196,58 @@ export function voiceRouter(): Router {
     if (!p) return res.status(501).json({ error: 'no server TTS provider; use browser speechSynthesis' });
     await synthesizeForMessage(m);
     res.json({ ok: true });
+  });
+
+  // F17 face-to-face: multipart (audio + meta JSON) in, NDJSON stream out. See voice-service/README.md.
+  r.post('/face', express.raw({ type: () => true, limit: '25mb' }), async (req, res) => {
+    const p = await activeProvider('face');
+    if (!p?.face) return res.status(501).json({ error: 'face mode needs the voice sidecar (npm run voice)' });
+    const ctrl = new AbortController();
+    res.on('close', () => ctrl.abort()); // client went away: stop the upstream LLM/TTS work
+    let up: Response;
+    try {
+      up = await p.face(req.body as Buffer, String(req.headers['content-type'] || ''), ctrl.signal);
+    } catch (e: any) {
+      return res.status(502).json({ error: e?.message || String(e) });
+    }
+    if (!up.ok || !up.body) {
+      return res.status(up.status === 501 ? 501 : up.status || 502).type(up.headers.get('content-type') || 'text/plain').send(await up.text());
+    }
+    res.status(200);
+    res.setHeader('content-type', 'application/x-ndjson; charset=utf-8');
+    res.setHeader('cache-control', 'no-cache');
+    res.setHeader('x-accel-buffering', 'no');
+    res.flushHeaders();
+    // pass lines through as they arrive; point sidecar file URLs at this server's proxy route
+    const rewrite = (line: string) =>
+      line.includes('"/files/') ? line.replace(/"\/files\/([\w.-]+)"/g, '"/api/voice/face/files/$1"') : line;
+    const decoder = new TextDecoder();
+    let buf = '';
+    try {
+      for await (const chunk of up.body as unknown as AsyncIterable<Uint8Array>) {
+        buf += decoder.decode(chunk, { stream: true });
+        let i: number;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          res.write(rewrite(buf.slice(0, i)) + '\n');
+          buf = buf.slice(i + 1);
+        }
+      }
+      buf += decoder.decode();
+      if (buf.trim()) res.write(rewrite(buf) + '\n');
+    } catch (e: any) {
+      if (!ctrl.signal.aborted) res.write(JSON.stringify({ stage: 'error', error: e?.message || String(e) }) + '\n');
+    }
+    logEvent({ name: 'voice.face', userId: String(req.query.userId || ''), convId: String(req.query.convId || '') });
+    res.end();
+  });
+
+  // TTS files produced by the sidecar for face mode
+  r.get('/face/files/:name', async (req, res) => {
+    const p = await activeProvider('face');
+    if (!p?.file) return res.status(501).end();
+    const f = await p.file(path.basename(String(req.params.name))).catch(() => undefined);
+    if (!f) return res.status(404).end();
+    res.type(f.mime).send(f.data);
   });
 
   return r;

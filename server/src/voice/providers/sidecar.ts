@@ -73,4 +73,19 @@ export const sidecarProvider: VoiceProvider = {
       voicePreserved: r.headers.get('x-voice-preserved') === '1',
     };
   },
+
+  async face(body, contentType, signal) {
+    return fetch(`${BASE}/face`, {
+      method: 'POST',
+      headers: { 'content-type': contentType },
+      body: new Uint8Array(body),
+      signal: signal ?? AbortSignal.timeout(90_000),
+    });
+  },
+
+  async file(name) {
+    const r = await fetch(`${BASE}/files/${encodeURIComponent(name)}`, { signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) return undefined;
+    return { data: Buffer.from(await r.arrayBuffer()), mime: r.headers.get('content-type') || 'audio/mpeg' };
+  },
 };
