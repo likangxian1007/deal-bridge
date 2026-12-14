@@ -143,8 +143,9 @@ async function run(w, h, theme, full) {
   await pg.evaluate(() => window.__yw.toast('网络异常，这条没发出去 · 点消息下的「重试」再发一次')); await check('toast', false);
   for (const sc of ['invite', 'reply', 'f2f', 'confirm']) {
     await pg.evaluate(s => window.__yw.openScene(s), sc); await pg.waitForTimeout(500);
-    if (sc === 'reply') { await pg.evaluate(() => document.querySelector('[data-act=rp-mode][data-m=write]').click()); await pg.waitForTimeout(500); await pg.fill('#wrText', '部长，收到，这批货克重不够，下周三前补 200 米。'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); await check('scene-reply-generic', full); await pg.click('[data-act=wr-sample]'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); }
-    if (sc === 'f2f') { await pg.locator('[data-act=f2f-consent]').first().click(); }
+    if (sc === 'reply') { await pg.fill('#rdText', '네, 내부적으로 한번 검토해 볼게요. 결정되면 다시 연락드릴게요. 그리고 지난번 샘플은 평량이 조금 낮아서 고객 반응이 별로였습니다.'); await pg.click('[data-act=rd-go]'); await pg.waitForTimeout(1500); await check('scene-reply-read-long', full); }
+    if (sc === 'reply') { await pg.click('[data-act=rp-who][data-w=jimin]'); await pg.evaluate(() => document.querySelector('[data-act=rp-mode][data-m=write]').click()); await pg.waitForTimeout(500); await pg.fill('#wrText', '好的收到，明天我把信效度那部分发群里'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); await check('scene-reply-jimin-partial', full); await pg.click('[data-act=rp-who][data-w=seoyeon]'); await pg.waitForTimeout(500); await pg.fill('#wrText', '部长，收到，这批货克重不够，下周三前补 200 米。'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); await check('scene-reply-generic', full); await pg.click('[data-act=wr-sample]'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); }
+    if (sc === 'f2f') { await pg.locator('[data-act=f2f-consent]').first().click(); await pg.click('.chip[data-act=f2f-hints]'); }
     await check(`scene-${sc}`, true);
     if (sc === 'invite') { await pg.click('[data-act=inv-step][data-n="1"]'); await check('scene-invite-form', full); }
   }

@@ -24,7 +24,7 @@
   /* 自己发出的气泡 */
   --own-bg:#EEF1FF; --own-fg:#0F1115; --own-line:#DCE2FF; --own-acc:#2E4BE0; --own-wave:#4D6BFE; --own-play:#0F1115; --own-play-fg:#FFFFFF;
   /* 成员色（头像） */
-  --c-kk:#2F4A8A; --c-jimin:#14836A; --c-lucas:#C0701A; --c-yuki:#BE4677; --c-seoyeon:#5B6B7F; --on-av:#FFFFFF;
+  --c-kk:#2F4A8A; --c-jimin:#14836A; --c-lucas:#A3621A; --c-yuki:#BE4677; --c-seoyeon:#5B6B7F; --on-av:#FFFFFF;
   /* 浮层与阴影 */
   --head-bg:rgba(255,255,255,.86); --rail-hover:rgba(15,23,42,.04); --rail-card:#FFFFFF; --scrim:rgba(15,23,42,.28);
   --toast-bg:#0F1115; --toast-fg:#FFFFFF; --toast-acc:#9DB0FF;
@@ -47,7 +47,7 @@
   --acc:#6D86FF; --acc-deep:#A9B8FF; --acc-wash:#1E2750; --acc-wash-2:#161C33; --acc-line:rgba(109,134,255,.5); --on-acc:#0B0D12;
   --ok:#34C38F; --ok-wash:#12302A; --warn:#E5A53D; --warn-wash:#33270F; --bad:#FF6B70; --bad-wash:#3A1C20;
   --own-bg:#232D58; --own-fg:#ECEEF3; --own-line:#2E3A6E; --own-acc:#B3C0FF; --own-wave:#8DA0FF; --own-play:#ECEEF3; --own-play-fg:#232D58;
-  --c-kk:#5A78D6; --c-jimin:#2E9F80; --c-lucas:#C98431; --c-yuki:#C85C8A; --c-seoyeon:#7D8CA3; --on-av:#FFFFFF;
+  --c-kk:#4A66C4; --c-jimin:#1F7F66; --c-lucas:#9E6420; --c-yuki:#B04876; --c-seoyeon:#64748A; --on-av:#FFFFFF;
   --head-bg:rgba(14,16,20,.82); --rail-hover:rgba(255,255,255,.04); --rail-card:#171A21; --scrim:rgba(0,0,0,.5);
   --toast-bg:#ECEEF3; --toast-fg:#0E1014; --toast-acc:#2E4BE0;
   --sh-1:0 1px 2px rgba(0,0,0,.3);
