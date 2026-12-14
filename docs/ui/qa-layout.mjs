@@ -4,6 +4,9 @@
 //   escape-x      : 元素水平越出最近的“可见盒子”（有背景/边框/阴影/裁切的祖先）
 //   ind-escape    : 选中态滑块越出所在分段控件
 //   page-hscroll  : 整页出现横向滚动
+//   pill-squeeze  : 横幅 / 吐司 / 状态条里的文字被挤成窄柱竖排（平均每行不到 6 个字，或文字列比字号的 5 倍还窄）
+//   head-overflow : 顶栏（会话标题栏 / 场景标题栏）里的元素越出标题栏的上下边
+//   contrast      : 文字与它实际落在的背景对比度 < 4.5（大字 < 3），背景按祖先链逐层合成半透明色
 // 用法：node qa-layout.mjs   （结果为 0 才算过；退出码 1 = 有问题）
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -56,6 +59,46 @@ const CHECK = () => {
     const hit = document.elementFromPoint(cx, cy);
     if (hit && !btn.contains(hit) && !hit.contains(btn) && !hit.closest('#layer,.sheet,.modal,#scrim,.toasts,.fly,.card.check,.scn,.dock,.float,.banner')) res.push(['covered', lab(btn), 'by ' + lab(hit)]);
   }
+  /* 横幅 / 吐司 / 状态条：文字不能被挤成竖排 */
+  for (const el of document.querySelectorAll('.banner-in .bt, .toast .tx, .toast > span, .status-in .st-t')) {
+    const r = el.getBoundingClientRect(); if (r.width < 1) continue;
+    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.4;
+    const lines = Math.max(1, Math.round(r.height / lh)), chars = (el.textContent || '').trim().length;
+    if ((lines > 1 && chars / lines < 6) || (lines > 2 && r.width < fs * 5)) res.push(['pill-squeeze', lab(el), `${Math.round(r.width)}x${Math.round(r.height)} ${lines} 行`]);
+  }
+  /* 顶栏：子元素不得越出上下边 */
+  for (const hd of document.querySelectorAll('.chat-head, .scn-h')) {
+    const b = hd.getBoundingClientRect(); if (b.height < 1) continue;
+    for (const el of hd.querySelectorAll('*')) {
+      if (el.closest('svg,#banner')) continue; /* #banner 是有意挂在标题栏下方的提示条，不算越界 */ const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      if (r.top < b.top - 1 || r.bottom > b.bottom + 1) res.push(['head-overflow', lab(el), `T${Math.round(r.top - b.top)} B${Math.round(b.bottom - r.bottom)}`]);
+    }
+  }
+  /* 对比度 */
+  const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) { const n = c.match(/color\(srgb ([^)]+)\)/); if (!n) return null; const q = n[1].split(/[\s/]+/).filter(Boolean).map(Number); return [q[0] * 255, q[1] * 255, q[2] * 255, q[3] == null ? 1 : q[3]]; } const q = m[1].split(/[,\s/]+/).filter(Boolean).map(Number); return [q[0], q[1], q[2], q[3] == null ? 1 : q[3]]; };
+  const over = (top, bot) => [0, 1, 2].map(i => top[i] * top[3] + bot[i] * (1 - top[3])).concat(1);
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const bgOf = el => {
+    const stack = [];
+    for (let p = el; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.backgroundImage !== 'none' && !/^url/.test(cs.backgroundImage)) return null;
+      const c = parse(cs.backgroundColor); if (c && c[3] > 0) { stack.push(c); if (c[3] >= 1) break; }
+    }
+    let bg = [255, 255, 255, 1]; for (let i = stack.length - 1; i >= 0; i--) bg = over(stack[i], bg); return bg;
+  };
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.closest('.leaving,.scroller.ghost,svg,[aria-hidden=true],.skel,.fly,[aria-disabled=true],:disabled,.struck,.tk.del,.tk.swapold')) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+    const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
+    let op = 1; for (let p = el; p; p = p.parentElement) op *= +getComputedStyle(p).opacity; if (op < 0.98) continue;
+    const fg = parse(cs.color), bg = bgOf(el); if (!fg || !bg) continue;
+    const f = over(fg, bg); const L1 = lum(f), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.6 && +cs.fontWeight >= 700);
+    if (ratio < (big ? 3 : 4.5)) res.push(['contrast', lab(el), ratio.toFixed(2) + ' ' + cs.color + ' on rgb(' + bg.slice(0, 3).map(Math.round).join(',') + ')']);
+  }
   if (document.documentElement.scrollWidth > W + 1) res.push(['page-hscroll', String(document.documentElement.scrollWidth)]);
   return res;
 };
@@ -92,10 +135,15 @@ async function run(w, h, theme, full) {
       }
     }
   }
-  await pg.evaluate(() => { window.__yw.closePanel(); window.__yw.setViewer('kk'); });
+  await pg.evaluate(() => { window.__yw.closePanel(); window.__yw.setViewer('kk'); window.__yw.setConv('biz'); }); await pg.waitForTimeout(500);
+  /* 发送前检查卡（含关键数字红行）+ 一条长吐司 */
+  await pg.click('#sendBtn'); await pg.waitForTimeout(3200); await check('biz-check', full);
+  await pg.evaluate(() => document.querySelector('.card.check').scrollTop = 9999); await check('biz-check-scrolled', full);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
+  await pg.evaluate(() => window.__yw.toast('网络异常，这条没发出去 · 点消息下的「重试」再发一次')); await check('toast', false);
   for (const sc of ['invite', 'reply', 'f2f', 'confirm']) {
     await pg.evaluate(s => window.__yw.openScene(s), sc); await pg.waitForTimeout(500);
-    if (sc === 'reply') { await pg.click('[data-act=wr-sample]').catch(() => {}); await pg.evaluate(() => document.querySelector('[data-act=rp-mode][data-m=write]').click()); await pg.waitForTimeout(500); await pg.click('[data-act=wr-sample]'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1600); }
+    if (sc === 'reply') { await pg.evaluate(() => document.querySelector('[data-act=rp-mode][data-m=write]').click()); await pg.waitForTimeout(500); await pg.fill('#wrText', '部长，收到，这批货克重不够，下周三前补 200 米。'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); await check('scene-reply-generic', full); await pg.click('[data-act=wr-sample]'); await pg.click('[data-act=wr-go]'); await pg.waitForTimeout(1800); }
     if (sc === 'f2f') { await pg.locator('[data-act=f2f-consent]').first().click(); }
     await check(`scene-${sc}`, true);
     if (sc === 'invite') { await pg.click('[data-act=inv-step][data-n="1"]'); await check('scene-invite-form', full); }
@@ -103,11 +151,14 @@ async function run(w, h, theme, full) {
   await pg.evaluate(() => window.__yw.closeScene());
   await ctx.close();
 }
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) await run(w, h, 'deepseek', true);
-for (const th of ['night', 'paper']) for (const [w, h] of [[1440, 900], [390, 844]]) await run(w, h, th, w === 390);
+if (process.env.QL) { for (const th of ['deepseek', 'night', 'paper']) await run(1440, 900, th, false); await run(390, 844, 'paper', false); }
+else {
+  for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) await run(w, h, 'deepseek', true);
+  for (const th of ['night', 'paper']) for (const [w, h] of [[1440, 900], [390, 844]]) await run(w, h, th, w === 390);
+}
 await browser.close();
 const uniq = new Map(); problems.forEach(p => { const k = p.slice(2).join(' | '); if (!uniq.has(k)) uniq.set(k, p); });
 console.log(`checks: ${checks}  problems: ${problems.length} (unique ${uniq.size})  page errors: ${errors.length}`);
-[...uniq.values()].slice(0, 80).forEach(p => console.log(' -', p.join(' | ')));
+[...uniq.values()].slice(0, 160).forEach(p => console.log(' -', p.join(' | ')));
 errors.slice(0, 20).forEach(e => console.log(' ! ', e));
 process.exit(problems.length || errors.length ? 1 : 0);
