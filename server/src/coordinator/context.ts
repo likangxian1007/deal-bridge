@@ -1,0 +1,120 @@
+// Builds the shared conversation memory every 言外 capability reads:
+// member profiles + relations + glossary + rolling summary + recent originals.
+import { config } from '../config.js';
+import { store } from '../store.js';
+import {
+  CLOSENESS_LABEL,
+  LANG_NAME,
+  RELATION_LABEL,
+  type Conversation,
+  type Message,
+  type User,
+  levelOf,
+} from '../../../shared/types.js';
+
+export function langName(code: string) {
+  return LANG_NAME[code] ? `${LANG_NAME[code]} (${code})` : code;
+}
+
+export function describeMember(u: User, others: User[]): string {
+  const levels = Object.entries(u.levels)
+    .filter(([l]) => l !== u.nativeLang)
+    .map(([l, lv]) => `${l}: ${lv}`)
+    .join(', ');
+  const rels = others
+    .filter((o) => o.id !== u.id && u.relations[o.id])
+    .map((o) => {
+      const r = u.relations[o.id];
+      return `${u.name} is ${o.name}'s ${r.kind === 'peer' ? 'peer' : r.kind} (${r.closeness})`;
+    })
+    .join('; ');
+  return [
+    `- ${u.name} [id=${u.id}] native=${u.nativeLang}, region=${u.region}`,
+    levels ? `  other languages: ${levels}` : '  other languages: none',
+    u.culture ? `  background: ${u.culture}` : '',
+    rels ? `  relations: ${rels}` : '',
+    u.explainDepthOverride ? `  prefers ${u.explainDepthOverride === 'more' ? 'MORE detailed' : 'LESS detailed'} explanations` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+export function relationLine(from: User, to: User): string {
+  const r = from.relations[to.id];
+  if (!r) return `${from.name} → ${to.name}: relation unknown`;
+  return `${from.name} is ${to.name}'s ${r.kind} (${r.closeness}) — 中文：${from.name} 是 ${to.name} 的${RELATION_LABEL[r.kind]}，关系${CLOSENESS_LABEL[r.closeness]}`;
+}
+
+export function membersOf(conv: Conversation): User[] {
+  return conv.memberIds.map((id) => store.user(id)).filter(Boolean) as User[];
+}
+
+export function glossaryBlock(conv: Conversation): string {
+  const items = conv.glossary.filter((g) => !g.removed);
+  if (!items.length) return '(empty)';
+  return items
+    .map((g) => {
+      const meanings = Object.entries(g.meanings)
+        .map(([l, m]) => `${l}: ${m}`)
+        .join(' | ');
+      return `- "${g.term}" [${g.kind}${g.lockedBy ? ', member-locked: MUST follow' : ''}] ${meanings}${g.note ? ` (note: ${g.note})` : ''}`;
+    })
+    .join('\n');
+}
+
+export function messageLine(m: Message): string {
+  const author = store.user(m.authorId)?.name ?? m.authorId;
+  const reply = m.replyTo ? ` (replying to ${m.replyTo})` : '';
+  const via = m.sentVia === 'voice' ? ' [voice]' : '';
+  return `[${m.id}] ${author}${via}${reply}: ${m.original.text}`;
+}
+
+export function recentBlock(conv: Conversation, upToId?: string, n = config.contextMessages): string {
+  const all = store.messages(conv.id).filter((m) => m.authorId !== 'system');
+  let end = all.length;
+  if (upToId) {
+    const idx = all.findIndex((m) => m.id === upToId);
+    if (idx >= 0) end = idx;
+  }
+  const slice = all.slice(Math.max(0, end - n), end);
+  return slice.length ? slice.map(messageLine).join('\n') : '(no earlier messages)';
+}
+
+export function memoryBlock(conv: Conversation, opts: { upToId?: string } = {}): string {
+  const members = membersOf(conv);
+  return [
+    `## Conversation`,
+    `${conv.kind === 'dm' ? 'One-to-one chat' : 'Group chat'} "${conv.title}" with ${members.length} members.`,
+    ``,
+    `## Members (profiles are self-reported)`,
+    members.map((u) => describeMember(u, members)).join('\n'),
+    ``,
+    `## Group glossary (agreed meanings; follow them)`,
+    glossaryBlock(conv),
+    ``,
+    `## Summary of earlier conversation`,
+    conv.summary || '(none yet)',
+    ``,
+    `## Recent messages, oldest first (original text as written)`,
+    recentBlock(conv, opts.upToId),
+  ].join('\n');
+}
+
+export function explainPolicy(reader: User, sourceLang: string): string {
+  const lv = levelOf(reader, sourceLang);
+  const more = reader.explainDepthOverride === 'more';
+  const less = reader.explainDepthOverride === 'less';
+  const table: Record<string, string> = {
+    none: 'Reader cannot read the source language at all. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed (2-4 sentences), include an example and how to respond; include pronunciation (romanization) for short key phrases.',
+    beginner:
+      'Reader is a BEGINNER in the source language. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed with example, usage context and pronunciation (romanization).',
+    daily:
+      'Reader has DAILY-level proficiency in the source language. Annotate slang/memes, culture-bound expressions and subtext only. Explanations: 1-2 sentences, compare to an equivalent expression in the reader’s native language when one exists.',
+    fluent: 'Reader is FLUENT in the source language. Annotate only subtext and strongly culture-bound expressions. Explanations: one short line.',
+    native: 'Reader is native in the source language. Do not annotate, except group-specific terms.',
+  };
+  let s = table[lv] ?? table.none;
+  if (more) s += ' The reader asked for MORE detail than default.';
+  if (less) s += ' The reader asked for LESS detail than default.';
+  return s;
+}
