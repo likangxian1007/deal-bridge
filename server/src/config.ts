@@ -29,6 +29,15 @@ export const config = {
     timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 45000),
     jsonMode: bool(process.env.LLM_JSON_MODE, true),
   },
+  /**
+   * optional vision model for reading screenshots (F16). DeepSeek is text-only, so screenshots are rejected
+   * with 422 vision_unsupported unless VISION_MODEL is set (any OpenAI-compatible endpoint that accepts image_url).
+   */
+  vision: {
+    model: process.env.VISION_MODEL || '',
+    baseUrl: (process.env.VISION_BASE_URL || process.env.LLM_BASE_URL || 'https://api.deepseek.com').replace(/\/$/, ''),
+    apiKey: process.env.VISION_API_KEY || process.env.LLM_API_KEY || '',
+  },
   /** optional: DeepL key for condition A (plain MT baseline) */
   deeplKey: process.env.DEEPL_API_KEY || '',
   /** reasoning effort for personalised rendering: off | low | high */

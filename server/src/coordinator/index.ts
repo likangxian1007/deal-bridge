@@ -8,6 +8,8 @@ import { broadcastConversation, broadcastMessage, sendInsight } from '../hub.js'
 import { ASK_SYSTEM, MISUNDERSTANDING_SYSTEM, PRECHECK_SYSTEM, RENDER_SYSTEM, SUMMARY_SYSTEM } from './prompts.js';
 import { explainPolicy, langName, memoryBlock, membersOf, messageLine, recentBlock, relationLine } from './context.js';
 import { guessLang } from './lang.js';
+import { alignKeyFacts, cleanKeyFacts, commitmentCheck, extractNumbers } from './keyfacts.js';
+import { confirmedFacts, notePersonaActivity } from './persona.js';
 import {
   type Annotation,
   type AnnotationKind,
@@ -23,8 +25,8 @@ import {
 
 const KINDS: AnnotationKind[] = ['slang', 'term', 'culture', 'tone', 'honorific', 'subtext'];
 const CONF: Confidence[] = ['high', 'medium', 'low'];
-const asKind = (k: any): AnnotationKind => (KINDS.includes(k) ? k : k === 'idiom' ? 'culture' : k === 'implied' ? 'subtext' : 'culture');
-const asConf = (c: any): Confidence => (CONF.includes(c) ? c : 'medium');
+export const asKind = (k: any): AnnotationKind => (KINDS.includes(k) ? k : k === 'idiom' ? 'culture' : k === 'implied' ? 'subtext' : 'culture');
+export const asConf = (c: any): Confidence => (CONF.includes(c) ? c : 'medium');
 
 type Hook = (m: Message) => void | Promise<void>;
 const afterRenderHooks: Hook[] = [];
@@ -38,11 +40,14 @@ export function onRendered(h: Hook) {
 interface RenderOut {
   source_lang?: string;
   langs?: string[];
+  key_facts?: { kind: string; value: string; source?: string }[];
   renderings?: {
     recipient_id: string;
     text: string;
     register?: string;
     register_note?: string | null;
+    persona_note?: string | null;
+    key_facts?: { source?: string; value?: string; target?: string }[];
     annotations?: {
       kind: string;
       anchor: string;
@@ -65,7 +70,7 @@ interface RenderOut {
   }[];
 }
 
-function locate(text: string, anchor: string): [number, number] {
+export function locate(text: string, anchor: string): [number, number] {
   if (!anchor) return [-1, -1];
   let i = text.indexOf(anchor);
   if (i < 0) i = text.toLowerCase().indexOf(anchor.toLowerCase());
@@ -172,6 +177,10 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
   const collected = conv.settings.autoCollectGlossary ? collectGlossary(conv, m, out.glossary_candidates ?? []) : [];
   if (collected.length) m.collected = collected;
 
+  // key facts of the original (§7.6); each rendering's alignment is verified deterministically below
+  const keyFacts = cleanKeyFacts(out.key_facts);
+  m.keyFacts = keyFacts.length ? keyFacts : undefined;
+
   const byId = new Map((out.renderings ?? []).map((r) => [r.recipient_id, r]));
   for (const u of targets) {
     const r = byId.get(u.id);
@@ -210,6 +219,7 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
           visibility: 'self',
         } satisfies Annotation;
       });
+    const aligned = keyFacts.length ? alignKeyFacts(keyFacts, r.text, Array.isArray(r.key_facts) ? r.key_facts : []) : undefined;
     m.renderings[u.id] = {
       recipientId: u.id,
       lang: u.nativeLang,
@@ -217,9 +227,20 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
       text: r.text,
       register: r.register || undefined,
       registerNote: r.register_note || undefined,
+      personaNote: r.persona_note?.trim() || undefined,
+      keyFacts: aligned,
       annotations,
       modelVersion: config.llm.model,
     };
+    const bad = aligned?.filter((k) => !k.ok) ?? [];
+    if (bad.length)
+      logEvent({
+        name: 'keyfacts.mismatch_flagged',
+        userId: m.authorId,
+        convId: m.convId,
+        messageId: m.id,
+        data: { recipientId: u.id, text: r.text, facts: bad.map((k) => ({ kind: k.kind, source: k.source, target: k.target })) },
+      });
     logEvent({
       name: 'render.shown',
       userId: u.id,
@@ -231,6 +252,9 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
         register: r.register,
         annotations: annotations.length,
         kinds: annotations.map((a) => a.kind),
+        personaNote: r.persona_note || undefined,
+        keyFacts: aligned?.length,
+        keyFactsOk: aligned ? aligned.every((k) => k.ok) : undefined,
         sentVia: m.sentVia,
         aiAssisted: Boolean(m.aiAssisted),
       },
@@ -280,6 +304,12 @@ function collectGlossary(conv: Conversation, m: Message, cands: NonNullable<Rend
   return added;
 }
 
+/** Confirmed role / domain facts as a short parenthetical for the quick pass (model context only). */
+function roleLine(u: User): string {
+  const facts = confirmedFacts(u).filter((f) => f.kind === 'role' || f.kind === 'domain');
+  return facts.length ? ` (${facts.map((f) => f.text).join('; ')})` : '';
+}
+
 async function quickRender(conv: Conversation, m: Message, author: User, targets: User[]): Promise<Record<string, string> | null> {
   const ctx = recentBlock(conv, m.id, 6);
   const out = await chatJSON<Record<string, string>>({
@@ -287,7 +317,7 @@ async function quickRender(conv: Conversation, m: Message, author: User, targets
       'Translate the NEW chat message for each recipient, using the recent messages only as context. Keep the speaker\'s tone, emoji and register appropriate to the relation. Translate slang by meaning, not letters. Return ONLY JSON mapping recipient_id to translation.',
     user: [
       `Recent messages:\n${ctx}`,
-      `NEW message from ${author.name}: ${m.original.text}`,
+      `NEW message from ${author.name}${roleLine(author)}: ${m.original.text}`,
       `Recipients:\n${targets.map((u) => `- ${u.id}: ${langName(u.nativeLang)}; ${relationLine(author, u)}`).join('\n')}`,
     ].join('\n\n'),
     model: config.llm.fastModel,
@@ -541,17 +571,47 @@ async function runPrecheck(convId: string, senderId: string, draft: string): Pro
     '',
     `## Draft (not sent yet) — written in ${langName(guessLang(draft))}; the rewrite must also be in ${langName(guessLang(draft))}`,
     draft,
+    ...(extractNumbers(draft).length
+      ? ['', `## Numbers in the draft (key facts: the rewrite must keep each one unchanged): ${extractNumbers(draft).join(', ')}`]
+      : []),
   ].join('\n');
   const out = await chatJSON<any>({ system: PRECHECK_SYSTEM, user, model: config.llm.fastModel, effort: 'off', maxTokens: 2500 });
   const risk = ['none', 'low', 'medium', 'high'].includes(out?.risk) ? out.risk : 'none';
+  const rewrite: string | undefined = typeof out?.rewrite === 'string' && out.rewrite.trim() ? out.rewrite.trim() : undefined;
+  const mc = out?.meaning_check && typeof out.meaning_check === 'object' ? out.meaning_check : null;
+  const strs = (v: unknown) => (Array.isArray(v) ? v.map((x) => String(x ?? '').trim()).filter(Boolean) : []);
+  let meaningCheck: PrecheckResult['meaningCheck'];
+  if (rewrite || mc) {
+    meaningCheck = { kept: strs(mc?.kept), changed: strs(mc?.changed), warning: mc?.warning || undefined };
+    if (rewrite) {
+      // §7.6 hard rule, enforced deterministically: numbers added by the rewrite are new commitments,
+      // numbers of the draft missing from the rewrite are changed key facts
+      // (numbers the sender already stated in this conversation, e.g. an earlier quote, are restatements)
+      const stated = store
+        .messages(convId)
+        .filter((x) => x.authorId === senderId)
+        .slice(-config.contextMessages)
+        .flatMap((x) => extractNumbers(x.original.text));
+      const { newCommitments, keyFactsChanged } = commitmentCheck(draft, rewrite, strs(mc?.new_commitments), stated);
+      if (newCommitments.length) meaningCheck.newCommitments = newCommitments;
+      if (keyFactsChanged.length) meaningCheck.keyFactsChanged = keyFactsChanged;
+      if (newCommitments.length || keyFactsChanged.length)
+        logEvent({
+          name: 'presend.new_commitment_flagged',
+          userId: senderId,
+          convId,
+          data: { draft, rewrite, newCommitments, keyFactsChanged },
+        });
+    }
+  }
   return {
     draft,
     risk,
     issues: Array.isArray(out?.issues) ? out.issues.filter((i: any) => i?.problem) : [],
-    rewrite: out?.rewrite || undefined,
+    rewrite,
     draftPreview: out?.draft_preview || undefined,
     rewritePreview: out?.rewrite_preview || undefined,
-    meaningCheck: out?.meaning_check || undefined,
+    meaningCheck,
     registerNotes: out?.register_notes || undefined,
   };
 }
@@ -595,4 +655,5 @@ export function onMessage(m: Message) {
   renderMessage(m).catch((e) => console.error('[render]', e));
   detectMisunderstanding(m).catch((e) => console.error('[mis]', e));
   maybeSummarize(m.convId).catch(() => {});
+  notePersonaActivity(m);
 }

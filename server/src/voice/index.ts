@@ -9,6 +9,7 @@ import { logEvent, newId, store } from '../store.js';
 import { broadcastMessage } from '../hub.js';
 import { onRendered } from '../coordinator/index.js';
 import { langName, memoryBlock, membersOf, relationLine } from '../coordinator/context.js';
+import { hotwordsFrom } from '../coordinator/persona.js';
 import { POLISH_SYSTEM, levelInstruction } from './polish-prompt.js';
 import type { VoiceProvider } from './provider.js';
 import type { Message, PolishLevel, Prosody, RemovedSpan, VoiceCapabilities } from '../../../shared/types.js';
@@ -138,8 +139,9 @@ export function voiceRouter(): Router {
     const userId = String(req.query.userId || '');
     const conv = store.conversation(convId);
     const langs = conv ? [...new Set(membersOf(conv).map((u) => u.nativeLang))] : [];
+    const hotwords = hotwordsFrom(store.user(userId)?.persona ?? [], conv?.glossary ?? []);
     try {
-      const out = await p.transcribe(req.body as Buffer, String(req.headers['content-type'] || 'audio/webm'), { langs, userId, convId });
+      const out = await p.transcribe(req.body as Buffer, String(req.headers['content-type'] || 'audio/webm'), { langs, userId, convId, hotwords });
       res.json(out);
     } catch (e: any) {
       res.status(502).json({ error: e?.message || String(e) });

@@ -1,4 +1,5 @@
 // Minimal client for any OpenAI-compatible /chat/completions endpoint (DeepSeek by default).
+import { jsonrepair } from 'jsonrepair';
 import { config, llmConfigured } from './config.js';
 
 export type Effort = 'off' | 'low' | 'high';
@@ -59,6 +60,7 @@ export async function chat(opts: ChatOptions): Promise<string> {
     }
     const data = (await res.json()) as any;
     const content: string = data?.choices?.[0]?.message?.content ?? '';
+    if (process.env.LLM_DEBUG) console.error('[llm raw]', data?.choices?.[0]?.finish_reason, content);
     if (!content) throw new LLMError('LLM returned empty content');
     return content;
   } catch (e: any) {
@@ -76,7 +78,18 @@ export function parseJSON<T>(text: string): T {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
   if (start < 0 || end < start) throw new LLMError('No JSON object in model output');
-  return JSON.parse(raw.slice(start, end + 1)) as T;
+  const body = raw.slice(start, end + 1);
+  try {
+    return JSON.parse(body) as T;
+  } catch (e) {
+    // models occasionally emit unescaped quotes or stray commas inside long explanations
+    try {
+      return JSON.parse(jsonrepair(body)) as T;
+    } catch {
+      if (process.env.LLM_DEBUG) console.error('[llm unparsable]', body);
+      throw e;
+    }
+  }
 }
 
 export async function chatJSON<T>(opts: ChatOptions, retries = 1): Promise<T> {

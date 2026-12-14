@@ -1,5 +1,5 @@
 // Builds the shared conversation memory every 言外 capability reads:
-// member profiles + relations + glossary + rolling summary + recent originals.
+// member personas (confirmed facts only) + relations + glossary + rolling summary + recent originals.
 import { config } from '../config.js';
 import { store } from '../store.js';
 import {
@@ -28,10 +28,14 @@ export function describeMember(u: User, others: User[]): string {
       return `${u.name} is ${o.name}'s ${r.kind === 'peer' ? 'peer' : r.kind} (${r.closeness})`;
     })
     .join('; ');
+  // only facts the person confirmed feed the model; pending / rejected suggestions never do
+  const facts = (u.persona ?? []).filter((f) => f.status === 'confirmed');
   return [
     `- ${u.name} [id=${u.id}] native=${u.nativeLang}, region=${u.region}`,
     levels ? `  other languages: ${levels}` : '  other languages: none',
     u.culture ? `  background: ${u.culture}` : '',
+    facts.length ? `  persona (what this person does and what their words mean; confirmed by them):` : '',
+    ...facts.map((f) => `    - [${f.kind}] [${f.visibleTo === 'contacts' ? 'shareable' : 'private'}] ${f.text}`),
     rels ? `  relations: ${rels}` : '',
     u.explainDepthOverride ? `  prefers ${u.explainDepthOverride === 'more' ? 'MORE detailed' : 'LESS detailed'} explanations` : '',
   ]
@@ -86,7 +90,7 @@ export function memoryBlock(conv: Conversation, opts: { upToId?: string } = {}):
     `## Conversation`,
     `${conv.kind === 'dm' ? 'One-to-one chat' : 'Group chat'} "${conv.title}" with ${members.length} members.`,
     ``,
-    `## Members (profiles are self-reported)`,
+    `## Members (relations are self-reported; persona facts tagged [shareable] may be cited, [private] ones must never be quoted or revealed)`,
     members.map((u) => describeMember(u, members)).join('\n'),
     ``,
     `## Group glossary (agreed meanings; follow them)`,

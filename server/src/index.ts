@@ -5,23 +5,36 @@ import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { config, llmConfigured, ROOT } from './config.js';
 import { loadStore, logEvent, newId, readEvents, resetStore, saveNow, store } from './store.js';
-import { attach, broadcastConversation, broadcastMessage, broadcastToConv, detach, sendInsight, sendTo, viewMessage } from './hub.js';
+import { attach, broadcastConversation, broadcastMessage, broadcastToConv, broadcastUser, detach, publicUser, sendInsight, sendTo, viewMessage, withoutSecret } from './hub.js';
 import { ask, onMessage, precheck, renderMessage } from './coordinator/index.js';
+import { PERSONA_KINDS, makeFact } from './coordinator/persona.js';
 import { capabilities, voiceRouter } from './voice/index.js';
 import { registerProviders } from './voice/providers/index.js';
-import { seedDemo } from './seed.js';
+import { ensureSeedInvite, seedDemo } from './seed.js';
+import { InviteError, findInvite, guestInputError, guestKeyOk, invitePreview, inviteState, joinViaInvite, makeGuest, makeInvite, revokeInvite } from './invites.js';
+import { OcrUnavailable, isImageDataUrl, ocr, ocrAvailable } from './ocr.js';
+import { confirmSheet, externalReply, interpretExternal, rememberExternal, sheetSpan } from './coordinator/external.js';
+import { membersOf } from './coordinator/context.js';
+import { guessLang } from './coordinator/lang.js';
 import type {
   Bootstrap,
   ClientEvent,
+  Closeness,
   Conversation,
   EvalEventName,
+  ExternalContact,
+  JoinResult,
+  RelationKind,
   GlossaryEntry,
   Message,
   User,
 } from '../../shared/types.js';
 
 const app = express();
-app.use(express.json({ limit: '2mb' }));
+// screenshots for /api/external/interpret may be larger than ordinary JSON bodies
+const jsonSmall = express.json({ limit: '2mb' });
+const jsonLarge = express.json({ limit: '12mb' });
+app.use((req, res, next) => (req.path === '/api/external/interpret' ? jsonLarge : jsonSmall)(req, res, next));
 
 const bad = (res: express.Response, code: number, error: string) => res.status(code).json({ error });
 
@@ -42,14 +55,23 @@ async function seedIfEmpty() {
 }
 
 // ---------------------------------------------------------------- REST
-app.get('/api/health', (_req, res) => res.json({ ok: true, llm: llmConfigured(), model: config.llm.model }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, llm: llmConfigured(), model: config.llm.model, ocr: ocrAvailable() }));
 
-app.get('/api/users', (_req, res) => res.json(store.users()));
+// viewer = ?userId (or ?viewerId); without one only shareable confirmed persona facts are returned
+app.get('/api/users', (req, res) => {
+  const viewer = String(req.query.userId || req.query.viewerId || '');
+  res.json(store.users().map((u) => publicUser(u, viewer)));
+});
 
 app.post('/api/users', (req, res) => {
   const b = req.body ?? {};
   if (!b.name || !b.nativeLang) return bad(res, 400, 'name and nativeLang are required');
   const palette = ['#E4572E', '#3D7DCA', '#2A9D8F', '#B5589E', '#E9A03B', '#6A4C93', '#1B998B'];
+  // optional initial persona: [{kind, text, visibleTo?}] written by the person themselves
+  const persona = (Array.isArray(b.persona) ? b.persona : [])
+    .filter((f: any) => PERSONA_KINDS.includes(f?.kind) && String(f?.text ?? '').trim())
+    .slice(0, 30)
+    .map((f: any) => makeFact({ kind: f.kind, text: String(f.text).slice(0, 200), visibleTo: f.visibleTo === 'contacts' ? 'contacts' : 'self' }));
   const u: User = {
     id: 'u_' + newId(),
     name: String(b.name).slice(0, 32),
@@ -58,38 +80,117 @@ app.post('/api/users', (req, res) => {
     nativeLang: b.nativeLang,
     region: b.region || '',
     culture: b.culture || '',
+    persona,
     levels: b.levels || {},
     relations: b.relations || {},
     createdAt: Date.now(),
   };
   store.putUser(u);
-  res.json(u);
+  res.json(withoutSecret(u));
 });
 
 app.patch('/api/users/:id', (req, res) => {
   const u = store.user(String(req.params.id));
   if (!u) return bad(res, 404, 'user not found');
+  // persona facts are changed through /api/users/:id/persona only
   const allowed = ['name', 'avatar', 'color', 'nativeLang', 'region', 'culture', 'levels', 'relations', 'explainDepthOverride'] as const;
   for (const k of allowed) if (k in req.body) (u as any)[k] = req.body[k];
   store.putUser(u);
-  for (const c of store.conversationsOf(u.id)) broadcastToConv(c, { type: 'user', user: u });
-  res.json(u);
+  broadcastUser(u);
+  res.json(withoutSecret(u));
+});
+
+// ---- 「言外眼中的你」: only the owner may change their own persona (acting user from body.userId or ?userId)
+function personaOwner(req: express.Request, res: express.Response): User | null {
+  const u = store.user(String(req.params.id));
+  if (!u) {
+    bad(res, 404, 'user not found');
+    return null;
+  }
+  const acting = String(req.body?.userId || req.query.userId || '');
+  if (acting !== u.id) {
+    bad(res, 403, 'only the owner can change their persona');
+    return null;
+  }
+  u.persona ??= [];
+  return u;
+}
+
+app.get('/api/users/:id/persona', (req, res) => {
+  const u = store.user(String(req.params.id));
+  if (!u) return bad(res, 404, 'user not found');
+  res.json(publicUser(u, String(req.query.userId || '')).persona ?? []);
+});
+
+app.post('/api/users/:id/persona', (req, res) => {
+  const u = personaOwner(req, res);
+  if (!u) return;
+  const { kind, text, visibleTo } = req.body ?? {};
+  if (!PERSONA_KINDS.includes(kind)) return bad(res, 400, `kind must be one of ${PERSONA_KINDS.join(', ')}`);
+  if (!String(text ?? '').trim()) return bad(res, 400, 'text required');
+  const fact = makeFact({ kind, text: String(text).slice(0, 200), source: 'self', status: 'confirmed', visibleTo: visibleTo === 'contacts' ? 'contacts' : 'self' });
+  u.persona!.push(fact);
+  store.putUser(u);
+  broadcastUser(u);
+  res.json({ fact, user: u });
+});
+
+app.patch('/api/users/:id/persona/:fid', (req, res) => {
+  const u = personaOwner(req, res);
+  if (!u) return;
+  const f = u.persona!.find((x) => x.id === String(req.params.fid));
+  if (!f) return bad(res, 404, 'fact not found');
+  const { text, kind, status, visibleTo } = req.body ?? {};
+  if (kind !== undefined && !PERSONA_KINDS.includes(kind)) return bad(res, 400, 'bad kind');
+  if (status !== undefined && !['confirmed', 'pending', 'rejected'].includes(status)) return bad(res, 400, 'bad status');
+  if (visibleTo !== undefined && !['self', 'contacts'].includes(visibleTo)) return bad(res, 400, 'bad visibleTo');
+  if (text !== undefined && !String(text).trim()) return bad(res, 400, 'empty text');
+  const before = { text: f.text, kind: f.kind, status: f.status, visibleTo: f.visibleTo };
+  if (text !== undefined) f.text = String(text).trim().slice(0, 200);
+  if (kind !== undefined) f.kind = kind;
+  if (status !== undefined) f.status = status;
+  if (visibleTo !== undefined) f.visibleTo = visibleTo;
+  f.updatedAt = Date.now();
+  store.putUser(u);
+  broadcastUser(u);
+  const data = { factId: f.id, kind: f.kind, source: f.source, fromConvId: f.fromConvId, before };
+  if (f.status !== before.status && f.status === 'confirmed') logEvent({ name: 'persona.fact_confirmed', userId: u.id, convId: f.fromConvId, data });
+  if (f.status !== before.status && f.status === 'rejected') logEvent({ name: 'persona.fact_rejected', userId: u.id, convId: f.fromConvId, data });
+  if (f.text !== before.text || f.kind !== before.kind || f.visibleTo !== before.visibleTo)
+    logEvent({ name: 'persona.fact_edited', userId: u.id, convId: f.fromConvId, data: { ...data, text: f.text, visibleTo: f.visibleTo } });
+  res.json({ fact: f, user: u });
+});
+
+app.delete('/api/users/:id/persona/:fid', (req, res) => {
+  const u = personaOwner(req, res);
+  if (!u) return;
+  const f = u.persona!.find((x) => x.id === String(req.params.fid));
+  if (!f) return bad(res, 404, 'fact not found');
+  u.persona = u.persona!.filter((x) => x !== f);
+  // a deleted suggestion must not come back
+  if (f.source === 'inferred') store.addPersonaTombstone(u.id, f.text);
+  store.putUser(u);
+  broadcastUser(u);
+  res.json({ ok: true, user: u });
 });
 
 app.get('/api/bootstrap', async (req, res) => {
   const me = store.user(String(req.query.userId || ''));
   if (!me) return bad(res, 404, 'user not found');
+  // demo-level guest auth (F15): a guest presenting the wrong key is refused; no key = allowed
+  if (!guestKeyOk(me, req.query.guestKey)) return bad(res, 403, 'guest_key_mismatch');
   const conversations = store.conversationsOf(me.id).sort((a, b) => lastAt(b) - lastAt(a));
   const messages: Record<string, Message[]> = {};
   for (const c of conversations) messages[c.id] = store.messages(c.id).map((m) => viewMessage(m, me.id, c));
   const body: Bootstrap = {
-    me,
-    users: store.users(),
+    me: publicUser(me, me.id),
+    users: store.users().map((u) => publicUser(u, me.id)),
     conversations,
     messages,
     insights: store.insightsOf(me.id),
     llm: { configured: llmConfigured(), model: config.llm.model },
     voice: await capabilities(),
+    external: { ocr: ocrAvailable() },
   };
   res.json(body);
 });
@@ -332,11 +433,324 @@ app.post('/api/messages/:id/edit', (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------------------------------------------------------------- F15 join by link
+const isMember = (c: Conversation | undefined, userId: unknown): c is Conversation => Boolean(c && typeof userId === 'string' && c.memberIds.includes(userId));
+
+app.get('/api/conversations/:id/invites', (req, res) => {
+  const c = store.conversation(String(req.params.id));
+  if (!c) return bad(res, 404, 'conversation not found');
+  if (!isMember(c, String(req.query.userId || ''))) return bad(res, 403, 'members only');
+  res.json((c.invites ?? []).map((i) => ({ ...i, url: `/join/${i.token}` })));
+});
+
+app.post('/api/conversations/:id/invites', (req, res) => {
+  const c = store.conversation(String(req.params.id));
+  if (!c) return bad(res, 404, 'conversation not found');
+  const { userId, ttlHours } = req.body ?? {};
+  if (!isMember(c, userId)) return bad(res, 403, 'members only');
+  const ttl = Number(ttlHours);
+  const invite = makeInvite(userId, { ttlMs: Number.isFinite(ttl) && ttl > 0 ? Math.min(ttl, 24 * 365) * 3_600_000 : undefined });
+  c.invites = [...(c.invites ?? []), invite];
+  store.putConversation(c);
+  broadcastConversation(c);
+  logEvent({ name: 'invite.created', userId, convId: c.id, data: { token: invite.token, expiresAt: invite.expiresAt } });
+  res.json({ token: invite.token, url: `/join/${invite.token}`, invite });
+});
+
+app.delete('/api/conversations/:id/invites/:token', (req, res) => {
+  const c = store.conversation(String(req.params.id));
+  if (!c) return bad(res, 404, 'conversation not found');
+  const userId = String(req.query.userId || req.body?.userId || '');
+  if (!isMember(c, userId)) return bad(res, 403, 'members only');
+  const invite = revokeInvite(c, String(req.params.token));
+  if (!invite) return bad(res, 404, 'invite not found');
+  store.putConversation(c);
+  broadcastConversation(c);
+  logEvent({ name: 'invite.revoked', userId, convId: c.id, data: { token: invite.token, uses: invite.uses } });
+  res.json({ ok: true, invite });
+});
+
+// public preview: title, member names and languages, validity — never message content
+app.get('/api/invites/:token', (req, res) => {
+  const found = findInvite(store.conversations(), String(req.params.token));
+  if (!found) return res.status(404).json({ error: 'invite_not_found', valid: false });
+  res.json(invitePreview(found.conv, found.invite, membersOf(found.conv)));
+});
+
+app.post('/api/invites/:token/join', (req, res) => {
+  const found = findInvite(store.conversations(), String(req.params.token));
+  if (!found) return res.status(404).json({ error: 'invite_not_found' });
+  const { conv, invite } = found;
+  const b = req.body ?? {};
+  let user: User | undefined;
+  let guestKey: string | undefined;
+  if (b.userId) {
+    user = store.user(String(b.userId));
+    if (!user) return bad(res, 404, 'user not found');
+    if (!guestKeyOk(user, b.guestKey)) return bad(res, 403, 'guest_key_mismatch');
+  } else {
+    const err = guestInputError(b);
+    if (err) return bad(res, 400, err);
+  }
+  try {
+    if (!user) {
+      // validate the invite before creating anyone
+      const state = inviteState(invite);
+      if (state !== 'valid') throw new InviteError(state);
+      const g = makeGuest(b, { colorIndex: store.users().length });
+      user = g.user;
+      guestKey = g.guestKey;
+      store.putUser(user);
+    }
+    const { alreadyMember } = joinViaInvite(conv, invite, user);
+    if (!alreadyMember) {
+      store.putConversation(conv);
+      // existing messages are not re-rendered for the newcomer; new messages render for them as usual
+      broadcastConversation(conv);
+      broadcastUser(user);
+      logEvent({ name: 'invite.joined', userId: user.id, convId: conv.id, data: { token: invite.token, guest: Boolean(user.guest), nativeLang: user.nativeLang } });
+    }
+    const body: JoinResult = { user: publicUser(user, user.id), conversation: conv, ...(guestKey ? { guestKey } : {}), ...(alreadyMember ? { alreadyMember } : {}) };
+    res.json(body);
+  } catch (e) {
+    if (e instanceof InviteError) return res.status(410).json({ error: e.message, state: e.state });
+    throw e;
+  }
+});
+
+// ---------------------------------------------------------------- F16 external contacts (owner only)
+const RELATION_KINDS: RelationKind[] = ['senior', 'peer', 'junior'];
+const CLOSENESS: Closeness[] = ['formal', 'friendly', 'close'];
+const LANG_RE = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
+
+function contactFields(b: any, into: Partial<ExternalContact>): string | null {
+  if ('name' in b) {
+    if (!String(b.name ?? '').trim()) return 'name required';
+    into.name = String(b.name).trim().slice(0, 40);
+  }
+  if ('nativeLang' in b) {
+    if (b.nativeLang && !LANG_RE.test(String(b.nativeLang))) return 'bad nativeLang';
+    into.nativeLang = b.nativeLang || undefined;
+  }
+  if ('relation' in b) {
+    const r = b.relation;
+    if (r && (!RELATION_KINDS.includes(r.kind) || !CLOSENESS.includes(r.closeness))) return 'relation must be {kind: senior|peer|junior, closeness: formal|friendly|close}';
+    into.relation = r ? { kind: r.kind, closeness: r.closeness } : undefined;
+  }
+  if ('persona' in b) into.persona = String(b.persona ?? '').trim().slice(0, 300) || undefined;
+  return null;
+}
+
+function ownContact(req: express.Request, res: express.Response): ExternalContact | null {
+  const c = store.externalContact(String(req.params.id));
+  const userId = String(req.body?.userId || req.query.userId || '');
+  if (!c) {
+    bad(res, 404, 'contact not found');
+    return null;
+  }
+  if (c.ownerId !== userId) {
+    bad(res, 403, 'only the owner can access this contact');
+    return null;
+  }
+  return c;
+}
+
+app.get('/api/external-contacts', (req, res) => {
+  const userId = String(req.query.userId || '');
+  if (!store.user(userId)) return bad(res, 404, 'user not found');
+  res.json(store.externalContactsOf(userId).sort((a, b) => (b.updatedAt ?? b.createdAt) - (a.updatedAt ?? a.createdAt)));
+});
+
+app.get('/api/external-contacts/:id', (req, res) => {
+  const c = ownContact(req, res);
+  if (c) res.json(c);
+});
+
+app.post('/api/external-contacts', (req, res) => {
+  const b = req.body ?? {};
+  if (!store.user(String(b.userId || ''))) return bad(res, 404, 'user not found');
+  const fields: Partial<ExternalContact> = {};
+  const err = contactFields({ name: b.name, ...b }, fields);
+  if (err) return bad(res, 400, err);
+  const c: ExternalContact = { ...fields, id: 'xc_' + newId(), ownerId: b.userId, name: fields.name!, createdAt: Date.now() };
+  store.putExternalContact(c);
+  res.json(c);
+});
+
+app.patch('/api/external-contacts/:id', (req, res) => {
+  const c = ownContact(req, res);
+  if (!c) return;
+  const fields: Partial<ExternalContact> = {};
+  const err = contactFields(req.body ?? {}, fields);
+  if (err) return bad(res, 400, err);
+  Object.assign(c, fields, { updatedAt: Date.now() });
+  if (req.body?.clearHistory) c.history = [];
+  store.putExternalContact(c);
+  res.json(c);
+});
+
+app.delete('/api/external-contacts/:id', (req, res) => {
+  const c = ownContact(req, res);
+  if (!c) return;
+  store.deleteExternalContact(c.id);
+  res.json({ ok: true });
+});
+
+/** Resolve {userId, contactId?} for the external routes; null after sending an error. */
+function externalParties(req: express.Request, res: express.Response): { me: User; contact?: ExternalContact } | null {
+  const me = store.user(String(req.body?.userId || ''));
+  if (!me) {
+    bad(res, 404, 'user not found');
+    return null;
+  }
+  if (!req.body?.contactId) return { me };
+  const contact = store.externalContact(String(req.body.contactId));
+  if (!contact) {
+    bad(res, 404, 'contact not found');
+    return null;
+  }
+  if (contact.ownerId !== me.id) {
+    bad(res, 403, 'only the owner can use this contact');
+    return null;
+  }
+  return { me, contact };
+}
+
+app.post('/api/external/interpret', async (req, res) => {
+  const p = externalParties(req, res);
+  if (!p) return;
+  const { imageDataUrl, context } = req.body ?? {};
+  let text = String(req.body?.text ?? '').trim();
+  let ocrProvider: string | undefined;
+  if (imageDataUrl !== undefined && imageDataUrl !== null && imageDataUrl !== '') {
+    if (!isImageDataUrl(imageDataUrl)) return bad(res, 400, 'imageDataUrl must be a data:image/(png|jpeg|webp|gif);base64 URL');
+    if (!ocrAvailable())
+      return res.status(422).json({
+        error: 'vision_unsupported',
+        message: '当前模型不支持读图（DeepSeek 只接受文字）。请粘贴文字，或在浏览器端识别截图文字后再发送；服务端可配置 VISION_MODEL 启用读图。',
+      });
+    try {
+      const r = await ocr(imageDataUrl, { langHint: p.contact?.nativeLang });
+      ocrProvider = r.provider;
+      text = [text, r.text].filter(Boolean).join('\n');
+    } catch (e: any) {
+      if (e instanceof OcrUnavailable) return res.status(422).json({ error: 'vision_unsupported' });
+      return res.status(502).json({ error: 'ocr_failed', message: e?.message || String(e) });
+    }
+  }
+  if (!text) return bad(res, 400, 'text or imageDataUrl required');
+  if (text.length > 4000) return bad(res, 413, 'text too long (max 4000 characters)');
+  try {
+    const result = await interpretExternal({ reader: p.me, contact: p.contact, text, context: typeof context === 'string' ? context : undefined, ocrProvider });
+    if (p.contact) rememberExternal(p.contact, 'them', text);
+    logEvent({
+      name: 'external.interpreted',
+      userId: p.me.id,
+      data: {
+        contactId: p.contact?.id,
+        sourceLang: result.sourceLang,
+        fromImage: Boolean(ocrProvider),
+        contextLevel: result.contextLevel,
+        confidence: result.confidence,
+        missingContext: Boolean(result.missingContext),
+        annotations: result.annotations.length,
+        kinds: result.annotations.map((a) => a.kind),
+        keyFacts: result.keyFacts.length,
+        keyFactsOk: result.keyFacts.every((k) => k.ok),
+      },
+    });
+    res.json(result);
+  } catch (e: any) {
+    res.status(502).json({ error: e?.message || String(e) });
+  }
+});
+
+app.post('/api/external/reply', async (req, res) => {
+  const p = externalParties(req, res);
+  if (!p) return;
+  const { theirMessage, context, targetLang: tl } = req.body ?? {};
+  const draft = String(req.body?.draft ?? '').trim();
+  if (!draft) return bad(res, 400, 'empty draft');
+  if (draft.length > 2000) return bad(res, 413, 'draft too long (max 2000 characters)');
+  const targetLang =
+    p.contact?.nativeLang ||
+    (typeof tl === 'string' && LANG_RE.test(tl) ? tl : '') ||
+    (typeof theirMessage === 'string' && theirMessage.trim() ? guessLang(theirMessage) : '') ||
+    (p.contact?.history?.find((h) => h.role === 'them') ? guessLang(p.contact.history.find((h) => h.role === 'them')!.text) : '');
+  if (!targetLang) return bad(res, 400, "target language unknown: set the contact's nativeLang, or pass targetLang / theirMessage");
+  try {
+    const result = await externalReply({
+      sender: p.me,
+      contact: p.contact,
+      draft,
+      targetLang,
+      theirMessage: typeof theirMessage === 'string' ? theirMessage : undefined,
+      context: typeof context === 'string' ? context : undefined,
+    });
+    logEvent({
+      name: 'external.reply_checked',
+      userId: p.me.id,
+      data: {
+        contactId: p.contact?.id,
+        targetLang,
+        draft,
+        risk: result.risk,
+        issues: result.issues.length,
+        rewrite: result.rewrite,
+        newCommitments: result.meaningCheck?.newCommitments,
+        keyFactsChanged: result.meaningCheck?.keyFactsChanged,
+        draftMissing: result.translation.draftMissing,
+        rewriteMissing: result.translation.rewriteMissing,
+      },
+    });
+    res.json(result);
+  } catch (e: any) {
+    // like the in-chat check, a failure never blocks the user: they can still copy their own text
+    res.status(502).json({ error: e?.message || String(e) });
+  }
+});
+
+// ---------------------------------------------------------------- F19 on-site confirmation sheet
+app.post('/api/conversations/:id/confirm-sheet', async (req, res) => {
+  const c = store.conversation(String(req.params.id));
+  if (!c) return bad(res, 404, 'conversation not found');
+  const { userId, fromMessageId, toMessageId } = req.body ?? {};
+  if (!isMember(c, userId)) return bad(res, 403, 'members only');
+  if (!fullFeatures(c.id)) return bad(res, 403, 'disabled in this experiment condition');
+  const span = sheetSpan(store.messages(c.id), fromMessageId || undefined, toMessageId || undefined);
+  if (!Array.isArray(span)) return bad(res, 400, span.error);
+  try {
+    const sheet = await confirmSheet(c.id, store.user(userId)!, span, fromMessageId || undefined, toMessageId || undefined);
+    logEvent({
+      name: 'confirm_sheet.generated',
+      userId,
+      convId: c.id,
+      data: {
+        fromMessageId: sheet.fromMessageId,
+        toMessageId: sheet.toMessageId,
+        messages: sheet.messageCount,
+        items: sheet.items.length,
+        flagged: sheet.items.filter((i) => !i.ok).length,
+        kinds: sheet.items.map((i) => i.kind),
+        languages: sheet.languages,
+      },
+    });
+    res.json(sheet);
+  } catch (e: any) {
+    res.status(502).json({ error: e?.message || String(e) });
+  }
+});
+
 // ---- evaluation events (design §13)
 app.post('/api/events', (req, res) => {
   const { name, userId, convId, messageId, data } = req.body ?? {};
   if (!name || !userId) return bad(res, 400, 'name and userId required');
   logEvent({ name: name as EvalEventName, userId, convId, messageId, data });
+  // F16: a reply copied into the other app becomes context for that contact
+  if (name === 'external.reply_copied' && data && typeof data.contactId === 'string' && typeof data.text === 'string') {
+    const c = store.externalContact(data.contactId);
+    if (c && c.ownerId === userId) rememberExternal(c, 'me', data.text);
+  }
   res.json({ ok: true });
 });
 
@@ -390,7 +804,9 @@ wss.on('connection', (ws) => {
       return;
     }
     if (ev.type === 'hello') {
-      if (!store.user(ev.userId)) return ws.send(JSON.stringify({ type: 'error', error: 'unknown user' }));
+      const who = store.user(ev.userId);
+      if (!who) return ws.send(JSON.stringify({ type: 'error', error: 'unknown user' }));
+      if (!guestKeyOk(who, ev.guestKey)) return ws.send(JSON.stringify({ type: 'error', error: 'guest_key_mismatch' }));
       userId = ev.userId;
       attach(userId, ws);
       ws.send(JSON.stringify({ type: 'ready', userId }));
@@ -436,6 +852,7 @@ setInterval(() => {
 
 registerProviders();
 await seedIfEmpty();
+if (ensureSeedInvite()) saveNow();
 server.listen(config.port, config.host, () => {
   console.log(`言外 Subtext server on http://localhost:${config.port}  (LLM: ${llmConfigured() ? config.llm.model : 'NOT CONFIGURED'})`);
 });

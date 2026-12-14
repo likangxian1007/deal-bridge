@@ -23,6 +23,41 @@ export interface Relation {
   closeness: Closeness;
 }
 
+// ---------- personal persona: 「言外眼中的你」 (design §7.0) ----------
+
+export type PersonaFactKind = 'role' | 'domain' | 'project' | 'term' | 'style';
+
+export const PERSONA_KIND_LABEL: Record<PersonaFactKind, string> = {
+  role: '身份与职业',
+  domain: '专业领域',
+  project: '在做的事',
+  term: '常用术语',
+  style: '说话风格',
+};
+
+/**
+ * One thing 言外 understands about a person. Only `confirmed` facts feed the model, and only as context:
+ * the text of a fact never appears in someone else's UI unless the owner made it `visibleTo: 'contacts'`.
+ */
+export interface PersonaFact {
+  id: string;
+  kind: PersonaFactKind;
+  /** in the owner's native language, e.g. 复旦社会计算方向研究生 / 说「编码」时指质性研究的 coding */
+  text: string;
+  /** 'self' = written by the owner; 'inferred' = proposed by 言外 from a conversation */
+  source: 'self' | 'inferred';
+  /** inferred facts: the conversation they were inferred from */
+  fromConvId?: string;
+  /** inferred facts: the owner's messages that support it */
+  evidenceMsgIds?: string[];
+  /** inferred facts start as 'pending'; only the owner confirms or rejects */
+  status: 'confirmed' | 'pending' | 'rejected';
+  /** default 'self'; 'contacts' = other members may see it (and 言外 may cite it in explanations) */
+  visibleTo: 'self' | 'contacts';
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface User {
   id: string;
   name: string;
@@ -31,12 +66,25 @@ export interface User {
   nativeLang: string; // zh, ko, en, ja ...
   region: string; // e.g. 中国·上海
   culture?: string; // free text background notes
+  /**
+   * 「言外眼中的你」. The server filters per viewer: the owner gets every fact (incl. pending / rejected / private),
+   * everyone else only `status: 'confirmed' && visibleTo: 'contacts'`.
+   */
+  persona?: PersonaFact[];
   /** proficiency per language code; nativeLang is implicitly 'native' */
   levels: Record<string, Level>;
   /** relations[otherUserId] = how I stand relative to them */
   relations: Record<string, Relation>;
   explainDepthOverride?: 'more' | 'less';
   createdAt: number;
+  /** F15: created by joining through an invite link without signing up (temporary identity kept in the browser) */
+  guest?: true;
+  /**
+   * F15: secret of a guest identity. Returned ONCE by POST /api/invites/:token/join; the server strips it from
+   * every other response. The client keeps {userId, guestKey} in localStorage and may pass guestKey to
+   * /api/bootstrap and the WS hello; a wrong key is rejected (guests only).
+   */
+  guestKey?: string;
 }
 
 export type AnnotationKind = 'slang' | 'term' | 'culture' | 'tone' | 'honorific' | 'subtext';
@@ -79,6 +127,38 @@ export interface Annotation {
 
 export type RenderStatus = 'pending' | 'done' | 'error' | 'same-lang';
 
+// ---------- key facts (design §7.6, F14) ----------
+
+export type KeyFactKind = 'price' | 'currency' | 'quantity' | 'date' | 'term';
+
+export const KEYFACT_KIND_LABEL: Record<KeyFactKind, string> = {
+  price: '价格',
+  currency: '币种',
+  quantity: '数量',
+  date: '日期/交期',
+  term: '贸易条款',
+};
+
+/** A price / currency / quantity / date / trade term extracted from the original message. */
+export interface KeyFact {
+  kind: KeyFactKind;
+  /** normalised value, e.g. "¥12.5/个", "500 个", "下单后 15 天", "MOQ" */
+  value: string;
+  /** exactly as written in the original */
+  source: string;
+}
+
+/** A key fact as it appears in one rendering; `ok` is verified deterministically by the server. */
+export interface RenderedKeyFact {
+  kind: KeyFactKind;
+  value: string;
+  source: string;
+  /** how it is written in this translation ('' when the model gave none) */
+  target: string;
+  /** false = the numbers / term could not be found in the translation: show it red, "请以原文为准" */
+  ok: boolean;
+}
+
 /** A message as rendered for one recipient (design: Rendering). */
 export interface Rendering {
   recipientId: string;
@@ -96,6 +176,13 @@ export interface Rendering {
   fallback?: boolean;
   /** quick first-pass translation shown while the full annotated rendering is still being prepared */
   refining?: boolean;
+  /**
+   * one short line in the recipient's language when the rendering was adapted to someone's persona,
+   * e.g. 已按对方的专业背景翻译. Never quotes private persona facts.
+   */
+  personaNote?: string;
+  /** key facts of the original as written in this translation (full rendering only; empty when none) */
+  keyFacts?: RenderedKeyFact[];
   modelVersion?: string;
 }
 
@@ -134,6 +221,8 @@ export interface Message {
   createdAt: number;
   /** immutable once written */
   original: { text: string; lang?: string; langs?: string[] };
+  /** prices, currencies, quantities, dates and trade terms in the original (visible to every member) */
+  keyFacts?: KeyFact[];
   /** previous versions when the author edited (original of the current version stays immutable) */
   versions?: { text: string; createdAt: number }[];
   sentVia: 'typed' | 'voice';
@@ -176,6 +265,8 @@ export interface GlossaryEntry {
   updatedAt: number;
   fromMessageId?: string;
   removed?: boolean;
+  /** preloaded with the conversation (e.g. trade terms in an e-commerce chat), not collected from a message */
+  preset?: true;
 }
 
 /**
@@ -208,6 +299,149 @@ export interface Conversation {
   summaryUpTo?: number;
   /** misunderstanding hints already given (pair + topic), to hint at most once */
   nudgeKeys?: string[];
+  /** F15: invite links (visible to members only) */
+  invites?: Invite[];
+}
+
+// ---------- F15 join by link ----------
+
+/** An invite link of a conversation: `/join/<token>`. Valid while not revoked and not expired. */
+export interface Invite {
+  token: string;
+  createdBy: string;
+  createdAt: number;
+  revokedAt?: number;
+  /** optional expiry (ms epoch); absent = no expiry */
+  expiresAt?: number;
+  /** number of people who joined through it */
+  uses: number;
+}
+
+export type InviteState = 'valid' | 'revoked' | 'expired';
+
+/** GET /api/invites/:token — public preview, never contains message content. */
+export interface InvitePreview {
+  token: string;
+  valid: boolean;
+  state: InviteState;
+  conversation: { id: string; title: string; kind: 'group' | 'dm'; memberCount: number };
+  members: { id: string; name: string; avatar: string; color: string; nativeLang: string; region: string; guest?: true }[];
+  /** distinct native languages of the members */
+  languages: string[];
+}
+
+/** POST /api/invites/:token/join response */
+export interface JoinResult {
+  user: User;
+  conversation: Conversation;
+  /** only when a guest identity was just created: store it with user.id, it is never returned again */
+  guestKey?: string;
+  /** true when the user was already a member (nothing changed) */
+  alreadyMember?: boolean;
+}
+
+// ---------- F16 external messages (other apps) ----------
+
+/** A light profile of someone the user chats with in another app (WeChat, KakaoTalk...). Private to the owner. */
+export interface ExternalContact {
+  id: string;
+  ownerId: string;
+  name: string;
+  nativeLang?: string;
+  /** how the OWNER stands relative to this contact (same convention as User.relations) */
+  relation?: Relation;
+  /** short free text, e.g. "首尔网店的采购，第一次合作" */
+  persona?: string;
+  /** messages pasted from that chat, oldest first (max 20): 'them' = interpreted, 'me' = reply copied */
+  history?: { role: 'them' | 'me'; text: string; at: number }[];
+  createdAt: number;
+  updatedAt?: number;
+}
+
+/** POST /api/external/interpret response */
+export interface ExternalInterpretResult {
+  /** the text that was interpreted (pasted text, or OCR output for a screenshot) */
+  source: string;
+  sourceLang: string;
+  /** reader's language */
+  lang: string;
+  translation: string;
+  register?: string;
+  /** offsets into `translation` */
+  annotations: Annotation[];
+  /** key facts of the source as written in the translation (ok verified deterministically) */
+  keyFacts: RenderedKeyFact[];
+  confidence: Confidence;
+  /** how much background 言外 had: none = only the message itself */
+  contextLevel: 'none' | 'some' | 'rich';
+  /** reader-language hint naming the background that would firm up the reading; set when context is thin */
+  missingContext?: string;
+  /** one line: what the sender wants / means overall */
+  gist?: string;
+  /** optional one-line idea for replying */
+  replyHint?: string;
+  contactId?: string;
+  /** set when the source came from a screenshot */
+  ocr?: { provider: string };
+  modelVersion?: string;
+}
+
+/**
+ * POST /api/external/reply response: a pre-send check toward an external contact.
+ * Recipient-keyed fields of PrecheckResult (draftPreview, rewritePreview, registerNotes, issues[].affects) use the
+ * key `contactId ?? 'contact'`.
+ */
+export interface ExternalReplyResult extends PrecheckResult {
+  contactId?: string;
+  /** the contact's language the reply is translated into */
+  targetLang: string;
+  /** ready to copy into the other app */
+  translation: {
+    lang: string;
+    draft: string;
+    rewrite?: string;
+    /** numbers of the draft / rewrite that the translation lost (key-fact check); [] = ok */
+    draftMissing: string[];
+    rewriteMissing?: string[];
+  };
+}
+
+// ---------- F19 on-site confirmation sheet ----------
+
+export type ConfirmItemKind = KeyFactKind | 'duty' | 'other';
+
+export interface ConfirmSheetItem {
+  /** price | currency | quantity | date | term | duty (who does what) | other */
+  kind: ConfirmItemKind;
+  /** short label per member language */
+  label: Record<string, string>;
+  /** normalised value as stated in the source message */
+  value: string;
+  /** the value written for each member language (numbers unchanged) */
+  values?: Record<string, string>;
+  /** exact words in the original message */
+  source: string;
+  sourceMessageId: string;
+  /** agreed by both sides / proposed by one side / asked but not settled */
+  status?: 'agreed' | 'proposed' | 'open';
+  /** false = numbers could not be verified against the original message or a language version: show red */
+  ok: boolean;
+  /** why ok is false (Chinese, short) */
+  problem?: string;
+}
+
+/** POST /api/conversations/:id/confirm-sheet response. Not stored. */
+export interface ConfirmSheet {
+  convId: string;
+  fromMessageId?: string;
+  toMessageId?: string;
+  messageCount: number;
+  items: ConfirmSheetItem[];
+  /** member languages, requester's first */
+  languages: string[];
+  generatedAt: number;
+  /** "this is not a contract" per language */
+  disclaimer: Record<string, string>;
 }
 
 /** Private AI output, visible only to `userId`. */
@@ -246,7 +480,18 @@ export interface PrecheckResult {
   rewritePreview?: Record<string, string>;
   /** recipientId -> what they'd see for the draft as is */
   draftPreview?: Record<string, string>;
-  meaningCheck?: { kept: string[]; changed: string[]; warning?: string };
+  meaningCheck?: {
+    kept: string[];
+    changed: string[];
+    warning?: string;
+    /**
+     * new conditions / offers / commitments the rewrite introduces (e.g. 400 个可以降到 ¥12), from the model plus
+     * any number that appears in the rewrite but not in the draft. Must be shown prominently; the sender confirms.
+     */
+    newCommitments?: string[];
+    /** draft clauses whose numbers are missing from the rewrite (a key fact was changed or dropped) */
+    keyFactsChanged?: string[];
+  };
   /** recipientId -> register transparency note */
   registerNotes?: Record<string, string>;
 }
@@ -273,7 +518,20 @@ export type EvalEventName =
   | 'voice.sent'
   | 'tts.played'
   | 'tts.switched_to_original'
-  | 'annotation.shared';
+  | 'annotation.shared'
+  | 'persona.fact_suggested'
+  | 'persona.fact_confirmed'
+  | 'persona.fact_rejected'
+  | 'persona.fact_edited'
+  | 'keyfacts.mismatch_flagged'
+  | 'presend.new_commitment_flagged'
+  | 'invite.created'
+  | 'invite.revoked'
+  | 'invite.joined'
+  | 'external.interpreted'
+  | 'external.reply_checked'
+  | 'external.reply_copied'
+  | 'confirm_sheet.generated';
 
 export interface EvalEvent {
   name: EvalEventName;
@@ -291,7 +549,7 @@ export interface EvalEvent {
 // ---------- WebSocket protocol ----------
 
 export type ClientEvent =
-  | { type: 'hello'; userId: string }
+  | { type: 'hello'; userId: string; guestKey?: string }
   | {
       type: 'send';
       convId: string;
@@ -333,6 +591,8 @@ export interface Bootstrap {
   insights: Insight[];
   llm: { configured: boolean; model: string };
   voice: VoiceCapabilities;
+  /** F16: whether screenshots can be read server-side (otherwise POST /api/external/interpret with an image → 422) */
+  external?: { ocr: boolean };
 }
 
 export const LANG_NAME: Record<string, string> = {
