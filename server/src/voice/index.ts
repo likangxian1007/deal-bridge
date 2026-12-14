@@ -78,7 +78,8 @@ export async function polish(args: {
   if (!conv || !speaker) throw new Error('unknown conversation or user');
   const others = membersOf(conv).filter((u) => u.id !== speaker.id);
   const user = [
-    memoryBlock(conv),
+    // the cleaned text goes back to the speaker only, so their own private facts may help
+    memoryBlock(conv, { focus: [args.raw, ...(args.alternatives ?? [])].join('\n'), privateFor: [speaker.id] }),
     '',
     `## Speaker`,
     `${speaker.name}, native ${langName(speaker.nativeLang)}. ${conv.kind === 'dm' ? 'One-to-one chat.' : 'Group chat.'}`,

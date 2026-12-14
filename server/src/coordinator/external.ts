@@ -408,7 +408,7 @@ export async function confirmSheet(convId: string, requester: User, span: Messag
     members.map((u) => `- ${u.name} [id=${u.id}] native=${u.nativeLang}${u.culture ? `; ${u.culture}` : ''}`).join('\n'),
     '',
     `## Agreed glossary`,
-    glossaryBlock(conv),
+    glossaryBlock(conv, { focus: span.map((m) => m.original.text).join('\n'), langs: languages }),
     '',
     `## Messages, oldest first ([id] author: original text)`,
     span.map(messageLine).join('\n'),

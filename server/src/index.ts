@@ -6,8 +6,9 @@ import { WebSocketServer } from 'ws';
 import { config, llmConfigured, ROOT } from './config.js';
 import { loadStore, logEvent, newId, readEvents, resetStore, saveNow, store } from './store.js';
 import { attach, broadcastConversation, broadcastMessage, broadcastToConv, broadcastUser, detach, publicUser, sendInsight, sendTo, viewMessage, withoutSecret } from './hub.js';
-import { ask, onMessage, precheck, renderMessage } from './coordinator/index.js';
-import { PERSONA_KINDS, makeFact } from './coordinator/persona.js';
+import { ask, cancelRender, onMessage, precheck, renderMessage } from './coordinator/index.js';
+import { PERSONA_KINDS, makeFact, setFactStatus } from './coordinator/persona.js';
+import { claimedUserIds, issueToken, presentedToken, tokenOk, userByToken } from './auth.js';
 import { capabilities, voiceRouter } from './voice/index.js';
 import { registerProviders } from './voice/providers/index.js';
 import { ensureSeedInvite, seedDemo } from './seed.js';
@@ -38,6 +39,28 @@ app.use((req, res, next) => (req.path === '/api/external/interpret' ? jsonLarge 
 
 const bad = (res: express.Response, code: number, error: string) => res.status(code).json({ error });
 
+// ---------------------------------------------------------------- identity (see auth.ts)
+// AUTH_MODE=token: a request that claims a user (?userId, ?viewerId, body.userId, body.creatorId) must carry
+// that user's token; persona routes need a token even without a claim. Bootstrap issues the token on first use.
+app.use('/api', (req, res, next) => {
+  if (config.authMode !== 'token') return next();
+  const presented = presentedToken(req);
+  const authUser = presented ? userByToken(store.users(), presented) : undefined;
+  if (presented && !authUser) return bad(res, 401, 'invalid_token');
+  res.locals.authUser = authUser;
+  if (req.path === '/bootstrap') return next(); // checks (and first-use issuance) in the route
+  if (req.method === 'POST' && /^\/invites\/[^/]+\/join$/.test(req.path) && !req.body?.userId) return next(); // new guest
+  for (const id of claimedUserIds(req)) if (authUser?.id !== id) return bad(res, 401, 'auth_required');
+  if (/^\/users\/[^/]+\/persona/.test(req.path) && !authUser) return bad(res, 401, 'auth_required');
+  next();
+});
+
+/** The user the request acts / views as: the token's owner (token mode) or the client's claim (demo mode). */
+function actingUserId(req: express.Request, res: express.Response): string {
+  if (config.authMode === 'token') return (res.locals.authUser as User | undefined)?.id ?? '';
+  return String(req.body?.userId || req.query.userId || req.query.viewerId || '');
+}
+
 // ---------------------------------------------------------------- boot data
 async function seedIfEmpty() {
   const existed = loadStore();
@@ -59,7 +82,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, llm: llmConfigured(),
 
 // viewer = ?userId (or ?viewerId); without one only shareable confirmed persona facts are returned
 app.get('/api/users', (req, res) => {
-  const viewer = String(req.query.userId || req.query.viewerId || '');
+  const viewer = actingUserId(req, res);
   res.json(store.users().map((u) => publicUser(u, viewer)));
 });
 
@@ -92,12 +115,17 @@ app.post('/api/users', (req, res) => {
 app.patch('/api/users/:id', (req, res) => {
   const u = store.user(String(req.params.id));
   if (!u) return bad(res, 404, 'user not found');
+  // a caller acting as someone else may not edit this profile; an unidentified caller (old clients) may,
+  // but then only gets the public view back: private / pending persona facts go to the owner only
+  const acting = actingUserId(req, res);
+  if (acting && acting !== u.id) return bad(res, 403, 'only the owner can edit their profile');
+  if (config.authMode === 'token' && acting !== u.id) return bad(res, 401, 'auth_required');
   // persona facts are changed through /api/users/:id/persona only
   const allowed = ['name', 'avatar', 'color', 'nativeLang', 'region', 'culture', 'levels', 'relations', 'explainDepthOverride'] as const;
-  for (const k of allowed) if (k in req.body) (u as any)[k] = req.body[k];
+  for (const k of allowed) if (k in (req.body ?? {})) (u as any)[k] = req.body[k];
   store.putUser(u);
   broadcastUser(u);
-  res.json(withoutSecret(u));
+  res.json(publicUser(u, acting));
 });
 
 // ---- 「言外眼中的你」: only the owner may change their own persona (acting user from body.userId or ?userId)
@@ -107,7 +135,7 @@ function personaOwner(req: express.Request, res: express.Response): User | null 
     bad(res, 404, 'user not found');
     return null;
   }
-  const acting = String(req.body?.userId || req.query.userId || '');
+  const acting = actingUserId(req, res);
   if (acting !== u.id) {
     bad(res, 403, 'only the owner can change their persona');
     return null;
@@ -119,7 +147,7 @@ function personaOwner(req: express.Request, res: express.Response): User | null 
 app.get('/api/users/:id/persona', (req, res) => {
   const u = store.user(String(req.params.id));
   if (!u) return bad(res, 404, 'user not found');
-  res.json(publicUser(u, String(req.query.userId || '')).persona ?? []);
+  res.json(publicUser(u, actingUserId(req, res)).persona ?? []);
 });
 
 app.post('/api/users/:id/persona', (req, res) => {
@@ -132,7 +160,7 @@ app.post('/api/users/:id/persona', (req, res) => {
   u.persona!.push(fact);
   store.putUser(u);
   broadcastUser(u);
-  res.json({ fact, user: u });
+  res.json({ fact, user: publicUser(u, u.id) });
 });
 
 app.patch('/api/users/:id/persona/:fid', (req, res) => {
@@ -148,17 +176,20 @@ app.patch('/api/users/:id/persona/:fid', (req, res) => {
   const before = { text: f.text, kind: f.kind, status: f.status, visibleTo: f.visibleTo };
   if (text !== undefined) f.text = String(text).trim().slice(0, 200);
   if (kind !== undefined) f.kind = kind;
-  if (status !== undefined) f.status = status;
   if (visibleTo !== undefined) f.visibleTo = visibleTo;
   f.updatedAt = Date.now();
+  // confirming an update (f.supersedes) retires the fact it replaces
+  const replaced = status !== undefined ? setFactStatus(u, f, status) : [];
   store.putUser(u);
   broadcastUser(u);
-  const data = { factId: f.id, kind: f.kind, source: f.source, fromConvId: f.fromConvId, before };
+  const data = { factId: f.id, kind: f.kind, source: f.source, fromConvId: f.fromConvId, before, supersedes: f.supersedes };
   if (f.status !== before.status && f.status === 'confirmed') logEvent({ name: 'persona.fact_confirmed', userId: u.id, convId: f.fromConvId, data });
   if (f.status !== before.status && f.status === 'rejected') logEvent({ name: 'persona.fact_rejected', userId: u.id, convId: f.fromConvId, data });
+  for (const old of replaced)
+    logEvent({ name: 'persona.fact_rejected', userId: u.id, convId: old.fromConvId, data: { factId: old.id, kind: old.kind, source: old.source, replacedBy: f.id } });
   if (f.text !== before.text || f.kind !== before.kind || f.visibleTo !== before.visibleTo)
     logEvent({ name: 'persona.fact_edited', userId: u.id, convId: f.fromConvId, data: { ...data, text: f.text, visibleTo: f.visibleTo } });
-  res.json({ fact: f, user: u });
+  res.json({ fact: f, user: publicUser(u, u.id), ...(replaced.length ? { replaced } : {}) });
 });
 
 app.delete('/api/users/:id/persona/:fid', (req, res) => {
@@ -171,7 +202,7 @@ app.delete('/api/users/:id/persona/:fid', (req, res) => {
   if (f.source === 'inferred') store.addPersonaTombstone(u.id, f.text);
   store.putUser(u);
   broadcastUser(u);
-  res.json({ ok: true, user: u });
+  res.json({ ok: true, user: publicUser(u, u.id) });
 });
 
 app.get('/api/bootstrap', async (req, res) => {
@@ -179,6 +210,20 @@ app.get('/api/bootstrap', async (req, res) => {
   if (!me) return bad(res, 404, 'user not found');
   // demo-level guest auth (F15): a guest presenting the wrong key is refused; no key = allowed
   if (!guestKeyOk(me, req.query.guestKey)) return bad(res, 403, 'guest_key_mismatch');
+  // AUTH_MODE=token: the first bootstrap of a user issues their token (returned once); later ones require it.
+  // A guest must also present their guestKey to get one.
+  let authToken: string | undefined;
+  if (config.authMode === 'token') {
+    const authUser = res.locals.authUser as User | undefined;
+    if (me.authTokenHash) {
+      if (authUser?.id !== me.id) return bad(res, 401, 'auth_required');
+    } else {
+      if (authUser && authUser.id !== me.id) return bad(res, 401, 'auth_required');
+      if (me.guest && !req.query.guestKey) return bad(res, 401, 'guest_key_required');
+      authToken = issueToken(me);
+      store.putUser(me);
+    }
+  }
   const conversations = store.conversationsOf(me.id).sort((a, b) => lastAt(b) - lastAt(a));
   const messages: Record<string, Message[]> = {};
   for (const c of conversations) messages[c.id] = store.messages(c.id).map((m) => viewMessage(m, me.id, c));
@@ -191,6 +236,8 @@ app.get('/api/bootstrap', async (req, res) => {
     llm: { configured: llmConfigured(), model: config.llm.model },
     voice: await capabilities(),
     external: { ocr: ocrAvailable() },
+    authMode: config.authMode,
+    ...(authToken ? { authToken } : {}),
   };
   res.json(body);
 });
@@ -273,6 +320,9 @@ app.post('/api/ask', async (req, res) => {
 app.patch('/api/insights/:id', (req, res) => {
   const i = store.insight(String(req.params.id));
   if (!i) return bad(res, 404, 'not found');
+  // an insight is private to its owner (token mode: enforced; demo: a claimed other user is refused)
+  const acting = actingUserId(req, res);
+  if (config.authMode === 'token' ? acting !== i.userId : acting && acting !== i.userId) return bad(res, 403, 'not your insight');
   const status = req.body?.status;
   if (['inserted', 'dismissed', 'shown'].includes(status)) {
     i.status = status;
@@ -290,6 +340,13 @@ app.patch('/api/insights/:id', (req, res) => {
 });
 
 // ---- glossary (versioned, member edits lock entries)
+/** optional other spellings of a term: up to 10 non-empty strings of at most 40 characters */
+function cleanAliases(v: unknown): string[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const out = [...new Set(v.map((x) => String(x ?? '').trim()).filter((x) => x && x.length <= 40))].slice(0, 10);
+  return out.length ? out : undefined;
+}
+
 function glossaryEntry(req: express.Request, res: express.Response): [Conversation, GlossaryEntry] | null {
   const c = store.conversation(String(req.params.id));
   const g = c?.glossary.find((x) => x.id === String(req.params.gid));
@@ -322,6 +379,7 @@ app.post('/api/conversations/:id/glossary', (req, res) => {
     createdBy: userId,
     createdAt: now,
     updatedAt: now,
+    ...(cleanAliases(req.body.aliases) ? { aliases: cleanAliases(req.body.aliases) } : {}),
   };
   if (existing) c.glossary = c.glossary.filter((g) => g !== existing);
   c.glossary.push(entry);
@@ -341,6 +399,7 @@ app.patch('/api/conversations/:id/glossary/:gid', (req, res) => {
   if (meanings) g.meanings = { ...g.meanings, ...meanings };
   if (note !== undefined) g.note = note;
   if (kind) g.kind = kind;
+  if (req.body?.aliases !== undefined) g.aliases = cleanAliases(req.body.aliases);
   g.version += 1;
   g.lockedBy = userId;
   g.source = 'member';
@@ -423,6 +482,8 @@ app.post('/api/messages/:id/edit', (req, res) => {
   const { userId, text } = req.body ?? {};
   if (!m || m.authorId !== userId) return bad(res, 403, 'only the author can edit');
   if (!text?.trim()) return bad(res, 400, 'empty text');
+  // the render in flight for the old text is superseded: its quick pass / full rendering / fallback are dropped
+  cancelRender(m.id);
   // the original of each version is immutable: keep the old one, write a new version
   m.versions = [...(m.versions ?? []), { text: m.original.text, createdAt: m.createdAt }];
   m.original = { text: String(text).trim() };
@@ -754,8 +815,17 @@ app.post('/api/events', (req, res) => {
   res.json({ ok: true });
 });
 
+// The export is open (researcher tool), so persona fact texts are redacted here: they may be private or
+// pending. data/events.jsonl on disk keeps them for offline analysis.
+const PERSONA_TEXT_KEYS = ['text', 'before', 'evidence'];
+function redactEvent(e: ReturnType<typeof readEvents>[number]) {
+  if (!String(e.name).startsWith('persona.') || !e.data) return e;
+  const data = Object.fromEntries(Object.entries(e.data).filter(([k]) => !PERSONA_TEXT_KEYS.includes(k)));
+  return { ...e, data: { ...data, redacted: true } };
+}
+
 app.get('/api/events', (req, res) => {
-  const events = readEvents();
+  const events = readEvents().map(redactEvent);
   if (req.query.format === 'csv') {
     res.type('text/csv');
     res.send(
@@ -807,6 +877,7 @@ wss.on('connection', (ws) => {
       const who = store.user(ev.userId);
       if (!who) return ws.send(JSON.stringify({ type: 'error', error: 'unknown user' }));
       if (!guestKeyOk(who, ev.guestKey)) return ws.send(JSON.stringify({ type: 'error', error: 'guest_key_mismatch' }));
+      if (config.authMode === 'token' && !tokenOk(who, ev.authToken)) return ws.send(JSON.stringify({ type: 'error', error: 'unauthorized' }));
       userId = ev.userId;
       attach(userId, ws);
       ws.send(JSON.stringify({ type: 'ready', userId }));

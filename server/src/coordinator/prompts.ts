@@ -86,7 +86,7 @@ From the person's OWN recent messages, propose at most 3 NEW facts about them. K
 Rules:
 - Use ONLY what their messages clearly show; each fact must cite the ids of the messages that support it. No guesses about personality.
 - Never infer sensitive attributes: health, religion, politics, sexuality, ethnicity, finances, family problems, location beyond what they said.
-- Skip anything already known, rejected or equivalent to a listed fact. Fewer is better; [] is a fine answer.
+- Skip anything already known, rejected or equivalent to a listed fact. Exception: when their messages clearly show a confirmed fact changed (硕士生 → 博士生, 采购 → 销售, a new employer), propose the updated fact in the same kind. Fewer is better; [] is a fine answer.
 - "text": one short line in the person's native language.
 Return ONLY JSON: {"facts":[{"kind":"term","text":"...","evidence":["<message id>"]}]}`;
 

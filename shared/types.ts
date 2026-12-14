@@ -56,6 +56,13 @@ export interface PersonaFact {
   visibleTo: 'self' | 'contacts';
   createdAt: number;
   updatedAt: number;
+  /**
+   * pending update of an older fact of the same kind (e.g. 硕士生 → 博士生): the id of the fact it replaces.
+   * Confirming this fact marks the old one rejected with `replacedBy` set.
+   */
+  supersedes?: string;
+  /** set on a fact the owner replaced by confirming an update (status becomes 'rejected') */
+  replacedBy?: string;
 }
 
 export interface User {
@@ -85,6 +92,8 @@ export interface User {
    * /api/bootstrap and the WS hello; a wrong key is rejected (guests only).
    */
   guestKey?: string;
+  /** AUTH_MODE=token: sha256 of the user's auth token (server-side only, stripped from every response) */
+  authTokenHash?: string;
 }
 
 export type AnnotationKind = 'slang' | 'term' | 'culture' | 'tone' | 'honorific' | 'subtext';
@@ -267,6 +276,10 @@ export interface GlossaryEntry {
   removed?: boolean;
   /** preloaded with the conversation (e.g. trade terms in an e-commerce chat), not collected from a message */
   preset?: true;
+  /** other spellings of the term; a message containing any of them pulls the entry into the prompt */
+  aliases?: string[];
+  /** last time a message used the term (server-maintained; ranks "recently used" entries for prompts) */
+  lastUsedAt?: number;
 }
 
 /**
@@ -550,7 +563,7 @@ export interface EvalEvent {
 // ---------- WebSocket protocol ----------
 
 export type ClientEvent =
-  | { type: 'hello'; userId: string; guestKey?: string }
+  | { type: 'hello'; userId: string; guestKey?: string; /** required when the server runs AUTH_MODE=token */ authToken?: string }
   | {
       type: 'send';
       convId: string;
@@ -594,6 +607,13 @@ export interface Bootstrap {
   voice: VoiceCapabilities;
   /** F16: whether screenshots can be read server-side (otherwise POST /api/external/interpret with an image → 422) */
   external?: { ocr: boolean };
+  /** 'demo' = client-claimed identity; 'token' = every request acting as a user must carry its auth token */
+  authMode?: 'demo' | 'token';
+  /**
+   * AUTH_MODE=token only: the user's secret, returned ONCE by the first bootstrap (never again). Send it as
+   * `Authorization: Bearer <token>` (or `X-Auth-Token`) on every API call and as `authToken` in the WS hello.
+   */
+  authToken?: string;
 }
 
 export const LANG_NAME: Record<string, string> = {

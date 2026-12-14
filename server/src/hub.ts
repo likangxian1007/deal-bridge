@@ -12,10 +12,13 @@ export function publicUser(u: User, viewerId?: string): User {
   return withoutSecret({ ...u, persona: (u.persona ?? []).filter((f) => f.status === 'confirmed' && f.visibleTo === 'contacts') });
 }
 
-/** A guest's key is returned once at join and never again, not even to the guest. */
+/**
+ * A guest's key is returned once at join and never again, not even to the guest; the auth-token hash
+ * (AUTH_MODE=token) never leaves the server.
+ */
 export function withoutSecret(u: User): User {
-  if (u.guestKey === undefined) return u;
-  const { guestKey: _k, ...rest } = u;
+  if (u.guestKey === undefined && u.authTokenHash === undefined) return u;
+  const { guestKey: _k, authTokenHash: _h, ...rest } = u;
   return rest;
 }
 
