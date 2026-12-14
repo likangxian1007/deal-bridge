@@ -1,0 +1,501 @@
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-top">
+      <a class="logo" href="#top" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#commerce">电商</a><a href="#voice">语音</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
+      </nav>
+      <a class="btn btn-line btn-sm" data-repo href="#" target="_blank" rel="noopener">@@GH@@GitHub</a>
+    </div>
+    <nav class="nav-links nav-row" aria-label="页面导航（窄屏）">
+      <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#commerce">电商</a><a href="#voice">语音</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">跨语言 · 跨文化的聊天</div>
+      <h1 id="h1" class="rv d1">把<button class="mk t-sub" data-note="brand" aria-expanded="false">言外之意</button>，<br>也翻过去。</h1>
+      <p class="lede rv d2">言外是一个多语种聊天应用。它认识会话里的每个人：母语、外语水平、彼此的关系，还有各自是做什么的。于是能把梗、术语、敬语和语气，连同字面意思一起，送到对方那边。</p>
+      <div class="hero-cta rv d3">
+        <a class="btn btn-ink" href="#profile">看它怎么认识你<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+        <a class="btn btn-line" href="docs/">阅读文档</a>
+      </div>
+      <div class="scripts rv d3" aria-label="“言外之意”的几种说法"><span>言外之意</span><span lang="ko" class="ko">행간의 의미</span><span lang="en">subtext</span><span lang="ja" class="ja">言外の意味</span></div>
+    </div>
+
+    <div class="device hero-demo rv d2" id="heroDemo">
+      <div class="dev-head">
+        <div><div class="dev-title">首尔×上海 联合课题组</div><div class="dev-sub">群聊 · 4 位成员 · 中 / 韩 / 英 / 日</div></div>
+        <div class="faces" aria-hidden="true"><span class="av kk">kk</span><span class="av jm">지</span><span class="av lc">L</span><span class="av yk">ゆ</span></div>
+      </div>
+      <div class="viewbar">
+        <span class="lbl">以谁的身份看</span>
+        <div class="seg" id="viewerSeg" role="group" aria-label="切换视角">
+          <button data-v="kk">kk</button><button data-v="jm">지민</button><button data-v="lc">Lucas</button><button data-v="yk">Yuki</button>
+        </div>
+      </div>
+      <div class="levelbar" id="levelBar">
+        <span class="lbl" id="levelLbl"></span>
+        <div class="seg" id="levelSeg" role="group" aria-label="对中文的熟悉程度">
+          <button data-v="0">入门</button><button data-v="1">日常</button><button data-v="2">流利</button>
+        </div>
+      </div>
+      <div class="dev-body" id="heroBody">
+        <div class="msg ctx-msg">
+          <span class="av jm" aria-hidden="true">지</span>
+          <div class="body"><div class="who"><b>지민</b><span id="ctxWho">上文</span></div>
+            <div class="stack" id="ctxStack"></div>
+          </div>
+        </div>
+        <div class="msg focus-msg">
+          <span class="av kk" aria-hidden="true">kk</span>
+          <div class="body">
+            <div class="who"><b>kk</b><span>中文 · 上海</span></div>
+            <div class="stack" id="focusStack"></div>
+          </div>
+        </div>
+        <div class="dict-pop"><span class="newdot" aria-hidden="true"></span><span>词典新收录 2 条：绝绝子、yyds</span><a href="#dict">去看看</a></div>
+        <div class="hint-float" id="heroHint">点带下划线的词，看解释</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" aria-labelledby="h-problem">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">The problem</div>
+      <h2 id="h-problem">逐句翻译，翻对了字，<br>翻丢了意思。</h2>
+      <p>现在的翻译只看单句、不管上下文，也不认识说话的人。网络梗、专业术语、语气、敬语和客套话最先丢掉，接收方按字面理解，误会就这样悄悄发生，而且双方都不知道。</p>
+    </div>
+    <div class="lost">
+      <article class="lcard rv">
+        <div class="src"><div class="who"><span class="av yk xs" aria-hidden="true">ゆ</span><b>Yuki</b><span>日语 · 东京</span></div><q class="ja" lang="ja">グラフの色はちょっと検討させてください。</q></div>
+        <div class="row mt"><span class="lab">逐句翻译</span>图表的颜色，请让我考虑一下。</div>
+        <div class="row think"><span class="lab">Lucas 以为</span><p>她只是要点时间，不急。</p></div>
+        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag">言外之意</span>委婉地表示“我想改颜色”。</p><small>日本式的委婉说法，协作场合里常常是有不同意见。把握程度较高；也可能是：她还没想好。</small></div>
+      </article>
+      <article class="lcard rv d1">
+        <div class="src"><div class="who"><span class="av jm xs" aria-hidden="true">지</span><b>지민</b><span>韩语 · 首尔</span></div><q class="ko" lang="ko">언제 밥 한번 먹어요 ㅎㅎ</q></div>
+        <div class="row mt"><span class="lab">逐句翻译</span>什么时候一起吃顿饭吧 呵呵</div>
+        <div class="row think"><span class="lab">kk 以为</span><p>学姐约我吃饭？要马上定时间吗？“呵呵”是不是有点敷衍？</p></div>
+        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag cul">文化</span>常见的客套寒暄，像中文的“改天请你吃饭”。</p><small>表达好感，不一定是真的约；想真约可以接着问具体时间。「ㅎㅎ」是轻轻的笑，语气友好，不是“呵呵”。</small></div>
+      </article>
+      <article class="lcard rv d2">
+        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>社会计算研究生</span></div><q>访谈的编码我今晚做完。</q></div>
+        <div class="row mt"><span class="lab">逐句翻译</span>I'll finish the encoding for the interviews tonight.</div>
+        <div class="row think"><span class="lab">Lucas 以为</span><p>他今晚要写程序处理数据？</p></div>
+        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag term">术语</span>译成 coding：质性研究里给访谈材料归类打标签。</p><small>依据 kk 的档案：社会计算方向研究生，常用词里有“编码”。不是写程序。</small></div>
+      </article>
+    </div>
+    <div class="lost-hint">左右滑动看三个例子 →</div>
+    <div class="bridge rv"><span><b>同一个词，谁说的、说给谁听，意思和该解释到多深都不一样。</b>所以言外先认识人。</span><a href="#profile">看个人档案 →</a></div>
+  </div>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section id="profile" aria-labelledby="h-profile">
+  <div class="wrap">
+    <div class="sec-head split rv">
+      <div>
+        <div class="kicker">Who you are · 核心</div>
+        <h2 id="h-profile">先认识你，<br>再翻你的话。</h2>
+      </div>
+      <p>言外持续理解一个人是做什么的：身份、领域、常用术语的本意、说话风格。你说“编码”，它知道是质性研究的 coding；对方是同行，它就不多解释。每一条理解都写明来源，言外归纳出来的要你确认才生效，可以改、可以删，默认只有你自己看得到。</p>
+    </div>
+
+    <div class="dossier rv d1">
+      <div class="pf" id="pf">
+        <div class="pf-top">
+          <span class="av kk" aria-hidden="true">kk</span>
+          <div class="nm"><b>kk（柯柯）</b><span>中文母语 · 英语流利 · 韩语入门</span></div>
+          <span class="lockpill">@@LOCK@@只有你看得到</span>
+        </div>
+        <div class="pf-title"><h3>言外眼中的你</h3><small id="pfCount"></small></div>
+        <ul class="facts-l" id="facts" aria-live="polite"></ul>
+        <div class="pf-foot"><span>别人只会看到“已按对方的专业背景翻译”这类说明，看不到这些条目。</span><button class="btn btn-line btn-sm" id="factAdd">@@PLUS@@补充一条</button></div>
+      </div>
+
+      <div class="lab" id="lab">
+        <div class="lab-h"><span class="lbl">这份档案正在起作用</span>
+          <div class="seg" id="labSeg" role="group" aria-label="选择演示">
+            <button data-v="a">说的是哪个意思</button><button data-v="b">要不要解释</button><button data-v="c">会不会听错</button>
+          </div>
+        </div>
+        <div class="stack" id="labStack">
+          <div class="v lp" data-v="a">
+            <h4>同一个词，谁说的就按谁的本意翻</h4>
+            <p class="lp-d">说话人的档案决定这个词属于哪个领域。档案不清楚时，言外会照通用义翻，并说明“不确定他指的是哪个领域的含义”。</p>
+            <div class="ctrl"><span class="lbl">词</span><div class="chips" id="wordChips" style="margin:0"></div></div>
+            <div class="ctrl"><span class="lbl">说话人</span><div class="seg wrapok" id="spkSeg" role="group" aria-label="说话人的档案"><button data-v="0"></button><button data-v="1"></button></div></div>
+            <div id="aOut"></div>
+          </div>
+          <div class="v lp" data-v="b">
+            <h4>同行不标，外行才标，用他熟悉的领域打比方</h4>
+            <p class="lp-d">接收方的档案决定一个词要不要解释、解释到多深。下面是 kk 发到课题组的一句话，换个人看看。</p>
+            <div class="say"><span class="av kk xs" aria-hidden="true">kk</span><div class="t"><small>kk 发到群里（中文原文）</small>SNA 的结果我放进 dashboard 了，编码还差三份访谈。</div></div>
+            <div class="ctrl"><span class="lbl">谁在读</span><div class="seg" id="rcvSeg" role="group" aria-label="选择接收方"><button data-v="lc">Lucas</button><button data-v="jm">지민</button><button data-v="yk">Yuki</button></div></div>
+            <div id="bOut"></div>
+          </div>
+          <div class="v lp" data-v="c">
+            <h4>你的术语，也是语音识别的热词</h4>
+            <p class="lp-d">按住说话时，档案里已确认的常用术语会作为识别热词，SNA、MOQ 这类词不容易被听成别的。待确认的条目不会被使用。</p>
+            <div class="ctrl"><span class="lbl">识别方式</span><div class="seg" id="hwSeg" role="group" aria-label="是否使用热词"><button data-v="off">只用通用识别</button><button data-v="on">加上档案热词</button></div></div>
+            <div class="hw" id="hwChips" aria-label="热词"></div>
+            <div class="asr" id="cOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" aria-labelledby="h-feat">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">What 言外 does</div>
+      <h2 id="h-feat">它不在群里说话，<br>只在你需要的地方出现。</h2>
+      <p>言外不是群里的一个机器人成员。它的输出只以三种形式出现：附在消息上的标记、发送前的检查卡、只给你看的私下提示。下面每个演示都可以直接上手点。</p>
+    </div>
+
+    <div class="feat">
+      <div class="copy sticky rv">
+        <div class="num">01 · 发送前检查</div>
+        <h3>发出去之前，<br>先替对方读一遍。</h3>
+        <p>如果一句话在对方的文化里可能显得失礼或被误解，言外会在发送前提醒你：哪里有风险、建议怎么改、改完对方实际会读到什么、意思有没有变。</p>
+        <p><b>发不发、怎么改，由你决定。</b>三个选项永远并列，照原样发也可以。</p>
+        <ul>
+          <li>没有风险时不打断，只显示一个轻轻的“已检查”</li>
+          <li>意思守恒检查：列出保留了什么、改变了什么</li>
+          <li>群设置决定是否让大家看到“经 AI 调整语气”</li>
+        </ul>
+      </div>
+      <div class="rv d1">
+        <div class="device" id="presend">
+          <div class="dev-head">
+            <span class="av jm" aria-hidden="true">지</span>
+            <div><div class="dev-title">김지민</div><div class="dev-sub">私聊 · 你的前辈 · 韩语母语，中文日常</div></div>
+          </div>
+          <div class="dev-body">
+            <div class="thread" id="psThread">
+              <div class="msg">
+                <span class="av jm" aria-hidden="true">지</span>
+                <div class="body"><div class="who"><b>지민</b></div><div class="bubble">我昨天把发表的结构改了一下，你看看～</div>
+                  <div class="fold" id="psOrig"><div><div class="orig ko" lang="ko">어제 발표 구조 좀 수정해 봤어요. 한번 봐 주세요~</div></div></div>
+                  <button class="orig-btn" aria-expanded="false" data-fold="psOrig">原文 · 한국어@@CHEV@@</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="composer" id="psComposer" style="border-radius:0">
+            <div class="fold ccfold" id="ccFold"><div><div class="ccard" id="ccard" role="region" aria-label="发送前检查"></div></div></div>
+            <div class="chips" id="psChips" aria-label="试试这些草稿"></div>
+            <div class="composer-row">
+              <label class="sr" for="psInput">输入消息</label>
+              <textarea id="psInput" rows="2"></textarea>
+              <button class="send" id="psSend" aria-label="发送">@@SEND@@</button>
+            </div>
+            <div class="checked" id="psChecked">@@TICK@@<span>已检查，没有发现可能误解的地方</span></div>
+          </div>
+          <div class="setting">
+            <button class="switch" id="aiBadgeSw" role="switch" aria-checked="true" aria-labelledby="aiBadgeLbl"></button>
+            <span id="aiBadgeLbl">群设置：AI 改写过的消息，对所有人显示“经 AI 调整语气”</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="rv">
+        <div class="copy">
+          <div class="num">02 · 私下问</div>
+          <h3>看不懂的，私下问。</h3>
+          <p>对任何一条消息问一句“她这句话到底什么意思”，回答只有你看得到，对方不会知道你问过。言外结合前文和你们的关系作答，说清楚哪些只是推测；私下问答不能转发到群里。</p>
+        </div>
+        <div class="device" id="askDemo">
+          <div class="dev-head">
+            <span class="av jm" aria-hidden="true">지</span>
+            <div><div class="dev-title">김지민</div><div class="dev-sub">私聊 · 以 kk 的身份看（韩语入门）</div></div>
+          </div>
+          <div class="dev-body">
+            <div class="msg">
+              <span class="av jm" aria-hidden="true">지</span>
+              <div class="body"><div class="who"><b>지민</b><span>刚刚</span></div>
+                <div class="bubble"><button class="mk t-hon" data-note="kkssi" aria-expanded="false">kk<sup>1</sup></button>，今天的发表讲得真好！<button class="mk t-sub" data-note="bap" aria-expanded="false">改天一起吃顿饭吧<sup>2</sup></button> <button class="mk t-tone" data-note="hh" aria-expanded="false">嘿嘿<sup>3</sup></button></div>
+                <div class="fold" id="askOrig"><div><div class="orig ko" lang="ko">kk씨, 오늘 발표 진짜 잘했어요! 언제 밥 한번 먹어요 ㅎㅎ</div></div></div>
+                <button class="orig-btn" aria-expanded="false" data-fold="askOrig">原文 · 한국어@@CHEV@@</button>
+              </div>
+            </div>
+          </div>
+          <div class="ask-panel" id="askPanel">
+            <div class="ah">@@LOCK@@<b>问问言外</b><span>只有你看得到 · 지민 不会知道</span></div>
+            <div class="qchips" id="qchips"></div>
+            <div class="qa" id="qa" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="copy">
+          <div class="num">03 · 误会提示</div>
+          <h3>误会刚冒头，就私下提醒双方。</h3>
+          <p>一条回复看起来误解了前面的话时，言外分别、私下地提醒当事人，各附一句可以直接填进输入框的澄清。只在把握够高时提示，不会替你自动发送。切换视角看看两边各收到什么。</p>
+        </div>
+        <div class="device" id="misDemo">
+          <div class="dev-head">
+            <div><div class="dev-title">首尔×上海 联合课题组</div><div class="dev-sub" id="misSub">群聊</div></div>
+            <div class="seg" id="misSeg" role="group" aria-label="切换视角" style="margin-left:auto">
+              <button data-v="lc">以 Lucas 看</button><button data-v="yk">以 Yuki 看</button>
+            </div>
+          </div>
+          <div class="dev-body"><div class="thread" id="misThread"></div></div>
+          <div class="composer" style="border-radius:0">
+            <div class="mini-input"><div class="fake" id="misInput">输入消息…</div>
+              <button class="send" id="misSend" aria-label="发送">@@SEND@@</button>
+            </div>
+          </div>
+          <div class="setting"><span>演示可以重来：</span><button class="chip" id="misReset">重置对话</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMERCE ================= -->
+<section id="commerce" aria-labelledby="h-com" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head split rv">
+      <div>
+        <div class="kicker">Cross-border trade · 第二个场景</div>
+        <h2 id="h-com">谈价格的时候，<br>数字一个都不能错。</h2>
+      </div>
+      <p>kk 兼职帮家里在义乌的小商品店做跨境电商，和首尔网店采购 박서연 一对一谈样品、起订量和单价。言外照样解释术语、提醒语气，另外多做一件事：把价格、币种、数量、日期在原文和译文之间逐项对齐。</p>
+    </div>
+    <div class="grid">
+      <div class="rv">
+        <div class="device" id="bizDemo">
+          <div class="dev-head">
+            <span class="av sy" aria-hidden="true">서</span>
+            <div><div class="dev-title">박서연</div><div class="dev-sub">私聊 · 首尔网店采购 · 正式商业伙伴 · 中文入门</div></div>
+          </div>
+          <div class="dev-body"><div class="thread" id="bizThread"></div></div>
+          <div class="composer" id="bizComposer">
+            <div class="fold ccfold" id="bzFold"><div><div class="ccard" id="bzCard" role="region" aria-label="发送前检查"></div></div></div>
+            <div class="chips" id="bizChips"></div>
+            <div class="composer-row">
+              <label class="sr" for="bizInput">输入消息</label>
+              <textarea id="bizInput" rows="2"></textarea>
+              <button class="send" id="bizSend" aria-label="发送">@@SEND@@</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ledger sticky">
+        <div class="lg-card rv">
+          <p class="rulebig">改写可以让语气更好，<mark>但不许悄悄改动任何一个数字。</mark></p>
+          <p>价格、币种、数量、单位、日期 / 交期、贸易条款，渲染时逐项抽出来，在每份译文里对齐；任何一项对不上就标红，请以原文为准。改写如果为了语气引入了新条件（比如“400 个可以降到 ¥12”），会醒目标成“新增承诺”，你确认了才能用。</p>
+          <div class="extract"><span>价格</span><span>币种</span><span>数量</span><span>单位</span><span>日期 / 交期</span><span>FOB · EXW · 包邮</span></div>
+        </div>
+        <div class="lg-card rv d1">
+          <h4>外贸词，按外贸的意思翻</h4>
+          <p>词典预置一组外贸常用词，会话里还会继续积累。对方是同行只轻标，外行才展开解释。点开看看：</p>
+          <div class="terms" id="tradeTerms"></div>
+        </div>
+        <p class="fine rv d2">言外只管沟通本身：不接淘宝、阿里国际站等平台的接口，不替你下单或报价；翻译和核对不代替合同，对合同的法律效力不负责，正式条款请以双方确认的原文为准。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICE ================= -->
+<section id="voice" class="voice" aria-labelledby="h-voice">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Voice · 重点</div>
+      <h2 id="h-voice">按住，随便说。<br>先听准，再整理，再翻过去。</h2>
+      <p>像发语音一样按住说话，中英韩日混着说也行。言外把这段话走完一条链：听准你说的每个词，去掉口癖和说错重来的部分，按每个接收方翻译，再把梗和文化说法换成对方熟悉的说法。</p>
+    </div>
+    <div class="pipe rv" id="pipe">
+      <div class="stage" data-s="1"><span class="dotn">1</span><b>听准</b><p>SenseVoice 和 Whisper 双引擎识别，结果不一致处优先取命中热词的那个；档案和词典里的术语都是热词（<a href="#profile">在档案里试试</a>）。</p></div>
+      <div class="stage" data-s="2"><span class="dotn">2</span><b>整理</b><p>去掉嗯、啊、那个和说错重来的部分，按场合调语气。删掉了什么都看得见，可以一键恢复。</p></div>
+      <div class="stage" data-s="3"><span class="dotn">3</span><b>翻译</b><p>按每个接收方的语言、外语水平和你们的关系分别翻译，发出前照样走一遍发送前检查。</p></div>
+      <div class="stage" data-s="4"><span class="dotn">4</span><b>本地化</b><p>梗和文化说法换成对方熟悉的，比如“绝绝子”到韩语里是“대박”，并附上解释。</p></div>
+    </div>
+    <div class="ttsnote rv">@@INFO@@<span><b>语音朗读是基础档：</b>接收方可以点开，用通用合成音色（Edge TTS）听自己母语的译文，界面会标明“未保留音色”。我们不做声音克隆，不模仿你的声音。</span></div>
+    <div class="vgrid">
+      <div class="vcard rv" id="recCard">
+        <h4><span class="step">1–2</span>按住说话 · 听准与整理<span style="margin-left:auto" class="langs" id="langs"><span data-l="zh">中文</span><span data-l="en">English</span></span></h4>
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+        <div class="cleaned" id="cleaned">
+          <div class="cl-h"><span>整理后</span><b id="toneName"></b><span style="margin-left:auto" class="seg" id="toneSeg" role="group" aria-label="场合"><button data-v="group">群聊</button><button data-v="formal">正式汇报</button></span></div>
+          <div class="cl-text" id="clText"></div>
+        </div>
+        <div class="removed" id="removed"></div>
+        <div class="recrow">
+          <button class="hold" id="hold" aria-label="按住说话，松开结束">@@MIC@@</button>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <div class="rec-meta"><span class="tm" id="recTime">0:00</span><span class="rec-tip" id="recTip">按住开始</span></div>
+        </div>
+      </div>
+      <div class="vcard listen idle rv d1" id="listenCard">
+        <h4><span class="step">3–4</span>对方读到、听到的</h4>
+        <div class="listen-who"><div class="seg dark" id="listenSeg" role="group" aria-label="选择接收方"><button data-v="jm">지민</button><button data-v="lc">Lucas</button><button data-v="yk">Yuki</button></div></div>
+        <div class="vempty" id="vempty">还没有语音消息。<br>先在左边按住说一句，整理好以后，这里会出现每个人读到和听到的版本。<br><button class="btn-ghost-d" id="vemptyBtn">带我去按住说话</button></div>
+        <div class="vmsg" id="vmsg">
+          <div class="vplay">
+            <button class="pbtn" id="pbtn" aria-label="播放">@@PLAY@@</button>
+            <div class="pwave" id="pwave" aria-hidden="true"></div>
+            <span class="vdur">0:06</span>
+          </div>
+          <div class="vtags" id="vtags"></div>
+          <div class="vtext" id="vtext"></div>
+          <div class="vtoggle"><button class="switch" id="origSw" role="switch" aria-checked="false" aria-labelledby="origLbl"></button><span id="origLbl">听原声（kk 说话的原样）</span></div>
+        </div>
+        <div class="vfoot" id="vfoot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">How it works</div>
+      <h2 id="h-how">每个会话里，<br>都有一个安静的“言外”。</h2>
+      <p>它不是一直在跑的机器人，而是由事件触发的一组能力，共享两层记忆：跨会话的个人档案，和每个会话自己的上下文与词典。看见全部，默认沉默，只在有结果、有风险、需要人决定时出现。</p>
+    </div>
+    <div class="flow rv">
+      <div class="fcol" id="fin">
+        <a class="fbox key" href="#profile"><b>个人档案</b><span>身份、领域、术语本意、说话风格（本人确认）</span></a>
+        <div class="fbox"><b>语言能力与关系</b><span>母语、各外语水平；前辈 / 同辈、商业伙伴</span></div>
+        <div class="fbox"><b>整段对话</b><span>滚动摘要 + 最近 20 条原文</span></div>
+        <a class="fbox" href="#dict"><b>群词典</b><span>大家认可的译法，人工锁定优先</span></a>
+      </div>
+      <div class="wire" aria-hidden="true"><svg id="wireL" preserveAspectRatio="none"></svg></div>
+      <div class="fcore">
+        <div class="logo-mark">言</div>
+        <b>言外</b>
+        <p>一次调用，为每个接收方分别生成译文、语域、标记和分级解释，并核对关键信息</p>
+        <div class="quiet">默认沉默 · 从不在聊天流里发言</div>
+      </div>
+      <div class="wire" aria-hidden="true"><svg id="wireR" preserveAspectRatio="none"></svg></div>
+      <div class="fcol" id="fout">
+        <div class="fbox out"><b>个性化译文 + 标记</b><span>每个接收方各自一份</span></div>
+        <div class="fbox out"><b>发送前检查</b><span>仅发送者可见，含关键信息核对</span></div>
+        <div class="fbox out"><b>误会提示</b><span>仅当事人，私下</span></div>
+        <div class="fbox out"><b>语音整理与母语朗读</b><span>发送者 / 接收方</span></div>
+      </div>
+    </div>
+
+    <div class="dict-band" id="dict">
+      <div class="rv">
+        <div class="kicker">会话层的记忆</div>
+        <h3>群词典：每个群自己的“黑话”</h3>
+        <p>新的梗和术语一出现就自动收录，之后按词典翻，同一个词每次译法一致。成员可以增删改；<b>人改过的条目会锁定</b>，AI 之后只能提建议。</p>
+        <p style="color:var(--ink-3);font-size:13px">个人档案管“这个人的词是什么意思”，群词典管“这个群约定怎么翻”。</p>
+      </div>
+      <div class="device dict rv d1">
+        <div class="dev-head">
+          <div><div class="dev-title">首尔×上海 联合课题组 · 词典</div><div class="dev-sub" id="dictCount"></div></div>
+          <div class="dict-tools">
+            <label class="search">@@SEARCH@@<input id="dictQ" placeholder="搜索词条或解释" aria-label="搜索词典"></label>
+            <button class="btn btn-line btn-sm" id="dictSim">模拟新消息</button>
+            <button class="btn btn-ink btn-sm" id="dictAdd">@@PLUS@@新增</button>
+          </div>
+        </div>
+        <ul class="dlist" id="dlist" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= ROLES ================= -->
+<section id="roles" aria-labelledby="h-roles">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Humans decide</div>
+      <h2 id="h-roles">AI 负责理解，<br>你负责决定。</h2>
+      <p>话是人说的，意图和措辞的选择都属于说话的人。言外只提议、只解释，默认一切都只给你自己看；公开的权力在当事人手里。</p>
+    </div>
+    <div class="roles rv">
+      <div class="rh ai"><span class="ic">言</span>言外负责</div>
+      <div class="rh you"><span class="ic">你</span>你决定</div>
+      <div class="rr hl"><div><b>认识人</b>从聊天里归纳“你是做什么的、你的词是什么意思”，作为待确认条目提出</div><div><b>档案</b>确认、修改、删除，或标“这条不对”；默认只你自己看得到</div></div>
+      <div class="rr"><div><b>翻译</b>结合上下文、双方档案和关系，为每个人生成译文、选择敬语或平语</div><div><b>关系</b>填写自己的语言和彼此关系；对译文不满意可以私下追问</div></div>
+      <div class="rr"><div><b>解释</b>标出可能难懂的地方，按水平和领域解释，并列多种解读和把握程度</div><div><b>可见性</b>要不要点开；要不要把某条解释分享给全群</div></div>
+      <div class="rr"><div><b>发送前</b>识别风险，给原因、改写、回译，指出意思哪里变了</div><div><b>措辞</b>发不发、怎么改，照原样发也可以</div></div>
+      <div class="rr hl"><div><b>关键信息</b>抽取价格、数量、日期逐项核对；改写里绝不改动它们</div><div><b>承诺</b>对任何新增或变化的条件做最终确认</div></div>
+      <div class="rr"><div><b>误会</b>发现可能的误会，私下提示，给一句澄清建议</div><div><b>澄清</b>要不要说、怎么说；提示只填入输入框，不自动发</div></div>
+      <div class="rr"><div><b>语音</b>转写、清理、调语气，用通用音色朗读母语译文</div><div><b>确认</b>看得到删掉了什么，可以一键恢复；随时可以听原声</div></div>
+      <div class="rr"><div><b>词典</b>自动收录新梗和术语，建议修改</div><div><b>共识</b>增删改、锁定条目；人改过的 AI 不再覆盖</div></div>
+    </div>
+    <div class="ethic">
+      <div class="rv"><b>它会不会偏向某种文化？</b>解释用“在 X 文化里常见的理解是…”的句式，并列多种解读，从接收方的文化出发做类比，不以中文或英文为基准。</div>
+      <div class="rv d1"><b>改得更礼貌，算不算篡改？</b>改写只在发送前、只经你同意；意思守恒检查写明“变了什么”；数字和承诺不许改，新增的要你确认；群可以选择公开“经 AI 调整语气”。</div>
+      <div class="rv"><b>“认识你”的边界在哪？</b>归纳只是提议，本人确认才生效，条目随时可删；默认只自己可见，从私聊里归纳的内容不会以文字出现在别人的界面里。</div>
+      <div class="rv d1"><b>适合什么，不适合什么</b>适合小群、持续协作、关系稳定的场景和小额跨境买卖沟通。不接电商平台接口，不对合同的法律效力负责；不适合实时语音会议，或成员不愿提供档案的情况。</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ================= OPEN SOURCE ================= -->
+<section id="open-source" aria-labelledby="h-oss">
+  <div class="wrap oss">
+    <div class="rv">
+      <div class="kicker">Open source</div>
+      <h2 id="h-oss">开源，<br>可以自己部署。</h2>
+      <p style="color:var(--ink-2);font-size:17px;margin:0">代码和提示词公开在 GitHub。你可以在自己电脑上跑起来，用自己的模型 Key，或者部署到学校、团队的服务器上。怎么搭、怎么设计、怎么评估，都写在站内文档里。</p>
+      <div class="facts">
+        <div><b>MIT 许可证</b>随意使用、修改和再分发</div>
+        <div><b>模型可替换</b>默认接 DeepSeek，Key 只放在你本地</div>
+        <div><b>文档在站内</b>部署、设计、架构、评估，见 <a href="docs/">文档</a></div>
+        <div><b>课程项目</b>复旦大学「社会计算」课程大作业</div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="docs/">阅读文档</a>
+        <a class="btn btn-line" data-repo href="#" target="_blank" rel="noopener">@@GH@@在 GitHub 上查看</a>
+      </div>
+    </div>
+    <div class="term rv d1">
+      <div class="term-h"><i></i><i></i><i></i><span>本地运行</span><button class="copy" id="copyBtn">复制</button></div>
+<pre id="cmds"><span class="c"># 1. 拿到代码</span>
+<span class="p">$ </span>git clone <span data-repo-text></span>
+<span class="p">$ </span>cd <span data-repo-name></span>
+
+<span class="c"># 2. 填入你自己的模型 Key（只保存在本地 .env）</span>
+<span class="p">$ </span>cp .env.example .env
+
+<span class="c"># 3. 安装依赖并启动，然后打开浏览器</span>
+<span class="p">$ </span>npm install &amp;&amp; npm run dev</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+    <span>复旦大学「社会计算」课程项目 · 2026</span>
+    <nav aria-label="页脚"><a href="docs/">文档</a><a data-repo href="#" target="_blank" rel="noopener">GitHub</a><a href="#profile">个人档案</a><a href="#commerce">跨境电商</a><a href="#roles">人与 AI</a></nav>
+  </div>
+</footer>
+
+<div class="note" id="note" role="dialog" aria-modal="false" aria-labelledby="noteTitle">
+  <span class="note-arrow" id="noteArrow"></span>
+  <div class="n-head"><span class="n-kind" id="noteKind"></span><span class="n-title" id="noteTitle"></span><button class="n-x" id="noteX" aria-label="关闭解释"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 3 6 6M9 3 3 9"/></svg></button></div>
+  <div id="noteInner"></div>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastUndo">撤销</button></div>
