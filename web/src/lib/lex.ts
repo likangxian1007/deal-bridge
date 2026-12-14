@@ -18,9 +18,11 @@ export const langTag = (l?: string) => (l ? langShort[l] ?? l.toUpperCase() : '?
 export const BCP47: Record<string, string> = { zh: 'zh-CN', ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', es: 'es-MX', fr: 'fr-FR', de: 'de-DE', vi: 'vi-VN', th: 'th-TH', ru: 'ru-RU', ar: 'ar-SA' };
 export const bcp47 = (l?: string) => (l ? BCP47[l] ?? l : 'zh-CN');
 
-/** One seal glyph per annotation kind (the vermilion superscript on markers). */
-export const KIND_GLYPH: Record<AnnotationKind, string> = { slang: '梗', term: '术', culture: '俗', tone: '语', honorific: '礼', subtext: '意' };
-export const KIND_ORDER: AnnotationKind[] = ['honorific', 'tone', 'term', 'subtext', 'culture', 'slang'];
+/** One seal glyph per annotation kind (the vermilion superscript on markers), design §6:
+ *  术 / 敬 / 意 / 气 / 习 / 梗. Culture is 「习」 (culture/custom), not 「俗」, which reads as "vulgar". */
+export const KIND_GLYPH: Record<AnnotationKind, string> = { slang: '梗', term: '术', culture: '习', tone: '气', honorific: '敬', subtext: '意' };
+/** Fixed order everywhere (margin index, glossary, filters); slang always last. */
+export const KIND_ORDER: AnnotationKind[] = ['term', 'honorific', 'subtext', 'tone', 'culture', 'slang'];
 
 /** How deep 言外 explains, by the reader's level in the source language (design §7.1). */
 export const DEPTH_BY_LEVEL: Record<Level, string> = {
