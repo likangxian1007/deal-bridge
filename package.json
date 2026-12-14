@@ -16,7 +16,8 @@
     "start": "npm run start -w server",
     "typecheck": "npm run typecheck -w server",
     "test": "npm run test -w server",
-    "smoke": "npm run smoke -w server"
+    "smoke": "npm run smoke -w server",
+    "voice": "cd voice-service && python app.py"
   },
   "devDependencies": {
     "concurrently": "^9.2.5"

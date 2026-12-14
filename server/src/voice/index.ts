@@ -38,7 +38,7 @@ export async function capabilities(): Promise<VoiceCapabilities> {
   return {
     asr: asr ? 'server' : 'browser',
     tts: tts ? 'server' : 'browser',
-    voiceClone: Boolean(tts),
+    voiceClone: Boolean(tts?.cloning ?? tts),
     polish: true,
     provider: asr?.name || tts?.name,
   };
@@ -60,7 +60,18 @@ export function locateRemoved(raw: string, removed: { text: string; reason?: str
   return spans.sort((a, b) => a.start - b.start);
 }
 
-export async function polish(args: { convId: string; userId: string; raw: string; level?: PolishLevel; emotion?: string; prosody?: Prosody }) {
+export async function polish(args: {
+  convId: string;
+  userId: string;
+  raw: string;
+  level?: PolishLevel;
+  emotion?: string;
+  prosody?: Prosody;
+  /** other recognisers' transcripts of the same audio, to fix mishearings */
+  alternatives?: string[];
+  /** non-speech sounds heard (laughter ...) */
+  events?: string[];
+}) {
   const conv = store.conversation(args.convId);
   const speaker = store.user(args.userId);
   if (!conv || !speaker) throw new Error('unknown conversation or user');
@@ -72,14 +83,23 @@ export async function polish(args: { convId: string; userId: string; raw: string
     `${speaker.name}, native ${langName(speaker.nativeLang)}. ${conv.kind === 'dm' ? 'One-to-one chat.' : 'Group chat.'}`,
     others.map((o) => relationLine(speaker, o)).join('\n'),
     args.emotion ? `Detected emotion: ${args.emotion}` : '',
+    args.events?.length ? `Sounds in the recording: ${args.events.join(', ')}` : '',
     levelInstruction(args.level),
     '',
     `## Raw transcript`,
     args.raw,
+    ...(args.alternatives ?? [])
+      .filter((a) => a && a !== args.raw)
+      .map((a) => `\n## Another recogniser heard\n${a}`),
   ]
     .filter(Boolean)
     .join('\n');
-  const out = await chatJSON<{ text: string; removed?: { text: string; reason?: string }[]; notes?: string | null }>({
+  const out = await chatJSON<{
+    text: string;
+    removed?: { text: string; reason?: string }[];
+    fixed?: { from: string; to: string; why?: string }[];
+    notes?: string | null;
+  }>({
     system: POLISH_SYSTEM,
     user,
     model: config.llm.fastModel,
@@ -90,6 +110,7 @@ export async function polish(args: { convId: string; userId: string; raw: string
     text: (out.text || args.raw).trim(),
     removed: out.removed ?? [],
     removedSpans: locateRemoved(args.raw, out.removed ?? []),
+    fixed: (out.fixed ?? []).filter((f) => f?.from && f?.to && f.from !== f.to),
     notes: out.notes || undefined,
   };
 }
@@ -148,9 +169,9 @@ export function voiceRouter(): Router {
 
   r.post('/polish', express.json(), async (req, res) => {
     try {
-      const { convId, userId, raw, level, emotion, prosody } = req.body ?? {};
+      const { convId, userId, raw, level, emotion, prosody, alternatives, events } = req.body ?? {};
       if (!raw) return res.status(400).json({ error: 'raw is required' });
-      res.json(await polish({ convId, userId, raw, level, emotion, prosody }));
+      res.json(await polish({ convId, userId, raw, level, emotion, prosody, alternatives, events }));
     } catch (e: any) {
       res.status(502).json({ error: e?.message || String(e) });
     }
