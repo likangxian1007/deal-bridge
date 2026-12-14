@@ -28,6 +28,8 @@ export interface VoiceProvider {
   name: string;
   /** whether the provider is reachable right now (checked for /capabilities) */
   available?(): Promise<boolean>;
+  /** true when synthesize() speaks in the speaker's own voice (cloning); false = synthetic voice */
+  cloning?: boolean;
   transcribe?(audio: Buffer, mime: string, hints: TranscribeHints): Promise<TranscribeResult>;
   synthesize?(text: string, lang: string, opts: SynthesizeOptions): Promise<{ audio: Buffer; mime: string; voicePreserved?: boolean }>;
 }
