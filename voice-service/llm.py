@@ -196,3 +196,157 @@ async def translate_speech(text: str, target_lang: str, ctx: dict, emotion: str 
             + f"\n要翻译的话：\n{text}")
     j = await chat_json(SPEECH_TR_SYSTEM, user, 0.3)
     return {"text": (j.get("text") or "").strip(), "toneNote": j.get("toneNote") or "", "instruct": j.get("instruct") or ""}
+
+
+# ---------------------------------------------------------------- F17 face-to-face ----------
+# One phone between two people, one hold-to-talk button per language. Latency matters more than
+# anything else, so clean-up, translation and the politeness check are ONE streamed call:
+# the translation comes first (streamed to the listener's half of the screen as it is generated),
+# then a delimiter line, then a small JSON tail for the speaker's half.
+
+FACE_DELIM = "<<<META>>>"
+
+FACE_SYSTEM = """你是面对面口语翻译。一台手机放在两个人中间，一方按住按钮说话，松手后你要立刻给出译文，对方会在屏幕上看到并听到。
+输入是语音识别原文（源语言已知），可能有口癖、重复、改口、个别听错的词。
+
+你要一次完成三件事：
+1. 整理：在心里先把原文整理通顺：删口癖（嗯、呃、那个、음、그러니까、えーと、um…）和重复；改口只保留最终意思
+   （"三点，不对，四点"→"四点"；"한 번, 아니 두 번"→"두 번"）；按上下文改正明显听错的词（如 sdes→slides）。
+   不增加原话没有的信息，不改变立场、决定和数字。
+2. 翻译：把【整理后】的意思翻成【目标语言】，像母语者当面说出来的口语；译文里不能再出现口癖和改口。
+   按双方关系选语体（例如韩语对长辈/前辈/客户用해요체或합니다체，对朋友可用반말；日语按关系选です・ます或普通体）。保留情绪和口吻。
+   不要按字面硬译汉字词（例如 발표 자료 → 演示材料/PPT，不是"发表资料"）。
+3. 快速检查：判断这句话按双方关系和对方文化，会不会让对方觉得失礼（例如对长辈用了平语/命令口吻、过于直接的拒绝或催促、不合适的玩笑或称呼）。
+   只有比较明确的风险才提示；大部分话不需要提示。提示用【源语言】写给说话人自己看，必须很短（中文不超过 14 个字，其他语言不超过 8 个词），因为只显示 2 秒。
+   不要提示翻译本身已经替他处理好的事（例如你已经按敬语译出），只提示原话内容或措辞本身的问题。
+
+输出格式（严格遵守，不要代码块，不要任何解释）：
+第一部分：只有【目标语言】的译文本身，纯文本（不是原文，不是源语言）。
+然后单独一行：<<<META>>>
+然后一行 JSON：{"source": "整理后的原文（源语言，已删口癖和改口）", "warn": "给说话人的提示（源语言），没有就是空字符串"}"""
+
+FACE_LITE_SYSTEM = """你是面对面口语翻译（弱网精简模式）。把语音识别原文直接翻成目标语言的自然口语，
+顺手去掉口癖和重复，改口只译最终意思（"三点，不对，四点"→四点）；按双方关系选语体（例如韩语对长辈用敬语）。不增加信息。
+只输出译文本身，纯文本，不要任何解释。"""
+
+FACE_REL = {"senior": "前辈/长辈（说话人是听者的前辈）", "junior": "后辈/晚辈（说话人是听者的后辈，对方是长辈或前辈）",
+            "peer": "同辈", "colleague": "同事", "friend": "朋友", "stranger": "陌生人（初次见面）",
+            "customer": "客户（说话人是买家）", "seller": "卖家（说话人是卖家，对方是客户）"}
+
+
+def face_user(raw: str, src: str, tgt: str, relation: str | None = None, speaker: str | None = None,
+              listener: str | None = None, emotion: str | None = None, speaker_lang: str | None = None,
+              lite: bool = False) -> str:
+    rel = FACE_REL.get(relation or "", relation or "")
+    native = speaker_lang or src
+    return (f"源语言：{LANG_ZH.get(src, src)}（{src}）\n目标语言：{LANG_ZH.get(tgt, tgt)}（{tgt}）\n"
+            + (f"说话人：{speaker}\n" if speaker else "") + (f"听者：{listener}\n" if listener else "")
+            + (f"关系：说话人对听者而言是{rel}\n" if rel else "关系：未知，按礼貌的一般场合处理\n")
+            + (f"识别到的情绪：{emotion}\n" if emotion and emotion != "neutral" else "")
+            + ("" if lite else f"warn 必须用{LANG_ZH.get(native, native)}（{native}，说话人的母语）写，越短越好。\n")
+            + f"\n语音识别原文：\n{raw}\n\n现在先直接输出{LANG_ZH.get(tgt, tgt)}译文。")
+
+
+def _held_back(buf: str, delim: str) -> int:
+    """Length of the longest suffix of buf that is a prefix of delim (may be the start of the delimiter)."""
+    for k in range(min(len(buf), len(delim) - 1), 0, -1):
+        if delim.startswith(buf[-k:]):
+            return k
+    return 0
+
+
+_SSL = None
+_FAST: httpx.AsyncClient | None = None
+
+
+def warm():
+    """Build the TLS context ahead of time: on Windows httpx needs ~1.8 s for it, synchronously, which would
+    otherwise block the event loop on the first face-mode request. Safe to call from a worker thread."""
+    global _SSL
+    if _SSL is None:
+        _SSL = httpx.create_ssl_context()
+    return _SSL
+
+
+def _fast_client() -> httpx.AsyncClient:
+    """One shared client for the latency-bound face path (keeps the TLS connection to the LLM alive too).
+    trust_env=False: never route the LLM call through a system proxy (it adds seconds, or breaks streaming)."""
+    global _FAST
+    if _FAST is None:
+        _FAST = httpx.AsyncClient(timeout=httpx.Timeout(60, connect=10), trust_env=False, verify=warm(),
+                                  limits=httpx.Limits(max_keepalive_connections=4, keepalive_expiry=120))
+    return _FAST
+
+
+async def _stream_chat(system: str, user: str, temperature: float = 0.2, max_tokens: int = 600):
+    """Yield content chunks from an OpenAI-compatible streaming chat completion."""
+    base, key, model = _cfg()
+    if not key:
+        raise RuntimeError("LLM_API_KEY is not set")
+    body = {"model": model, "temperature": temperature, "stream": True, "max_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if "deepseek" in base and os.getenv("LLM_THINKING", "off") == "off":
+        body["thinking"] = {"type": "disabled"}
+    async with _fast_client().stream("POST", f"{base}/chat/completions", json=body,
+                                     headers={"Authorization": f"Bearer {key}", "Accept": "text/event-stream"}) as r:
+        if r.status_code >= 400:
+            raise RuntimeError(f"LLM {r.status_code}: {(await r.aread()).decode('utf-8', 'replace')[:300]}")
+        async for line in r.aiter_lines():
+            if not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                delta = json.loads(data)["choices"][0].get("delta") or {}
+            except (json.JSONDecodeError, KeyError, IndexError):
+                continue
+            if delta.get("content"):
+                yield delta["content"]
+
+
+async def face_stream(raw: str, src: str, tgt: str, relation: str | None = None, speaker: str | None = None,
+                      listener: str | None = None, emotion: str | None = None, lite: bool = False,
+                      speaker_lang: str | None = None):
+    """Yield ("delta", text) while the translation streams, ("translation", full text) as soon as it is complete
+    (full mode), then exactly one ("meta", {translation, source, warn})."""
+    system = FACE_LITE_SYSTEM if lite else FACE_SYSTEM
+    user = face_user(raw, src, tgt, relation, speaker, listener, emotion, speaker_lang, lite)
+    buf, sent, tail, in_tail = "", 0, "", False
+    async for chunk in _stream_chat(system, user, 0.2, 400 if lite else 700):
+        if in_tail:
+            tail += chunk
+            continue
+        buf += chunk
+        i = buf.find(FACE_DELIM)
+        if i >= 0:
+            in_tail, tail = True, buf[i + len(FACE_DELIM):]
+            buf = buf[:i]
+            out = buf[sent:].rstrip() if sent < len(buf) else ""
+            sent = len(buf)
+            if out:
+                yield "delta", out
+            yield "translation", buf.strip()  # lets the caller start TTS before the JSON tail arrives
+            continue
+        safe = len(buf) - _held_back(buf, FACE_DELIM)
+        if not sent:  # do not start the visible text with blank lines
+            while sent < safe and buf[sent].isspace():
+                sent += 1
+        if safe > sent:
+            yield "delta", buf[sent:safe]
+            sent = safe
+    if not in_tail:  # the model skipped the delimiter (or lite mode): everything is translation
+        rest = buf[sent:].rstrip()
+        if rest:
+            yield "delta", rest
+        m = None if lite else re.search(r"\{[^{}]*\"source\"[^{}]*\}\s*$", buf)
+        if m:  # JSON tail without the delimiter line
+            tail, buf = m.group(0), buf[:m.start()]
+    meta = {}
+    if tail.strip():
+        try:
+            meta = json.loads(re.search(r"\{.*\}", tail, re.S).group(0))
+        except (AttributeError, json.JSONDecodeError):
+            meta = {}
+    warn = str(meta.get("warn") or "").strip()
+    yield "meta", {"translation": buf.strip(), "source": str(meta.get("source") or raw).strip(), "warn": warn}
