@@ -1,22 +1,29 @@
-# 由 deploy/update.sh 生成到 /etc/caddy/Caddyfile，__DOMAIN__ 换成 deploy.conf 里的 DOMAIN。
-# Caddy 自动申请并续期 Let's Encrypt 证书（麦克风权限要求 HTTPS）。
+# 由 deploy/update.sh 生成到 /etc/caddy/Caddyfile：
+#   __DOMAIN__ 换成 deploy.conf 里的 DOMAIN（公网 IP 或域名），__TLS__ 换成 ip 或 domain。
+# 一个地址同时提供落地页、文档和聊天应用：
+#   /         落地页        /docs/    站内文档        /app/     聊天应用
+#   /api /ws /audio /assets /join     聊天应用的后端（Node，127.0.0.1:8787）
+# 证书自动申请、自动续期（麦克风权限要求 HTTPS）。
 
-# 落地页 + 站内文档（静态）
-__DOMAIN__ {
-	encode zstd gzip
-	redir /app https://app.__DOMAIN__/ 302
-	root * /srv/yanwai/site
-	try_files {path} {path}.html {path}/index.html
-	file_server
-	header /docs/assets/* Cache-Control "public, max-age=3600"
+# 纯 IP：Let's Encrypt 的 IP 证书只有短期（约 6 天）这一档，Caddy 会自动续期
+(tls_ip) {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+}
+# 域名：Caddy 默认的自动 HTTPS
+(tls_domain) {
 }
 
-# 聊天应用：Web 界面、/api、/ws（WebSocket）、/audio 都由 Node 后端提供
-app.__DOMAIN__ {
+__DOMAIN__ {
+	import tls___TLS__
 	encode zstd gzip
-	# Web 界面还没构建出来时（后端在 / 返回 404），先显示一个说明页，而不是空白 404
-	@root path /
-	handle @root {
+
+	# 聊天界面。Web 界面还没构建出来时（后端返回 404），先显示一个说明页
+	@ui path /app /app/*
+	handle @ui {
 		reverse_proxy 127.0.0.1:8787 {
 			@notfound status 404
 			handle_response @notfound {
@@ -26,7 +33,18 @@ app.__DOMAIN__ {
 			}
 		}
 	}
-	handle {
+
+	# 后端接口、实时连接、语音文件、前端静态资源、邀请链接
+	@backend path /api/* /ws /ws/* /audio/* /assets/* /join/* /manifest.webmanifest /icon.svg /icon-maskable.svg
+	handle @backend {
 		reverse_proxy 127.0.0.1:8787
+	}
+
+	# 其余都是落地页 + 站内文档（静态）
+	handle {
+		root * /srv/yanwai/site
+		try_files {path} {path}.html {path}/index.html
+		file_server
+		header /docs/assets/* Cache-Control "public, max-age=3600"
 	}
 }

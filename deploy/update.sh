@@ -62,7 +62,8 @@ rm -rf "$SITE.old"; [ -d "$SITE" ] && mv "$SITE" "$SITE.old"; mv "$STAGE" "$SITE
 
 log "更新服务配置"
 install -m 644 deploy/yanwai.service /etc/systemd/system/yanwai.service
-sed "s/__DOMAIN__/$DOMAIN/g" deploy/Caddyfile > /etc/caddy/Caddyfile
+if [[ $DOMAIN =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then TLS=ip; else TLS=domain; fi
+sed -e "s/__DOMAIN__/$DOMAIN/g" -e "s/__TLS__/$TLS/g" deploy/Caddyfile > /etc/caddy/Caddyfile
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 || { echo "Caddyfile 校验失败"; caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile; exit 1; }
 systemctl daemon-reload
 systemctl enable --quiet yanwai caddy
@@ -78,8 +79,9 @@ for i in $(seq 1 30); do
   if out=$(curl -fsS http://127.0.0.1:8787/api/health 2>/dev/null); then
     echo "后端：$out"
     echo
-    echo "落地页 + 文档：https://$DOMAIN/"
-    echo "聊天应用：    https://app.$DOMAIN/"
+    echo "落地页：  https://$DOMAIN/"
+    echo "文档：    https://$DOMAIN/docs/"
+    echo "聊天应用：https://$DOMAIN/app/"
     exit 0
   fi
   sleep 1
