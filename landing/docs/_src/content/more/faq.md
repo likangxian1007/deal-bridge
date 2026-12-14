@@ -43,9 +43,9 @@ order: 20
 
 kk（中文，上海）、지민（韩语，首尔，课题组里高一届的前辈）、Lucas（英语，美国德州的交换生）、Yuki（日语，东京的交换生，习惯委婉表达）。一个四人群聊加一个一对一聊天，首次启动时由言外实时渲染，所以演示里看到的是真实的模型输出 [[server/src/seed.ts]]。
 
-## 语音为什么只能用浏览器自带的识别
+## 语音识别要装什么
 
-主分支还没有注册服务端语音服务，识别和朗读回退到浏览器的 SpeechRecognition 和 speechSynthesis。服务端的语音整理（去口头禅、口误）已经可用。独立的语音服务正在开发，见 [路线图](/roadmap) 和 [接入语音服务](/engineering/voice-provider)。
+不装也能用：语音服务没开时，识别和朗读回退到浏览器的 SpeechRecognition 和 speechSynthesis，服务端的语音整理（去口头禅、口误）照常可用。想要更准的识别和服务端朗读，按 `voice-service/README.md` 装好 PyTorch 和依赖，再运行 `npm run voice` [[voice-service/README.md:16-23]]，聊天服务端检测到它在线就会自动使用。有 NVIDIA 显卡会快很多；只有 CPU 时设 `VOICE_DUAL_ASR=0` 只用一个识别引擎。详见 [语音整理与语音对语音](/engineering/voice#本地语音服务)。
 
 ## 我的 API key 会被提交到仓库吗
 

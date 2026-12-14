@@ -37,6 +37,8 @@ const SECTIONS = [
 // repo docs rendered into the 设计与研究 section
 const REPO_DOCS = [
   { file: 'docs/design.md', slug: 'design', title: '产品设计文档', group: '设计', order: 10, desc: '要解决的协作问题、需求编号、数据模型、言外的五种能力、可见性矩阵、失败降级与伦理取舍。' },
+  { file: 'docs/platform-offline.md', slug: 'platform-offline', title: '跨平台与线下场景', group: '设计', order: 12, desc: '不开放的平台怎么接入、外部消息解读与帮我回，以及现场字幕、确认单和面对面模式。' },
+  { file: 'docs/voice/research.md', slug: 'voice-research', title: '语音方案调研', group: '设计', order: 14, desc: '识别、整理、翻译和朗读各环节的方案对比与取舍。' },
   { file: 'docs/evaluation.md', slug: 'evaluation', title: '评估方案', group: '评估', order: 20, desc: '三种实验条件、参与者与任务、指标与误会编码、日志埋点、离线评估和分析方法。' },
   { file: 'docs/report-outline.md', slug: 'report-outline', title: '课程报告框架', group: '评估', order: 30, desc: '期末报告各章节写什么、引用哪些材料、讨论部分的四个问题和写作检查清单。' },
   { file: 'docs/research/README.md', slug: 'research', title: '调研材料总览', group: '用户调研', order: 40, desc: '说话方与接收方的访谈、问卷、情境题和双人标注任务怎么配合使用。' },

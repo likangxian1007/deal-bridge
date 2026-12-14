@@ -70,7 +70,7 @@ order: 20
 
 - **ID**：`nanoid` 的自定义字母表，12 位小写字母和数字 [[server/src/store.ts:9]]。短、URL 安全，放进提示词里也不占多少 token（每条消息在上下文里都带着 `[id]`）。
 - **语言识别**：没有引入语言检测库，而是按 Unicode 区段数字符：谚文、假名、汉字、拉丁、西里尔、泰文、阿拉伯文各计一类，按比例判定 [[server/src/coordinator/lang.ts:2-27]]。它只用来在模型回答之前先决定谁需要翻译，模型返回的 `source_lang` 会覆盖它（见 [个性化渲染](/engineering/rendering)）。
-- **语音**：ASR / TTS / 音色克隆抽象成可插拔的 `VoiceProvider` 接口 [[server/src/voice/provider.ts:27-42]]，当前没有注册任何实现 [[server/src/voice/providers/index.ts:5-10]]，前端退回浏览器自带的 SpeechRecognition 和 speechSynthesis（见 [语音提供方接口](/engineering/voice-provider)）。
+- **语音**：ASR / TTS / 音色克隆抽象成可插拔的 `VoiceProvider` 接口 [[server/src/voice/provider.ts:27-42]]，主分支自带一个实现，对接仓库里的 Python 语音服务 `voice-service/`（FastAPI，SenseVoice 和 Whisper 识别，Edge TTS 合成）[[server/src/voice/providers/index.ts:5-8]]。语音服务没开时前端退回浏览器自带的 SpeechRecognition 和 speechSynthesis（见 [接入语音服务](/engineering/voice-provider)）。
 - **测试**：单元测试用 Node 自带的 `node:test`，由 `tsx --test` 运行，覆盖语言识别、JSON 容错解析和语音删除片段定位 [[server/test/unit.test.ts:7-31]]；另有一个需要真实模型和运行中服务器的端到端冒烟脚本 [[server/scripts/smoke.ts:1-2]]，见 [测试](/engineering/testing)。
 
 ## 设计取舍

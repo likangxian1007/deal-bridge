@@ -5,13 +5,13 @@ group: 参考
 order: 170
 ---
 
-这一页列出服务端注册的每一条 HTTP 路由。主体在 `server/src/index.ts`，语音相关的五条挂在 `/api/voice` 下，定义在 `server/src/voice/index.ts`。实时消息的收发不走 HTTP，见 [WebSocket 协议](/engineering/websocket)。
+这一页列出服务端注册的每一条 HTTP 路由。主体在 `server/src/index.ts`，语音相关的七条挂在 `/api/voice` 下，定义在 `server/src/voice/index.ts`。实时消息的收发不走 HTTP，见 [WebSocket 协议](/engineering/websocket)。
 
 读这页时记住一点：HTTP 接口只负责"改状态"和"取快照"。多数写操作改完数据后会通过 WebSocket 把新状态推给相关成员（表里"推送"一列），客户端应当以推送为准更新界面，而不是只依赖 HTTP 的返回值。
 
 ## 通用约定
 
-- **请求体**：全局挂了 `express.json`，JSON 体上限 2 MB [[server/src/index.ts:24]]。语音上传和转写两条路由单独用 `express.raw` 收二进制，上限 25 MB [[server/src/voice/index.ts:155]]。
+- **请求体**：全局挂了 `express.json`，JSON 体上限 2 MB [[server/src/index.ts:24]]。语音上传、转写和面对面模式三条路由单独用 `express.raw` 收二进制，上限 25 MB [[server/src/voice/index.ts:155]] [[server/src/voice/index.ts:181]] [[server/src/voice/index.ts:202]]。
 - **错误格式**：统一是 `{"error": "原因"}`，由一个小工具函数写出 [[server/src/index.ts:26]]。少数 409 冲突会额外带上 `current` 字段（服务器上的当前版本）。
 - **身份**：没有登录和鉴权。调用方在请求体或查询串里自报 `userId`，服务端大多只检查这个用户是否存在，有的接口连这一步也没有。
 - **ID 格式**：12 位小写字母加数字 [[server/src/store.ts:9]]。用户 ID 前缀 `u_`，会话 ID 前缀 `c_`，消息、词条、提示没有前缀。
@@ -50,6 +50,8 @@ order: 170
 | POST | `/api/voice/polish` | 语音转写整理 | | [[server/src/voice/index.ts:170-178]] |
 | POST | `/api/voice/upload` | 上传原始录音 | | [[server/src/voice/index.ts:181-188]] |
 | POST | `/api/voice/tts` | 重新合成语音 | `message:update` | [[server/src/voice/index.ts:191-199]] |
+| POST | `/api/voice/face` | 面对面模式，NDJSON 流 | | [[server/src/voice/index.ts:201-242]] |
+| GET | `/api/voice/face/files/:name` | 面对面模式的合成音频 | | [[server/src/voice/index.ts:244-251]] |
 | GET | `/audio/*` | 录音与合成音频文件 | | [[server/src/index.ts:370]] |
 
 ## 系统
@@ -233,7 +235,7 @@ order: 170
 
 ## 语音
 
-语音路由在启动时挂到 `/api/voice` 下 [[server/src/index.ts:369]]。服务端语音识别和合成依赖可插拔的 `VoiceProvider`，而 `registerProviders()` 目前一个都没注册 [[server/src/voice/providers/index.ts:5-10]]。所以在当前代码下，`transcribe` 和 `tts` 总是返回 501，由前端退回浏览器自带的识别和合成。
+语音路由在启动时挂到 `/api/voice` 下 [[server/src/index.ts:369]]。服务端语音识别、合成和面对面模式依赖可插拔的 `VoiceProvider`，主分支注册了对接本地语音服务的 `sidecar` [[server/src/voice/providers/index.ts:5-8]]。语音服务没在运行时，`transcribe`、`tts` 和 `face` 返回 501，由前端退回浏览器自带的识别和合成，详见 [接入语音服务](/engineering/voice-provider)。
 
 ### GET /api/voice/capabilities
 
@@ -243,7 +245,7 @@ order: 170
 |---|---|
 | `asr` | 有可用的识别 provider 为 `server`，否则 `browser` |
 | `tts` | 有可用的合成 provider 为 `server`，否则 `browser` |
-| `voiceClone` | 与"有服务端合成"同值 |
+| `voiceClone` | 合成 provider 声明的 `cloning`，没声明时有合成即为 `true`；本地语音服务为 `false` |
 | `polish` | 恒为 `true`，整理只依赖大模型 |
 | `provider` | provider 名称，可能为空 |
 
@@ -253,7 +255,7 @@ order: 170
 
 ### POST /api/voice/polish
 
-请求体 `{convId, userId, raw, level?, emotion?, prosody?}`。`raw` 是原始转写，`level` 为 `raw` / `smooth` / `concise`。缺 `raw` 返回 400 `raw is required`；会话或用户不存在、模型失败都返回 502 [[server/src/voice/index.ts:170-178]]。
+请求体 `{convId, userId, raw, level?, emotion?, prosody?, alternatives?, events?}`。`raw` 是原始转写，`level` 为 `raw` / `smooth` / `concise`；`alternatives` 是其他识别引擎对同一段录音的结果，`events` 是笑声等声音事件 [[server/src/voice/index.ts:172-174]]。缺 `raw` 返回 400 `raw is required`；会话或用户不存在、模型失败都返回 502 [[server/src/voice/index.ts:170-178]]。
 
 成功返回的结构如下。以冒烟脚本里的原始转写 `嗯……那个，明天的 meeting 我们，呃，……` 为例，模型说删掉了"呃"，服务端在原文里找到它的位置：
 
@@ -262,11 +264,12 @@ order: 170
   "text": "整理后的文本",
   "removed": [{"text": "呃", "reason": "filler"}],
   "removedSpans": [{"start": 21, "end": 22, "text": "呃", "reason": "filler"}],
+  "fixed": [],
   "notes": "可选的说明"
 }
 ```
 
-`removedSpans` 是服务端把模型返回的删除片段重新定位回原始转写后的偏移量，供前端逐段恢复 [[server/src/voice/index.ts:48-61]]。整理用快模型，关闭推理 [[server/src/voice/index.ts:103-107]]。
+`fixed` 是对照其他识别结果纠正的听错，每项 `{from, to, why?}` [[server/src/voice/index.ts:113]]。`removedSpans` 是服务端把模型返回的删除片段重新定位回原始转写后的偏移量，供前端逐段恢复 [[server/src/voice/index.ts:48-61]]。整理用快模型，关闭推理 [[server/src/voice/index.ts:103-107]]。
 
 ### POST /api/voice/upload?convId=&userId=
 
@@ -275,6 +278,14 @@ order: 170
 ### POST /api/voice/tts
 
 请求体 `{"messageId": "..."}`。消息不存在返回 404 `message not found`；没有合成 provider 返回 501。否则为这条语音消息的每个接收方重新合成母语音频，完成后推送 `message:update` 并返回 `{"ok": true}` [[server/src/voice/index.ts:191-199]]。只对 `sentVia` 为 `voice` 的消息生效，文字消息会直接跳过 [[server/src/voice/index.ts:120]]。
+
+### POST /api/voice/face?convId=&userId=
+
+面对面模式（F17）。请求体是 `multipart/form-data`，含 `audio` 和 `meta` 两个字段，聊天服务端不解析，原样转给语音服务；响应是 `application/x-ndjson` 流，每行一个 JSON，按 `asr`、`delta`、`check`、`done` 的顺序到达，出错时多一行 `error`。音频地址会被改写到下面的取文件路由。语音服务没在运行时返回 501；连不上返回 502 [[server/src/voice/index.ts:201-242]]。字段和流格式详见 [面对面模式](/engineering/face-to-face)。
+
+### GET /api/voice/face/files/:name
+
+从语音服务取面对面模式合成的音频。没有语音服务返回 501，文件不存在返回 404 [[server/src/voice/index.ts:244-251]]。
 
 ### GET /audio/*
 
@@ -294,8 +305,8 @@ order: 170
 | 403 | 不是消息作者，或消息不存在 | `/api/messages/:id/edit` |
 | 404 | 资源不存在 | 用户、会话、提示、词条、版本、标注、消息 |
 | 409 | 词条重名或版本冲突，体内带 `current` | 词典新增、词典修改 |
-| 501 | 没有服务端语音 provider | transcribe、tts |
-| 502 | 模型或语音 provider 调用失败 | precheck、transcribe、polish |
+| 501 | 没有可用的服务端语音 provider | transcribe、tts、face |
+| 502 | 模型或语音 provider 调用失败 | precheck、transcribe、polish、face |
 
 另外，`PATCH /api/users/:id` 和 `PATCH /api/conversations/:id` 直接读 `req.body` 的属性，没有像其他路由那样做空值保护 [[server/src/index.ts:73]]。调用这两条接口时请始终带上 `Content-Type: application/json` 和一个 JSON 对象。
 
