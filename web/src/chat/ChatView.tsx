@@ -1,5 +1,8 @@
 // The chat column: header (who / which languages) + message stream + dock.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { InviteSheet } from '../platform/InviteSheet';
+import { ConfirmSheetView } from '../platform/ConfirmSheet';
+import { features } from './MessageRow';
 import type { Conversation, User } from '../lib/types';
 import { useStore, getState } from '../lib/store';
 import { useUI, setUI, openPanel, type PanelTab } from '../lib/ui';
@@ -26,6 +29,7 @@ export function ChatView({ conv, wide }: { conv: Conversation; wide: boolean }) 
   const online = useStore((s) => s.online);
   const panelTab = useUI((u) => u.panelTab);
   const panelOpen = useUI((u) => u.panelOpen);
+  const [sheet, setSheet] = useState<'invite' | 'confirm' | null>(null);
   const lastAt = useStore((s) => {
     const l = s.messages[conv.id];
     return l?.length ? l[l.length - 1].createdAt : 0;
@@ -80,7 +84,24 @@ export function ChatView({ conv, wide }: { conv: Conversation; wide: boolean }) 
         </button>
         <div className="head-act">
           {conv.settings.condition !== 'B' && <span className="cond-badge">实验条件 {conv.settings.condition}</span>}
-          <LensMini />
+          {!me?.guest && <LensMini />}
+          <button
+            className="ib head-more"
+            title="邀请、确认单、面对面、现场字幕"
+            aria-label="更多：邀请、确认单、面对面、现场字幕"
+            aria-haspopup="menu"
+            onClick={(e) =>
+              openPop({
+                key: 'head-more',
+                anchor: e.currentTarget,
+                cls: 'menu-pop',
+                label: '会话操作',
+                render: () => <HeadMenu conv={conv} onPick={(s) => (s === 'face' || s === 'captions' ? setUI({ stage: { kind: s, convId: conv.id } }) : setSheet(s))} />,
+              })
+            }
+          >
+            <Icon n="more" />
+          </button>
           {wide &&
             HEAD_TABS.map((t) => (
               <button
@@ -109,7 +130,43 @@ export function ChatView({ conv, wide }: { conv: Conversation; wide: boolean }) 
       </header>
       <MessageList conv={conv} />
       <Composer conv={conv} />
+      <InviteSheet conv={conv} open={sheet === 'invite'} onClose={() => setSheet(null)} />
+      {canConfirm(conv) && <ConfirmSheetView conv={conv} open={sheet === 'confirm'} onClose={() => setSheet(null)} />}
     </main>
+  );
+}
+
+/** F19 is a condition-B feature of trade conversations */
+const canConfirm = (c: Conversation) => isTrade(c) && features(c);
+
+type HeadPick = 'invite' | 'confirm' | 'face' | 'captions';
+function HeadMenu({ conv, onPick }: { conv: Conversation; onPick: (p: HeadPick) => void }) {
+  const items: { p: HeadPick; icon: IconName; t: string; d: string }[] = [
+    { p: 'invite', icon: 'share', t: '邀请', d: '链接或二维码，对方免注册选好语言就能进来' },
+    ...(canConfirm(conv) ? [{ p: 'confirm' as const, icon: 'coin' as IconName, t: '生成确认单', d: '把谈定的价格、数量、交期做成双语对照卡' }] : []),
+    { p: 'face', icon: 'mic', t: '面对面', d: '一台手机放中间，上下分屏，各说各的语言' },
+    { p: 'captions', icon: 'wave', t: '现场字幕', d: '线下开会：谁说话，大家各看自己语言的字幕' },
+  ];
+  return (
+    <div className="menu head-menu" role="menu">
+      {items.map((it) => (
+        <button
+          key={it.p}
+          className="mi"
+          role="menuitem"
+          onClick={() => {
+            closePop();
+            onPick(it.p);
+          }}
+        >
+          <Icon n={it.icon} />
+          <span className="mi-t">
+            <b>{it.t}</b>
+            <small>{it.d}</small>
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 

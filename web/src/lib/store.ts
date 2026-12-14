@@ -4,7 +4,7 @@
 import { useSyncExternalStore, useRef, useCallback } from 'react';
 import type { ClientEvent, ServerEvent, VoiceCapabilities, VoiceInfo } from '@shared/types';
 import type { Conversation, Insight, Message, User } from './types';
-import { api, ApiError } from './api';
+import { api, ApiError, guestKeyFor } from './api';
 import { uid } from './lex';
 
 export type ConnState = 'idle' | 'loading' | 'connecting' | 'open' | 'reconnecting' | 'offline' | 'error';
@@ -34,6 +34,8 @@ export interface State {
   insights: Record<string, Insight>;
   llm: { configured: boolean; model: string } | null;
   voice: VoiceCapabilities | null;
+  /** F16: whether the server can read text out of screenshots */
+  ocr: boolean;
   online: string[];
   /** convId -> userId -> last typing ts */
   typing: Record<string, Record<string, number>>;
@@ -52,6 +54,7 @@ let state: State = {
   insights: {},
   llm: null,
   voice: null,
+  ocr: false,
   online: [],
   typing: {},
   toasts: [],
@@ -195,7 +198,7 @@ function connect(userId: string) {
   set({ conn: retry ? 'reconnecting' : 'connecting' });
   const sock = new WebSocket(wsUrl());
   ws = sock;
-  sock.onopen = () => sock.send(JSON.stringify({ type: 'hello', userId } satisfies ClientEvent));
+  sock.onopen = () => sock.send(JSON.stringify({ type: 'hello', userId, guestKey: guestKeyFor(userId) } satisfies ClientEvent));
   sock.onmessage = (e) => {
     try {
       handle(JSON.parse(String(e.data)));
@@ -332,6 +335,7 @@ async function refresh(userId: string) {
     insights: Object.fromEntries(b.insights.map((i) => [i.id, i])),
     llm: b.llm,
     voice: b.voice,
+    ocr: !!b.external?.ocr,
     loadError: null,
   });
   return b;

@@ -281,7 +281,7 @@ export async function externalReply(p: {
     meaningCheck = { kept: strs(mc?.kept), changed: strs(mc?.changed), warning: mc?.warning || undefined };
     if (rewrite) {
       // numbers the sender already wrote to this contact are restatements, not new commitments
-      const stated = (contact?.history ?? []).filter((h) => h.role === 'me').flatMap((h) => extractNumbers(h.text));
+      const stated = (contact?.history ?? []).filter((h) => h.role === 'me').map((h) => h.text);
       const { newCommitments, keyFactsChanged } = commitmentCheck(draft, rewrite, strs(mc?.new_commitments), stated);
       if (newCommitments.length) meaningCheck.newCommitments = newCommitments;
       if (keyFactsChanged.length) meaningCheck.keyFactsChanged = keyFactsChanged;

@@ -1,5 +1,5 @@
 // REST client. Errors keep the HTTP status and JSON body so callers can handle 403/409/502 precisely.
-import type { Bootstrap } from '@shared/types';
+import type { Bootstrap, ConfirmSheet, ExternalContact, ExternalInterpretResult, ExternalReplyResult, Invite, InvitePreview, JoinResult } from '@shared/types';
 import type {
   Conversation,
   ConversationSettings,
@@ -88,7 +88,7 @@ export interface TranscribeOut {
 export const api = {
   health: () => req<{ ok: boolean; llm: boolean; model: string }>('GET', '/api/health'),
   users: (viewer?: string) => req<User[]>('GET', '/api/users' + q({ userId: viewer })),
-  bootstrap: (userId: string) => req<Bootstrap>('GET', '/api/bootstrap' + q({ userId })),
+  bootstrap: (userId: string) => req<Bootstrap>('GET', '/api/bootstrap' + q({ userId, guestKey: guestKeyFor(userId) })),
   createUser: (b: UserInput) => req<User>('POST', '/api/users', b),
   /** only the owner edits a profile: the acting user (`userId`) is the profile itself */
   patchUser: (id: string, b: Partial<UserInput>) => req<User>('PATCH', `/api/users/${id}`, { userId: id, ...b }),
@@ -136,7 +136,60 @@ export const api = {
     req<PolishOut>('POST', '/api/voice/polish', b),
   upload: (userId: string, convId: string, blob: Blob) =>
     req<{ audioUrl: string }>('POST', '/api/voice/upload' + q({ userId, convId }), blob, { headers: { 'Content-Type': blob.type || 'audio/webm' } }),
+
+  // F15 join by link
+  invites: (convId: string, userId: string) => req<(Invite & { url: string })[]>('GET', `/api/conversations/${convId}/invites` + q({ userId })),
+  createInvite: (convId: string, userId: string, ttlHours?: number) =>
+    req<{ token: string; url: string; invite: Invite }>('POST', `/api/conversations/${convId}/invites`, { userId, ttlHours }),
+  revokeInvite: (convId: string, userId: string, token: string) =>
+    req<{ ok: true; invite: Invite }>('DELETE', `/api/conversations/${convId}/invites/${encodeURIComponent(token)}` + q({ userId })),
+  invitePreview: (token: string) => req<InvitePreview>('GET', `/api/invites/${encodeURIComponent(token)}`),
+  join: (token: string, b: { userId: string; guestKey?: string } | { name: string; nativeLang: string; region?: string; levels?: Record<string, Level> }) =>
+    req<JoinResult>('POST', `/api/invites/${encodeURIComponent(token)}/join`, b),
+
+  // F16 other apps
+  contacts: (userId: string) => req<ExternalContact[]>('GET', '/api/external-contacts' + q({ userId })),
+  createContact: (userId: string, b: ContactInput) => req<ExternalContact>('POST', '/api/external-contacts', { userId, ...b }),
+  patchContact: (userId: string, id: string, b: Partial<ContactInput> & { clearHistory?: boolean }) =>
+    req<ExternalContact>('PATCH', `/api/external-contacts/${id}`, { userId, ...b }),
+  deleteContact: (userId: string, id: string) => req<{ ok: true }>('DELETE', `/api/external-contacts/${id}` + q({ userId })),
+  interpret: (b: { userId: string; contactId?: string; text?: string; imageDataUrl?: string; context?: string }, signal?: AbortSignal) =>
+    req<ExternalInterpretResult>('POST', '/api/external/interpret', b, { signal }),
+  externalReply: (b: { userId: string; contactId?: string; draft: string; theirMessage?: string; context?: string; targetLang?: string }, signal?: AbortSignal) =>
+    req<ExternalReplyResult>('POST', '/api/external/reply', b, { signal }),
+
+  // F19 on-site confirmation sheet
+  confirmSheet: (convId: string, userId: string) => req<ConfirmSheet>('POST', `/api/conversations/${convId}/confirm-sheet`, { userId }),
 };
+
+export interface ContactInput {
+  name: string;
+  nativeLang?: string;
+  relation?: Relation | null;
+  persona?: string;
+}
+
+// ---------------------------------------------------------------- F15 guest identity (kept in this browser)
+const GUEST_KEY = 'yanwai.guests';
+type GuestMap = Record<string, string>;
+function guests(): GuestMap {
+  try {
+    return JSON.parse(localStorage.getItem(GUEST_KEY) || '{}') as GuestMap;
+  } catch {
+    return {};
+  }
+}
+/** the secret of a guest identity created in this browser (undefined for everyone else) */
+export function guestKeyFor(userId: string): string | undefined {
+  return guests()[userId];
+}
+export function rememberGuest(userId: string, guestKey: string) {
+  try {
+    localStorage.setItem(GUEST_KEY, JSON.stringify({ ...guests(), [userId]: guestKey }));
+  } catch {
+    /* private mode: the identity lasts for this tab only */
+  }
+}
 
 /** Evaluation events (docs/evaluation.md §6.1). Fire-and-forget; never blocks the UI. */
 export function logEvent(

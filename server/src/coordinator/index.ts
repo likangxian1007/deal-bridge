@@ -713,7 +713,7 @@ async function runPrecheck(convId: string, senderId: string, draft: string): Pro
         .messages(convId)
         .filter((x) => x.authorId === senderId)
         .slice(-config.contextMessages)
-        .flatMap((x) => extractNumbers(x.original.text));
+        .map((x) => x.original.text);
       const { newCommitments, keyFactsChanged } = commitmentCheck(draft, rewrite, strs(mc?.new_commitments), stated);
       if (newCommitments.length) meaningCheck.newCommitments = newCommitments;
       if (keyFactsChanged.length) meaningCheck.keyFactsChanged = keyFactsChanged;
