@@ -23,7 +23,7 @@ cd $APP
 if [ "${SKIP_FETCH:-}" != 1 ]; then
   log "拉取 $BRANCH"
   git fetch --quiet origin "$BRANCH"
-  git checkout --quiet -B "$BRANCH" "origin/$BRANCH"
+  git checkout --quiet --force -B "$BRANCH" "origin/$BRANCH"
   git reset --quiet --hard "origin/$BRANCH"
   # 用刚拉下来的新版本脚本跑剩下的步骤
   SKIP_FETCH=1 exec bash "$APP/deploy/update.sh" "$BRANCH"
