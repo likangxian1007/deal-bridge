@@ -1,6 +1,10 @@
-.env
-*.env
-__pycache__/
-eval/runs/
 node_modules/
+dist/
+.env
+.env.local
+data/*.json
+!data/.gitkeep
+*.log
 .DS_Store
+.vscode/
+.idea/
