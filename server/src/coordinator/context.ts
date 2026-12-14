@@ -1,7 +1,8 @@
 // Builds the shared conversation memory every 言外 capability reads:
-// member profiles + relations + glossary + rolling summary + recent originals.
+// member personas (confirmed facts only) + relations + glossary + rolling summary + recent originals.
 import { config } from '../config.js';
 import { store } from '../store.js';
+import { renderGlossary, selectGlossary } from './glossary.js';
 import {
   CLOSENESS_LABEL,
   LANG_NAME,
@@ -16,7 +17,12 @@ export function langName(code: string) {
   return LANG_NAME[code] ? `${LANG_NAME[code]} (${code})` : code;
 }
 
-export function describeMember(u: User, others: User[]): string {
+/**
+ * One member for the model. `includePrivate: false` leaves out the member's [private] facts entirely: use it
+ * whenever the output can reach someone other than that member (structural guarantee, not just a prompt rule).
+ */
+export function describeMember(u: User, others: User[], opts: { includePrivate?: boolean } = {}): string {
+  const includePrivate = opts.includePrivate ?? true;
   const levels = Object.entries(u.levels)
     .filter(([l]) => l !== u.nativeLang)
     .map(([l, lv]) => `${l}: ${lv}`)
@@ -28,10 +34,14 @@ export function describeMember(u: User, others: User[]): string {
       return `${u.name} is ${o.name}'s ${r.kind === 'peer' ? 'peer' : r.kind} (${r.closeness})`;
     })
     .join('; ');
+  // only facts the person confirmed feed the model; pending / rejected suggestions never do
+  const facts = (u.persona ?? []).filter((f) => f.status === 'confirmed' && (includePrivate || f.visibleTo === 'contacts'));
   return [
     `- ${u.name} [id=${u.id}] native=${u.nativeLang}, region=${u.region}`,
     levels ? `  other languages: ${levels}` : '  other languages: none',
     u.culture ? `  background: ${u.culture}` : '',
+    facts.length ? `  persona (what this person does and what their words mean; confirmed by them):` : '',
+    ...facts.map((f) => `    - [${f.kind}] [${f.visibleTo === 'contacts' ? 'shareable' : 'private'}] ${f.text}`),
     rels ? `  relations: ${rels}` : '',
     u.explainDepthOverride ? `  prefers ${u.explainDepthOverride === 'more' ? 'MORE detailed' : 'LESS detailed'} explanations` : '',
   ]
@@ -49,17 +59,12 @@ export function membersOf(conv: Conversation): User[] {
   return conv.memberIds.map((id) => store.user(id)).filter(Boolean) as User[];
 }
 
-export function glossaryBlock(conv: Conversation): string {
-  const items = conv.glossary.filter((g) => !g.removed);
-  if (!items.length) return '(empty)';
-  return items
-    .map((g) => {
-      const meanings = Object.entries(g.meanings)
-        .map(([l, m]) => `${l}: ${m}`)
-        .join(' | ');
-      return `- "${g.term}" [${g.kind}${g.lockedBy ? ', member-locked: MUST follow' : ''}] ${meanings}${g.note ? ` (note: ${g.note})` : ''}`;
-    })
-    .join('\n');
+/**
+ * The group glossary for one prompt: only entries relevant to `focus` (the message / draft / question) and
+ * `context` (recent messages), then locked / preset and recently used ones, under GLOSSARY_PROMPT_BUDGET.
+ */
+export function glossaryBlock(conv: Conversation, sel: { focus?: string; context?: string; langs?: string[] } = {}): string {
+  return renderGlossary(selectGlossary(conv.glossary, { text: sel.focus, context: sel.context, langs: sel.langs }));
 }
 
 export function messageLine(m: Message): string {
@@ -69,34 +74,56 @@ export function messageLine(m: Message): string {
   return `[${m.id}] ${author}${via}${reply}: ${m.original.text}`;
 }
 
-export function recentBlock(conv: Conversation, upToId?: string, n = config.contextMessages): string {
+/** The recent messages before `upToId` (or the latest ones), oldest first. */
+export function recentMessages(conv: Conversation, upToId?: string, n = config.contextMessages): Message[] {
   const all = store.messages(conv.id).filter((m) => m.authorId !== 'system');
   let end = all.length;
   if (upToId) {
     const idx = all.findIndex((m) => m.id === upToId);
     if (idx >= 0) end = idx;
   }
-  const slice = all.slice(Math.max(0, end - n), end);
+  return all.slice(Math.max(0, end - n), end);
+}
+
+export function recentBlock(conv: Conversation, upToId?: string, n = config.contextMessages): string {
+  const slice = recentMessages(conv, upToId, n);
   return slice.length ? slice.map(messageLine).join('\n') : '(no earlier messages)';
 }
 
-export function memoryBlock(conv: Conversation, opts: { upToId?: string } = {}): string {
+export interface MemoryOpts {
+  upToId?: string;
+  /** the text the prompt is about (new message, draft, question...): selects the relevant glossary entries */
+  focus?: string;
+  /**
+   * members whose [private] persona facts may be given to the model: only those who are the sole readers of
+   * the output (the asker, the sender of a pre-send check, the author of a rendering). Default: nobody.
+   */
+  privateFor?: string[];
+}
+
+export function memoryBlock(conv: Conversation, opts: MemoryOpts = {}): string {
   const members = membersOf(conv);
+  const recent = recentMessages(conv, opts.upToId);
+  const privateFor = new Set(opts.privateFor ?? []);
   return [
     `## Conversation`,
     `${conv.kind === 'dm' ? 'One-to-one chat' : 'Group chat'} "${conv.title}" with ${members.length} members.`,
     ``,
-    `## Members (profiles are self-reported)`,
-    members.map((u) => describeMember(u, members)).join('\n'),
+    `## Members (relations are self-reported; persona facts tagged [shareable] may be cited, [private] ones must never be quoted or revealed)`,
+    members.map((u) => describeMember(u, members, { includePrivate: privateFor.has(u.id) })).join('\n'),
     ``,
-    `## Group glossary (agreed meanings; follow them)`,
-    glossaryBlock(conv),
+    `## Group glossary (agreed meanings; follow them; entries not relevant to this message are omitted)`,
+    glossaryBlock(conv, {
+      focus: opts.focus,
+      context: [conv.summary ?? '', ...recent.map((m) => m.original.text)].join('\n'),
+      langs: [...new Set(members.map((u) => u.nativeLang))],
+    }),
     ``,
     `## Summary of earlier conversation`,
     conv.summary || '(none yet)',
     ``,
     `## Recent messages, oldest first (original text as written)`,
-    recentBlock(conv, opts.upToId),
+    recent.length ? recent.map(messageLine).join('\n') : '(no earlier messages)',
   ].join('\n');
 }
 

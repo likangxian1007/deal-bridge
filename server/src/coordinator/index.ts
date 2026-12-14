@@ -8,6 +8,9 @@ import { broadcastConversation, broadcastMessage, sendInsight } from '../hub.js'
 import { ASK_SYSTEM, MISUNDERSTANDING_SYSTEM, PRECHECK_SYSTEM, RENDER_SYSTEM, SUMMARY_SYSTEM } from './prompts.js';
 import { explainPolicy, langName, memoryBlock, membersOf, messageLine, recentBlock, relationLine } from './context.js';
 import { guessLang } from './lang.js';
+import { alignKeyFacts, cleanKeyFacts, commitmentCheck, extractNumbers } from './keyfacts.js';
+import { confirmedFacts, notePersonaActivity, quotesPrivate } from './persona.js';
+import { entryOccurs, markGlossaryUsed } from './glossary.js';
 import {
   type Annotation,
   type AnnotationKind,
@@ -23,8 +26,8 @@ import {
 
 const KINDS: AnnotationKind[] = ['slang', 'term', 'culture', 'tone', 'honorific', 'subtext'];
 const CONF: Confidence[] = ['high', 'medium', 'low'];
-const asKind = (k: any): AnnotationKind => (KINDS.includes(k) ? k : k === 'idiom' ? 'culture' : k === 'implied' ? 'subtext' : 'culture');
-const asConf = (c: any): Confidence => (CONF.includes(c) ? c : 'medium');
+export const asKind = (k: any): AnnotationKind => (KINDS.includes(k) ? k : k === 'idiom' ? 'culture' : k === 'implied' ? 'subtext' : 'culture');
+export const asConf = (c: any): Confidence => (CONF.includes(c) ? c : 'medium');
 
 type Hook = (m: Message) => void | Promise<void>;
 const afterRenderHooks: Hook[] = [];
@@ -38,11 +41,14 @@ export function onRendered(h: Hook) {
 interface RenderOut {
   source_lang?: string;
   langs?: string[];
+  key_facts?: { kind: string; value: string; source?: string }[];
   renderings?: {
     recipient_id: string;
     text: string;
     register?: string;
     register_note?: string | null;
+    persona_note?: string | null;
+    key_facts?: { source?: string; value?: string; target?: string }[];
     annotations?: {
       kind: string;
       anchor: string;
@@ -65,7 +71,7 @@ interface RenderOut {
   }[];
 }
 
-function locate(text: string, anchor: string): [number, number] {
+export function locate(text: string, anchor: string): [number, number] {
   if (!anchor) return [-1, -1];
   let i = text.indexOf(anchor);
   if (i < 0) i = text.toLowerCase().indexOf(anchor.toLowerCase());
@@ -76,7 +82,54 @@ function targetsFor(conv: Conversation, m: Message, srcLang: string): User[] {
   return membersOf(conv).filter((u) => u.id !== m.authorId && u.nativeLang !== srcLang);
 }
 
+// ---------------------------------------------------------------- render generations
+// Every render of a message gets a generation. Editing (or retrying) a message starts a new one and aborts the
+// old one's LLM calls; any result of a superseded generation (quick pass, full rendering, fallback, baseline)
+// is dropped before it touches the message or is broadcast, so a pre-edit translation can never land last.
+
+export interface RenderRun {
+  gen: number;
+  signal: AbortSignal;
+  /** false once a newer render of the same message started (or the render was cancelled) */
+  live: () => boolean;
+}
+
+const renderRuns = new Map<string, { gen: number; ctrl: AbortController }>();
+let genSeq = 0;
+
+export function beginRender(messageId: string): RenderRun {
+  renderRuns.get(messageId)?.ctrl.abort(new Error('render superseded'));
+  const ctrl = new AbortController();
+  const gen = ++genSeq;
+  renderRuns.set(messageId, { gen, ctrl });
+  return { gen, signal: ctrl.signal, live: () => renderRuns.get(messageId)?.gen === gen };
+}
+
+/** Abort the render in flight for a message (its results will be dropped). */
+export function cancelRender(messageId: string) {
+  const r = renderRuns.get(messageId);
+  if (!r) return;
+  renderRuns.delete(messageId);
+  r.ctrl.abort(new Error('render cancelled'));
+}
+
+function endRender(messageId: string, gen: number) {
+  if (renderRuns.get(messageId)?.gen === gen) renderRuns.delete(messageId);
+}
+
+/** Current render generation of a message (undefined when none is in flight); for tests and diagnostics. */
+export const renderGeneration = (messageId: string) => renderRuns.get(messageId)?.gen;
+
 export async function renderMessage(m: Message): Promise<void> {
+  const run = beginRender(m.id);
+  try {
+    await doRender(m, run);
+  } finally {
+    endRender(m.id, run.gen);
+  }
+}
+
+async function doRender(m: Message, run: RenderRun): Promise<void> {
   const conv = store.conversation(m.convId);
   if (!conv) return;
   const author = store.user(m.authorId);
@@ -102,7 +155,8 @@ export async function renderMessage(m: Message): Promise<void> {
 
   const condition = conv.settings.condition ?? 'B';
   if (condition !== 'B') {
-    await baselineRender(m, targets, condition);
+    await baselineRender(m, targets, condition, run);
+    if (!run.live()) return;
     broadcastMessage(m);
     afterRender(m);
     return;
@@ -116,7 +170,8 @@ export async function renderMessage(m: Message): Promise<void> {
     .join('\n');
   const memberLangs = [...new Set(membersOf(conv).map((u) => u.nativeLang))].join(', ');
   const user = [
-    memoryBlock(conv, { upToId: m.id }),
+    // the author's own [private] facts may shape the rendering silently; other members' never reach this prompt
+    memoryBlock(conv, { upToId: m.id, focus: m.original.text, privateFor: [author.id] }),
     '',
     `## NEW message to render`,
     messageLine(m),
@@ -135,29 +190,56 @@ export async function renderMessage(m: Message): Promise<void> {
     .join('\n');
 
   // quick pass: a short contextual translation arrives in ~1-2 s, the annotated rendering follows
-  const full = chatJSON<RenderOut>({ system: RENDER_SYSTEM, user, effort: config.renderEffort, maxTokens: 6000 });
+  // Budgets: every recipient sees some text within RENDER_DEADLINE_MS (+ the literal fallback's own budget);
+  // the full annotated rendering may take up to RENDER_FULL_DEADLINE_MS and replaces that text when it lands.
+  const full = chatJSON<RenderOut>({
+    system: RENDER_SYSTEM,
+    user,
+    effort: config.renderEffort,
+    maxTokens: 6000,
+    signal: run.signal,
+    deadlineMs: config.renderFullDeadlineMs,
+  });
   let fullDone = false;
-  quickRender(conv, m, author, targets)
+  quickRender(conv, m, author, targets, run)
     .then((quick) => {
-      if (fullDone || !quick) return;
+      if (fullDone || !quick || !run.live()) return; // superseded by an edit: drop it
       for (const u of targets) {
         const t = quick[u.id];
-        if (t && m.renderings[u.id]?.status === 'pending')
+        if (typeof t === 'string' && t.trim() && m.renderings[u.id]?.status === 'pending')
           m.renderings[u.id] = { recipientId: u.id, lang: u.nativeLang, status: 'done', text: t, annotations: [], refining: true };
       }
       broadcastMessage(m);
     })
     .catch(() => {});
+  // recipients still without any text at the deadline get the literal fallback now, marked as still refining
+  let early: Promise<void> = Promise.resolve();
+  const timer = setTimeout(() => {
+    if (fullDone || !run.live()) return;
+    const waiting = targets.filter((u) => m.renderings[u.id]?.status === 'pending');
+    if (!waiting.length) return;
+    early = fallbackRender(m, waiting, 'context translation is taking longer than usual', run, { refining: true }).then(() => {
+      if (!fullDone && run.live()) broadcastMessage(m);
+    });
+  }, config.renderDeadlineMs);
   try {
     const out = await full;
     fullDone = true;
+    clearTimeout(timer);
+    if (!run.live()) return;
     applyRender(conv, m, out, targets);
   } catch (e: any) {
     fullDone = true;
+    clearTimeout(timer);
+    if (!run.live()) return; // aborted because the message was edited: the newer render owns the message
     console.error('[render] failed', e?.message);
-    const quickOnes = targets.filter((u) => m.renderings[u.id]?.refining);
-    for (const u of quickOnes) m.renderings[u.id] = { ...m.renderings[u.id], refining: false, fallback: true };
-    await fallbackRender(m, targets.filter((u) => !quickOnes.includes(u)), e?.message || String(e));
+    await early;
+    if (!run.live()) return;
+    // quick-pass or early-fallback text stays, now final and marked as fallback
+    const shown = targets.filter((u) => m.renderings[u.id]?.status === 'done');
+    for (const u of shown) m.renderings[u.id] = { ...m.renderings[u.id], refining: false, fallback: true };
+    await fallbackRender(m, targets.filter((u) => !shown.includes(u)), e?.message || String(e), run);
+    if (!run.live()) return;
   }
   broadcastMessage(m);
   afterRender(m);
@@ -172,7 +254,18 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
   const collected = conv.settings.autoCollectGlossary ? collectGlossary(conv, m, out.glossary_candidates ?? []) : [];
   if (collected.length) m.collected = collected;
 
+  // key facts of the original (§7.6); each rendering's alignment is verified deterministically below
+  const keyFacts = cleanKeyFacts(out.key_facts);
+  m.keyFacts = keyFacts.length ? keyFacts : undefined;
+
+  // defence in depth for [private] facts of the author (the only private facts this prompt saw): whatever a
+  // recipient reads besides the translation itself must not quote them
+  const privateTexts = (store.user(m.authorId)?.persona ?? []).filter((f) => f.status === 'confirmed' && f.visibleTo !== 'contacts').map((f) => f.text);
+  const allowed = m.original.text;
+  const leaks = (...parts: (string | null | undefined)[]) => quotesPrivate(parts.filter(Boolean).join('\n'), privateTexts, allowed);
+
   const byId = new Map((out.renderings ?? []).map((r) => [r.recipient_id, r]));
+  const usedGlossary = new Set(conv.glossary.filter((g) => !g.removed && entryOccurs(g, m.original.text)).map((g) => g.id));
   for (const u of targets) {
     const r = byId.get(u.id);
     const slot = m.renderings[u.id];
@@ -181,11 +274,20 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
       continue;
     }
     if (!r?.text) {
-      m.renderings[u.id] = { ...slot, status: 'error', error: 'model returned no rendering' };
+      // keep a quick / early-fallback text the reader already has rather than replacing it with an error
+      m.renderings[u.id] =
+        slot?.status === 'done' && slot.text
+          ? { ...slot, refining: false, fallback: true }
+          : { ...slot, status: 'error', error: 'model returned no rendering' };
       continue;
     }
     const annotations: Annotation[] = (r.annotations ?? [])
       .filter((a) => a && a.anchor)
+      .filter((a) => {
+        if (!leaks(a.title, a.short, a.detail, a.example, ...(a.readings ?? []).map((x) => x?.meaning))) return true;
+        console.warn(`[render] dropped an annotation quoting a private persona fact (message ${m.id})`);
+        return false;
+      })
       .map((a) => {
         const [start, end] = locate(r.text, a.anchor);
         const g = a.glossary_term
@@ -210,6 +312,13 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
           visibility: 'self',
         } satisfies Annotation;
       });
+    for (const a of annotations) if (a.glossaryId) usedGlossary.add(a.glossaryId);
+    const aligned = keyFacts.length ? alignKeyFacts(keyFacts, r.text, Array.isArray(r.key_facts) ? r.key_facts : []) : undefined;
+    let personaNote = r.persona_note?.trim() || undefined;
+    if (personaNote && leaks(personaNote)) {
+      console.warn(`[render] dropped a persona_note quoting a private persona fact (message ${m.id})`);
+      personaNote = undefined;
+    }
     m.renderings[u.id] = {
       recipientId: u.id,
       lang: u.nativeLang,
@@ -217,9 +326,20 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
       text: r.text,
       register: r.register || undefined,
       registerNote: r.register_note || undefined,
+      personaNote,
+      keyFacts: aligned,
       annotations,
       modelVersion: config.llm.model,
     };
+    const bad = aligned?.filter((k) => !k.ok) ?? [];
+    if (bad.length)
+      logEvent({
+        name: 'keyfacts.mismatch_flagged',
+        userId: m.authorId,
+        convId: m.convId,
+        messageId: m.id,
+        data: { recipientId: u.id, text: r.text, facts: bad.map((k) => ({ kind: k.kind, source: k.source, target: k.target })) },
+      });
     logEvent({
       name: 'render.shown',
       userId: u.id,
@@ -231,11 +351,15 @@ function applyRender(conv: Conversation, m: Message, out: RenderOut, targets: Us
         register: r.register,
         annotations: annotations.length,
         kinds: annotations.map((a) => a.kind),
+        personaNote,
+        keyFacts: aligned?.length,
+        keyFactsOk: aligned ? aligned.every((k) => k.ok) : undefined,
         sentVia: m.sentVia,
         aiAssisted: Boolean(m.aiAssisted),
       },
     });
   }
+  markGlossaryUsed(conv.glossary, usedGlossary, m.createdAt);
   store.touch();
 }
 
@@ -248,7 +372,9 @@ function collectGlossary(conv: Conversation, m: Message, cands: NonNullable<Rend
     const meanings = c.meanings ?? {};
     if (existing) {
       if (existing.removed) continue; // a member deleted it: don't resurrect
-      if (existing.lockedBy && !existing.suggestion) {
+      // only suggest on a locked entry the model actually saw (its term is in the message); with the glossary
+      // trimmed per message, "already in the glossary" is no longer visible for the other entries
+      if (existing.lockedBy && !existing.suggestion && entryOccurs(existing, m.original.text)) {
         existing.suggestion = { meanings, note: c.note || undefined, at: Date.now() };
       }
       continue;
@@ -280,25 +406,33 @@ function collectGlossary(conv: Conversation, m: Message, cands: NonNullable<Rend
   return added;
 }
 
-async function quickRender(conv: Conversation, m: Message, author: User, targets: User[]): Promise<Record<string, string> | null> {
+/** Confirmed role / domain facts as a short parenthetical for the quick pass (model context only). */
+function roleLine(u: User): string {
+  const facts = confirmedFacts(u).filter((f) => f.kind === 'role' || f.kind === 'domain');
+  return facts.length ? ` (${facts.map((f) => f.text).join('; ')})` : '';
+}
+
+async function quickRender(conv: Conversation, m: Message, author: User, targets: User[], run: RenderRun): Promise<Record<string, string> | null> {
   const ctx = recentBlock(conv, m.id, 6);
   const out = await chatJSON<Record<string, string>>({
     system:
       'Translate the NEW chat message for each recipient, using the recent messages only as context. Keep the speaker\'s tone, emoji and register appropriate to the relation. Translate slang by meaning, not letters. Return ONLY JSON mapping recipient_id to translation.',
     user: [
       `Recent messages:\n${ctx}`,
-      `NEW message from ${author.name}: ${m.original.text}`,
+      `NEW message from ${author.name}${roleLine(author)}: ${m.original.text}`,
       `Recipients:\n${targets.map((u) => `- ${u.id}: ${langName(u.nativeLang)}; ${relationLine(author, u)}`).join('\n')}`,
     ].join('\n\n'),
     model: config.llm.fastModel,
     effort: 'off',
     maxTokens: 1200,
+    signal: run.signal,
+    deadlineMs: config.renderDeadlineMs,
   });
   return out && typeof out === 'object' ? out : null;
 }
 
 /** Control conditions (docs/evaluation.md §2.1): A = plain MT, B' = same LLM without context/profiles. */
-async function baselineRender(m: Message, targets: User[], condition: 'A' | "B'") {
+async function baselineRender(m: Message, targets: User[], condition: 'A' | "B'", run: RenderRun) {
   await Promise.all(
     targets.map(async (u) => {
       try {
@@ -314,7 +448,10 @@ async function baselineRender(m: Message, targets: User[], condition: 'A' | "B'"
                 model: config.llm.fastModel,
                 effort: 'off',
                 maxTokens: 800,
+                signal: run.signal,
+                deadlineMs: config.renderDeadlineMs,
               });
+        if (!run.live()) return;
         m.renderings[u.id] = { recipientId: u.id, lang: u.nativeLang, status: 'done', text: text.trim(), annotations: [], modelVersion: condition === 'A' && config.deeplKey ? 'deepl' : config.llm.fastModel };
         logEvent({
           name: 'render.shown',
@@ -324,6 +461,7 @@ async function baselineRender(m: Message, targets: User[], condition: 'A' | "B'"
           data: { original: m.original.text, text: text.trim(), annotations: 0, sentVia: m.sentVia, aiAssisted: Boolean(m.aiAssisted) },
         });
       } catch (e: any) {
+        if (!run.live()) return;
         m.renderings[u.id] = { recipientId: u.id, lang: u.nativeLang, status: 'error', annotations: [], error: e?.message || String(e) };
       }
     }),
@@ -344,8 +482,9 @@ async function deepl(text: string, lang: string): Promise<string> {
   return data.translations?.[0]?.text ?? '';
 }
 
-async function fallbackRender(m: Message, targets: User[], err: string) {
+async function fallbackRender(m: Message, targets: User[], err: string, run: RenderRun, opts: { refining?: boolean } = {}) {
   // Design §11: show a plain translation marked as "context translation unavailable", retry later.
+  // Its own small budget (RENDER_FALLBACK_DEADLINE_MS) keeps the worst case at render + fallback deadlines.
   await Promise.all(
     targets.map(async (u) => {
       try {
@@ -355,9 +494,19 @@ async function fallbackRender(m: Message, targets: User[], err: string) {
           model: config.llm.fastModel,
           effort: 'off',
           maxTokens: 800,
+          signal: run.signal,
+          deadlineMs: config.fallbackDeadlineMs,
         });
+        if (!run.live()) return;
+        if (opts.refining) {
+          // early fallback: only fill a slot that is still empty, and keep it "refining" (the full one may land)
+          if (m.renderings[u.id]?.status !== 'pending') return;
+          m.renderings[u.id] = { recipientId: u.id, lang: u.nativeLang, status: 'done', text: text.trim(), annotations: [], refining: true, fallback: true };
+          return;
+        }
         m.renderings[u.id] = { recipientId: u.id, lang: u.nativeLang, status: 'done', text: text.trim(), annotations: [], fallback: true };
       } catch {
+        if (!run.live() || opts.refining) return;
         m.renderings[u.id] = { recipientId: u.id, lang: u.nativeLang, status: 'error', annotations: [], error: err };
       }
     }),
@@ -394,7 +543,8 @@ export async function detectMisunderstanding(m: Message) {
 
   const flagged = conv.nudgeKeys ?? [];
   const user = [
-    memoryBlock(conv, { upToId: m.id }),
+    // hints go to two different people: no member's [private] facts in this prompt
+    memoryBlock(conv, { upToId: m.id, focus: m.original.text }),
     '',
     `## NEW message`,
     messageLine(m),
@@ -482,7 +632,8 @@ export async function ask(convId: string, userId: string, question: string, mess
   const target = messageId ? store.message(convId, messageId) : undefined;
   const rendering = target?.renderings[userId];
   const user = [
-    memoryBlock(conv),
+    // only the asker reads the answer: their own private facts may help, nobody else's are given
+    memoryBlock(conv, { focus: [question, target?.original.text, rendering?.text].filter(Boolean).join('\n'), privateFor: [asker.id] }),
     '',
     `## Asker`,
     `${asker.name} (id=${asker.id}), native ${langName(asker.nativeLang)}. Answer in ${langName(asker.nativeLang)}.`,
@@ -532,7 +683,8 @@ async function runPrecheck(convId: string, senderId: string, draft: string): Pro
   if (!conv || !sender) throw new Error('unknown conversation or user');
   const recipients = membersOf(conv).filter((u) => u.id !== senderId);
   const user = [
-    memoryBlock(conv),
+    // the check is shown to the sender only: recipients' private facts are not given
+    memoryBlock(conv, { focus: draft, privateFor: [sender.id] }),
     '',
     `## Sender`,
     `${sender.name} (id=${sender.id}), native ${langName(sender.nativeLang)}. Write issues/meaning_check in ${langName(sender.nativeLang)}.`,
@@ -541,17 +693,47 @@ async function runPrecheck(convId: string, senderId: string, draft: string): Pro
     '',
     `## Draft (not sent yet) — written in ${langName(guessLang(draft))}; the rewrite must also be in ${langName(guessLang(draft))}`,
     draft,
+    ...(extractNumbers(draft).length
+      ? ['', `## Numbers in the draft (key facts: the rewrite must keep each one unchanged): ${extractNumbers(draft).join(', ')}`]
+      : []),
   ].join('\n');
   const out = await chatJSON<any>({ system: PRECHECK_SYSTEM, user, model: config.llm.fastModel, effort: 'off', maxTokens: 2500 });
   const risk = ['none', 'low', 'medium', 'high'].includes(out?.risk) ? out.risk : 'none';
+  const rewrite: string | undefined = typeof out?.rewrite === 'string' && out.rewrite.trim() ? out.rewrite.trim() : undefined;
+  const mc = out?.meaning_check && typeof out.meaning_check === 'object' ? out.meaning_check : null;
+  const strs = (v: unknown) => (Array.isArray(v) ? v.map((x) => String(x ?? '').trim()).filter(Boolean) : []);
+  let meaningCheck: PrecheckResult['meaningCheck'];
+  if (rewrite || mc) {
+    meaningCheck = { kept: strs(mc?.kept), changed: strs(mc?.changed), warning: mc?.warning || undefined };
+    if (rewrite) {
+      // §7.6 hard rule, enforced deterministically: numbers added by the rewrite are new commitments,
+      // numbers of the draft missing from the rewrite are changed key facts
+      // (numbers the sender already stated in this conversation, e.g. an earlier quote, are restatements)
+      const stated = store
+        .messages(convId)
+        .filter((x) => x.authorId === senderId)
+        .slice(-config.contextMessages)
+        .flatMap((x) => extractNumbers(x.original.text));
+      const { newCommitments, keyFactsChanged } = commitmentCheck(draft, rewrite, strs(mc?.new_commitments), stated);
+      if (newCommitments.length) meaningCheck.newCommitments = newCommitments;
+      if (keyFactsChanged.length) meaningCheck.keyFactsChanged = keyFactsChanged;
+      if (newCommitments.length || keyFactsChanged.length)
+        logEvent({
+          name: 'presend.new_commitment_flagged',
+          userId: senderId,
+          convId,
+          data: { draft, rewrite, newCommitments, keyFactsChanged },
+        });
+    }
+  }
   return {
     draft,
     risk,
     issues: Array.isArray(out?.issues) ? out.issues.filter((i: any) => i?.problem) : [],
-    rewrite: out?.rewrite || undefined,
+    rewrite,
     draftPreview: out?.draft_preview || undefined,
     rewritePreview: out?.rewrite_preview || undefined,
-    meaningCheck: out?.meaning_check || undefined,
+    meaningCheck,
     registerNotes: out?.register_notes || undefined,
   };
 }
@@ -595,4 +777,5 @@ export function onMessage(m: Message) {
   renderMessage(m).catch((e) => console.error('[render]', e));
   detectMisunderstanding(m).catch((e) => console.error('[mis]', e));
   maybeSummarize(m.convId).catch(() => {});
+  notePersonaActivity(m);
 }

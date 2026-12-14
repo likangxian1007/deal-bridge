@@ -5,6 +5,11 @@ export interface TranscribeHints {
   langs: string[]; // likely languages (members' languages)
   userId: string;
   convId: string;
+  /**
+   * recognition hints (design §7.5): the speaker's confirmed `term` / `domain` persona facts split into terms,
+   * plus the conversation glossary terms, e.g. ["SNA", "信效度", "MOQ", "打样"]. At most 50, each ≤ 24 chars.
+   */
+  hotwords?: string[];
 }
 
 export interface TranscribeResult {

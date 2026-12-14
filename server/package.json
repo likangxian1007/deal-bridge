@@ -8,11 +8,13 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "eval": "tsx scripts/eval-offline.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "jsonrepair": "^3.15.0",
     "nanoid": "^6.0.2",
     "ws": "^8.23.2"
   },

@@ -1,7 +1,33 @@
 // Realtime fan-out with per-viewer filtering (design §10 visibility matrix).
 import type { WebSocket } from 'ws';
 import { store } from './store.js';
-import type { Conversation, Insight, Message, ServerEvent } from '../../shared/types.js';
+import type { Conversation, Insight, Message, ServerEvent, User } from '../../shared/types.js';
+
+/**
+ * What `viewerId` may see of a user (design §10): the owner sees every persona fact; anyone else only facts
+ * the owner confirmed AND made visible to contacts.
+ */
+export function publicUser(u: User, viewerId?: string): User {
+  if (viewerId && u.id === viewerId) return withoutSecret(u);
+  return withoutSecret({ ...u, persona: (u.persona ?? []).filter((f) => f.status === 'confirmed' && f.visibleTo === 'contacts') });
+}
+
+/**
+ * A guest's key is returned once at join and never again, not even to the guest; the auth-token hash
+ * (AUTH_MODE=token) never leaves the server.
+ */
+export function withoutSecret(u: User): User {
+  if (u.guestKey === undefined && u.authTokenHash === undefined) return u;
+  const { guestKey: _k, authTokenHash: _h, ...rest } = u;
+  return rest;
+}
+
+/** Push a user update to the owner and to everyone who shares a conversation with them, each with their own view. */
+export function broadcastUser(u: User) {
+  const viewers = new Set<string>([u.id]);
+  for (const c of store.conversationsOf(u.id)) c.memberIds.forEach((id) => viewers.add(id));
+  for (const v of viewers) sendTo(v, { type: 'user', user: publicUser(u, v) });
+}
 
 const sockets = new Map<string, Set<WebSocket>>(); // userId -> sockets
 

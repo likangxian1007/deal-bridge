@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { customAlphabet } from 'nanoid';
 import { config } from './config.js';
-import type { Conversation, EvalEvent, Insight, Message, User } from '../../shared/types.js';
+import type { Conversation, EvalEvent, ExternalContact, Insight, Message, User } from '../../shared/types.js';
 
 export const newId = customAlphabet('0123456789abcdefghijklmnopqrstuvwxyz', 12);
 
@@ -14,6 +14,25 @@ interface DB {
   conversations: Record<string, Conversation>;
   messages: Record<string, Message[]>; // by convId, chronological
   insights: Insight[];
+  /** userId -> texts of inferred persona facts the owner deleted (never re-suggest them) */
+  personaTombstones?: Record<string, string[]>;
+  /** F16: light profiles of people the users chat with in other apps, by id */
+  externalContacts?: Record<string, ExternalContact>;
+  /** version of the demo seed this db was created from (absent = 1) */
+  seedVersion?: number;
+}
+
+export const getSeedVersion = () => db.seedVersion ?? 1;
+export function setSeedVersion(v: number) {
+  db.seedVersion = v;
+  save();
+}
+/** Move db.json aside (kept as a backup) so the next boot starts from a fresh seed. */
+export function backupDb(tag: string): string | null {
+  if (!fs.existsSync(dbFile())) return null;
+  const to = path.join(config.dataDir, `db.${tag}-${Date.now()}.json`);
+  fs.copyFileSync(dbFile(), to);
+  return to;
 }
 
 const dbFile = () => path.join(config.dataDir, 'db.json');
@@ -95,6 +114,23 @@ export const store = {
     db.insights.push(i);
     save();
     return i;
+  },
+  personaTombstones: (userId: string) => db.personaTombstones?.[userId] ?? [],
+  addPersonaTombstone(userId: string, text: string) {
+    db.personaTombstones ??= {};
+    (db.personaTombstones[userId] ??= []).push(text);
+    save();
+  },
+  externalContactsOf: (ownerId: string) => Object.values(db.externalContacts ?? {}).filter((c) => c.ownerId === ownerId),
+  externalContact: (id: string) => db.externalContacts?.[id],
+  putExternalContact(c: ExternalContact) {
+    (db.externalContacts ??= {})[c.id] = c;
+    save();
+    return c;
+  },
+  deleteExternalContact(id: string) {
+    if (db.externalContacts) delete db.externalContacts[id];
+    save();
   },
   touch: save,
 };

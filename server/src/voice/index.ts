@@ -9,6 +9,7 @@ import { logEvent, newId, store } from '../store.js';
 import { broadcastMessage } from '../hub.js';
 import { onRendered } from '../coordinator/index.js';
 import { langName, memoryBlock, membersOf, relationLine } from '../coordinator/context.js';
+import { hotwordsFrom } from '../coordinator/persona.js';
 import { POLISH_SYSTEM, levelInstruction } from './polish-prompt.js';
 import type { VoiceProvider } from './provider.js';
 import type { Message, PolishLevel, Prosody, RemovedSpan, VoiceCapabilities } from '../../../shared/types.js';
@@ -77,7 +78,8 @@ export async function polish(args: {
   if (!conv || !speaker) throw new Error('unknown conversation or user');
   const others = membersOf(conv).filter((u) => u.id !== speaker.id);
   const user = [
-    memoryBlock(conv),
+    // the cleaned text goes back to the speaker only, so their own private facts may help
+    memoryBlock(conv, { focus: [args.raw, ...(args.alternatives ?? [])].join('\n'), privateFor: [speaker.id] }),
     '',
     `## Speaker`,
     `${speaker.name}, native ${langName(speaker.nativeLang)}. ${conv.kind === 'dm' ? 'One-to-one chat.' : 'Group chat.'}`,
@@ -159,8 +161,9 @@ export function voiceRouter(): Router {
     const userId = String(req.query.userId || '');
     const conv = store.conversation(convId);
     const langs = conv ? [...new Set(membersOf(conv).map((u) => u.nativeLang))] : [];
+    const hotwords = hotwordsFrom(store.user(userId)?.persona ?? [], conv?.glossary ?? []);
     try {
-      const out = await p.transcribe(req.body as Buffer, String(req.headers['content-type'] || 'audio/webm'), { langs, userId, convId });
+      const out = await p.transcribe(req.body as Buffer, String(req.headers['content-type'] || 'audio/webm'), { langs, userId, convId, hotwords });
       res.json(out);
     } catch (e: any) {
       res.status(502).json({ error: e?.message || String(e) });
