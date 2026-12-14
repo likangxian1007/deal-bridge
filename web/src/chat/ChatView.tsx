@@ -45,6 +45,9 @@ export function ChatView({ conv, wide }: { conv: Conversation; wide: boolean }) 
   const me = users[meId];
   const langs = [...new Set(conv.memberIds.map((id) => users[id]?.nativeLang).filter(Boolean) as string[])];
 
+  // the header tag describes the counterpart from the viewer's side (design §6): kk → 服装品牌采购, 서연 → 面料供应商
+  const headTag = (other && conv.memberRoles?.[other.id]) || (isTrade(conv) ? '跨境电商' : '');
+
   let sub: string;
   if (other) {
     const rel = me?.relations?.[other.id];
@@ -77,7 +80,7 @@ export function ChatView({ conv, wide }: { conv: Conversation; wide: boolean }) 
               <span className="nm" lang={other?.nativeLang}>
                 {convTitle(conv, meId, users)}
               </span>
-              {isTrade(conv) && <span className="biz-tag">跨境电商</span>}
+              {headTag && <span className="biz-tag">{headTag}</span>}
             </b>
             <small>{sub}</small>
           </span>

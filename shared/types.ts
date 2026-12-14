@@ -314,6 +314,12 @@ export interface Conversation {
   nudgeKeys?: string[];
   /** F15: invite links (visible to members only) */
   invites?: Invite[];
+  /**
+   * Business DMs: what each member is in this deal, keyed by member id and written in the shell language
+   * (e.g. { u_kk: '面料供应商', u_seoyeon: '服装品牌采购' }). The chat header tag always describes the OTHER
+   * person, so kk viewing 박서연 reads 「服装品牌采购」 and 박서연 viewing kk reads 「面料供应商」.
+   */
+  memberRoles?: Record<string, string>;
 }
 
 // ---------- F15 join by link ----------
