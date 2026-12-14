@@ -1,0 +1,171 @@
+﻿variable,survey,item,question,type,values,requirement
+resp_id,both,—,答卷编号（导出后由研究者编，S01/R01…）,id,,
+consent,both,SP0a/RC0a,同意参加,single,1 同意 / 0 不同意,
+pair_code,both,SP0b/RC0b,配对码,text,配对码-字母，如 P03-A；空表示无配对,
+bg_native_lang,both,SP1/RC1,母语,single,zh / ko / en / ja / other,
+bg_native_lang_other,both,SP1/RC1,母语（其他）,text,,
+bg_lvl_zh,both,SP2/RC2,该语言水平,scale0-5,0 不会 … 5 接近母语；母语留空,
+bg_lvl_ko,both,SP2/RC2,该语言水平,scale0-5,0 不会 … 5 接近母语；母语留空,
+bg_lvl_en,both,SP2/RC2,该语言水平,scale0-5,0 不会 … 5 接近母语；母语留空,
+bg_lvl_ja,both,SP2/RC2,该语言水平,scale0-5,0 不会 … 5 接近母语；母语留空,
+bg_lvl_other,both,SP2/RC2,该语言水平,scale0-5,0 不会 … 5 接近母语；母语留空,
+bg_region,both,SP3/RC3,成长和长期生活的地区,single,cn_mainland / hk_mo_tw / kr / jp / sea / na / eu / other,
+bg_age,both,SP4/RC4,年龄段,single,1 <18 / 2 18–22 / 3 23–26 / 4 27–35 / 5 36+,
+bg_status,both,SP5/RC5,身份,single,1 本科 / 2 研究生 / 3 交换或语言生 / 4 在职 / 5 其他,
+bg_freq,both,SP6/RC6,跨语言聊天频率,ordinal,1 更少 / 2 每月几次 / 3 每周几次 / 4 几乎每天,
+bg_ctx_study,both,SP7/RC7,场景：study,multi,1 选中 / 0 未选,
+bg_ctx_work,both,SP7/RC7,场景：work,multi,1 选中 / 0 未选,
+bg_ctx_club,both,SP7/RC7,场景：club,multi,1 选中 / 0 未选,
+bg_ctx_friends,both,SP7/RC7,场景：friends,multi,1 选中 / 0 未选,
+bg_ctx_dating,both,SP7/RC7,场景：dating,multi,1 选中 / 0 未选,
+bg_ctx_family,both,SP7/RC7,场景：family,multi,1 选中 / 0 未选,
+bg_ctx_online,both,SP7/RC7,场景：online,multi,1 选中 / 0 未选,
+bg_ctx_other,both,SP7/RC7,场景：other,multi,1 选中 / 0 未选,
+bg_group,both,SP8/RC8,群聊与私聊比例,ordinal,1 主要私聊 … 5 主要群聊,
+bg_tool_none,both,SP9/RC9,翻译方式：none,multi,1 / 0,
+bg_tool_builtin,both,SP9/RC9,翻译方式：builtin,multi,1 / 0,
+bg_tool_app,both,SP9/RC9,翻译方式：app,multi,1 / 0,
+bg_tool_llm,both,SP9/RC9,翻译方式：llm,multi,1 / 0,
+bg_tool_friend,both,SP9/RC9,翻译方式：friend,multi,1 / 0,
+bg_tool_other,both,SP9/RC9,翻译方式：other,multi,1 / 0,
+sp_misread_n,SP,SP10,最近一个月发出的消息被误解次数,ordinal,0 / 1 (1–2) / 2 (3–5) / 3 (6+) / 9 不确定,
+sp_cause_slang,SP,SP11,被误解原因：slang,multi,1 / 0,
+sp_cause_jargon,SP,SP11,被误解原因：jargon,multi,1 / 0,
+sp_cause_tone,SP,SP11,被误解原因：tone,multi,1 / 0,
+sp_cause_honorific,SP,SP11,被误解原因：honorific,multi,1 / 0,
+sp_cause_implicit,SP,SP11,被误解原因：implicit,multi,1 / 0,
+sp_cause_emoji,SP,SP11,被误解原因：emoji,multi,1 / 0,
+sp_cause_culture,SP,SP11,被误解原因：culture,multi,1 / 0,
+sp_cause_context,SP,SP11,被误解原因：context,multi,1 / 0,
+sp_cause_mt,SP,SP11,被误解原因：mt,multi,1 / 0,
+sp_cause_asr,SP,SP11,被误解原因：asr,multi,1 / 0,
+sp_cause_other,SP,SP11,被误解原因：other,multi,1 / 0,
+sp_ctx_share,SP,SP12,误解中因缺少上下文的比例,1–5,1 几乎没有 … 5 几乎全部,R1
+sp_detect,SP,SP13,何时发现被误解,single,1 马上 / 2 几条后 / 3 几天后 / 4 别人告诉 / 5 一般发现不了,R6
+sp_fix_turns,SP,SP14,澄清所需来回,ordinal,1 不澄清 / 2 1–2 条 / 3 3–5 条 / 4 6 条以上,R6
+sp_incident_text,SP,SP15,最近一次被误解的描述,text,编码进 incidents.csv,
+sp_burden_check,SP,SP16,发送前负担：反复检查修改,1–5,1 完全不符合 … 5 完全符合,R3
+sp_burden_noslang,SP,SP16,发送前负担：刻意不用梗,1–5,1 完全不符合 … 5 完全符合,R3
+sp_burden_rude,SP,SP16,发送前负担：担心显得没礼貌,1–5,1 完全不符合 … 5 完全符合,R3
+sp_burden_silent,SP,SP16,发送前负担：少说或不说,1–5,1 完全不符合 … 5 完全符合,R3
+sp_burden_flatten,SP,SP16,发送前负担：简化、丢语气细节,1–5,1 完全不符合 … 5 完全符合,R3
+sp_burden_tired,SP,SP16,发送前负担：觉得累,1–5,1 完全不符合 … 5 完全符合,R3
+sp_extra_time,SP,SP16g,重要消息多花的时间,ordinal,1 不多花 / 2 <1 分钟 / 3 1–3 / 4 3–10 / 5 >10,R3
+sp_feat_precheck,SP,SP17,发送前提醒有用程度,1–5,1 完全没用 … 5 非常有用,R3
+sp_rewrite_action,SP,SP18,面对改写建议的做法,single,1 直接用 / 2 自己再改 / 3 发原话 / 4 关掉提醒,R3
+sp_precheck_freq,SP,SP19,检查频率偏好,single,1 主动要求时 / 2 高风险时 / 3 每条检查有问题才提示,R3
+sp_rewrite_autonomy,SP,SP20,可接受的 AI 自主程度,ordinal,1 只提醒 / 2 给建议我选 / 3 自动改可撤回 / 4 自动改直接发,R3;T
+sp_feat_glossary,SP,SP21,愿意维护群词典,1–5,1 完全不会 … 5 一定会,R4
+sp_feat_misread,SP,SP22,误会提示有用程度,1–5,1 … 5,R6
+sp_codeswitch,SP,SP23,混语言说话频率,ordinal,1 从不 / 2 偶尔 / 3 经常 / 4 几乎每句,R7
+sp_feat_voiceclean,SP,SP24,语音整理有用程度,1–5,1 … 5,R7
+sp_feat_voicetone,SP,SP25,希望按场合调语气,1–5,1 … 5,R7
+sp_v2v_pref,SP,SP26,语音对语音偏好,single,1 我的声音和语气 / 2 标准声音保留语气 / 3 标准声音 / 4 不用,R8
+sp_trust_politestillmine,SP,SP27,边界：改得更礼貌仍是我的意思,1–5,1 完全不同意 … 5 完全同意,T
+sp_trust_disclose,SP,SP27,边界：AI 改写应告知对方,1–5,1 完全不同意 … 5 完全同意,T
+sp_trust_bias,SP,SP27,边界：担心 AI 文化偏向,1–5,1 完全不同意 … 5 完全同意,T
+sp_trust_readall,SP,SP27,边界：愿意让 AI 读整段聊天,1–5,1 完全不同意 … 5 完全同意,T
+sp_trust_privateask,SP,SP27,边界：私下提问绝不能被看到,1–5,1 完全不同意 … 5 完全同意,T
+sp_rewrite_line,SP,SP28,改到哪一步不再是原意,ordinal,1 任何改词 / 2 改语气 / 3 改结构 / 4 增删信息 / 5 理解对就行,T
+sp_visibility_owner,SP,SP29,可见性由谁决定,single,1 当事人自己 / 2 说话人 / 3 双方同意 / 4 群主 / 5 默认规则,T
+sp_open_wish,SP,SP30,最希望 / 最担心（开放）,text,编码进 interview_coding.csv，source=survey,
+rc_unsure_n,RC,RC10,最近一个月读完仍不确定的次数,ordinal,0 / 1 (1–2) / 2 (3–5) / 3 (6+),
+rc_misread_n,RC,RC11,以为懂了后来发现错的次数,ordinal,0 / 1 / 2 / 3 / 9 不确定,R6
+rc_cause_slang,RC,RC12,卡住原因：slang,multi,1 / 0,
+rc_cause_jargon,RC,RC12,卡住原因：jargon,multi,1 / 0,
+rc_cause_tone,RC,RC12,卡住原因：tone,multi,1 / 0,
+rc_cause_honorific,RC,RC12,卡住原因：honorific,multi,1 / 0,
+rc_cause_implicit,RC,RC12,卡住原因：implicit,multi,1 / 0,
+rc_cause_emoji,RC,RC12,卡住原因：emoji,multi,1 / 0,
+rc_cause_culture,RC,RC12,卡住原因：culture,multi,1 / 0,
+rc_cause_context,RC,RC12,卡住原因：context,multi,1 / 0,
+rc_cause_mt,RC,RC12,卡住原因：mt,multi,1 / 0,
+rc_cause_asr,RC,RC12,卡住原因：asr,multi,1 / 0,
+rc_cause_other,RC,RC12,卡住原因：other,multi,1 / 0,
+rc_ctx_share,RC,RC13,因单句翻译缺上下文的比例,1–5,1 几乎没有 … 5 几乎全部,R1
+rc_cope_lookup,RC,RC14,应对方式：lookup,multi,1 / 0,
+rc_cope_llm,RC,RC14,应对方式：llm,multi,1 / 0,
+rc_cope_askthem,RC,RC14,应对方式：askthem,multi,1 / 0,
+rc_cope_askother,RC,RC14,应对方式：askother,multi,1 / 0,
+rc_cope_guess,RC,RC14,应对方式：guess,multi,1 / 0,
+rc_cope_bluff,RC,RC14,应对方式：bluff,multi,1 / 0,
+rc_cope_ignore,RC,RC14,应对方式：ignore,multi,1 / 0,
+rc_extra_time,RC,RC15,弄懂一条消息的时间,ordinal,1 <1 分钟 / 2 1–3 / 3 3–10 / 4 >10 / 5 弄不懂就算了,
+rc_incident_text,RC,RC16,最近一次理解错的描述,text,编码进 incidents.csv,
+rc_burden_shy,RC,RC17,阅读负担：不好意思问,1–5,1 完全不符合 … 5 完全符合,R5
+rc_burden_bluff,RC,RC17,阅读负担：假装看懂,1–5,1 完全不符合 … 5 完全符合,R5
+rc_burden_joke,RC,RC17,阅读负担：分不清玩笑认真,1–5,1 完全不符合 … 5 完全符合,R2
+rc_burden_tone,RC,RC17,阅读负担：拿不准语气,1–5,1 完全不符合 … 5 完全符合,R2
+rc_burden_implicit,RC,RC17,阅读负担：拿不准话里有话,1–5,1 完全不符合 … 5 完全符合,R2
+rc_burden_tired,RC,RC17,阅读负担：觉得累,1–5,1 完全不符合 … 5 完全符合,
+rc_display_pref,RC,RC18,默认显示方式,single,1 只译文 / 2 译文+折叠原文 / 3 原文+译文 / 4 只原文,R2
+rc_feat_annot,RC,RC19,就地解释有用程度,1–5,1 … 5,R2
+rc_annot_depth,RC,RC20,解释详细程度,single,1 一句话 / 2 +例子 / 3 +文化背景 / 4 按水平自动 / 5 每次自己选,R2
+rc_feat_privateask,RC,RC21,会用私下问 AI,1–5,1 … 5,R5
+rc_feat_misread,RC,RC22,误会提示有用程度,1–5,1 … 5,R6
+rc_feat_glossary,RC,RC23,会查群词典,1–5,1 … 5,R4
+rc_v2v_pref,RC,RC24,语音对语音偏好,single,1 对方声音和语气 / 2 标准声音保留语气 / 3 标准声音 / 4 只要文字,R8
+rc_v2v_text,RC,RC25,听语音时同时看原文译文的重要性,1–5,1 … 5,R8
+rc_trust_wanttoknow,RC,RC26,边界：想知道对方的话被改过,1–5,1 完全不同意 … 5 完全同意,T
+rc_trust_lesstrust,RC,RC26,边界：知道被改过会更不信任,1–5,1 完全不同意 … 5 完全同意,T
+rc_trust_bias,RC,RC26,边界：担心 AI 文化偏向,1–5,1 完全不同意 … 5 完全同意,T
+rc_trust_sharable,RC,RC26,边界：解释给对方看也没关系,1–5,1 完全不同意 … 5 完全同意,T
+rc_trust_readall,RC,RC26,边界：愿意让 AI 读整段聊天,1–5,1 完全不同意 … 5 完全同意,T
+rc_rewrite_line,RC,RC27,改到哪一步不再是对方本意,ordinal,同 sp_rewrite_line,T
+rc_visibility_owner,RC,RC28,可见性由谁决定,single,同 sp_visibility_owner,T
+rc_open_wish,RC,RC29,最希望 / 最担心（开放）,text,编码进 interview_coding.csv，source=survey,
+V1_mean,both,情境题 V1,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V1_tone,both,情境题 V1,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V1_risk,SP,情境题 V1,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V1_conf,RC,情境题 V1,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V1_via,RC,情境题 V1,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V2_mean,both,情境题 V2,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V2_tone,both,情境题 V2,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V2_risk,SP,情境题 V2,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V2_conf,RC,情境题 V2,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V2_via,RC,情境题 V2,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V3_mean,both,情境题 V3,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V3_tone,both,情境题 V3,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V3_risk,SP,情境题 V3,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V3_conf,RC,情境题 V3,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V3_via,RC,情境题 V3,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V4_mean,both,情境题 V4,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V4_tone,both,情境题 V4,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V4_risk,SP,情境题 V4,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V4_conf,RC,情境题 V4,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V4_via,RC,情境题 V4,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V5_mean,both,情境题 V5,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V5_tone,both,情境题 V5,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V5_risk,SP,情境题 V5,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V5_conf,RC,情境题 V5,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V5_via,RC,情境题 V5,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V6_mean,both,情境题 V6,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V6_tone,both,情境题 V6,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V6_risk,SP,情境题 V6,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V6_conf,RC,情境题 V6,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V6_via,RC,情境题 V6,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V7_mean,both,情境题 V7,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V7_tone,both,情境题 V7,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V7_risk,SP,情境题 V7,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V7_conf,RC,情境题 V7,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V7_via,RC,情境题 V7,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V8_mean,both,情境题 V8,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V8_tone,both,情境题 V8,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V8_risk,SP,情境题 V8,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V8_conf,RC,情境题 V8,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V8_via,RC,情境题 V8,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V9_mean,both,情境题 V9,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V9_tone,both,情境题 V9,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V9_risk,SP,情境题 V9,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V9_conf,RC,情境题 V9,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V9_via,RC,情境题 V9,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V10_mean,both,情境题 V10,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V10_tone,both,情境题 V10,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V10_risk,SP,情境题 V10,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V10_conf,RC,情境题 V10,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V10_via,RC,情境题 V10,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
+V11_mean,both,情境题 V11,说话方：想表达的意思；接收方：理解的意思,single,A / B / C / D / E / X,R1;R2
+V11_tone,both,情境题 V11,说话方：想要的语气；接收方：感受到的语气,1–5,1 很冷淡或不客气 … 5 很热情或很客气,R1;R2
+V11_risk,SP,情境题 V11,说话方：被误会的可能,1–5,1 不会 … 5 很可能,R3
+V11_conf,RC,情境题 V11,接收方：理解的把握,1–5,1 完全没把握 … 5 很有把握,R2
+V11_via,RC,情境题 V11,接收方：理解途径,single,1 原句 / 2 翻译 / 3 两者,R2
