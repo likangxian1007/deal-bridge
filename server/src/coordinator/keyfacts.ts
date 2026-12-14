@@ -145,30 +145,190 @@ export function numberDiff(draft: string, rewrite: string): { added: string[]; m
   return { added: b.filter((n) => !a.includes(n)), missing: a.filter((n) => !b.includes(n)) };
 }
 
+// ---------------------------------------------------------------- unit-aware facts + commitment terms
+
+/** A number with its normalised unit ('' = no unit seen, matches any unit). */
+export interface NumFact {
+  n: string;
+  unit: string;
+  /** the matched text, for messages */
+  text: string;
+}
+
+/** Unit aliases → canonical unit. Order matters: longer / more specific first. */
+const UNITS: [RegExp, string][] = [
+  [/^(?:个月|개월|months?\b)/i, 'month'],
+  [/^(?:个|件|只|枚|pcs\b|pc\b|pieces?\b|개|個)/i, 'pcs'],
+  [/^(?:箱|cartons?\b|ctns?\b|박스|상자)/i, 'ctn'],
+  [/^(?:套|sets?\b|세트)/i, 'set'],
+  [/^(?:元|块|人民币|RMB\b|CNY\b|위안|위엔|yuan\b)/i, 'CNY'],
+  [/^(?:美元|美金|USD\b|달러|dollars?\b)/i, 'USD'],
+  [/^(?:원|韩元|韓元|KRW\b|won\b)/i, 'KRW'],
+  [/^(?:円|日元|엔|JPY\b|yen\b)/i, 'JPY'],
+  [/^(?:%|％|percent\b|퍼센트|프로)/i, 'pct'],
+  [/^折/, 'zhe'],
+  [/^(?:天|days?\b|일(?!본))/i, 'day'],
+  [/^(?:周|星期|weeks?\b|주(?!문))/i, 'week'],
+  [/^(?:号|號)/, 'dom'],
+  [/^月/, 'mon'],
+];
+const PREFIX_CUR: [RegExp, string][] = [
+  [/[¥￥]\s*$/, 'CNY'],
+  [/\$\s*$/, 'USD'],
+  [/₩\s*$/, 'KRW'],
+  [/€\s*$/, 'EUR'],
+];
+
+function unitAt(rest: string): string {
+  const r = rest.replace(/^\s*(?:\/\s*)?/, '');
+  for (const [re, u] of UNITS) if (re.test(r)) return u;
+  return '';
+}
+
+const CN_DIGIT: Record<string, number> = { 零: 0, 〇: 0, 一: 1, 二: 2, 两: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+const CN_UNIT: Record<string, number> = { 十: 10, 百: 100, 千: 1000, 万: 1e4, 萬: 1e4 };
+
+/** 五百 → 500, 三百五十 → 350, 一千二 → 1200, 十五 → 15, 两万 → 20000, 九 → 9. NaN when not a numeral. */
+export function cnNumber(s: string): number {
+  let total = 0,
+    section = 0,
+    digit = -1,
+    lastUnit = 1,
+    zero = false;
+  for (const ch of s) {
+    if (ch in CN_DIGIT) {
+      if (CN_DIGIT[ch] === 0) zero = true;
+      // 九五(折) = 95: digits in a row read positionally
+      digit = digit > 0 ? digit * 10 + CN_DIGIT[ch] : CN_DIGIT[ch];
+    } else if (ch in CN_UNIT) {
+      const u = CN_UNIT[ch];
+      if (u === 1e4) {
+        total += (section + (digit < 0 ? 0 : digit)) * u;
+        section = 0;
+      } else section += (digit < 0 ? 1 : digit) * u;
+      digit = -1;
+      lastUnit = u;
+      zero = false;
+    } else return NaN;
+  }
+  // 一千二 = 1200: a trailing bare digit right after a unit is one order below it (一百零五 = 105 is not)
+  if (digit >= 0) section += lastUnit >= 100 && !zero ? digit * (lastUnit / 10) : digit;
+  return total + section;
+}
+
 /**
- * Merge the model's new commitments with deterministic number changes:
- * any number added by the rewrite that no listed commitment mentions becomes a commitment (its clause);
- * any number of the draft missing from the rewrite becomes a changed key fact (its draft clause).
+ * Numbers with units, in order (deduped on number + unit).
+ * "¥12.5/个" → 12.5 CNY · "500 个" → 500 pcs · "五百件" → 500 pcs · "九折" → 9 zhe · "10%" → 10 pct · "15 天" → 15 day.
+ * Chinese numerals are only read when a unit follows (so 一起 / 一下 / 万一 stay words), and 一 / 两 + 个 is skipped (「一个答复」 is not a quantity).
+ */
+export function factsIn(text: string): NumFact[] {
+  const s0 = toHalfWidth(text || '');
+  const s = s0.replace(/(\d)[,'’\u2009\u202F\u00A0](?=\d{3}(?!\d))/g, '$1');
+  const out: NumFact[] = [];
+  const push = (n: string, unit: string, t: string) => {
+    if (!out.some((f) => f.n === n && f.unit === unit)) out.push({ n, unit, text: t.trim() });
+  };
+  for (const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(万|萬|만|千|천|亿|億|억|[kK](?![a-zA-Z]))?/g)) {
+    const n = canon(Number(m[1]) * (m[2] ? MULT[m[2]] : 1));
+    const before = s.slice(0, m.index);
+    const rest = s.slice(m.index! + m[0].length);
+    let unit = PREFIX_CUR.find(([re]) => re.test(before))?.[1] ?? '';
+    if (!unit) unit = unitAt(rest);
+    push(n, unit, m[0] + rest.slice(0, 3));
+  }
+  for (const m of s.matchAll(/([零〇一二两兩三四五六七八九十百千万萬]+)(?=\s*(?:个月|个|件|只|箱|套|元|块|天|周|星期|折|号|月|%|美元|韩元))/g)) {
+    const v = cnNumber(m[1]);
+    if (!Number.isFinite(v) || v <= 0) continue;
+    const unit = unitAt(s.slice(m.index! + m[0].length));
+    if (v <= 2 && /^[一两兩二]$/.test(m[1]) && (unit === 'pcs' || unit === 'mon')) continue;
+    push(canon(v), unit, m[0] + s.slice(m.index! + m[0].length, m.index! + m[0].length + 2));
+  }
+  return out;
+}
+
+/** f is matched by any of `pool` (same number; units equal, or either side has no unit). */
+const factIn = (f: NumFact, pool: NumFact[]) => pool.some((g) => g.n === f.n && (g.unit === f.unit || !g.unit || !f.unit));
+
+/**
+ * Commitment-bearing terms. A group the rewrite mentions but the draft does not is a new commitment
+ * (unless the sender used it earlier); synonyms within a group count as the same term.
+ */
+export const COMMITMENT_TERMS: { id: string; re: RegExp }[] = [
+  { id: 'moq', re: /\bMOQ\b|起订|最低订量|최소\s*주문|minimum\s+order/i },
+  { id: 'fob', re: /\bFOB\b/i },
+  { id: 'cif', re: /\bCIF\b/i },
+  { id: 'exw', re: /\bEXW\b|出厂价/i },
+  { id: 'ddp', re: /\bDDP\b|包税|双清/i },
+  { id: 'free_shipping', re: /包邮|免运费|运费(?:我们|由我们|我方)[出承担付]|무료\s*배송|배송비\s*무료|free\s+shipping/i },
+  { id: 'tax_included', re: /含税|부가세\s*포함|VAT\s+included|tax\s+included/i },
+  { id: 'deposit', re: /定金|订金|预付|선금|계약금|deposit|prepay/i },
+  { id: 'payment_terms', re: /账期|月结|후불|\bnet\s*\d+\b/i },
+  { id: 'exclusive', re: /独家|독점|exclusive/i },
+  { id: 'guarantee', re: /保证|保障|包退|包换|退换|退款|보장|환불|교환|guarantee|refund/i },
+  { id: 'free', re: /免费|赠送|送您|(?<!배송비\s*)무료(?!\s*배송)|free\s+of\s+charge|complimentary/i },
+  { id: 'discount', re: /优惠|折扣|让利|返点|降价|할인|discount|rebate/i },
+];
+export const termsIn = (text: string) => COMMITMENT_TERMS.filter((t) => t.re.test(toHalfWidth(text || ''))).map((t) => t.id);
+
+/** Fact-level diff: facts the rewrite adds / the draft loses (unit changes count both ways), and commitment terms added / dropped. */
+export function factDiff(draft: string, rewrite: string) {
+  const a = factsIn(draft);
+  const b = factsIn(rewrite);
+  const ta = termsIn(draft);
+  const tb = termsIn(rewrite);
+  return {
+    added: b.filter((f) => !factIn(f, a)),
+    missing: a.filter((f) => !factIn(f, b)),
+    termsAdded: tb.filter((t) => !ta.includes(t)),
+    termsDropped: ta.filter((t) => !tb.includes(t)),
+  };
+}
+
+const clauseWhere = (text: string, pred: (c: string) => boolean, fallback: string) => clauses(text).find(pred) ?? fallback;
+
+/**
+ * Merge the model's new commitments with deterministic checks (§7.6):
+ * - a number (with its unit) or a commitment term the rewrite adds becomes a new commitment (its clause),
+ *   unless the model already listed it or the sender stated it earlier in the conversation (a restatement);
+ * - a number of the draft the rewrite drops or changes (e.g. 300 个 → 300 箱), or a commitment term it drops,
+ *   becomes a changed key fact (its draft clause).
+ * `alreadyStated` takes the sender's earlier message texts (bare canonical numbers also work).
  */
 export function commitmentCheck(
   draft: string,
   rewrite: string,
   modelCommitments: string[] = [],
-  /** numbers the sender already stated earlier in the conversation: restating them is not a new commitment */
   alreadyStated: string[] = [],
 ): { newCommitments: string[]; keyFactsChanged: string[] } {
-  const newCommitments = modelCommitments.map((s) => String(s).trim()).filter(Boolean);
-  const { added, missing } = numberDiff(draft, rewrite);
-  for (const n of added) {
-    if (alreadyStated.includes(n)) continue;
-    if (newCommitments.some((c) => extractNumbers(c).includes(n))) continue;
-    const clause = clauseWith(rewrite, n);
-    if (!newCommitments.includes(clause)) newCommitments.push(clause);
+  const newCommitments: string[] = [];
+  for (const c of modelCommitments.map((s) => String(s).trim()).filter(Boolean)) if (!newCommitments.includes(c)) newCommitments.push(c);
+  const stated = alreadyStated.flatMap((t) => factsIn(String(t)));
+  const statedTerms = new Set(alreadyStated.flatMap((t) => termsIn(String(t))));
+  const modelFacts = newCommitments.flatMap((c) => factsIn(c));
+  const modelTerms = new Set(newCommitments.flatMap((c) => termsIn(c)));
+  const add = (list: string[], clause: string) => {
+    if (clause && !list.includes(clause)) list.push(clause);
+  };
+
+  const { added, missing, termsAdded, termsDropped } = factDiff(draft, rewrite);
+  for (const f of added) {
+    if (factIn(f, stated)) continue;
+    if (modelFacts.some((g) => g.n === f.n)) continue;
+    add(newCommitments, clauseWhere(rewrite, (c) => factIn(f, factsIn(c)), f.text));
   }
+  for (const t of termsAdded) {
+    if (statedTerms.has(t) || modelTerms.has(t)) continue;
+    const re = COMMITMENT_TERMS.find((x) => x.id === t)!.re;
+    const clause = clauseWhere(rewrite, (c) => re.test(toHalfWidth(c)), '');
+    // the same clause may already be listed because of a number in it
+    if (clause) add(newCommitments, clause);
+  }
+
   const keyFactsChanged: string[] = [];
-  for (const n of missing) {
-    const clause = clauseWith(draft, n);
-    if (!keyFactsChanged.includes(clause)) keyFactsChanged.push(clause);
+  for (const f of missing) add(keyFactsChanged, clauseWhere(draft, (c) => factIn(f, factsIn(c)), f.text));
+  for (const t of termsDropped) {
+    const re = COMMITMENT_TERMS.find((x) => x.id === t)!.re;
+    add(keyFactsChanged, clauseWhere(draft, (c) => re.test(toHalfWidth(c)), ''));
   }
   return { newCommitments, keyFactsChanged };
 }
