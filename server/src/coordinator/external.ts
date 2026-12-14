@@ -243,7 +243,7 @@ const BUSINESS_RE = /客户|买家|买手|采购|供应|合作|生意|老板|社
 type RegisterSpec = { label: string; prompt: string };
 const REGISTERS: Record<ReplyRegisterKey, Record<'ko' | 'ja' | 'other', RegisterSpec>> = {
   business: {
-    ko: { label: '商务敬语（합쇼체）', prompt: 'Korean business honorifics: 합쇼체 (-습니다 / -습니까), address with title + 님 (대표님, 부장님) where the draft addresses them.' },
+    ko: { label: '商务敬语（합쇼체）', prompt: 'Korean business honorifics: 합쇼체 (-습니다 / -습니까), address with title + 님 where the draft addresses them: Chinese 「朴总 / 王总」 (head of a company) is 박 대표님 / 왕 대표님, never 박 총; 「部长」 is 부장님, never 장관님.' },
     ja: { label: '商务敬语（尊敬語・謙譲語）', prompt: 'Japanese business keigo: です・ます with 尊敬語 / 謙譲語, address with name + 様 where the draft addresses them.' },
     other: { label: '正式商务语气', prompt: 'a formal business register.' },
   },
