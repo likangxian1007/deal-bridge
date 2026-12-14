@@ -1,3 +1,5 @@
+/* 颜色令牌与 docs/ui/tokens.css 保持一致（那份是唯一来源；改颜色先改那边，再同步到这里）。
+   三套主题 id：deepseek（默认）/ night / paper，与设置里的切换器一一对应。 */
 /* ================================================================
    言外 · 主题令牌（tokens.css）
    三套主题共用同一组语义变量；组件只引用变量，不写死颜色。
@@ -30,7 +32,8 @@
   --sh-pop:0 24px 56px -24px rgba(15,23,42,.32),0 6px 16px -8px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.06);
   --sh-own:none; --sh-dock:0 12px 32px -20px rgba(15,23,42,.30),0 1px 2px rgba(15,23,42,.05); --sh-edge:-14px 0 32px -20px rgba(15,23,42,.35); --sh-knob:0 1px 3px rgba(15,23,42,.28);
   /* 字与形 */
-  --f-ai:var(--f-ui); --f-seal:var(--f-ui); --seal-k:1.55; --r-bubble:20px; --r-card:18px; --noise-op:0;
+  --btn-pri:#4D6BFE; --btn-pri-fg:#FFFFFF; --btn-pri-hover:#3D5BF0;
+  --f-ai:var(--f-ui); --f-seal:var(--f-ui); --seal-r-sm:5px; --seal-r-md:9px; --seal-r-lg:12px; --r-bubble:20px; --r-card:18px; --noise-op:0;
 }
 [data-theme="night"]{
   color-scheme:dark;
@@ -50,7 +53,8 @@
   --sh-2:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.6);
   --sh-pop:0 24px 56px -24px rgba(0,0,0,.7),0 6px 16px -8px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07);
   --sh-own:none; --sh-dock:0 12px 32px -18px rgba(0,0,0,.7); --sh-edge:-14px 0 32px -20px rgba(0,0,0,.8); --sh-knob:0 1px 3px rgba(0,0,0,.5);
-  --f-ai:var(--f-ui); --f-seal:var(--f-ui); --seal-k:1.55; --r-bubble:18px; --r-card:16px; --noise-op:0;
+  --btn-pri:#6D86FF; --btn-pri-fg:#FFFFFF; --btn-pri-hover:#8196FF;
+  --f-ai:var(--f-ui); --f-seal:var(--f-ui); --seal-r-sm:5px; --seal-r-md:9px; --seal-r-lg:12px; --r-bubble:18px; --r-card:16px; --noise-op:0;
 }
 [data-theme="paper"]{
   color-scheme:light;
@@ -70,7 +74,8 @@
   --sh-2:0 8px 20px -10px rgba(60,40,20,.30),0 2px 5px rgba(60,40,20,.07);
   --sh-pop:0 24px 52px -18px rgba(50,32,14,.38),0 6px 14px -4px rgba(50,32,14,.12),0 0 0 1px rgba(40,32,20,.11);
   --sh-own:0 1px 0 rgba(0,0,0,.06),0 2px 8px -4px rgba(30,20,10,.35); --sh-dock:0 14px 34px -20px rgba(60,40,20,.42),0 1px 0 rgba(70,50,25,.05); --sh-edge:-14px 0 32px -20px rgba(40,30,20,.5); --sh-knob:0 1px 3px rgba(40,30,20,.3);
-  --f-ai:var(--f-serif); --f-seal:var(--f-serif); --seal-k:1; --r-bubble:17px; --r-card:19px; --noise-op:.06;
+  --btn-pri:#1C1A17; --btn-pri-fg:#FCFAF5; --btn-pri-hover:#34302A;
+  --f-ai:var(--f-serif); --f-seal:var(--f-serif); --seal-r-sm:4px; --seal-r-md:6px; --seal-r-lg:8px; --r-bubble:17px; --r-card:19px; --noise-op:.06;
 }
 
 /* ---- web additions: annotation-kind inks, per theme ---- */

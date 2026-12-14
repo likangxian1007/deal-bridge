@@ -50,12 +50,45 @@ export function Welcome() {
           </h1>
         </div>
         <p className="wl-lead">
-          跨语言、跨文化的聊天。每个人都用自己最顺手的语言说话，读到的是<em>写给自己</em>的那一版；梗、术语、敬语和没说出口的意思，言外 会在旁边批注。
+          跨语言、跨文化的聊天。每个人都用自己最顺手的语言说话，读到的是<em>写给自己</em>的那一版：称呼和语气按你们的关系来，术语按你的行业来；对方没说出口的意思，言外 会在旁边批注。
         </p>
+
+        {/* the three things plain machine translation gets wrong (each example verified against Google Translate) */}
+        <ol className="wl-pts">
+          <li>
+            <span className="wl-pt-n" aria-hidden="true">
+              礼
+            </span>
+            <span className="wl-pt-t">
+              <b>语气与称呼</b>
+              <span>
+                对韩国公司说「部长」，译成 <span lang="ko">부장님</span>，不是政府的 <span lang="ko">장관님</span>；回上级的「收到」是“知道了”，不是“包裹已签收”。
+              </span>
+            </span>
+          </li>
+          <li>
+            <span className="wl-pt-n" aria-hidden="true">
+              术
+            </span>
+            <span className="wl-pt-t">
+              <b>你的背景与行业术语</b>
+              <span>档案写着“义乌面料外贸、走阿里国际站”，「克重」就译成 GSM，「信保」就是 Trade Assurance，不是“信用保险”。</span>
+            </span>
+          </li>
+          <li>
+            <span className="wl-pt-n" aria-hidden="true">
+              声
+            </span>
+            <span className="wl-pt-t">
+              <b>语音</b>
+              <span>按住说「下周二，不对，下周三交货」，对方只收到一句：下周三交货。</span>
+            </span>
+          </li>
+        </ol>
 
         <div className="wl-h">
           <span>以谁的身份进入</span>
-          <span>· 演示：一个浏览器轮流扮演每个人，进去之后也可以随时切换</span>
+          <span>演示：一个浏览器轮流扮演每个人，进去之后也可以随时切换</span>
         </div>
 
         {problem && (
@@ -91,11 +124,11 @@ export function Welcome() {
         <div className="wl-foot">
           <Icon n="split" />
           <span>想同时看两个人读到的版本？</span>
-          <a className="ob" href="?split=u_kk,u_lucas">
-            双屏对照：kk | Lucas
-          </a>
           <a className="ob" href="?split=u_kk,u_seoyeon">
-            kk | 박서연
+            双屏对照：kk | 박서연
+          </a>
+          <a className="ob" href="?split=u_kk,u_yuki">
+            kk | Yuki
           </a>
         </div>
       </div>

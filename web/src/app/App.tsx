@@ -171,6 +171,19 @@ function Main() {
 
   const me = page === 'me';
   const ext = page === 'external';
+
+  // whatever is covered (the rail under the phone chat screen, the chat under the drawer, everything under a
+  // full-screen stage) leaves the tab order and the accessibility tree (docs/ui/spec.md §4)
+  const panelOpen = useUI((u) => u.panelOpen);
+  const drawer = !wide && panelOpen && !!conv && !me && !ext;
+  useEffect(() => {
+    const app = front.current?.parentElement;
+    const rail = app?.querySelector(':scope > .rail');
+    const screen = front.current?.firstElementChild;
+    rail?.toggleAttribute('inert', !!stage || drawer || (phone && showFront));
+    screen?.toggleAttribute('inert', !!stage || drawer);
+    app?.querySelector(':scope > .panel')?.toggleAttribute('inert', !!stage);
+  });
   const cls = 'app' + (me || ext ? ' me-page' : !conv ? ' no-panel' : '');
   return (
     <div className={cls} data-pane={phone ? pane : undefined}>
