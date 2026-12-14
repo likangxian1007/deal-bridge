@@ -6,7 +6,11 @@ export type PanelView = { type: 'ask'; messageId?: string } | { type: 'member'; 
 
 export interface UI {
   convId: string | null;
-  page: 'chat' | 'me';
+  page: 'chat' | 'me' | 'external';
+  /** F16: text handed over by the system share sheet (PWA share_target) or 「用这个思路回」 */
+  shared: { text: string; at: number } | null;
+  /** full-screen modes over the app: F17 face-to-face, F18 live captions */
+  stage: { kind: 'face' | 'captions'; convId?: string } | null;
   /** narrow screens: which pane is in front */
   pane: 'list' | 'chat';
   panelTab: PanelTab;
@@ -26,6 +30,8 @@ export interface UI {
 let ui: UI = {
   convId: null,
   page: 'chat',
+  shared: null,
+  stage: null,
   pane: 'list',
   panelTab: 'margin',
   panelView: null,

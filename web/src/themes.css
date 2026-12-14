@@ -86,3 +86,8 @@
   --k-slang:#B5462B; --k-term:#2F5F86; --k-culture:#3E7457; --k-tone:#8F5C0C; --k-honorific:#7B4A6B; --k-subtext:#943720;
   --own:#2E4C7A;
 }
+
+/* ---- platform additions: QR tiles stay dark-on-light in every theme (inverted codes do not scan everywhere) ---- */
+:root,[data-theme="deepseek"]{ --qr-bg:#FFFFFF; --qr-fg:#0F1115; --face-top:#F3F5F9; }
+[data-theme="night"]{ --qr-bg:#FFFFFF; --qr-fg:#0E1014; --face-top:#14171D; }
+[data-theme="paper"]{ --qr-bg:#FCFAF5; --qr-fg:#1C1A17; --face-top:#E9E3D6; }

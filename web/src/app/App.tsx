@@ -11,6 +11,10 @@ import { Welcome, Split, Boot } from './Welcome';
 import { ChatView, ChatEmpty } from '../chat/ChatView';
 import { MePage } from '../me/MePage';
 import { PopLayer, Toasts } from '../ui/overlay';
+import { JoinPage } from '../platform/JoinPage';
+import { ExternalPage } from '../platform/ExternalPage';
+import { FaceMode } from '../platform/FaceMode';
+import { CaptionRoom } from '../platform/CaptionRoom';
 
 function useWidth() {
   const [w, setW] = useState(() => innerWidth);
@@ -29,7 +33,7 @@ function useWidth() {
   return w;
 }
 
-const params = new URLSearchParams(location.search);
+const urlParams = () => new URLSearchParams(location.search);
 const AS_KEY = 'yanwai.as';
 function remembered(): string | null {
   try {
@@ -39,8 +43,32 @@ function remembered(): string | null {
   }
 }
 
+// F16 PWA share_target lands on /share?title=&text=&url=: keep the text for the 「在别的软件里聊？」 page
+if (location.pathname === '/share') {
+  const p = urlParams();
+  const text = [p.get('title'), p.get('text'), p.get('url')].filter(Boolean).join('\n').trim();
+  setUI({ shared: { text, at: Date.now() }, page: 'external', pane: 'chat' });
+  history.replaceState(null, '', '/' + (p.get('as') ? `?as=${encodeURIComponent(p.get('as')!)}` : ''));
+}
+
+const joinToken = () => /^\/join\/([\w-]+)\/?$/.exec(location.pathname)?.[1] ?? null;
+
 export function App() {
-  const split = params.get('split');
+  const [token, setToken] = useState(joinToken);
+  if (token)
+    return (
+      <>
+        <JoinPage
+          token={token}
+          onJoined={(userId, convId) => {
+            history.replaceState(null, '', `/?as=${encodeURIComponent(userId)}&conv=${encodeURIComponent(convId)}`);
+            setToken(null);
+          }}
+        />
+        <Toasts />
+      </>
+    );
+  const split = urlParams().get('split');
   if (split) return <Split ids={split.split(',').filter(Boolean)} />;
   return <Shell />;
 }
@@ -48,15 +76,17 @@ export function App() {
 function Shell() {
   const meId = useStore((s) => s.meId);
   const conn = useStore((s) => s.conn);
-  const [booting, setBooting] = useState(() => !!(params.get('as') || remembered()));
+  const [booting, setBooting] = useState(() => !!(urlParams().get('as') || remembered()));
 
   // come back as whoever was here last (?as= wins), optionally straight into ?conv=
   useEffect(() => {
+    const params = urlParams();
     const id = params.get('as') || remembered();
     if (!id) return;
     viewAs(id).finally(() => {
       const c = params.get('conv');
       if (c) openConv(c);
+      if (getUI().shared) setUI({ page: 'external', pane: 'chat' });
       setBooting(false);
     });
   }, []);
@@ -102,6 +132,7 @@ function Main() {
   const convId = useUI((u) => u.convId);
   const page = useUI((u) => u.page);
   const pane = useUI((u) => u.pane);
+  const stage = useUI((u) => u.stage);
   const conv = useStore((s) => (convId ? s.convs[convId] : undefined));
 
   // a conversation that disappeared (other viewer, demo reset): fall back to the list
@@ -138,14 +169,17 @@ function Main() {
   }, [phone, showFront, page, convId]);
 
   const me = page === 'me';
-  const cls = 'app' + (me ? ' me-page' : !conv ? ' no-panel' : '');
+  const ext = page === 'external';
+  const cls = 'app' + (me || ext ? ' me-page' : !conv ? ' no-panel' : '');
   return (
     <div className={cls} data-pane={phone ? pane : undefined}>
       <Rail />
       <div className="front" ref={front}>
-        {me ? <MePage /> : conv ? <ChatView key={conv.id} conv={conv} wide={wide} /> : <ChatEmpty />}
+        {me ? <MePage /> : ext ? <ExternalPage /> : conv ? <ChatView key={conv.id} conv={conv} wide={wide} /> : <ChatEmpty />}
       </div>
-      {!me && conv && <Panel conv={conv} wide={wide} phone={phone} />}
+      {!me && !ext && conv && <Panel conv={conv} wide={wide} phone={phone} />}
+      {stage?.kind === 'face' && <FaceMode convId={stage.convId} onClose={() => setUI({ stage: null })} />}
+      {stage?.kind === 'captions' && stage.convId && <CaptionRoom convId={stage.convId} onClose={() => setUI({ stage: null })} />}
     </div>
   );
 }

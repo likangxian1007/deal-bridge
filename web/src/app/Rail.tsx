@@ -57,10 +57,16 @@ export function Rail() {
         </div>
       </div>
 
-      <div className="sec-h">
+      {me?.guest && (
+        <p className="lens-cap guest-cap">
+          你是通过邀请链接加入的 <b lang={me.nativeLang}>{me.name}</b>
+          <span> · 读{langZh(me.nativeLang)} · 临时身份只存在这个浏览器里</span>
+        </p>
+      )}
+      <div className="sec-h" hidden={!!me?.guest}>
         以谁的身份看 <em>演示</em>
       </div>
-      <div className="lens" ref={lens} role="radiogroup" aria-label="以谁的身份看">
+      <div className="lens" ref={lens} role="radiogroup" aria-label="以谁的身份看" hidden={!!me?.guest}>
         <span className="lens-ind" ref={ind} aria-hidden="true" />
         {people.map((u) => (
           <button key={u.id} className="lens-b" role="radio" aria-checked={u.id === meId} onClick={() => viewAs(u.id)} title={`以 ${u.name} 的身份看`}>
@@ -69,7 +75,7 @@ export function Rail() {
           </button>
         ))}
       </div>
-      {me && (
+      {me && !me.guest && (
         <p className="lens-cap">
           现在是 <b lang={me.nativeLang}>{me.name}</b>
           <span>
@@ -123,6 +129,27 @@ export function Rail() {
             </button>
           );
         })}
+      </div>
+
+      <div className="rail-tools">
+        <button className="rt" aria-current={page === 'external' ? 'page' : undefined} onClick={() => setUI({ page: page === 'external' ? 'chat' : 'external', pane: 'chat' })}>
+          <span className="rt-i" aria-hidden="true">
+            <Icon n="share" />
+          </span>
+          <span className="rt-t">
+            在别的软件里聊？
+            <small>微信、Kakao 的消息贴进来，读懂、帮你回</small>
+          </span>
+        </button>
+        <button className="rt" onClick={() => setUI({ stage: { kind: 'face' } })}>
+          <span className="rt-i" aria-hidden="true">
+            <Icon n="mic" />
+          </span>
+          <span className="rt-t">
+            面对面
+            <small>一台手机放中间，各说各的语言</small>
+          </span>
+        </button>
       </div>
 
       <div className="rail-foot">
