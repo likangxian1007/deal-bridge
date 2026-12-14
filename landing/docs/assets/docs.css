@@ -1,18 +1,18 @@
 /* 言外 Subtext 文档站。DeepSeek 风格配色；浅色/深色两套令牌，切换写在 <html data-theme>。 */
 :root{
-  /* DeepSeek 风格：白底、冷灰中性色、品牌蓝 #4D6BFE */
+  /* 与 docs/ui/tokens.css 的 deepseek / night 两套主题取值一致（主蓝 #4D6BFE，白底冷灰） */
   --paper:#FFFFFF;--paper-2:#F3F5F9;--card:#FFFFFF;--card-2:#F7F8FB;
   --ink:#0F1115;--ink-2:#3B4150;--ink-3:#69707F;--ink-4:#9BA1AD;
-  --line:#E2E5EC;--line-2:#EDEFF4;
-  --kk:#4D6BFE;--kk-soft:#EEF1FF;--kk-ink:#2E4BE0;
+  --line:#E2E5EC;--line-2:#EAEDF2;
+  --kk:#4D6BFE;--kk-soft:#E9EDFF;--kk-ink:#2E4BE0;
   --mark:#4D6BFE;--mark-soft:#E9EDFF;--mark-ink:#2E4BE0;
   --hon:#0E9F6E;--hon-soft:#E3F6EE;--sub:#E0484D;--sub-soft:#FDECEC;--tone:#7A5AF8;--tone-soft:#F0EBFF;
-  --warn:#E0484D;--ok:#0E9F6E;--warn-bg:#FFF6F6;--warn-line:#F6D4D5;
+  --warn:#B56A00;--ok:#0E9F6E;--warn-bg:#FFF3DC;--warn-line:rgba(181,106,0,.26);
   --nav-bg:rgba(255,255,255,.86);--chip-bg:#FFFFFF;
   --r-lg:18px;--r-md:12px;--r-sm:8px;
   --sh-1:0 1px 2px rgba(15,23,42,.05);
-  --sh-2:0 1px 2px rgba(15,23,42,.04),0 12px 32px -18px rgba(15,23,42,.22);
-  --sh-3:0 24px 56px -24px rgba(15,23,42,.32),0 6px 16px -8px rgba(15,23,42,.12);
+  --sh-2:0 1px 2px rgba(15,23,42,.04),0 12px 32px -18px rgba(15,23,42,.24);
+  --sh-3:0 24px 56px -24px rgba(15,23,42,.32),0 6px 16px -8px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.06);
   --e-out:cubic-bezier(.2,.8,.2,1);--e-spring:cubic-bezier(.32,1.32,.52,1);--e-io:cubic-bezier(.65,0,.35,1);
   --serif:"Inter","Noto Sans SC",system-ui,sans-serif;
   --zh-serif:"Inter","Noto Sans SC",system-ui,sans-serif;
@@ -23,17 +23,17 @@
   color-scheme:light;
 }
 [data-theme="dark"]{
-  --paper:#0E1014;--paper-2:#181B22;--card:#14171D;--card-2:#191D25;
+  --paper:#0E1014;--paper-2:#1B1F27;--card:#171A21;--card-2:#1E222B;
   --ink:#ECEEF3;--ink-2:#C3C8D3;--ink-3:#8E95A3;--ink-4:#646B79;
-  --line:#272B35;--line-2:#1F232C;
-  --kk:#6D86FF;--kk-soft:#1C2445;--kk-ink:#A9B8FF;
+  --line:#272B35;--line-2:#21252E;
+  --kk:#6D86FF;--kk-soft:#1E2750;--kk-ink:#A9B8FF;
   --mark:#6D86FF;--mark-soft:#1E2750;--mark-ink:#B3C0FF;
   --hon:#34C38F;--hon-soft:#12302A;--sub:#FF6B70;--sub-soft:#3A1C20;--tone:#A48BFF;--tone-soft:#2A2148;
-  --warn:#FF6B70;--ok:#34C38F;--warn-bg:#21161A;--warn-line:#45252A;
-  --nav-bg:rgba(14,16,20,.82);--chip-bg:#14171D;
+  --warn:#E5A53D;--ok:#34C38F;--warn-bg:#33270F;--warn-line:rgba(229,165,61,.3);
+  --nav-bg:rgba(14,16,20,.82);--chip-bg:#171A21;
   --sh-1:0 1px 2px rgba(0,0,0,.3);
   --sh-2:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.6);
-  --sh-3:0 24px 56px -24px rgba(0,0,0,.7),0 6px 16px -8px rgba(0,0,0,.4);
+  --sh-3:0 24px 56px -24px rgba(0,0,0,.7),0 6px 16px -8px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07);
   --code-bg:#0A0D16;
   color-scheme:dark;
 }
@@ -187,7 +187,7 @@ a.ss-link:hover{background:var(--paper-2)}
 .callout::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c,var(--kk))}
 .c-note{--c:var(--tone);--cs:var(--tone-soft)}
 .c-tip{--c:var(--kk);--cs:var(--kk-soft)}
-.c-warn{--c:var(--sub);--cs:var(--sub-soft);background:var(--warn-bg);border-color:var(--warn-line)}
+.c-warn{--c:var(--warn);--cs:var(--warn-bg);background:var(--warn-bg);border-color:var(--warn-line)}
 .c-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--c);margin-bottom:4px}
 .c-title svg{width:16px;height:16px;flex:none}
 .c-body{font-size:15px;color:var(--ink-2)}
@@ -480,6 +480,7 @@ pre.numbered code{padding:0}
 
 /* critic 返工：代码块标题栏在窄屏不挤压复制按钮；深色模式下代码块要有边界 */
 .codefig figcaption{min-width:0}
+/* kk-allow: ellipsis — 代码块标题里的文件路径是次要文本，悬停可见全文 */
 .codefig figcaption>span:not(.lang){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .copy{flex:none;white-space:nowrap}
 [data-theme="dark"] .codefig,[data-theme="dark"] .cref-pop{box-shadow:0 0 0 1px rgba(255,255,255,.09),var(--sh-2)}
