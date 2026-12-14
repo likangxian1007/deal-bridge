@@ -37,18 +37,19 @@ for k, v in ICONS.items():
 assert '@@' not in body, re.findall(r'@@\w+@@', body)
 
 ALT = """
-:root{color-scheme:dark;
-  --bg:#0A0E1A; --bg-2:#131A2C; --card:#111829; --card-2:#161F34; --card-3:#1F2A45;
-  --ink:#E8ECF7; --ink-2:#B4BDD3; --ink-3:#8590AD; --ink-4:#5B6683;
-  --line:#263150; --line-2:#1E2842;
-  --brand:#5C78FF; --brand-2:#7088FF; --brand-soft:rgba(92,120,255,.17); --brand-ink:#A5B5FF; --on-brand:#FFFFFF;
-  --mine-bg:rgba(92,120,255,.2); --mine-line:rgba(92,120,255,.36);
+:root{color-scheme:dark; /* 对齐 docs/ui/tokens.css 的 night 主题 */
+  --bg:#0E1014; --bg-2:#1D2129; --card:#171A21; --card-2:#14171D; --card-3:#1E222B;
+  --ink:#ECEEF3; --ink-2:#C3C8D3; --ink-3:#8E95A3; --ink-4:#646B79;
+  --line:#272B35; --line-2:#21252E;
+  --brand:#6D86FF; --brand-2:#8196FF; --brand-soft:#1E2750; --brand-ink:#A9B8FF; --on-brand:#FFFFFF;
+  --mine-bg:#232D58; --mine-line:#2E3A6E;
   --m-slang:#7C93FF; --m-slang-soft:rgba(124,147,255,.2); --m-slang-ink:#B3C1FF;
   --m-hon:#2CC3AC; --m-hon-soft:rgba(44,195,172,.17); --m-hon-ink:#7DE3D2;
   --m-sub:#FF6B70; --m-sub-soft:rgba(255,107,112,.17); --m-sub-ink:#FFA3A6;
   --m-tone:#F0A04B; --m-tone-soft:rgba(240,160,75,.17); --m-tone-ink:#F7C48A;
-  --ok:#34C88A; --ok-soft:rgba(52,200,138,.15); --warn:#F0A04B; --warn-soft:rgba(240,160,75,.13); --warn-line:rgba(240,160,75,.42); --bad:#FF6B70; --bad-soft:rgba(255,107,112,.15);
-  --d-bg:#050813; --d-card:#0D1426; --d-card-2:#141D35; --d-line:#232E4F;
+  --ok:#34C38F; --ok-soft:#12302A; --warn:#E5A53D; --warn-soft:#33270F; --warn-line:rgba(240,160,75,.42); --bad:#FF6B70; --bad-soft:#3A1C20;
+  --d-bg:#08090C; --d-card:#121419; --d-card-2:#171A21; --d-line:#232833;
+  --kk:#5A78D6; --jm:#2E9F80; --lc:#C98431; --yk:#C85C8A; --sy:#7D8CA3;
   --hero-glow:rgba(92,120,255,.2);
   --sh-1:0 1px 0 rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.3);
   --sh-2:0 16px 36px -20px rgba(0,0,0,.7),0 4px 12px -6px rgba(0,0,0,.4);
@@ -59,7 +60,7 @@ ALT = """
 """
 
 def page(alt=False):
-    theme = '#0A0E1A' if alt else '#F6F7FB'
+    theme = '#0E1014' if alt else '#F6F8FC'
     c = css + (ALT if alt else '')
     title = '言外 Subtext · 把言外之意，也翻过去' + ('（深色配色方案）' if alt else '')
     head = f'''<!doctype html>
