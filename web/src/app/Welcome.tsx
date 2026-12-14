@@ -55,7 +55,7 @@ export function Welcome() {
 
         <div className="wl-h">
           <span>以谁的身份进入</span>
-          <span>· 演示：一个浏览器轮流扮演每个人，进去之后也可以随时切换</span>
+          <span>演示：一个浏览器轮流扮演每个人，进去之后也可以随时切换</span>
         </div>
 
         {problem && (
