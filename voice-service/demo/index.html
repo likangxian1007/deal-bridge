@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>言外 · 语音实验室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234D6BFE'/%3E%3Ctext x='16' y='22.5' font-size='17' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E言%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="seal seal-lg" aria-hidden="true"><i>言</i><i>外</i></span>
+      <div class="brand-t"><b>语音实验室</b><span>按住说话 · 语音对语音</span></div>
+    </div>
+    <ul class="health" id="health" aria-label="语音服务状态">
+      <li class="hs" data-k="svc"><i></i><span>正在连接语音服务…</span></li>
+    </ul>
+  </header>
+
+  <main class="studio" id="studio" aria-label="说话">
+    <div class="studio-in">
+      <section class="who" aria-label="谁在说、说给谁">
+        <div class="who-r">
+          <span class="lbl" id="spkLbl">谁在说</span>
+          <div class="lens-seg" id="speakerPick" role="radiogroup" aria-labelledby="spkLbl"><span class="lens-ind" aria-hidden="true"></span></div>
+        </div>
+        <div class="who-r">
+          <span class="lbl" id="convLbl">说给</span>
+          <div class="convs hscroll" id="convPick" role="radiogroup" aria-labelledby="convLbl"></div>
+        </div>
+        <p class="ctx" id="ctxLine" aria-live="polite"></p>
+      </section>
+
+      <ol class="rail" id="rail" aria-label="语音处理进度"></ol>
+
+      <section class="bench" id="bench" aria-label="录音与整理"></section>
+    </div>
+  </main>
+
+  <section class="chat" id="chat" aria-label="会话">
+    <header class="chat-head" id="chatHead"></header>
+    <div class="scroller" id="scroller"><div class="list" id="list"></div></div>
+  </section>
+</div>
+
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
