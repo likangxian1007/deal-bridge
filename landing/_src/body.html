@@ -3,12 +3,12 @@
     <div class="nav-top">
       <a class="logo" href="#top" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
       <nav class="nav-links" aria-label="页面导航">
-        <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#commerce">电商</a><a href="#voice">语音</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
+        <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#voice">语音</a><a href="#commerce">电商</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
       </nav>
       <div class="nav-act"><a class="btn btn-line btn-sm" data-repo href="#" target="_blank" rel="noopener">@@GH@@GitHub</a><a class="btn btn-ink btn-sm" href="/app/">打开言外</a></div>
     </div>
     <nav class="nav-links nav-row" aria-label="页面导航（窄屏）">
-      <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#commerce">电商</a><a href="#voice">语音</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
+      <a href="#problem">问题</a><a href="#profile">档案</a><a href="#features">功能</a><a href="#voice">语音</a><a href="#commerce">电商</a><a href="#how">原理</a><a href="#roles">人与 AI</a><a class="doc" href="docs/">文档</a>
     </nav>
   </div>
 </header>
@@ -20,7 +20,12 @@
     <div>
       <div class="eyebrow rv">跨语言 · 跨文化的聊天</div>
       <h1 id="h1" class="rv d1">把<button class="mk t-sub" data-note="brand" aria-expanded="false">言外之意</button>，<br>也翻过去。</h1>
-      <p class="lede rv d2">言外是一个多语种聊天应用。它认识会话里的每个人：母语、外语水平、彼此的关系，还有各自是做什么的。于是能把梗、术语、敬语和语气，连同字面意思一起，送到对方那边。</p>
+      <p class="lede rv d2">言外是一个多语种聊天应用。普通翻译只看眼前这一句；言外还看你在跟谁说、你是做什么的。</p>
+      <ol class="pts rv d2" id="heroPts" aria-label="言外做的三件事">
+        <li><button data-tab="tone" aria-controls="heroDemo"><span class="pn">1</span><span class="pt"><b>语气与称呼</b>结合上下文和你们的关系，调好称呼、敬语和语气。跟老板、客户、前辈说话，不刻板，更不失礼。</span></button></li>
+        <li><button data-tab="trade" aria-controls="heroDemo"><span class="pn">2</span><span class="pt"><b>你的行业</b>写下你的背景：做什么工作、卖什么产品。行业术语按你的意思翻，润色也更像行内人。</span></button></li>
+        <li><button data-tab="voice" aria-controls="heroDemo"><span class="pn">3</span><span class="pt"><b>语音</b>按住说话。先听准，去掉口癖和说错重来的部分，再按对象翻译。</span></button></li>
+      </ol>
       <div class="hero-cta rv d3">
         <a class="btn btn-ink" href="/app/">打开言外，直接试</a>
         <a class="btn btn-line" href="#profile">看它怎么认识你<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
@@ -31,37 +36,15 @@
 
     <div class="device hero-demo rv d2" id="heroDemo">
       <div class="dev-head">
-        <div><div class="dev-title">首尔×上海 联合课题组</div><div class="dev-sub">群聊 · 4 位成员 · 中 / 韩 / 英 / 日</div></div>
-        <div class="faces" aria-hidden="true"><span class="av kk">kk</span><span class="av jm">지</span><span class="av lc">L</span><span class="av yk">ゆ</span></div>
-      </div>
-      <div class="viewbar">
-        <span class="lbl">以谁的身份看</span>
-        <div class="seg" id="viewerSeg" role="group" aria-label="切换视角">
-          <button data-v="kk">kk</button><button data-v="jm">지민</button><button data-v="lc">Lucas</button><button data-v="yk">Yuki</button>
+        <div class="seg hero-tabs" id="heroSeg" role="tablist" aria-label="切换演示">
+          <button role="tab" aria-controls="heroStack" data-v="tone">语气与称呼</button><button role="tab" aria-controls="heroStack" data-v="trade">你的行业</button><button role="tab" aria-controls="heroStack" data-v="voice">语音</button>
         </div>
       </div>
-      <div class="levelbar" id="levelBar">
-        <span class="lbl" id="levelLbl"></span>
-        <div class="seg" id="levelSeg" role="group" aria-label="对中文的熟悉程度">
-          <button data-v="0">入门</button><button data-v="1">日常</button><button data-v="2">流利</button>
-        </div>
-      </div>
-      <div class="dev-body" id="heroBody">
-        <div class="msg ctx-msg">
-          <span class="av jm" aria-hidden="true">지</span>
-          <div class="body"><div class="who"><b>지민</b><span id="ctxWho">上文</span></div>
-            <div class="stack" id="ctxStack"></div>
-          </div>
-        </div>
-        <div class="msg focus-msg">
-          <span class="av kk" aria-hidden="true">kk</span>
-          <div class="body">
-            <div class="who"><b>kk</b><span>中文 · 上海</span></div>
-            <div class="stack" id="focusStack"></div>
-          </div>
-        </div>
-        <div class="dict-pop"><span class="newdot" aria-hidden="true"></span><span>词典新收录 2 条：绝绝子、yyds</span><a href="#dict">去看看</a></div>
-        <div class="hint-float" id="heroHint">点带下划线的词，看解释</div>
+      <div class="dev-body hx-body"><div class="stack" id="heroStack" role="tabpanel" aria-label="对比：Google 翻译与言外" aria-live="polite"></div></div>
+      <div class="hx-foot">
+        <span class="hx-foot-l" id="heroCasesL">换个例子</span>
+        <div class="chips" id="heroCases" role="radiogroup" aria-labelledby="heroCasesL"></div>
+        <a class="hx-proof" href="docs/more/google-translate.html">Google 译文为 2026-12-15 实测 · 看截图 →</a>
       </div>
     </div>
   </div>
@@ -74,31 +57,31 @@
   <div class="wrap">
     <div class="sec-head rv">
       <div class="kicker">The problem</div>
-      <h2 id="h-problem">逐句翻译，翻对了字，<br>翻丢了意思。</h2>
-      <p>现在的翻译只看单句、不管上下文，也不认识说话的人。网络梗、专业术语、语气、敬语和客套话最先丢掉，接收方按字面理解，误会就这样悄悄发生，而且双方都不知道。</p>
+      <h2 id="h-problem">字面都翻对了，<br>分寸和行话却丢了。</h2>
+      <p>Google 翻译已经能处理大部分网络梗，“绝绝子”会译成 Absolutely amazing。真正丢掉的，是光看一句话看不出来的东西：该怎么称呼对方、语气该多客气、这个词在你的行业里指什么，还有话里没明说的意思。对方按字面理解，误会就悄悄发生了。下面三条都是 Google 翻译网页版的实测输出。<a class="proof" href="docs/more/google-translate.html">看实测截图 →</a></p>
     </div>
     <div class="lost">
       <article class="lcard rv">
-        <div class="src"><div class="who"><span class="av yk xs" aria-hidden="true">ゆ</span><b>Yuki</b><span>日语 · 东京</span></div><q class="ja" lang="ja">グラフの色はちょっと検討させてください。</q></div>
-        <div class="row mt"><span class="lab">逐句翻译</span>图表的颜色，请让我考虑一下。</div>
-        <div class="row think"><span class="lab">Lucas 以为</span><p>她只是要点时间，不急。</p></div>
-        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag">言外之意</span>委婉地表示“我想改颜色”。</p><small>日本式的委婉说法，协作场合里常常是有不同意见。把握程度较高；也可能是：她还没想好。</small></div>
+        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>发给王总 · 日本合作公司的社长</span></div><q>王总，合同我发您邮箱了，您有空看一下。</q></div>
+        <div class="row mt"><span class="lab">Google 翻译（实测）· 中→日</span><span class="ja" lang="ja"><em class="gbad">王様</em>、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。</span></div>
+        <div class="row think"><span class="lab">王总以为</span><p>被叫成“国王陛下”：是在开玩笑，还是根本不会用敬语？</p></div>
+        <div class="row ours"><span class="lab">言外的译法</span><p><span class="ktag cul">称呼</span><span class="ja" lang="ja">王社長、契約書をメールでお送りしました。お手すきの際にご確認いただけますと幸いです。</span></p><small>“总”是公司老总，日语用「社長」；请对方确认也换成对客户更郑重的说法。依据：对方是合作公司的老总。</small></div>
       </article>
       <article class="lcard rv d1">
-        <div class="src"><div class="who"><span class="av jm xs" aria-hidden="true">지</span><b>지민</b><span>韩语 · 首尔</span></div><q class="ko" lang="ko">언제 밥 한번 먹어요 ㅎㅎ</q></div>
-        <div class="row mt"><span class="lab">逐句翻译</span>什么时候一起吃顿饭吧 呵呵</div>
-        <div class="row think"><span class="lab">kk 以为</span><p>学姐约我吃饭？要马上定时间吗？“呵呵”是不是有点敷衍？</p></div>
-        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag cul">文化</span>常见的客套寒暄，像中文的“改天请你吃饭”。</p><small>表达好感，不一定是真的约；想真约可以接着问具体时间。「ㅎㅎ」是轻轻的笑，语气友好，不是“呵呵”。</small></div>
+        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>发给海外买家 · 英语</span></div><q>这批货克重不够，手感偏薄。</q></div>
+        <div class="row mt"><span class="lab">Google 翻译（实测）· 中→英</span><span lang="en">This batch of goods is <em class="gbad">underweight</em> and feels too thin.</span></div>
+        <div class="row think"><span class="lab">买家以为</span><p>货缺斤少两了？要按重量对账、索赔？</p></div>
+        <div class="row ours"><span class="lab">言外的译法</span><p><span class="ktag term">术语</span><span lang="en">The fabric GSM on this batch is below spec, so it feels thin.</span></p><small>依据 kk 的档案：义乌服装面料外贸，主要走阿里国际站。克重是面料每平方米的克数（GSM），不是货物重量。</small></div>
       </article>
       <article class="lcard rv d2">
-        <div class="src"><div class="who"><span class="av kk xs" aria-hidden="true">kk</span><b>kk</b><span>社会计算研究生</span></div><q>访谈的编码我今晚做完。</q></div>
-        <div class="row mt"><span class="lab">逐句翻译</span>I'll finish the encoding for the interviews tonight.</div>
-        <div class="row think"><span class="lab">Lucas 以为</span><p>他今晚要写程序处理数据？</p></div>
-        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag term">术语</span>译成 coding：质性研究里给访谈材料归类打标签。</p><small>依据 kk 的档案：社会计算方向研究生，常用词里有“编码”。不是写程序。</small></div>
+        <div class="src"><div class="who"><span class="av sy xs" aria-hidden="true">田</span><b>田中</b><span>日本客户 · 日语</span></div><q class="ja" lang="ja">前向きに検討させていただきます。</q></div>
+        <div class="row mt"><span class="lab">Google 翻译（实测）· 日→中</span>我们将积极考虑。</div>
+        <div class="row think"><span class="lab">kk 以为</span><p>有戏！先把样品备上，等对方回复。</p></div>
+        <div class="row ours"><span class="lab">言外的标注</span><p><span class="ktag">言外之意</span>商务场合里，这常常是客气的“不”。</p><small>日本商务中常见的委婉推辞，把握中等。想确认，可以问一个具体的时间点；也可能是：对方真的会内部讨论。</small></div>
       </article>
     </div>
     <div class="lost-hint">左右滑动看三个例子 →</div>
-    <div class="bridge rv"><span><b>同一个词，谁说的、说给谁听，意思和该解释到多深都不一样。</b>所以言外先认识人。</span><a href="#profile">看个人档案 →</a></div>
+    <div class="bridge rv"><span><b>同一句话，谁说的、说给谁听，意思和该怎么说都不一样。</b>所以言外先认识人。</span><a href="#profile">看个人档案 →</a></div>
   </div>
 </section>
 
@@ -110,7 +93,7 @@
         <div class="kicker">Who you are · 核心</div>
         <h2 id="h-profile">先认识你，<br>再翻你的话。</h2>
       </div>
-      <p>言外持续理解一个人是做什么的：身份、领域、常用术语的本意、说话风格。你说“编码”，它知道是质性研究的 coding；对方是同行，它就不多解释。每一条理解都写明来源，言外归纳出来的要你确认才生效，可以改、可以删，默认只有你自己看得到。</p>
+      <p>言外持续理解一个人是做什么的：身份、行业、常用术语的本意、说话风格。你做面料外贸，说“克重”，它译成 fabric GSM 而不是 underweight；说“走信保”，它知道是阿里国际站的 Trade Assurance。对方是同行，它就不多解释。每一条理解都写明来源，言外归纳出来的要你确认才生效，可以改、可以删，默认只有你自己看得到。</p>
     </div>
 
     <div class="dossier rv d1">
@@ -134,7 +117,7 @@
         <div class="stack" id="labStack">
           <div class="v lp" data-v="a">
             <h4>同一个词，谁说的就按谁的本意翻</h4>
-            <p class="lp-d">说话人的档案决定这个词属于哪个领域。档案不清楚时，言外会照通用义翻，并说明“不确定他指的是哪个领域的含义”。</p>
+            <p class="lp-d">说话人的档案决定这个词属于哪个行业。档案不清楚时，言外只能照通用义翻，并说明“不确定他指的是哪个领域的含义”。</p>
             <div class="ctrl"><span class="lbl">词</span><div class="chips" id="wordChips" style="margin:0"></div></div>
             <div class="ctrl"><span class="lbl">说话人</span><div class="seg wrapok" id="spkSeg" role="group" aria-label="说话人的档案"><button data-v="0"></button><button data-v="1"></button></div></div>
             <div id="aOut"></div>
@@ -270,65 +253,19 @@
   </div>
 </section>
 
-<!-- ================= COMMERCE ================= -->
-<section id="commerce" aria-labelledby="h-com" style="padding-top:40px">
-  <div class="wrap">
-    <div class="sec-head split rv">
-      <div>
-        <div class="kicker">Cross-border trade · 第二个场景</div>
-        <h2 id="h-com">谈价格的时候，<br>数字一个都不能错。</h2>
-      </div>
-      <p>kk 兼职帮家里在义乌的小商品店做跨境电商，和首尔网店采购 박서연 一对一谈样品、起订量和单价。言外照样解释术语、提醒语气，另外多做一件事：把价格、币种、数量、日期在原文和译文之间逐项对齐。</p>
-    </div>
-    <div class="grid">
-      <div class="rv">
-        <div class="device" id="bizDemo">
-          <div class="dev-head">
-            <span class="av sy" aria-hidden="true">서</span>
-            <div><div class="dev-title">박서연</div><div class="dev-sub">私聊 · 首尔网店采购 · 正式商业伙伴 · 中文入门</div></div>
-          </div>
-          <div class="dev-body"><div class="thread" id="bizThread"></div></div>
-          <div class="composer" id="bizComposer">
-            <div class="fold ccfold" id="bzFold"><div><div class="ccard" id="bzCard" role="region" aria-label="发送前检查"></div></div></div>
-            <div class="chips" id="bizChips"></div>
-            <div class="composer-row">
-              <label class="sr" for="bizInput">输入消息</label>
-              <textarea id="bizInput" rows="2"></textarea>
-              <button class="send" id="bizSend" aria-label="发送">@@SEND@@</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="ledger sticky">
-        <div class="lg-card rv">
-          <p class="rulebig">改写可以让语气更好，<mark>但不许悄悄改动任何一个数字。</mark></p>
-          <p>价格、币种、数量、单位、日期 / 交期、贸易条款，渲染时逐项抽出来，在每份译文里对齐；任何一项对不上就标红，请以原文为准。改写如果为了语气引入了新条件（比如“400 个可以降到 ¥12”），会醒目标成“新增承诺”，你确认了才能用。</p>
-          <div class="extract"><span>价格</span><span>币种</span><span>数量</span><span>单位</span><span>日期 / 交期</span><span>FOB · EXW · 包邮</span></div>
-        </div>
-        <div class="lg-card rv d1">
-          <h4>外贸词，按外贸的意思翻</h4>
-          <p>词典预置一组外贸常用词，会话里还会继续积累。对方是同行只轻标，外行才展开解释。点开看看：</p>
-          <div class="terms" id="tradeTerms"></div>
-        </div>
-        <p class="fine rv d2">言外只管沟通本身：不接淘宝、阿里国际站等平台的接口，不替你下单或报价；翻译和核对不代替合同，对合同的法律效力不负责，正式条款请以双方确认的原文为准。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= VOICE ================= -->
 <section id="voice" class="voice" aria-labelledby="h-voice">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="kicker">Voice · 重点</div>
       <h2 id="h-voice">按住，随便说。<br>先听准，再整理，再翻过去。</h2>
-      <p>像发语音一样按住说话，中英韩日混着说也行。言外把这段话走完一条链：听准你说的每个词，去掉口癖和说错重来的部分，按每个接收方翻译，再把梗和文化说法换成对方熟悉的说法。</p>
+      <p>像发语音一样按住说话，中英韩日混着说也行。直接把转写丢给翻译，“下周二，不对，下周三”会被原样译成 “next Tuesday—no, wait, next Wednesday”（Google 翻译实测）。言外先听准你说的每个词，去掉口癖和说错重来的部分，再按每个接收方的语言和你们的关系翻译。</p>
     </div>
     <div class="pipe rv" id="pipe">
       <div class="stage" data-s="1"><span class="dotn">1</span><b>听准</b><p>SenseVoice 和 Whisper 双引擎识别，结果不一致处优先取命中热词的那个；档案和词典里的术语都是热词（<a href="#profile">在档案里试试</a>）。</p></div>
       <div class="stage" data-s="2"><span class="dotn">2</span><b>整理</b><p>去掉嗯、啊、那个和说错重来的部分，按场合调语气。删掉了什么都看得见，可以一键恢复。</p></div>
       <div class="stage" data-s="3"><span class="dotn">3</span><b>翻译</b><p>按每个接收方的语言、外语水平和你们的关系分别翻译，发出前照样走一遍发送前检查。</p></div>
-      <div class="stage" data-s="4"><span class="dotn">4</span><b>本地化</b><p>梗和文化说法换成对方熟悉的，比如“绝绝子”到韩语里是“대박”，并附上解释。</p></div>
+      <div class="stage" data-s="4"><span class="dotn">4</span><b>称呼与敬语</b><p>称呼和敬语按关系来，例如“部长”译成 <span class="ko nowrap" lang="ko">부장님</span> 而不是 <span class="ko nowrap" lang="ko">장관님</span>；对方可能不熟的说法附上解释。</p></div>
     </div>
     <div class="ttsnote rv">@@INFO@@<span><b>语音朗读是基础档：</b>接收方可以点开，用通用合成音色（Edge TTS）听自己母语的译文，界面会标明“未保留音色”。我们不做声音克隆，不模仿你的声音。</span></div>
     <div class="vgrid">
@@ -361,6 +298,52 @@
           <div class="vtoggle"><button class="switch" id="origSw" role="switch" aria-checked="false" aria-labelledby="origLbl"></button><span id="origLbl">听原声（kk 说话的原样）</span></div>
         </div>
         <div class="vfoot" id="vfoot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMERCE ================= -->
+<section id="commerce" aria-labelledby="h-com">
+  <div class="wrap">
+    <div class="sec-head split rv">
+      <div>
+        <div class="kicker">Cross-border trade · 第二个场景</div>
+        <h2 id="h-com">谈价格的时候，<br>数字一个都不能错。</h2>
+      </div>
+      <p>kk 兼职帮家里在义乌做外贸，和首尔网店采购 박서연 一对一谈样品、起订量和单价。言外照样解释术语、提醒语气，另外多做一件事：把价格、币种、数量、日期在原文和译文之间逐项对齐。</p>
+    </div>
+    <div class="grid">
+      <div class="rv">
+        <div class="device" id="bizDemo">
+          <div class="dev-head">
+            <span class="av sy" aria-hidden="true">서</span>
+            <div><div class="dev-title">박서연</div><div class="dev-sub">私聊 · 首尔网店采购 · 正式商业伙伴 · 中文入门</div></div>
+          </div>
+          <div class="dev-body"><div class="thread" id="bizThread"></div></div>
+          <div class="composer" id="bizComposer">
+            <div class="fold ccfold" id="bzFold"><div><div class="ccard" id="bzCard" role="region" aria-label="发送前检查"></div></div></div>
+            <div class="chips" id="bizChips"></div>
+            <div class="composer-row">
+              <label class="sr" for="bizInput">输入消息</label>
+              <textarea id="bizInput" rows="2"></textarea>
+              <button class="send" id="bizSend" aria-label="发送">@@SEND@@</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ledger sticky">
+        <div class="lg-card rv">
+          <p class="rulebig">改写可以让语气更好，<mark>但不许悄悄改动任何一个数字。</mark></p>
+          <p>价格、币种、数量、单位、日期 / 交期、贸易条款，渲染时逐项抽出来，在每份译文里对齐；任何一项对不上就标红，请以原文为准。改写如果为了语气引入了新条件（比如“400 个可以降到 ¥12”），会醒目标成“新增承诺”，你确认了才能用。</p>
+          <div class="extract"><span>价格</span><span>币种</span><span>数量</span><span>单位</span><span>日期 / 交期</span><span>FOB · EXW · 包邮</span></div>
+        </div>
+        <div class="lg-card rv d1">
+          <h4>外贸词，按外贸的意思翻</h4>
+          <p>词典预置一组外贸常用词，会话里还会继续积累。对方是同行只轻标，外行才展开解释。点开看看：</p>
+          <div class="terms" id="tradeTerms"></div>
+        </div>
+        <p class="fine rv d2">言外只管沟通本身：不接淘宝、阿里国际站等平台的接口，不替你下单或报价；翻译和核对不代替合同，对合同的法律效力不负责，正式条款请以双方确认的原文为准。</p>
       </div>
     </div>
   </div>
@@ -401,7 +384,7 @@
       <div class="rv">
         <div class="kicker">会话层的记忆</div>
         <h3>群词典：每个群自己的“黑话”</h3>
-        <p>新的梗和术语一出现就自动收录，之后按词典翻，同一个词每次译法一致。成员可以增删改；<b>人改过的条目会锁定</b>，AI 之后只能提建议。</p>
+        <p>新的术语、称呼和说法一出现就自动收录，之后按词典翻，同一个词每次译法一致。成员可以增删改；<b>人改过的条目会锁定</b>，AI 之后只能提建议。</p>
         <p style="color:var(--ink-3);font-size:13px">个人档案管“这个人的词是什么意思”，群词典管“这个群约定怎么翻”。</p>
       </div>
       <div class="device dict rv d1">
@@ -439,7 +422,7 @@
       <div class="rr hl"><div><b>关键信息</b>抽取价格、数量、日期逐项核对；改写里绝不改动它们</div><div><b>承诺</b>对任何新增或变化的条件做最终确认</div></div>
       <div class="rr"><div><b>误会</b>发现可能的误会，私下提示，给一句澄清建议</div><div><b>澄清</b>要不要说、怎么说；提示只填入输入框，不自动发</div></div>
       <div class="rr"><div><b>语音</b>转写、清理、调语气，用通用音色朗读母语译文</div><div><b>确认</b>看得到删掉了什么，可以一键恢复；随时可以听原声</div></div>
-      <div class="rr"><div><b>词典</b>自动收录新梗和术语，建议修改</div><div><b>共识</b>增删改、锁定条目；人改过的 AI 不再覆盖</div></div>
+      <div class="rr"><div><b>词典</b>自动收录新术语和说法，建议修改</div><div><b>共识</b>增删改、锁定条目；人改过的 AI 不再覆盖</div></div>
     </div>
     <div class="ethic">
       <div class="rv"><b>它会不会偏向某种文化？</b>解释用“在 X 文化里常见的理解是…”的句式，并列多种解读，从接收方的文化出发做类比，不以中文或英文为基准。</div>
@@ -491,7 +474,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
     <span>复旦大学「社会计算」课程项目 · 2026</span>
-    <nav aria-label="页脚"><a href="/app/">打开言外</a><a href="docs/">文档</a><a data-repo href="#" target="_blank" rel="noopener">GitHub</a><a href="#profile">个人档案</a><a href="#commerce">跨境电商</a><a href="#roles">人与 AI</a></nav>
+    <nav aria-label="页脚"><a href="/app/">打开言外</a><a href="docs/">文档</a><a data-repo href="#" target="_blank" rel="noopener">GitHub</a><a href="#profile">个人档案</a><a href="#voice">语音</a><a href="#commerce">跨境电商</a><a href="#roles">人与 AI</a></nav>
   </div>
 </footer>
 

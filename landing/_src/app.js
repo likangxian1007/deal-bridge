@@ -22,6 +22,8 @@ const ICON = {
   warn: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2.2 12.5 11.5h-11z"/><path d="M7 6v2.6M7 10v.2"/></svg>',
   check: '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 5.2 2 2L8 3"/></svg>',
   play: '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>',
+  rel: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="5" cy="4.6" r="2"/><path d="M1.6 12c.3-2 1.6-3.2 3.4-3.2S8.1 10 8.4 12"/><circle cx="10" cy="5.4" r="1.6"/><path d="M9.6 8.9c1.6 0 2.6 1 2.8 3.1"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   stop: '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4.5" width="3.5" height="11" rx="1"/><rect x="11.5" y="4.5" width="3.5" height="11" rx="1"/></svg>'
 };
 const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>';
@@ -34,7 +36,8 @@ $$('[data-repo-name]').forEach(s => s.textContent = REPO.split('/').pop());
 /* ---------- signature: marks draw in ---------- */
 function ink(root, base = 0) {
   if (RM.matches || !root) return;
-  $$('.mk', root).forEach((m, i) => {
+  // 叠起来的面板里，没显示的那几块不画（切过去时 swapStack 会再画一次）
+  $$('.mk', root).filter(m => { const v = m.closest('.stack>.v'); return !v || v.classList.contains('on') || !root.contains(v) || v === root; }).forEach((m, i) => {
     m.classList.remove('draw'); void m.offsetWidth;
     m.style.setProperty('--ink-d', (base + i * 0.09).toFixed(2) + 's'); m.classList.add('draw');
   });
@@ -52,7 +55,7 @@ const secObs = new IntersectionObserver(es => es.forEach(e => {
   const a = $(`a[href="#${e.target.id}"]`, navRow);
   if (a && navRow.offsetParent) navRow.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: RM.matches ? 'auto' : 'smooth' });
 }), { rootMargin: '-45% 0px -50% 0px' });
-['problem', 'profile', 'features', 'commerce', 'voice', 'how', 'roles', 'open-source'].forEach(id => secObs.observe(document.getElementById(id)));
+['problem', 'profile', 'features', 'voice', 'commerce', 'how', 'roles', 'open-source'].forEach(id => secObs.observe(document.getElementById(id)));
 
 /* ---------- reveal ---------- */
 const rvObs = new IntersectionObserver(es => es.forEach(e => {
@@ -76,7 +79,8 @@ function Seg(el, onChange, initial) {
   };
   const set = (v, fire = true) => {
     if (v === value) return; value = v;
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    const attr = el.getAttribute('role') === 'tablist' ? 'aria-selected' : 'aria-pressed';
+    btns.forEach(b => { b.setAttribute(attr, String(b.dataset.v === v)); if (attr === 'aria-selected') b.tabIndex = b.dataset.v === v ? 0 : -1; });
     place(); if (fire) onChange && onChange(v);
   };
   btns.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
@@ -113,15 +117,15 @@ document.addEventListener('click', e => {
 });
 
 /* ================= NOTES (popover) ================= */
-const KIND = { slang: '网络梗', term: '术语', hon: '敬语', sub: '言外之意', cul: '文化', tone: '语气', brand: '关于名字', trade: '外贸术语' };
-const KCOL = { slang: 'slang', term: 'slang', trade: 'slang', hon: 'hon', cul: 'hon', sub: 'sub', brand: 'sub', tone: 'tone' };
+const KIND = { slang: '网络梗', term: '术语', hon: '称呼 · 敬语', sub: '言外之意', cul: '文化', tone: '语气', brand: '关于名字', trade: '外贸术语', miss: 'Google 译错了', clean: '语音整理' };
+const KCOL = { slang: 'slang', term: 'slang', trade: 'slang', hon: 'hon', cul: 'hon', sub: 'sub', brand: 'sub', tone: 'tone', miss: 'bad', clean: 'ok' };
 const confHtml = c => c ? `<span class="conf">把握 <i>${[1, 2, 3].map(i => `<b class="${i <= c ? 'f' : ''}"></b>`).join('')}</i> ${['', '低', '中', '高'][c]}</span>` : '';
 const whyHtml = (t, off) => `<div class="n-why" ${off ? 'style="background:var(--bad-soft);color:var(--bad)"' : ''}>${ICON.id}<span>${t}</span></div>`;
 function body(main, extra, conf, alt) {
   return `<div class="n-body">${main}</div>${extra ? `<div class="n-gloss n-plain">${extra}</div>` : ''}<div class="n-foot">${confHtml(conf)}${alt ? `<span>${alt}</span>` : ''}</div>`;
 }
 const NOTES = {
-  brand: { kind: 'brand', title: '为什么叫“言外”', html: () => `<div class="n-body">言外之意：说话人没有直接说出口、但希望对方听懂的部分，梗、语气、客套、敬语、委婉的拒绝……逐句翻译最先丢掉的，就是它。</div><div class="n-foot">像这样带下划线的词，都可以点开。</div>` },
+  brand: { kind: 'brand', title: '为什么叫“言外”', html: () => `<div class="n-body">言外之意：说话人没有直接说出口、但希望对方听懂的部分。该怎么称呼、语气多客气、行话指什么、委婉的拒绝……只看字面的翻译最先丢掉的，就是它。</div><div class="n-foot">像这样带下划线的词，都可以点开。</div>` },
   kkssi: { kind: 'hon', title: 'kk씨', html: () => body('「씨」是礼貌但带一点距离的称呼。前辈这样叫后辈，说明你们还不算很熟，不是冷淡。等熟了她可能会直接叫你的名字。', '读音 ssi。用于名字后面，不能单独用来称呼人。', 3) },
   bap: { kind: 'cul', title: '언제 밥 한번 먹어요', html: () => body('韩国常见的客套寒暄，类似中文的“改天请你吃饭”。表达好感，不一定是真的约饭；想真约，可以接着问具体时间。', '读音 eon-je bap han-beon meo-geo-yo。常用于分别、道谢或夸奖之后。', 2, '也可能是：她真的想约你') },
   hh: { kind: 'tone', title: 'ㅎㅎ', html: () => body('韩语里轻轻笑的拟声，语气友好、轻松，相当于“嘿嘿”。不要理解成中文网络里带点敷衍的“呵呵”。', '是 하하（哈哈）的缩写。', 3) }
@@ -129,21 +133,7 @@ const NOTES = {
 
 const note = $('#note'), noteInner = $('#noteInner'), noteKind = $('#noteKind'), noteTitle = $('#noteTitle'), noteArrow = $('#noteArrow');
 let noteAnchor = null, noteAnim = null, noteSrc = null;
-const shared = new Set();
-function noteContent(src) {
-  if (src.type === 'static') return NOTES[src.key];
-  const v = hero.viewer, n = HN[v][src.key];
-  const lvl = n.fixed ? 0 : hero.level[v];
-  const d = n.lv[lvl];
-  const langCls = VIEW[v].lang === 'en' ? 'en' : VIEW[v].lang;
-  const sk = v + ':' + src.key;
-  return { kind: n.kind, title: n.title, html: () =>
-    `<div class="n-body ${langCls}" lang="${VIEW[v].lang}">${d.t}</div>` +
-    `<div class="n-gloss">${d.g}</div>` +
-    `<div class="n-foot">${n.fixed ? '<span>不随熟悉度变化</span>' : `<span class="n-depth">解释深度：${LV[lvl]}</span>`}${confHtml(n.conf)}` +
-    `<button class="n-share ${shared.has(sk) ? 'done' : ''}" data-share="${sk}">${shared.has(sk) ? '已分享给群' : '分享给群'}</button></div>` +
-    (n.alt ? `<div class="n-foot" style="margin-top:4px"><span>也可能是：${n.alt}</span></div>` : '') };
-}
+const noteContent = src => NOTES[src.key];
 function placeNote() {
   if (!noteAnchor) return false;
   const r = noteAnchor.getBoundingClientRect(); const w = note.offsetWidth, h = note.offsetHeight;
@@ -161,7 +151,8 @@ function renderNote(swap) {
   const c = noteContent(noteSrc);
   noteKind.textContent = KIND[c.kind];
   const k = KCOL[c.kind];
-  note.style.setProperty('--mk-soft', `var(--m-${k}-soft)`); note.style.setProperty('--mk-ink', `var(--m-${k}-ink)`);
+  const plain = k === 'bad' || k === 'ok';
+  note.style.setProperty('--mk-soft', plain ? `var(--${k}-soft)` : `var(--m-${k}-soft)`); note.style.setProperty('--mk-ink', plain ? `var(--${k})` : `var(--m-${k}-ink)`);
   noteTitle.textContent = c.title;
   noteInner.innerHTML = c.html();
   if (swap) anim(noteInner, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 240 });
@@ -171,7 +162,6 @@ function openNote(anchor, src) {
   const wasOpen = !!noteAnchor;
   if (noteAnchor) noteAnchor.setAttribute('aria-expanded', 'false');
   noteAnchor = anchor; noteSrc = src; anchor.setAttribute('aria-expanded', 'true');
-  hideHint();
   renderNote(wasOpen);
   note.classList.add('on');
   const flip = placeNote();
@@ -194,12 +184,6 @@ $('#noteX').addEventListener('click', () => closeNote(true));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && noteAnchor) closeNote(true); });
 document.addEventListener('pointerdown', e => { if (noteAnchor && !note.contains(e.target) && !e.target.closest('.mk,.tagchip,[data-keep-note]')) closeNote(); });
 addEventListener('resize', () => placeNote());
-note.addEventListener('click', e => {
-  const b = e.target.closest('[data-share]'); if (!b) return;
-  const k = b.dataset.share; shared.has(k) ? shared.delete(k) : shared.add(k);
-  b.classList.toggle('done', shared.has(k)); b.textContent = shared.has(k) ? '已分享给群' : '分享给群';
-  anim(b, [{ transform: 'scale(.92)' }, { transform: 'none' }], { duration: 300, easing: E.spring });
-});
 document.addEventListener('click', e => {
   const m = e.target.closest('.mk[data-note]'); if (!m) return;
   if (!NOTES[m.dataset.note]) return;
@@ -229,124 +213,126 @@ function undoable(scope, label, restore) {
 $('#toastUndo').addEventListener('click', () => { const u = toastUndo; clearTimeout(toastTimer); hideToast(); u && u(); });
 
 /* ================= HERO ================= */
-const LV = ['入门', '日常', '流利'];
-const VIEW = {
-  kk: { name: 'kk', lang: 'zh', ctx: '大家准备发表资料辛苦了！明天开会前我们再对一遍吧。', meta: '你发出的原文 · 言外已为 3 位接收方分别翻译', parts: ['我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds'] },
-  jm: { name: '지민', lang: 'ko', ctx: '<span class="ko" lang="ko">다들 발표 자료 준비하느라 수고하셨습니다! 내일 회의 전에 한 번 더 맞춰봐요.</span>',
-    parts: ['방금 Lucas가 만든 PPT 봤는데 완전 ', { k: 'jjz', t: '대박이에요' }, '! 데이터 페이지는 진짜 ', { k: 'yyds', t: '레전드' }, '예요.'], tags: [{ k: 'hon', t: '敬语 · 已按해요체译出' }] },
-  lc: { name: 'Lucas', lang: 'en', ctx: 'Thanks for all your hard work on the presentation, everyone! Let\'s go over it together once more before tomorrow\'s meeting.',
-    parts: ['I just went through the slides you made, Lucas — ', { k: 'jjz', t: 'absolutely amazing' }, '! That data page is ', { k: 'yyds', t: 'the GOAT' }, '.'] },
-  yk: { name: 'Yuki', lang: 'ja', ctx: '<span class="ja" lang="ja">皆さん、発表資料の準備お疲れさまでした！明日の会議の前にもう一度すり合わせましょう。</span>',
-    parts: ['Lucasが作ったスライド、今見たけど', { k: 'jjz', t: '最高すぎる' }, '！データのページは', { k: 'yyds', t: '神' }, '。'] }
+// 三个卖点各一个页签；Google 译文全部来自 docs/evidence/google-translate（2026-12-15 实测），一字不改
+const PROOF = '<a class="n-link" href="docs/more/google-translate.html">看实测截图</a>';
+const miss = (main, extra) => `<div class="n-body">${main}</div>${extra ? `<div class="n-gloss n-plain">${extra}</div>` : ''}<div class="n-foot"><span>Google 翻译网页版 · 2026-12-15 实测</span>${PROOF}</div>`;
+const mkb = (k, cls, t) => `<button class="mk ${cls}" data-note="${k}" aria-expanded="false">${t}</button>`;
+const bad = (k, t) => mkb(k, 't-bad', t);
+const PROF = 'kk 的档案：义乌服装面料外贸，主要走阿里国际站';
+const DEL = '<span class="hx-del">下周二，不对，</span>';
+const HX = {
+  tone: [
+    { id: 'bz', chip: '部长 · 韩语', dir: '中文 → 韩语', ctx: ['rel', '对方：韩国客户公司的部长，比你年长、职位高'], src: '部长，这个需求下周一给不了，最快周三。',
+      g: ['ko', `${bad('g-bz1', '장관님')}, 다음 주 월요일까지는 이 요청을 ${bad('g-bz2', '처리해 드릴 수 없습니다')}. 가장 빨리 해드릴 수 있는 것은 수요일입니다.`],
+      y: ['ko', `${mkb('y-bz1', 't-hon', '부장님')}, 이 건은 다음 주 월요일까지는 ${mkb('y-bz2', 't-tone', '어려울 것 같습니다')}. 빠르면 수요일에 드릴 수 있습니다.`] },
+    { id: 'wz', chip: '王总 · 日语', dir: '中文 → 日语', ctx: ['rel', '对方：日本合作公司的社长，正式商业伙伴'], src: '王总，合同我发您邮箱了，您有空看一下。',
+      g: ['ja', `${bad('g-wz', '王様')}、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。`],
+      y: ['ja', `${mkb('y-wz1', 't-hon', '王社長')}、契約書をメールでお送りしました。${mkb('y-wz2', 't-tone', 'お手すきの際にご確認いただけますと幸いです')}。`] },
+    { id: 'sd', chip: '收到 · 韩语', dir: '中文 → 韩语', ctx: ['rel', '对方：韩国公司的上级，刚给你派了活'], src: '收到，马上安排。',
+      g: ['ko', `${bad('g-sd', '받았습니다')}. 즉시 처리하겠습니다.`],
+      y: ['ko', `${mkb('y-sd', 't-hon', '네, 알겠습니다')}. 바로 진행하겠습니다.`] }
+  ],
+  trade: [
+    { id: 'kz', chip: '克重 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '这批货克重不够，手感偏薄。',
+      g: ['en', `This batch of goods is ${bad('g-kz', 'underweight')} and feels too thin.`],
+      y: ['en', `The ${mkb('y-kz', '', 'fabric GSM')} on this batch is below spec, so it feels thin.`] },
+    { id: 'xb', chip: '信保 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '能不能走信保？尾款见提单副本付。',
+      g: ['en', `Can we use ${bad('g-xb', 'credit insurance')}?The balance is to be paid upon presentation of a copy of the bill of lading.`],
+      y: ['en', `Can we place this through ${mkb('y-xb1', '', 'Trade Assurance')}? Balance due against a copy of the ${mkb('y-xb2', '', 'B/L')}.`] },
+    { id: 'xl', chip: '限流 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '这个链接被限流了。',
+      g: ['en', `This ${bad('g-xl1', 'link')} has been ${bad('g-xl2', 'rate-limited')}.`],
+      y: ['en', `This ${mkb('y-xl1', '', 'listing')} is being ${mkb('y-xl2', '', 'throttled by the platform')} (its traffic/exposure has been cut).`] }
+  ],
+  voice: [
+    { id: 'v1', chip: '改口 · 英语', voice: 1, dir: '语音转写 → 英语', ctx: ['rel', '对方：海外客户，正式商业伙伴'], src: `我们${DEL}下周三交货。`, clean: '我们下周三交货。',
+      g: ['en', `We’ll make the delivery ${bad('g-v1', 'next Tuesday—no, wait,')} next Wednesday.`],
+      y: ['en', `We’ll deliver ${mkb('y-v1', 't-ok', 'next Wednesday')}.`] },
+    { id: 'v2', chip: '改口 · 韩语', voice: 1, dir: '语音转写 → 韩语', ctx: ['rel', '对方：韩国客户，正式商业伙伴'], src: `我们${DEL}下周三交货。`, clean: '我们下周三交货。',
+      g: ['ko', `${bad('g-v2', '다음 주 화요일에 배송해 드릴게요. 아니,')} 다음 주 수요일에 배송해 드릴게요.`],
+      y: ['ko', `${mkb('y-v2a', 't-ok', '다음 주 수요일에')} ${mkb('y-v2b', 't-hon', '납품하겠습니다')}.`] },
+    { id: 'v3', chip: '加量 · 英语', voice: 1, dir: '语音转写 → 英语', ctx: ['rel', '对方：海外客户，正在谈价'], src: '价格的话<span class="hx-fill">嗯</span>就按上次说的那个来吧然后数量再加<span class="hx-del">一百个不对加</span>两百个', clean: '价格就按上次说的，数量再加两百个。',
+      g: ['en', `…let’s add ${bad('g-v3', 'another 100... no, make that')} 200 more.`],
+      y: ['en', `Price as we agreed last time, and ${mkb('y-v3', 't-ok', 'add 200 more units')}.`] }
+  ]
 };
-const HN = {
-  jm: {
-    jjz: { kind: 'slang', title: '绝绝子 → 대박', conf: 3, alt: '反讽，但上文在夸 PPT，可能性很低', lv: [
-      { t: '“绝绝子”(쥐에쥐에쯔)는 2020년 이후 유행한 중국 인터넷 유행어예요. “끝내준다, 최고다”라는 뜻의 진심 어린 칭찬이고, 비꼬는 말이 아니에요. 아주 가벼운 말투라서 친구끼리만 쓰고 공식적인 자리에서는 안 써요.', g: '“绝绝子”是 2020 年后流行的中文网络用语，意思是“好到极致”，是真心夸，不是讽刺。非常口语，只在朋友间用，正式场合不用。' },
-      { t: '“绝绝子”: 강한 칭찬. 한국어의 “대박”과 비슷해요.', g: '“绝绝子”：强烈夸赞，像韩语的“대박”。' },
-      { t: '绝绝子 = 대박.', g: '一行简短提示。' }] },
-    yyds: { kind: 'slang', title: 'yyds → 레전드', conf: 3, lv: [
-      { t: 'yyds는 “永远的神(영원한 신)”의 병음 첫 글자예요. “최강, 레전드”라는 뜻이에요. 직역하면 종교적으로 들려서 “레전드”로 옮겼어요.', g: 'yyds 是“永远的神”的拼音首字母，意思是“最强”。直译在韩语里像宗教用语，所以译成“레전드”。' },
-      { t: 'yyds = 永远的神. “레전드”와 같은 뜻이에요.', g: 'yyds 就是“永远的神”，和“레전드”一个意思。' },
-      { t: 'yyds = 永远的神.', g: '一行简短提示。' }] },
-    hon: { kind: 'hon', title: '为什么用해요체', fixed: true, lv: [
-      { t: 'kk 님은 지민 님의 후배예요. 그래서 원문의 편한 말투를 반말로 옮기지 않고, 친근한 해요체로 옮겼어요.', g: 'kk 是지민的后辈，所以原文随意的口吻没有直接译成平语，而是用了亲近的해요体。发送者 kk 也能看到这条说明。' }] }
-  },
-  lc: {
-    jjz: { kind: 'slang', title: '绝绝子 → absolutely amazing', conf: 3, alt: 'Could be ironic in other contexts — unlikely here, since kk is praising your slides', lv: [
-      { t: '“绝绝子” (jué jué zi) is Chinese internet slang from around 2020 meaning “so good it’s unreal.” It’s sincere, strong praise — not sarcasm. Very casual: friends use it, but you wouldn’t write it in a report. e.g. 这家店绝绝子！ = “This place is amazing!”', g: '“绝绝子”是 2020 年前后流行的网络用语，意思是“好到不真实”。真心的强烈夸赞，不是讽刺；朋友间用，报告里不用。附例句。' },
-      { t: 'Slang for “amazing / unreal” — sincere, casual praise.', g: '网络用语，“太绝了”，真心而口语的夸奖。' },
-      { t: 'Slang: strong praise.', g: '网络梗：强烈夸赞。' }] },
-    yyds: { kind: 'slang', title: 'yyds → the GOAT', conf: 3, lv: [
-      { t: 'yyds = 永远的神 (yǒngyuǎn de shén), literally “forever a god,” written with pinyin initials. It means the best of all time. Translated as “the GOAT” because “eternal god” would sound religious in English.', g: 'yyds 是“永远的神”的拼音首字母，意思是史上最强。译成 the GOAT，因为直译 eternal god 在英语里像宗教用语。' },
-      { t: 'Pinyin initials of 永远的神 — like “the GOAT.”', g: '“永远的神”的拼音首字母，相当于 the GOAT。' },
-      { t: '= 永远的神.', g: '一行简短提示。' }] }
-  },
-  yk: {
-    jjz: { kind: 'slang', title: '绝绝子 → 最高すぎる', conf: 3, lv: [
-      { t: '「绝绝子」（ジュエジュエズ）は2020年ごろから流行した中国のネットスラングで、「最高すぎる」という意味です。皮肉ではなく本気のほめ言葉。とてもくだけた言い方なので、友だち同士でだけ使います。', g: '“绝绝子”是 2020 年前后流行的中文网络用语，意思是“好到极致”。真心夸，不是讽刺；很随意，只在朋友间用。' },
-      { t: '「绝绝子」：強いほめ言葉。「最高すぎる」に近い。', g: '“绝绝子”：强烈夸赞，接近日语的「最高すぎる」。' },
-      { t: '绝绝子 ＝ 最高。', g: '一行简短提示。' }] },
-    yyds: { kind: 'slang', title: 'yyds → 神', conf: 3, lv: [
-      { t: 'yydsは「永远的神（永遠の神）」のピンインの頭文字。「最強」という意味で、日本語のほめ言葉の「神」とほぼ同じ使い方です。', g: 'yyds 是“永远的神”的拼音首字母，意思是“最强”，和日语夸人用的「神」几乎一样。' },
-      { t: 'yyds ＝ 永远的神。日本語の「神」と同じ。', g: 'yyds 就是“永远的神”，同日语的「神」。' },
-      { t: '＝ 永远的神。', g: '一行简短提示。' }] }
-  }
-};
-const hero = { viewer: 'lc', level: { jm: 1, lc: 0, yk: 0 } };
-const ctxStack = $('#ctxStack'), focusStack = $('#focusStack'), heroBody = $('#heroBody');
-function renderParts(v) {
-  const d = VIEW[v]; let n = 0;
-  const inner = d.parts.map(p => typeof p === 'string' ? esc(p) : `<button class="mk" data-hk="${p.k}" aria-expanded="false">${esc(p.t)}<sup>${++n}</sup></button>`).join('');
-  let html = `<div class="bubble ${d.lang === 'zh' ? '' : d.lang}" lang="${d.lang === 'zh' ? 'zh-CN' : d.lang}">${inner}</div>`;
-  if (d.tags) html += `<div class="used" style="margin-top:8px">${d.tags.map(t => `<button class="tagchip" data-hk="${t.k}" aria-expanded="false">${t.t}</button>`).join('')}</div>`;
-  if (v !== 'kk') {
-    html += `<div class="fold" id="hf-${v}"><div><div class="orig">我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds</div></div></div>
-      <button class="orig-btn" aria-expanded="false" data-fold="hf-${v}">原文 · 中文${CHEV}</button>
-      <div class="used"><span>结合了</span><span>上文 1 条</span><span class="dot"></span><span>${d.name} 的档案</span><span class="dot"></span><span>群词典 2 条</span></div>`;
-  } else html += `<div class="used"><span>${d.meta}</span></div>`;
-  return html;
-}
-Object.keys(VIEW).forEach(v => {
-  const c = document.createElement('div'); c.className = 'v'; c.dataset.v = v; c.innerHTML = `<div class="bubble">${VIEW[v].ctx}</div>`; ctxStack.appendChild(c);
-  const f = document.createElement('div'); f.className = 'v'; f.dataset.v = v; f.innerHTML = renderParts(v); focusStack.appendChild(f);
+const CLEAN = '言外先整理再翻译：说错重来的部分去掉，只留改口后的意思。删掉了什么你都看得见，可以一键恢复。';
+Object.assign(NOTES, {
+  'g-bz1': { kind: 'miss', title: '장관님 = 政府部长', html: () => miss('「장관님」是政府里的部长（部长级官员）。公司里的“部长”在韩语里是「부장님」，这里把客户公司的职位翻成了政府官职。') },
+  'g-bz2': { kind: 'miss', title: '처리해 드릴 수 없습니다', html: () => miss('字面是“无法为您处理”。对上级客户直接说“做不了”，在韩国职场显得生硬。') },
+  'y-bz1': { kind: 'hon', title: '부장님', html: () => body('公司里的部长是「부장」，加「님」表示尊敬，是称呼客户公司部长的标准说法。') + whyHtml('依据：对方是韩国客户公司的部长，比你年长、职位高') },
+  'y-bz2': { kind: 'tone', title: '어려울 것 같습니다', html: () => body('“恐怕有困难”：韩国职场对上级表达“做不到”的常用委婉说法，后面紧跟替代方案（最快周三）。') },
+  'g-wz': { kind: 'miss', title: '王様 = 国王陛下', html: () => miss('日语里「王様」是“国王、王上”。“王总”的“王”被当成了国王，对方读到的是“国王陛下，合同已发到您邮箱”。') },
+  'y-wz1': { kind: 'hon', title: '王社長', html: () => body('“总”指公司老总，日语用「社長」。姓 + 社長，是称呼客户公司老总的标准说法。') + whyHtml('依据：对方是日本合作公司的社长') },
+  'y-wz2': { kind: 'tone', title: 'お手すきの際に…幸いです', html: () => body('“您方便的时候确认一下就太好了”：对客户请托时更郑重、也不催促的说法。') },
+  'g-sd': { kind: 'miss', title: '받았습니다 = 东西收到了', html: () => miss('「받았습니다」是“（东西）收到了”，像在说快递签收了。回上级的“收到”，意思是“知道了、明白了”。') },
+  'y-sd': { kind: 'hon', title: '네, 알겠습니다', html: () => body('“好的，明白了”：韩国职场回上级“收到”的说法，接着「바로 진행하겠습니다」表示马上去办。') + whyHtml('依据：对方是你的上级') },
+  'g-kz': { kind: 'miss', title: 'underweight', html: () => miss('“克重不够”被理解成货物缺斤少两。在面料行业，克重是每平方米布的克数（GSM），决定布料厚薄。', '对照：句子里自带“面料”时（“这个面料的克重是多少？”），Google 能译成 fabric weight。可平时说话不会每句都带上背景。') },
+  'y-kz': { kind: 'term', title: '克重 → fabric GSM', html: () => body('GSM = grams per square metre，面料厚薄的指标。“不够”译成 below spec：低于约定的规格。', '', 3) + whyHtml('依据 ' + PROF) },
+  'g-xb': { kind: 'miss', title: 'credit insurance', html: () => miss('“信保”被译成信用保险。在阿里国际站上，“走信保”是走 Trade Assurance（信用保障订单）。', '对照：“我们支持信保下单。”这种自带“下单”线索的句子，Google 能译对 Trade Assurance。') },
+  'y-xb1': { kind: 'trade', title: '信保 → Trade Assurance', html: () => body('阿里国际站的信用保障服务：买家通过平台下单付款，由平台担保交易。', '', 3) + whyHtml('依据 ' + PROF) },
+  'y-xb2': { kind: 'trade', title: '提单 → B/L', html: () => body('Bill of Lading，提单。“见提单副本付尾款”是外贸常见的付款条件：卖家发货拿到提单后发副本给买家，买家付清尾款。') },
+  'g-xl1': { kind: 'miss', title: 'link', html: () => miss('电商里说的“链接”是一个商品页（listing），不是网址。') },
+  'g-xl2': { kind: 'miss', title: 'rate-limited', html: () => miss('rate-limited 是接口被限速，技术用语。电商说的“限流”，是平台压低了这个商品的曝光和流量。') },
+  'y-xl1': { kind: 'term', title: '链接 → listing', html: () => body('商品页。跨境平台上的卖家都这么叫。') + whyHtml('依据 ' + PROF) },
+  'y-xl2': { kind: 'term', title: '限流 → throttled by the platform', html: () => body('平台在给这个商品限流：搜索排名和曝光被压低。括号里补一句解释，免得对方以为是技术故障。') },
+  'g-v1': { kind: 'miss', title: '口误原样翻过去了', html: () => miss('说错的“下周二”和改口一起被翻给了客户。对方可能只记住了前半句。') },
+  'y-v1': { kind: 'clean', title: '只留下周三', html: () => body(CLEAN) },
+  'g-v2': { kind: 'miss', title: '两个日期各说一遍', html: () => miss('“周二送货。不，周三送货”被翻成两句完整的话，客户很容易记错。') },
+  'y-v2a': { kind: 'clean', title: '只留下周三', html: () => body(CLEAN) },
+  'y-v2b': { kind: 'hon', title: '납품하겠습니다', html: () => body('对客户用「납품」（向客户交货）和郑重的합쇼체，比「배송해 드릴게요」更像正式的商务回复。') + whyHtml('依据：对方是韩国客户，正式商业伙伴') },
+  'g-v3': { kind: 'miss', title: '数量改口留在译文里', html: () => miss('“加一百个，不对，加两百个”原样译出。谈价格时，这种改口最容易让对方按错的数字下单。') },
+  'y-v3': { kind: 'clean', title: '只留两百个', html: () => body('整理时去掉了“嗯”和说错的“一百个，不对”，数量只留最终的两百个。关键数字发送前还会再核对一遍。') }
 });
-$('#levelSeg').dataset.keepNote = '';
-const levelSeg = Seg($('#levelSeg'), v => {
-  hero.level[hero.viewer] = +v;
-  if (noteAnchor && noteSrc && noteSrc.type === 'hero') {
-    renderNote(true); placeNote();
-    const d = $('.n-depth', note); if (d) { d.classList.add('flash'); setTimeout(() => d.classList.remove('flash'), 700); }
-  }
-}, '0');
-function showViewer(v) {
-  hero.viewer = v; closeNote();
-  swapStack(ctxStack, v); swapStack(focusStack, v);
-  $('#ctxWho').textContent = v === 'jm' ? '上文 · 你发出的' : '上文';
-  const lbl = $('#levelLbl');
-  if (v === 'kk') { lbl.innerHTML = '<b>kk</b> 是发送者：看到原文，不标注'; levelSeg.btns.forEach(b => b.disabled = true); }
-  else { lbl.innerHTML = `<b>${VIEW[v].name}</b> 的中文水平（解释写多细）`; levelSeg.btns.forEach(b => b.disabled = false); levelSeg.set(String(hero.level[v]), false); }
-  $('#levelBar').style.opacity = v === 'kk' ? .55 : 1;
+const heroStack = $('#heroStack'), heroCases = $('#heroCases'), heroDemo = $('#heroDemo');
+const heroCur = { tab: 'tone', pick: { tone: 'bz', trade: 'kz', voice: 'v1' } };
+const langAttr = l => `lang="${l}" class="${l}"`;
+function hxHtml(c) {
+  return `<div class="hx-src">
+      <div class="hx-meta">${c.voice ? `<span class="hx-mic" aria-hidden="true">${ICON.mic}</span>` : '<span class="av kk xs" aria-hidden="true">kk</span>'}<b>${c.voice ? 'kk 按住说的' : 'kk 写的'}</b><span>${c.dir}</span></div>
+      <div class="bubble hx-said">${c.src}</div>
+      <div class="hx-ctx"><span class="cchip ${c.ctx[0]}">${c.ctx[0] === 'prof' ? ICON.id : ICON.rel}<span>${c.ctx[1]}</span></span></div>
+    </div>
+    <div class="hx-out g"><div class="hx-lab"><b>Google 翻译（实测）</b><span class="tip">点红线看错在哪</span></div><p ${langAttr(c.g[0])}>${c.g[1]}</p></div>
+    <div class="hx-out y"><div class="hx-lab"><span class="logo-mark" aria-hidden="true">言</span><b>言外</b><span class="tip">点下划线看为什么</span></div>${c.clean ? `<div class="hx-clean">先整理：${c.clean}</div>` : ''}<p ${langAttr(c.y[0])}>${c.y[1]}</p></div>`;
 }
-Seg($('#viewerSeg'), showViewer, 'lc');
-showViewer('lc');
-focusStack.addEventListener('click', e => { const m = e.target.closest('[data-hk]'); if (m) openNote(m, { type: 'hero', key: m.dataset.hk }); });
-// reserve the tallest state so opening “原文” never pushes the hero copy around
-heroBody.style.display = 'flex'; heroBody.style.flexDirection = 'column';
-$('.dict-pop', heroBody).style.marginTop = 'auto'; $('.focus-msg', heroBody).style.marginBottom = '16px';
-let reserveW = 0;
-function reserveHero() {
-  const w = heroBody.offsetWidth; if (!w || w === reserveW) return; reserveW = w;
-  heroBody.style.minHeight = '';
-  const folds = $$('.fold', heroBody), was = folds.map(f => f.classList.contains('open'));
-  heroBody.classList.add('measuring'); folds.forEach(f => f.classList.add('open'));
-  const h = heroBody.offsetHeight;
-  folds.forEach((f, i) => f.classList.toggle('open', was[i])); void heroBody.offsetHeight;
-  heroBody.classList.remove('measuring');
-  heroBody.style.minHeight = h + 'px';
+Object.values(HX).flat().forEach(c => { const v = document.createElement('div'); v.className = 'v hx'; v.dataset.v = c.id; v.innerHTML = hxHtml(c); heroStack.appendChild(v); });
+function heroShow(id, animate) {
+  closeNote();
+  const on = swapStack(heroStack, id);
+  $$('.chip', heroCases).forEach(b => { const hit = b.dataset.c === id; b.classList.toggle('on', hit); b.setAttribute('aria-checked', String(hit)); b.tabIndex = hit ? 0 : -1; });
+  if (!on || !animate) return;
+  $$(':scope > *', on).forEach((r, i) => anim(r, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 100 + i * 80, fill: 'backwards' }));
+  ink(on, .34);
 }
-new ResizeObserver(reserveHero).observe($('#heroDemo'));
-if (document.fonts) document.fonts.ready.then(() => { reserveW = 0; reserveHero(); });
-const heroHint = $('#heroHint'); let hintTimer;
-function showHint() {
-  const m = $('.v.on .mk', focusStack); if (!m || noteAnchor) return;
-  const host = heroBody.getBoundingClientRect(), r = m.getBoundingClientRect();
-  const bub = m.closest('.bubble').getBoundingClientRect();
-  heroHint.style.left = 'auto';
-  heroHint.style.right = Math.max(8, host.right - bub.right) + 'px';
-  heroHint.style.top = (bub.top - host.top - heroHint.offsetHeight - 8) + 'px';
-  heroHint.classList.add('on'); m.classList.add('pulse');
-  hintTimer = setTimeout(hideHint, 5200);
+function renderCaseChips(tab, animate) {
+  heroCases.innerHTML = HX[tab].map(c => `<button class="chip" role="radio" data-c="${c.id}" aria-checked="false">${c.chip}</button>`).join('');
+  if (animate) anim(heroCases, [{ opacity: 0, transform: 'translateX(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
 }
-function hideHint() { heroHint.classList.remove('on'); $$('.mk.pulse').forEach(m => m.classList.remove('pulse')); clearTimeout(hintTimer); }
-setTimeout(showHint, 1600);
+function syncPts() { $$('#heroPts button').forEach(b => { const on = b.dataset.tab === heroCur.tab; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); }
+const heroSeg = Seg($('#heroSeg'), tab => { heroCur.tab = tab; renderCaseChips(tab, true); heroShow(heroCur.pick[tab], true); syncPts(); }, 'tone');
+heroCases.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const bs = $$('.chip', heroCases); let i = bs.findIndex(b => b.dataset.c === heroCur.pick[heroCur.tab]);
+  i = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length; bs[i].focus(); bs[i].click(); e.preventDefault();
+});
+heroCases.addEventListener('click', e => {
+  const b = e.target.closest('[data-c]'); if (!b || b.dataset.c === heroCur.pick[heroCur.tab]) return;
+  heroCur.pick[heroCur.tab] = b.dataset.c; heroShow(b.dataset.c, true);
+});
+$('#heroPts').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  heroSeg.set(b.dataset.tab);
+  const r = heroDemo.getBoundingClientRect();
+  if (r.top > innerHeight - 180 || r.bottom < 120) heroDemo.scrollIntoView({ block: 'start', behavior: RM.matches ? 'auto' : 'smooth' });
+});
+renderCaseChips('tone'); heroShow('bz'); syncPts();
 
 /* ================= PROFILE ================= */
 let FACTS = [
   { id: 'f1', kind: '身份', text: '复旦大学研究生，社会计算方向', src: 'self', st: 'ok' },
   { id: 'f2', kind: '在做的事', text: '跨文化沟通研究；最近在做访谈和问卷编码', src: 'self', st: 'ok' },
   { id: 'f3', kind: '常用术语', text: 'SNA（社会网络分析）、编码（质性研究的 coding）、信效度、被试', src: 'ai', from: '首尔×上海 联合课题组', st: 'ok' },
-  { id: 'f4', kind: '在做的事', text: '兼职帮家里在义乌的小商品店做跨境电商', src: 'self', st: 'ok' },
+  { id: 'f4', kind: '在做的事', text: '兼职帮家里在义乌做外贸：服装面料，主要走阿里国际站', src: 'self', st: 'ok' },
   { id: 'f5', kind: '常用术语', text: 'MOQ、打样、交期、包邮等外贸词', src: 'ai', from: '与 박서연 的私聊', st: 'wait' },
   { id: 'f6', kind: '说话风格', text: '和同辈聊天很口语，爱用网络梗；私聊随意，正式场合会切换语气', src: 'ai', from: '首尔×上海 联合课题组', st: 'wait' }
 ];
@@ -437,12 +423,12 @@ $('#lab').addEventListener('pointerout', e => { const c = e.target.closest('[dat
 /* -- lab notes -- */
 const UNSURE = '言外在 kk 的档案里找不到可用的领域信息，只能按通用义翻。不确定他指的是写程序、数据编码，还是质性研究的编码；读者可以私下问言外，或直接问 kk。';
 Object.assign(NOTES, {
-  'a-code': { kind: 'term', title: '编码 → coding', html: () => body('coding 在这里是质性研究里的编码：按主题给访谈材料归类、打标签，不是写程序。', '', 3) + whyHtml('依据 kk 的档案：常用术语里有“编码（质性研究的 coding）”') },
-  'a-unsure': { kind: 'term', title: '编码 → encoding（不确定）', html: () => body(UNSURE, '', 1) },
+  'a-kz': { kind: 'term', title: '克重 → fabric GSM', html: () => body('克重是面料每平方米的克数（GSM），决定布料厚薄。“不够”译成 below spec：低于约定的规格，不是货物缺斤少两。', '', 3) + whyHtml('依据 kk 的档案：义乌服装面料外贸，主要走阿里国际站') },
+  'a-kz-u': { kind: 'term', title: '克重 → underweight（不确定）', html: () => body('不知道说话人做哪一行，“克重不够”只能按字面理解成货物分量不足。Google 翻译实测也是这样译的。读者可以私下问言外，或直接问 kk。', '', 1) },
+  'a-xb': { kind: 'trade', title: '信保 → Trade Assurance', html: () => body('阿里国际站的信用保障订单：买家通过平台下单付款，由平台担保交易。B/L 是提单，“见提单副本付尾款”是外贸常见的付款条件。', '', 3) + whyHtml('依据 kk 的档案：主要走阿里国际站') },
   'a-pr0': { kind: 'term', title: 'PR → 풀 리퀘스트', html: () => body('PR = pull request，代码合并请求。说话人做软件开发，按工程里的意思翻。') + whyHtml('依据说话人的档案：做软件开发') },
   'a-pr1': { kind: 'term', title: 'PR → 홍보', html: () => body('PR = public relations，公关、宣传。说话人做公关，按公关里的意思翻，译成“홍보 자료”。') + whyHtml('依据说话人的档案：做公关') },
-  'a-bp0': { kind: 'term', title: '발표 → presentation', html: () => body('발표 在这里是课堂 / 学术汇报，不是“发表论文”，也不是“公告”。', '', 3) + whyHtml('依据 지민 的档案：传播学硕士生，在课题组里说这句') },
-  'a-bp1': { kind: 'term', title: '발표 → announcement（不确定）', html: () => body('발표 可以是发表、公布、汇报。不知道说话人的领域时，言外按通用义翻，并说明不确定是哪一种。', '', 1) },
+  'a-xb-u': { kind: 'term', title: '信保 → credit insurance（不确定）', html: () => body('不知道说话人在哪个平台做生意，“信保”只能按字面理解成信用保险。Google 翻译实测也是这样译的。', '', 1) },
   'b-sna': { kind: 'term', title: 'SNA（给 Lucas）', html: () => body('Social Network Analysis，社会网络分析。用 Lucas 熟悉的领域打比方：就是一张 network graph 背后的统计，谁和谁相连、谁处在中心。', 'Lucas 看到的是英文版解释，这里显示中文对照。', 3) + whyHtml('依据 Lucas 的档案：做数据可视化 → 用他领域里的类比；译名来自群词典') },
   'b-code': { kind: 'term', title: 'code（给 Lucas）', html: () => body('这里的 code 是质性研究的编码：按主题给访谈记录打标签、归类，不是写程序。', 'Lucas 中文入门，给了完整一句解释。', 3) + whyHtml('依据 kk 的档案：常用术语里有“编码（质性研究的 coding）”') },
   'b-code-ko': { kind: 'term', title: '코딩（给 지민）', html: () => body('코딩 = 质性研究的编码（按主题给访谈材料归类），不是写程序。지민 中文日常，给一句话提示。', '', 3) + whyHtml('依据 kk 的档案：常用术语里有“编码（质性研究的 coding）”') },
@@ -450,22 +436,24 @@ Object.assign(NOTES, {
 });
 /* -- lab A: speaker profile disambiguates -- */
 const WORDS = {
-  code: { label: '编码', by: ['kk', 'kk'], say: '访谈的编码我今晚做完。', sayNote: 'kk 发给 Lucas（中文原文）', reader: ['lc', 'L', 'Lucas 读到'], spk: ['kk · 社会计算研究生', '档案里没有他的领域'],
-    out: i => (i === 0 && active('f3'))
-      ? { t: 'I’ll finish <button class="mk" data-note="a-code" aria-expanded="false">coding</button> the interviews tonight.', lang: 'en', why: why('kk 的档案 · 常用术语：编码（质性研究的 coding）', 'f3') }
-      : { t: 'I’ll finish the <button class="mk t-bad" data-note="a-unsure" aria-expanded="false">encoding</button> for the interviews tonight.', lang: 'en',
-          n: i === 0 ? 'kk 档案里“常用术语”这一条已被删除或标为不对，言外不再确定“编码”指哪个领域，只能按通用义翻，并在解释里提醒 Lucas。' : '说话人的档案里没有领域信息，言外按通用义翻，并在解释里说明：不确定他指的是哪个领域的“编码”。',
-          why: i === 0 ? why('kk 的档案 · 常用术语：这一条不可用', null, true) : '' } },
+  kz: { label: '克重', by: ['kk', 'kk'], say: '这批货克重不够，手感偏薄。', sayNote: 'kk 发给海外买家（中文原文）', reader: ['sy', 'B', '海外买家读到'], spk: ['kk · 服装面料外贸', '档案里没有他的行业'],
+    out: i => (i === 0 && active('f4'))
+      ? { t: 'The <button class="mk" data-note="a-kz" aria-expanded="false">fabric GSM</button> on this batch is below spec, so it feels thin.', lang: 'en', why: why('kk 的档案 · 在做的事：义乌服装面料外贸', 'f4') }
+      : { t: 'This batch of goods is <button class="mk t-bad" data-note="a-kz-u" aria-expanded="false">underweight</button> and feels too thin.', lang: 'en',
+          n: i === 0 ? 'kk 档案里“在做的事”这一条已被删除或标为不对，言外不再知道他做面料，“克重”只能按字面翻成货物分量不足，并在解释里提醒对方。' : '说话人的档案里没有行业信息，“克重”只能按字面翻成货物分量不足（Google 翻译实测也是这样）。买家很可能以为货缺斤少两。',
+          why: i === 0 ? why('kk 的档案 · 在做的事：这一条不可用', null, true) : '' } },
+  xb: { label: '信保', by: ['kk', 'kk'], say: '能不能走信保？尾款见提单副本付。', sayNote: 'kk 发给海外买家（中文原文）', reader: ['sy', 'B', '海外买家读到'], spk: ['kk · 主要走阿里国际站', '档案里没有他的平台'],
+    out: i => (i === 0 && active('f4'))
+      ? { t: 'Can we place this through <button class="mk" data-note="a-xb" aria-expanded="false">Trade Assurance</button>? Balance due against a copy of the B/L.', lang: 'en', why: why('kk 的档案 · 在做的事：主要走阿里国际站', 'f4') }
+      : { t: 'Can we use <button class="mk t-bad" data-note="a-xb-u" aria-expanded="false">credit insurance</button>? The balance is to be paid upon presentation of a copy of the bill of lading.', lang: 'en',
+          n: i === 0 ? 'kk 档案里“在做的事”这一条已被删除或标为不对，言外不知道他走阿里国际站，“信保”只能按字面翻成信用保险。' : '说话人的档案里没有平台信息，“信保”只能按字面翻成信用保险（Google 翻译实测也是这样）。',
+          why: i === 0 ? why('kk 的档案 · 在做的事：这一条不可用', null, true) : '' } },
   pr: { label: 'PR', by: null, say: 'PR 我明天发你。', sayNote: '同一句中文，两个不同的人说', reader: null, spk: ['做软件开发的人', '做公关的人'],
     out: i => i === 0
       ? { t: '<span class="ko" lang="ko"><button class="mk" data-note="a-pr0" aria-expanded="false">PR(풀 리퀘스트)</button>은 내일 보내 드릴게요.</span>', why: why('说话人的档案：做软件开发 → pull request') }
       : { t: '<span class="ko" lang="ko"><button class="mk" data-note="a-pr1" aria-expanded="false">홍보 자료(PR)</button>는 내일 보내 드릴게요.</span>', why: why('说话人的档案：做公关 → public relations') } },
-  bp: { label: '발표', by: ['jm', '지'], say: '<span class="ko" lang="ko">다들 발표 자료 준비하느라 수고하셨습니다!</span>', sayNote: '지민 发到课题组（韩语原文）', reader: ['lc', 'L', 'Lucas 读到'], spk: ['지민 · 传播学硕士，在课题组里', '档案里没有她的领域'],
-    out: i => i === 0
-      ? { t: 'Thanks for all your hard work on the <button class="mk" data-note="a-bp0" aria-expanded="false">presentation</button>, everyone!', lang: 'en', why: why('지민 的档案：传播学硕士生 · 课题组语境') }
-      : { t: 'Thanks for all your hard work on the <button class="mk t-bad" data-note="a-bp1" aria-expanded="false">announcement</button> materials, everyone!', lang: 'en', n: '발표 可以是发表、公布、汇报。不认识说话人时只能按通用义猜，课堂汇报被翻成了“公告材料”。' } }
 };
-const lab = { word: 'code', spk: '0', rcv: 'lc', hw: 'on' };
+const lab = { word: 'kz', spk: '0', rcv: 'lc', hw: 'on' };
 const wordChips = $('#wordChips');
 Object.entries(WORDS).forEach(([k, w]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = w.label; b.dataset.w = k; b.onclick = () => { if (lab.word === k) return; lab.word = k; lab.spk = '0'; spkSeg.set('0', false); syncWord(); renderA(true); }; wordChips.appendChild(b); });
 const spkSeg = Seg($('#spkSeg'), v => { lab.spk = v; renderA(true); }, '0');
@@ -526,7 +514,8 @@ function renderHotwords() {
   const on = lab.hw === 'on';
   const chips = [];
   Object.entries(HW).forEach(([fid, ws]) => { const f = fact(fid); if (!f || f.st === 'no' || f._new) return; ws.forEach(w => chips.push(`<span class="${!on ? '' : f.st === 'ok' ? 'on' : 'pend'}" title="${f.st === 'ok' ? '来自你的档案' : '这条档案待你确认，暂不使用'}">${w}${f.st === 'wait' && on ? ' · 待确认' : ''}</span>`)); });
-  dict.filter(d => !d._new).slice(0, 4).forEach(d => chips.push(`<span class="${on ? 'on' : ''}" title="来自群词典">${esc(d.term)}</span>`));
+  const hwSeen = new Set(Object.values(HW).flat());
+  dict.filter(d => !d._new && !hwSeen.has(d.term)).slice(0, 4).forEach(d => chips.push(`<span class="${on ? 'on' : ''}" title="来自群词典">${esc(d.term)}</span>`));
   $('#hwChips').innerHTML = `<span style="border:0;padding-left:0">${on ? '热词' : '未使用热词'}</span>` + chips.join('');
   let hit = 0, miss = 0;
   const lines = UTT.map(u => `<div class="ln"><small>${u.by}${on ? '' : ' · 通用识别'}</small>${u.toks.map(t => {
@@ -882,20 +871,20 @@ function pushBiz(s) {
 renderBiz();
 
 /* ================= DICTIONARY (compact) ================= */
-const TYPES = ['网络梗', '文化·敬语', '术语', '言外之意', '语气'];
+const TYPES = ['术语', '文化·敬语', '言外之意', '语气', '网络梗'];
 let dict = [
-  { id: 1, term: '绝绝子', type: '网络梗', gloss: '好到极致，强烈夸赞', src: 'AI 自动收录' },
-  { id: 2, term: 'yyds', type: '网络梗', gloss: '永远的神，最强', src: 'AI 自动收录' },
-  { id: 3, term: '수고하셨습니다', type: '文化·敬语', gloss: '辛苦了（礼貌认可，不是真的说你累）', src: 'AI 自动收录' },
   { id: 4, term: '발표', type: '术语', gloss: '课堂汇报 presentation，不是“发表论文”', src: 'kk 手动修改', locked: true },
-  { id: 5, term: '検討させてください', type: '言外之意', gloss: '委婉表示想改 / 有异议', src: 'AI 自动收录' },
   { id: 6, term: 'SNA', type: '术语', gloss: '社会网络分析 Social Network Analysis', src: 'Lucas 手动添加', locked: true },
-  { id: 7, term: '선배', type: '文化·敬语', gloss: '前辈 / 学长学姐，需用敬语', src: 'AI 自动收录' }
+  { id: 7, term: '선배', type: '文化·敬语', gloss: '前辈 / 学长学姐，需用敬语', src: 'AI 自动收录' },
+  { id: 3, term: '수고하셨습니다', type: '文化·敬语', gloss: '辛苦了（礼貌认可，不是真的说你累）', src: 'AI 自动收录' },
+  { id: 5, term: '検討させてください', type: '言外之意', gloss: '委婉表示想改 / 有异议', src: 'AI 自动收录' },
+  { id: 1, term: '绝绝子', type: '网络梗', gloss: '好到极致，强烈夸赞', src: 'AI 自动收录' },
+  { id: 2, term: 'yyds', type: '网络梗', gloss: '永远的神，最强', src: 'AI 自动收录' }
 ];
 const QUEUE = [
-  { term: 'ㅎㅎ', type: '语气', gloss: '轻轻的笑，友好、轻松（不是“呵呵”）', src: 'AI 自动收录' },
+  { term: 'kk씨', type: '文化·敬语', gloss: '礼貌但带距离的称呼，还不太熟', src: 'AI 自动收录' },
   { term: 'not bad I guess', type: '语气', gloss: '美式自谦的轻描淡写，其实挺满意', src: 'AI 自动收录' },
-  { term: 'kk씨', type: '文化·敬语', gloss: '礼貌但带距离的称呼，还不太熟', src: 'AI 自动收录' }
+  { term: 'ㅎㅎ', type: '语气', gloss: '轻轻的笑，友好、轻松（不是“呵呵”）', src: 'AI 自动收录' }
 ];
 let nid = 100, dQ = '', editing = null, dErr = null, freshId = null;
 const dlist = $('#dlist');
