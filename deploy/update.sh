@@ -56,7 +56,8 @@ rm -rf "$STAGE/docs/_src" "$STAGE/node_modules"
 if [ ! -f "$STAGE/index.html" ]; then
   sed "s/__DOMAIN__/$DOMAIN/g" deploy/placeholder.html > "$STAGE/index.html"
 fi
-chmod -R a+rX "$STAGE"
+sed "s/__DOMAIN__/$DOMAIN/g" deploy/app-pending.html > "$STAGE/app-pending.html"
+  chmod -R a+rX "$STAGE"
 rm -rf "$SITE.old"; [ -d "$SITE" ] && mv "$SITE" "$SITE.old"; mv "$STAGE" "$SITE"; rm -rf "$SITE.old"
 
 log "更新服务配置"

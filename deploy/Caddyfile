@@ -14,5 +14,19 @@ __DOMAIN__ {
 # 聊天应用：Web 界面、/api、/ws（WebSocket）、/audio 都由 Node 后端提供
 app.__DOMAIN__ {
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:8787
+	# Web 界面还没构建出来时（后端在 / 返回 404），先显示一个说明页，而不是空白 404
+	@root path /
+	handle @root {
+		reverse_proxy 127.0.0.1:8787 {
+			@notfound status 404
+			handle_response @notfound {
+				root * /srv/yanwai/site
+				rewrite * /app-pending.html
+				file_server
+			}
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8787
+	}
 }

@@ -19,11 +19,18 @@
 
 ## 首次安装
 
+仓库是私有的，服务器用一把只读 deploy key 拉代码（仓库 Settings → Deploy keys 里能看到）：
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/likangxian1007/deal-bridge/main/deploy/setup.sh | sudo bash
+ssh-keygen -t ed25519 -N "" -f /root/.ssh/yanwai_deploy   # 公钥加到仓库 Deploy keys（只读）
+printf 'Host github-yanwai\n  HostName github.com\n  User git\n  IdentityFile /root/.ssh/yanwai_deploy\n  IdentitiesOnly yes\n' >> /root/.ssh/config
+git clone git@github-yanwai:likangxian1007/deal-bridge.git /srv/yanwai/app
+REPO=git@github-yanwai:likangxian1007/deal-bridge.git bash /srv/yanwai/app/deploy/setup.sh
 ```
 
-不设 `DOMAIN` 时用 `<公网IP>.sslip.io`：免费、无需注册，指向本机 IP，Caddy 能为它签正式证书（麦克风权限要求 HTTPS）。有自己的域名就 `DOMAIN=chat.example.com`，并把 `chat.example.com` 和 `app.chat.example.com` 都解析到服务器。
+仓库公开后也可以一条命令：`curl -fsSL https://raw.githubusercontent.com/likangxian1007/deal-bridge/main/deploy/setup.sh | sudo bash`。
+
+不设 `DOMAIN` 时用 `<公网IP>.sslip.io`：免费、无需注册，指向本机 IP，Caddy 能为它签正式证书（麦克风权限要求 HTTPS）。有自己的域名就 `DOMAIN=chat.example.com`，并把 `chat.example.com` 和 `app.chat.example.com` 都解析到服务器。Web 界面还没合入时，`app.<域名>/` 显示一个说明页，`/api`、`/ws` 照常可用。
 
 ## 更新
 
