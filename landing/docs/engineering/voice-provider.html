@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>接入语音服务 · 言外文档</title>
+<meta name="description" content="语音识别和合成通过可插拔的 VoiceProvider 接入：实现接口、在 providers/index.ts 注册，服务端按注册顺序探活选用，没有可用引擎时退回浏览器。">
+<meta name="theme-color" content="#FFFFFF">
+<script>try{var t=localStorage.getItem("docs-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="is-article" data-root="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="nav-in">
+  <button type="button" class="icon-btn menu-btn" aria-label="打开目录" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+  <a class="logo" href="../../index.html" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+  <a class="docs-tag" href="../index.html">文档</a>
+  <nav class="nav-links" aria-label="文档栏目"><a href="../start/intro.html">开始</a><a href="index.html" class="on" aria-current="true">工程细节</a><a href="../design/index.html">设计与研究</a><a href="../roadmap.html">路线图</a><a href="../changelog.html">更新日志</a></nav>
+  <button type="button" class="search-btn" data-search aria-label="搜索文档"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="icon-btn theme-btn" aria-label="切换深色或浅色" title="切换深色或浅色"><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 9.6A5.8 5.8 0 0 1 6.4 2.4a5.8 5.8 0 1 0 7.2 7.2z"/></svg></button>
+  <a class="icon-btn gh" href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</div></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="文档目录"><div class="side-in"><div class="side-top"><a class="side-home" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>文档首页</a></div><section class="ss"><div class="ss-head"><a class="ss-link" href="../start/index.html">开始</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起开始"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">开始</div><ul><li><a href="../start/intro.html">言外是什么</a></li><li><a href="../start/quickstart.html">本地运行</a></li><li><a href="../start/config.html">配置项</a></li><li><a href="../start/deploy.html">部署与自托管</a></li></ul></div></div></section><section class="ss open"><div class="ss-head"><a class="ss-link" href="index.html">工程细节</a><button type="button" class="ss-tog" aria-expanded="true" aria-label="展开或收起工程细节"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">总览</div><ul><li><a href="overview.html">系统总览</a></li><li><a href="stack.html">技术选型与取舍</a></li><li><a href="data-model.html">数据模型</a></li></ul><div class="sg">言外协调者</div><ul><li><a href="memory.html">会话记忆</a></li><li><a href="rendering.html">个性化渲染</a></li><li><a href="precheck.html">发送前检查</a></li><li><a href="misunderstanding.html">误会检测</a></li><li><a href="ask.html">私下问言外</a></li><li><a href="glossary.html">群词典</a></li><li><a href="summary.html">滚动摘要</a></li></ul><div class="sg">实时与存储</div><ul><li><a href="realtime.html">实时推送与可见性</a></li><li><a href="storage.html">存储与评估事件</a></li><li><a href="experiment.html">实验条件 A/B/B</a></li></ul><div class="sg">语音</div><ul><li><a href="voice.html">语音整理与语音对语音</a></li><li><a href="voice-provider.html" class="on" aria-current="page">接入语音服务</a></li></ul><div class="sg">模型</div><ul><li><a href="models.html">模型接入与推理强度</a></li><li><a href="prompts.html">提示词设计</a></li></ul><div class="sg">参考</div><ul><li><a href="api.html">HTTP 接口</a></li><li><a href="websocket.html">WebSocket 协议</a></li><li><a href="testing.html">测试</a></li></ul><div class="sg">工程难点</div><ul><li><a href="glossary-scale.html">词条变多之后</a></li><li><a href="context-length.html">长对话的上下文</a></li><li><a href="latency.html">延迟与两段式渲染</a></li><li><a href="voice-latency.html">语音链路的延迟与准确率</a></li><li><a href="persona-scale.html">个人档案的规模与边界</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><a class="ss-link" href="../design/index.html">设计与研究</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起设计与研究"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">设计</div><ul><li><a href="../design/design.html">产品设计文档</a></li></ul><div class="sg">评估</div><ul><li><a href="../design/evaluation.html">评估方案</a></li><li><a href="../design/report-outline.html">课程报告框架</a></li></ul><div class="sg">用户调研</div><ul><li><a href="../design/research.html">调研材料总览</a></li><li><a href="../design/research-interview-guide-speaker.html">访谈提纲：说话方</a></li><li><a href="../design/research-interview-guide-receiver.html">访谈提纲：接收方</a></li><li><a href="../design/research-survey-speaker.html">问卷：说话方</a></li><li><a href="../design/research-survey-receiver.html">问卷：接收方</a></li><li><a href="../design/research-vignettes.html">情境题</a></li><li><a href="../design/research-dyad-annotation-task.html">双人标注任务</a></li><li><a href="../design/research-results-template.html">结果整理模板</a></li><li><a href="../design/research-consent.html">知情同意书</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><span class="ss-link">更多</span><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起更多"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><ul><li><a href="../roadmap.html">路线图</a></li><li><a href="../faq.html">常见问题</a></li><li><a href="../changelog.html">更新日志</a></li></ul></div></div></section><div class="side-foot">按代码核对 · <code>d5c66e0</code></div></div></aside><div class="scrim" data-close-side></div>
+<main class="doc" id="main">
+<article class="art" data-page="/engineering/voice-provider">
+  <nav class="crumbs" aria-label="位置"><a href="index.html">工程细节</a><i aria-hidden="true">/</i><span>语音</span></nav>
+  <h1>接入语音服务</h1>
+  <p class="desc">语音识别和合成通过可插拔的 VoiceProvider 接入：实现接口、在 providers/index.ts 注册，服务端按注册顺序探活选用，没有可用引擎时退回浏览器。</p>
+  <div class="meta"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.4"/></svg>约 4 分钟读完</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 13.4 3.6v4c0 3.4-2.4 5.6-5.4 6.8-3-1.2-5.4-3.4-5.4-6.8v-4z"/><path d="m5.6 8 1.7 1.7L10.6 6.3"/></svg>按代码核对：2026年12月14日 · <code>d5c66e0</code></span></div>
+  <details class="mtoc"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M8.5 8h5M8.5 12h5M2.5 3v7.5a1.5 1.5 0 0 0 1.5 1.5h2"/><path d="M2.5 6.5h3.5"/></svg>本页目录<span class="n">7</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ol><li class="l2"><a href="#接口" data-id="接口">接口</a></li><li class="l2"><a href="#注册与选用" data-id="注册与选用">注册与选用</a></li><li class="l2"><a href="#transcribe识别" data-id="transcribe识别">transcribe：识别</a></li><li class="l2"><a href="#synthesize合成" data-id="synthesize合成">synthesize：合成</a></li><li class="l2"><a href="#音频文件放在哪" data-id="音频文件放在哪">音频文件放在哪</a></li><li class="l2"><a href="#最小示例" data-id="最小示例">最小示例</a></li><li class="l2"><a href="#设计取舍" data-id="设计取舍">设计取舍</a></li></ol></details>
+  <div class="prose"><p>言外的语音整理只依赖大模型，但&quot;把录音变成文字&quot;和&quot;把译文读出来&quot;需要专门的语音引擎。服务端不绑定任何一家，而是定义了一个很小的 <code>VoiceProvider</code> 接口：实现它、注册它，<code>/api/voice/transcribe</code> 和语音消息的逐人合成就会自动用上；不注册，客户端就退回浏览器自带的 <code>SpeechRecognition</code> / <code>speechSynthesis</code>。</p>
+<p>本页写给要接新引擎的人：接口长什么样、服务端怎么挑引擎、每个方法收到什么参数、产物放在哪。语音的整体流程见 <a href="voice.html">语音整理与语音对语音</a>。</p>
+<aside class="callout c-warn"><div class="c-title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.6 13.5H1.4z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg><span>进行中</span></div><div class="c-body"><p>main 分支上还没有注册任何 provider，<code>registerProviders()</code> 里只有注释示例（<button type="button" class="cref" data-ref="1" aria-expanded="false" title="server/src/voice/providers/index.ts:5–10"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/providers/index.ts:5–10</button>）。SenseVoice（识别）和 Edge TTS（合成）的 provider 正由语音线程开发，尚未合入。下文描述的是已经就位的接口和调用方，不代表这两个引擎已经可用。</p></div></aside>
+<h2 id="接口"><a class="hd" href="#接口" aria-label="本节链接">#</a>接口</h2>
+<p>整个契约在一个文件里：</p>
+<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>server/src/voice/provider.ts:1–33</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code numbered"><code><span class="ln hot" data-n="1"><span class="t-c">// Voice provider contract. Implement it in ./providers/&lt;name&gt;.ts and register it in ./providers/index.ts.</span></span>
+<span class="ln hot" data-n="2"><span class="t-k">import</span> <span class="t-k">type</span> { <span class="t-t">Prosody</span> } <span class="t-k">from</span> <span class="t-s">'../../../shared/types.js'</span>;</span>
+<span class="ln hot" data-n="3"> </span>
+<span class="ln hot" data-n="4"><span class="t-k">export</span> <span class="t-k">interface</span> <span class="t-t">TranscribeHints</span> {</span>
+<span class="ln hot" data-n="5">  langs: string[]; <span class="t-c">// likely languages (members' languages)</span></span>
+<span class="ln hot" data-n="6">  userId: string;</span>
+<span class="ln hot" data-n="7">  convId: string;</span>
+<span class="ln hot" data-n="8">}</span>
+<span class="ln hot" data-n="9"> </span>
+<span class="ln hot" data-n="10"><span class="t-k">export</span> <span class="t-k">interface</span> <span class="t-t">TranscribeResult</span> {</span>
+<span class="ln hot" data-n="11">  text: string;</span>
+<span class="ln hot" data-n="12">  langs?: string[];</span>
+<span class="ln hot" data-n="13">  segments?: unknown[];</span>
+<span class="ln hot" data-n="14">  emotion?: string; <span class="t-c">// happy / sad / angry / neutral ...</span></span>
+<span class="ln hot" data-n="15">  events?: string[]; <span class="t-c">// laughter ...</span></span>
+<span class="ln hot" data-n="16">  prosody?: <span class="t-t">Prosody</span>;</span>
+<span class="ln hot" data-n="17">}</span>
+<span class="ln hot" data-n="18"> </span>
+<span class="ln hot" data-n="19"><span class="t-k">export</span> <span class="t-k">interface</span> <span class="t-t">SynthesizeOptions</span> {</span>
+<span class="ln hot" data-n="20">  speakerUserId: string;</span>
+<span class="ln hot" data-n="21">  <span class="t-c">/** local path of the sender's original recording (for voice cloning) */</span></span>
+<span class="ln hot" data-n="22">  referenceAudioPath?: string;</span>
+<span class="ln hot" data-n="23">  <span class="t-c">/** JSON string: {emotion, prosody, instruct} */</span></span>
+<span class="ln hot" data-n="24">  style?: string;</span>
+<span class="ln hot" data-n="25">}</span>
+<span class="ln hot" data-n="26"> </span>
+<span class="ln hot" data-n="27"><span class="t-k">export</span> <span class="t-k">interface</span> <span class="t-t">VoiceProvider</span> {</span>
+<span class="ln hot" data-n="28">  name: string;</span>
+<span class="ln hot" data-n="29">  <span class="t-c">/** whether the provider is reachable right now (checked for /capabilities) */</span></span>
+<span class="ln hot" data-n="30">  available?(): <span class="t-t">Promise</span>&lt;boolean&gt;;</span>
+<span class="ln hot" data-n="31">  transcribe?(audio: <span class="t-t">Buffer</span>, mime: string, hints: <span class="t-t">TranscribeHints</span>): <span class="t-t">Promise</span>&lt;<span class="t-t">TranscribeResult</span>&gt;;</span>
+<span class="ln hot" data-n="32">  synthesize?(text: string, lang: string, opts: <span class="t-t">SynthesizeOptions</span>): <span class="t-t">Promise</span>&lt;{ audio: <span class="t-t">Buffer</span>; mime: string; voicePreserved?: boolean }&gt;;</span>
+<span class="ln hot" data-n="33">}</span></code></pre></figure>
+<ul><li><code>name</code>：引擎名，会出现在 <code>capabilities.provider</code> 里（<button type="button" class="cref" data-ref="2" aria-expanded="false" title="server/src/voice/index.ts:43"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:43</button>）。</li><li><code>available()</code>：可选，探活。</li><li><code>transcribe()</code> / <code>synthesize()</code>：都可选。一个 provider 可以只做识别、只做合成，或者两样都做。</li></ul>
+<h2 id="注册与选用"><a class="hd" href="#注册与选用" aria-label="本节链接">#</a>注册与选用</h2>
+<p>注册就是往模块级数组里追加（<button type="button" class="cref" data-ref="3" aria-expanded="false" title="server/src/voice/index.ts:16–19"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:16–19</button>）。约定的写法是把实现放在 <code>server/src/voice/providers/&lt;name&gt;.ts</code>，然后在 <code>providers/index.ts</code> 的 <code>registerProviders()</code> 里调用 <code>registerVoiceProvider</code>（<button type="button" class="cref" data-ref="4" aria-expanded="false" title="server/src/voice/provider.ts:1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/provider.ts:1</button>）。服务端启动时在开始监听之前调用一次 <code>registerProviders()</code>（<button type="button" class="cref" data-ref="5" aria-expanded="false" title="server/src/index.ts:437–441"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:437–441</button>）。</p>
+<p>每次需要识别或合成时，服务端用 <code>activeProvider</code> 现挑一个：</p>
+<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>server/src/voice/index.ts:23–33</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code numbered"><code><span class="ln hot" data-n="23"><span class="t-k">async</span> <span class="t-k">function</span> <span class="t-f">activeProvider</span>(cap: <span class="t-s">'transcribe'</span> | <span class="t-s">'synthesize'</span>): <span class="t-t">Promise</span>&lt;<span class="t-t">VoiceProvider</span> | <span class="t-k">undefined</span>&gt; {</span>
+<span class="ln hot" data-n="24">  <span class="t-k">for</span> (<span class="t-k">const</span> p <span class="t-k">of</span> providers) {</span>
+<span class="ln hot" data-n="25">    <span class="t-k">if</span> (!p[cap]) <span class="t-k">continue</span>;</span>
+<span class="ln hot" data-n="26">    <span class="t-k">try</span> {</span>
+<span class="ln hot" data-n="27">      <span class="t-k">if</span> (!p.<span class="t-p">available</span> || (<span class="t-k">await</span> p.<span class="t-f">available</span>())) <span class="t-k">return</span> p;</span>
+<span class="ln hot" data-n="28">    } <span class="t-k">catch</span> {</span>
+<span class="ln hot" data-n="29">      <span class="t-c">/* unreachable provider */</span></span>
+<span class="ln hot" data-n="30">    }</span>
+<span class="ln hot" data-n="31">  }</span>
+<span class="ln hot" data-n="32">  <span class="t-k">return</span> <span class="t-k">undefined</span>;</span>
+<span class="ln hot" data-n="33">}</span></code></pre></figure>
+<p>规则很简单：</p>
+<ol><li>按注册顺序遍历，跳过没实现所需方法的。</li><li>没实现 <code>available</code> 的视为一直可用；实现了的要返回 <code>true</code>；抛异常视为不可用。</li><li>返回第一个满足条件的。</li></ol>
+<p>识别和合成是分开挑的，所以可以注册一个只做识别的 provider 和一个只做合成的 provider，各管一边。想要主备切换，就把主引擎先注册、备用后注册，主引擎探活失败时自动落到备用上。</p>
+<aside class="callout c-tip"><div class="c-title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5h4M6.6 14.5h2.8M8 1.6a4.6 4.6 0 0 0-2.7 8.3c.5.4.7.9.7 1.4v.2h4v-.2c0-.5.2-1 .7-1.4A4.6 4.6 0 0 0 8 1.6z"/></svg><span>让 available() 便宜</span></div><div class="c-body"><p><code>available()</code> 没有缓存：每次 <code>/capabilities</code>、<code>/bootstrap</code>、<code>/transcribe</code>、<code>/tts</code> 以及每条语音消息的合成前都会调用。如果探活要发网络请求，建议在 provider 内部缓存几秒结果，并给请求加短超时，否则一个挂掉的引擎会拖慢所有这些接口。</p></div></aside>
+<p>挑出来的结果也决定了 <code>capabilities</code>：识别和合成各自有没有可用引擎，决定 <code>asr</code> / <code>tts</code> 是 <code>server</code> 还是 <code>browser</code>；有合成引擎时 <code>voiceClone</code> 为 <code>true</code>（<button type="button" class="cref" data-ref="6" aria-expanded="false" title="server/src/voice/index.ts:35–45"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:35–45</button>）。</p>
+<h2 id="transcribe识别"><a class="hd" href="#transcribe识别" aria-label="本节链接">#</a>transcribe：识别</h2>
+<p>调用方是 <code>POST /api/voice/transcribe</code>：</p>
+<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>server/src/voice/index.ts:134–147</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code numbered"><code><span class="ln hot" data-n="134">r.<span class="t-f">post</span>(<span class="t-s">'/transcribe'</span>, express.<span class="t-f">raw</span>({ <span class="t-k">type</span>: () =&gt; <span class="t-k">true</span>, limit: <span class="t-s">'25mb'</span> }), <span class="t-k">async</span> (req, res) =&gt; {</span>
+<span class="ln hot" data-n="135">  <span class="t-k">const</span> p = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'transcribe'</span>);</span>
+<span class="ln hot" data-n="136">  <span class="t-k">if</span> (!p?.<span class="t-p">transcribe</span>) <span class="t-k">return</span> res.<span class="t-f">status</span>(<span class="t-n">501</span>).<span class="t-f">json</span>({ error: <span class="t-s">'no server ASR provider; use browser recognition'</span> });</span>
+<span class="ln hot" data-n="137">  <span class="t-k">const</span> convId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">convId</span> || <span class="t-s">''</span>);</span>
+<span class="ln hot" data-n="138">  <span class="t-k">const</span> userId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">userId</span> || <span class="t-s">''</span>);</span>
+<span class="ln hot" data-n="139">  <span class="t-k">const</span> conv = store.<span class="t-f">conversation</span>(convId);</span>
+<span class="ln hot" data-n="140">  <span class="t-k">const</span> langs = conv ? [...<span class="t-k">new</span> <span class="t-f">Set</span>(<span class="t-f">membersOf</span>(conv).<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">nativeLang</span>))] : [];</span>
+<span class="ln hot" data-n="141">  <span class="t-k">try</span> {</span>
+<span class="ln hot" data-n="142">    <span class="t-k">const</span> out = <span class="t-k">await</span> p.<span class="t-f">transcribe</span>(req.<span class="t-p">body</span> <span class="t-k">as</span> <span class="t-t">Buffer</span>, <span class="t-f">String</span>(req.<span class="t-p">headers</span>[<span class="t-s">'content-type'</span>] || <span class="t-s">'audio/webm'</span>), { langs, userId, convId });</span>
+<span class="ln hot" data-n="143">    res.<span class="t-f">json</span>(out);</span>
+<span class="ln hot" data-n="144">  } <span class="t-k">catch</span> (e: any) {</span>
+<span class="ln hot" data-n="145">    res.<span class="t-f">status</span>(<span class="t-n">502</span>).<span class="t-f">json</span>({ error: e?.<span class="t-p">message</span> || <span class="t-f">String</span>(e) });</span>
+<span class="ln hot" data-n="146">  }</span>
+<span class="ln hot" data-n="147">});</span></code></pre></figure>
+<ul><li><strong>请求体</strong>：原始音频字节，<code>express.raw</code> 接受任意 <code>Content-Type</code>，上限 25 MB（<button type="button" class="cref" data-ref="7" aria-expanded="false" title="server/src/voice/index.ts:134"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:134</button>）。</li><li><strong>mime</strong>：取请求头的 <code>Content-Type</code>，缺省按 <code>audio/webm</code>。浏览器 <code>MediaRecorder</code> 常见输出就是 webm/opus，引擎不支持的话要在 provider 里自己转码。</li><li><strong>langs 提示</strong>：<code>hints.langs</code> 是这个会话所有成员母语去重后的列表（<button type="button" class="cref" data-ref="8" aria-expanded="false" title="server/src/voice/index.ts:140"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:140</button>），例如中韩英日四人群就是 <code>['zh', 'ko', 'en', 'ja']</code>。它是&quot;可能出现的语言&quot;，不是&quot;一定是这种语言&quot;：说话人常常中英混说，所以不要把它当成单一语言参数硬传给引擎，更适合用来限定候选集或做自动检测的先验。会话不存在时为空数组。</li><li><strong>userId / convId</strong>：来自 query 参数，原样转给引擎，可用于按人做热词或日志。</li></ul>
+<p>返回值 <code>TranscribeResult</code> 原样作为 JSON 回给客户端（<button type="button" class="cref" data-ref="9" aria-expanded="false" title="server/src/voice/index.ts:143"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:143</button>）。<code>text</code> 必填；<code>emotion</code>、<code>events</code>、<code>prosody</code> 是可选的副产品，客户端可以把 <code>emotion</code> 继续传给 <code>/polish</code>，也可以把它们放进 <code>VoiceInfo</code> 随消息发出，之后合成时会被带进 <code>style</code>。引擎抛错时接口返回 502；没有识别引擎时返回 501，提示客户端改用浏览器识别（<button type="button" class="cref" data-ref="10" aria-expanded="false" title="server/src/voice/index.ts:136"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:136</button>）。</p>
+<h2 id="synthesize合成"><a class="hd" href="#synthesize合成" aria-label="本节链接">#</a>synthesize：合成</h2>
+<p>调用方是语音消息渲染完成后的 <code>synthesizeForMessage</code>，每个接收方调用一次：</p>
+<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>server/src/voice/index.ts:109–117</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code numbered"><code><span class="ln hot" data-n="109"><span class="t-k">const</span> out = <span class="t-k">await</span> p.<span class="t-p">synthesize</span>!(text, r.<span class="t-p">lang</span>, {</span>
+<span class="ln hot" data-n="110">  speakerUserId: m.<span class="t-p">authorId</span>,</span>
+<span class="ln hot" data-n="111">  referenceAudioPath: refPath &amp;&amp; fs.<span class="t-f">existsSync</span>(refPath) ? refPath : <span class="t-k">undefined</span>,</span>
+<span class="ln hot" data-n="112">  style,</span>
+<span class="ln hot" data-n="113">});</span>
+<span class="ln hot" data-n="114"><span class="t-k">const</span> ext = out.<span class="t-p">mime</span>.<span class="t-f">includes</span>(<span class="t-s">'wav'</span>) ? <span class="t-s">'wav'</span> : out.<span class="t-p">mime</span>.<span class="t-f">includes</span>(<span class="t-s">'ogg'</span>) ? <span class="t-s">'ogg'</span> : <span class="t-s">'mp3'</span>;</span>
+<span class="ln hot" data-n="115"><span class="t-k">const</span> file = <span class="t-s">`tts-${m.id}-${r.recipientId}.${ext}`</span>;</span>
+<span class="ln hot" data-n="116">fs.<span class="t-f">writeFileSync</span>(path.<span class="t-f">join</span>(<span class="t-f">audioDir</span>(), file), out.<span class="t-p">audio</span>);</span>
+<span class="ln hot" data-n="117">r.<span class="t-p">tts</span> = { audioUrl: <span class="t-s">`/audio/${file}`</span>, voicePreserved: <span class="t-f">Boolean</span>(out.<span class="t-p">voicePreserved</span>), style: m.<span class="t-p">voice</span>?.<span class="t-p">emotion</span> };</span></code></pre></figure>
+<ul><li><code>text</code>：该接收方的译文；接收方和说话人同语言时是原文。</li><li><code>lang</code>：接收方的母语代码（<code>r.lang</code>），引擎据此选音色。</li><li><code>opts.speakerUserId</code>：说话人 id，可用于给同一个人固定一个音色。</li><li><code>opts.referenceAudioPath</code>：说话人原始录音在磁盘上的路径，只有 <code>/upload</code> 存过且文件确实存在时才给（<button type="button" class="cref" data-ref="11" aria-expanded="false" title="server/src/voice/index.ts:102"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:102</button>、<button type="button" class="cref" data-ref="12" aria-expanded="false" title="server/src/voice/index.ts:111"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:111</button>）。做声音克隆的引擎拿它当参考音频。</li><li><code>opts.style</code>：JSON 字符串。接口注释写的是 <code>{emotion, prosody, instruct}</code>（<button type="button" class="cref" data-ref="13" aria-expanded="false" title="server/src/voice/provider.ts:23–24"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/provider.ts:23–24</button>），当前调用方实际只放了 <code>emotion</code> 和 <code>prosody</code>（<button type="button" class="cref" data-ref="14" aria-expanded="false" title="server/src/voice/index.ts:103"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:103</button>）。</li></ul>
+<p>返回 <code>{audio, mime, voicePreserved?}</code>。服务端按 <code>mime</code> 里是否含 <code>wav</code> / <code>ogg</code> 决定扩展名，其余一律存成 <code>.mp3</code>（<button type="button" class="cref" data-ref="15" aria-expanded="false" title="server/src/voice/index.ts:114"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:114</button>）。<code>voicePreserved</code> 要如实填：只有真的用了说话人音色才返回 <code>true</code>，界面靠它标注&quot;保留了音色 / 未保留音色&quot;。单个接收方合成抛错只会打日志，不影响其他接收方。</p>
+<h2 id="音频文件放在哪"><a class="hd" href="#音频文件放在哪" aria-label="本节链接">#</a>音频文件放在哪</h2>
+<ul><li>目录是 <code>&lt;DATA_DIR&gt;/audio</code>，<code>DATA_DIR</code> 默认是仓库根下的 <code>data</code>（<button type="button" class="cref" data-ref="16" aria-expanded="false" title="server/src/config.ts:16"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>config.ts:16</button>）；服务端加载存储时自动创建（<button type="button" class="cref" data-ref="17" aria-expanded="false" title="server/src/store.ts:27"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>store.ts:27</button>）。</li><li>原始录音由 <code>POST /api/voice/upload</code> 写入，文件名 <code>rec-&lt;id&gt;.&lt;ext&gt;</code>，同样是 25 MB 上限，扩展名按 mime 推断（wav / ogg / m4a / mp3，其余 webm），并记一条 <code>voice.recorded</code> 埋点（<button type="button" class="cref" data-ref="18" aria-expanded="false" title="server/src/voice/index.ts:160–167"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:160–167</button>）。</li><li>合成结果文件名 <code>tts-&lt;消息id&gt;-&lt;接收方id&gt;.&lt;ext&gt;</code>，同一条消息重新合成会覆盖。</li><li>整个目录以 <code>/audio</code> 静态挂出（<button type="button" class="cref" data-ref="19" aria-expanded="false" title="server/src/index.ts:370"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:370</button>），生产构建下的前端路由回退会绕开 <code>/audio</code>（<button type="button" class="cref" data-ref="20" aria-expanded="false" title="server/src/index.ts:376"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:376</button>）。</li></ul>
+<aside class="callout c-warn"><div class="c-title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.6 13.5H1.4z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg><span>已知限制</span></div><div class="c-body"><p><code>/audio</code> 是不带鉴权的静态目录，知道文件名就能下载；文件也没有清理机制。演示和课程评估规模没问题，真实部署前需要补访问控制和过期清理。</p></div></aside>
+<h2 id="最小示例"><a class="hd" href="#最小示例" aria-label="本节链接">#</a>最小示例</h2>
+<p>下面是一个<strong>示例</strong>，不在仓库里。它假设本机有一个语音 sidecar 服务（地址和三个接口 <code>/health</code>、<code>/asr</code>、<code>/tts</code> 都是假设的），展示一个 provider 需要做的全部事情：探活带缓存和超时、识别时把语言提示传过去、合成时如实回报是否保留了音色。</p>
+<figure class="codefig"><figcaption><span class="lang">ts</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-c">// server/src/voice/providers/sidecar.ts（示例，sidecar 地址与接口均为假设）</span>
+<span class="t-k">import</span> fs <span class="t-k">from</span> <span class="t-s">'node:fs'</span>;
+<span class="t-k">import</span> <span class="t-k">type</span> { <span class="t-t">VoiceProvider</span> } <span class="t-k">from</span> <span class="t-s">'../provider.js'</span>;
+
+<span class="t-k">const</span> <span class="t-t">BASE</span> = process.<span class="t-p">env</span>.<span class="t-p">VOICE_SIDECAR_URL</span> || <span class="t-s">'http://127.0.0.1:9000'</span>;
+<span class="t-k">let</span> probe = { at: <span class="t-n">0</span>, ok: <span class="t-k">false</span> };
+
+<span class="t-k">export</span> <span class="t-k">const</span> sidecarProvider: <span class="t-t">VoiceProvider</span> = {
+  name: <span class="t-s">'sidecar'</span>,
+
+  <span class="t-k">async</span> <span class="t-f">available</span>() {
+    <span class="t-k">if</span> (<span class="t-t">Date</span>.<span class="t-f">now</span>() - probe.<span class="t-p">at</span> &lt; <span class="t-n">10_000</span>) <span class="t-k">return</span> probe.<span class="t-p">ok</span>; <span class="t-c">// 缓存 10 秒</span>
+    <span class="t-k">const</span> ok = <span class="t-k">await</span> <span class="t-f">fetch</span>(<span class="t-s">`${BASE}/health`</span>, { signal: <span class="t-t">AbortSignal</span>.<span class="t-f">timeout</span>(<span class="t-n">1500</span>) })
+      .<span class="t-f">then</span>((r) =&gt; r.<span class="t-p">ok</span>)
+      .<span class="t-k">catch</span>(() =&gt; <span class="t-k">false</span>);
+    probe = { at: <span class="t-t">Date</span>.<span class="t-f">now</span>(), ok };
+    <span class="t-k">return</span> ok;
+  },
+
+  <span class="t-k">async</span> <span class="t-f">transcribe</span>(audio, mime, hints) {
+    <span class="t-k">const</span> res = <span class="t-k">await</span> <span class="t-f">fetch</span>(<span class="t-s">`${BASE}/asr?langs=${hints.langs.join(',')}`</span>, {
+      method: <span class="t-s">'POST'</span>,
+      headers: { <span class="t-s">'Content-Type'</span>: mime },
+      body: audio,
+    });
+    <span class="t-k">if</span> (!res.<span class="t-p">ok</span>) <span class="t-k">throw</span> <span class="t-k">new</span> <span class="t-f">Error</span>(<span class="t-s">`sidecar asr HTTP ${res.status}`</span>);
+    <span class="t-k">const</span> out = (<span class="t-k">await</span> res.<span class="t-f">json</span>()) <span class="t-k">as</span> { text: string; lang?: string; emotion?: string };
+    <span class="t-k">return</span> { text: out.<span class="t-p">text</span>, langs: out.<span class="t-p">lang</span> ? [out.<span class="t-p">lang</span>] : <span class="t-k">undefined</span>, emotion: out.<span class="t-p">emotion</span> };
+  },
+
+  <span class="t-k">async</span> <span class="t-f">synthesize</span>(text, lang, opts) {
+    <span class="t-k">const</span> form = <span class="t-k">new</span> <span class="t-f">FormData</span>();
+    form.<span class="t-k">set</span>(<span class="t-s">'text'</span>, text);
+    form.<span class="t-k">set</span>(<span class="t-s">'lang'</span>, lang);
+    <span class="t-k">if</span> (opts.<span class="t-p">style</span>) form.<span class="t-k">set</span>(<span class="t-s">'style'</span>, opts.<span class="t-p">style</span>);
+    <span class="t-k">if</span> (opts.<span class="t-p">referenceAudioPath</span>) form.<span class="t-k">set</span>(<span class="t-s">'ref'</span>, <span class="t-k">new</span> <span class="t-f">Blob</span>([fs.<span class="t-f">readFileSync</span>(opts.<span class="t-p">referenceAudioPath</span>)]));
+    <span class="t-k">const</span> res = <span class="t-k">await</span> <span class="t-f">fetch</span>(<span class="t-s">`${BASE}/tts`</span>, { method: <span class="t-s">'POST'</span>, body: form });
+    <span class="t-k">if</span> (!res.<span class="t-p">ok</span>) <span class="t-k">throw</span> <span class="t-k">new</span> <span class="t-f">Error</span>(<span class="t-s">`sidecar tts HTTP ${res.status}`</span>);
+    <span class="t-k">return</span> {
+      audio: <span class="t-t">Buffer</span>.<span class="t-k">from</span>(<span class="t-k">await</span> res.<span class="t-f">arrayBuffer</span>()),
+      mime: res.<span class="t-p">headers</span>.<span class="t-k">get</span>(<span class="t-s">'content-type'</span>) || <span class="t-s">'audio/mpeg'</span>,
+      voicePreserved: res.<span class="t-p">headers</span>.<span class="t-k">get</span>(<span class="t-s">'x-voice-cloned'</span>) === <span class="t-s">'1'</span>,
+    };
+  },
+};</code></pre></figure>
+<p>然后在 <code>providers/index.ts</code> 里注册：</p>
+<figure class="codefig"><figcaption><span class="lang">ts</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-c">// server/src/voice/providers/index.ts（示例）</span>
+<span class="t-k">import</span> { registerVoiceProvider } <span class="t-k">from</span> <span class="t-s">'../index.js'</span>;
+<span class="t-k">import</span> { sidecarProvider } <span class="t-k">from</span> <span class="t-s">'./sidecar.js'</span>;
+
+<span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">registerProviders</span>() {
+  <span class="t-f">registerVoiceProvider</span>(sidecarProvider);
+}</code></pre></figure>
+<p>接好之后可以这样自检：<code>GET /api/voice/capabilities</code> 应返回 <code>asr: 'server'</code>、<code>tts: 'server'</code>、<code>provider: 'sidecar'</code>；把 sidecar 停掉再请求一次，应变回 <code>browser</code>。</p>
+<h2 id="设计取舍"><a class="hd" href="#设计取舍" aria-label="本节链接">#</a>设计取舍</h2>
+<ul><li><strong>接口按能力拆，不按厂商拆</strong>。识别和合成分开可选、分开挑选，方便&quot;一家识别 + 另一家合成&quot;的组合，也方便某一项退回浏览器而另一项仍在服务端。</li><li><strong>探活放在 provider 里</strong>。服务端不知道每个引擎怎样算&quot;活着&quot;，交给实现者决定；代价是调用方不做缓存，探活成本要由实现者自己控制。</li><li><strong>参考音频传路径不传字节</strong>。合成在服务端进程内调用，直接给磁盘路径最省事；如果引擎跑在另一台机器上，provider 要自己读文件再上传，如上面示例那样。</li></ul></div>
+  <template id="cref-1"><div class="cref-head"><span>server/src/voice/providers/index.ts:5–10</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="5"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">registerProviders</span>() {</span>
+<span class="ln hot" data-n="6">  <span class="t-c">// e.g.</span></span>
+<span class="ln hot" data-n="7">  <span class="t-c">// import { sidecarProvider } from './sidecar.js';</span></span>
+<span class="ln hot" data-n="8">  <span class="t-c">// registerVoiceProvider(sidecarProvider);</span></span>
+<span class="ln hot" data-n="9">  <span class="t-k">void</span> registerVoiceProvider;</span>
+<span class="ln hot" data-n="10">}</span></code></pre></template><template id="cref-2"><div class="cref-head"><span>server/src/voice/index.ts:43</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="40">    tts: tts ? <span class="t-s">'server'</span> : <span class="t-s">'browser'</span>,</span>
+<span class="ln" data-n="41">    voiceClone: <span class="t-f">Boolean</span>(tts),</span>
+<span class="ln" data-n="42">    polish: <span class="t-k">true</span>,</span>
+<span class="ln hot" data-n="43">    provider: asr?.<span class="t-p">name</span> || tts?.<span class="t-p">name</span>,</span>
+<span class="ln" data-n="44">  };</span>
+<span class="ln" data-n="45">}</span>
+<span class="ln" data-n="46"> </span>
+<span class="ln" data-n="47"><span class="t-c">/** Map removed fragments back to offsets in the raw transcript, in order. */</span></span>
+<span class="ln" data-n="48"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">locateRemoved</span>(raw: string, removed: { text: string; reason?: string }[]): <span class="t-t">RemovedSpan</span>[] {</span></code></pre></template><template id="cref-3"><div class="cref-head"><span>server/src/voice/index.ts:16–19</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="16"><span class="t-k">const</span> providers: <span class="t-t">VoiceProvider</span>[] = [];</span>
+<span class="ln hot" data-n="17"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">registerVoiceProvider</span>(p: <span class="t-t">VoiceProvider</span>) {</span>
+<span class="ln hot" data-n="18">  providers.<span class="t-f">push</span>(p);</span>
+<span class="ln hot" data-n="19">}</span></code></pre></template><template id="cref-4"><div class="cref-head"><span>server/src/voice/provider.ts:1</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="1"><span class="t-c">// Voice provider contract. Implement it in ./providers/&lt;name&gt;.ts and register it in ./providers/index.ts.</span></span>
+<span class="ln" data-n="2"><span class="t-k">import</span> <span class="t-k">type</span> { <span class="t-t">Prosody</span> } <span class="t-k">from</span> <span class="t-s">'../../../shared/types.js'</span>;</span>
+<span class="ln" data-n="3"> </span>
+<span class="ln" data-n="4"><span class="t-k">export</span> <span class="t-k">interface</span> <span class="t-t">TranscribeHints</span> {</span>
+<span class="ln" data-n="5">  langs: string[]; <span class="t-c">// likely languages (members' languages)</span></span>
+<span class="ln" data-n="6">  userId: string;</span></code></pre></template><template id="cref-5"><div class="cref-head"><span>server/src/index.ts:437–441</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="437"><span class="t-f">registerProviders</span>();</span>
+<span class="ln hot" data-n="438"><span class="t-k">await</span> <span class="t-f">seedIfEmpty</span>();</span>
+<span class="ln hot" data-n="439">server.<span class="t-f">listen</span>(config.<span class="t-p">port</span>, config.<span class="t-p">host</span>, () =&gt; {</span>
+<span class="ln hot" data-n="440">  console.<span class="t-f">log</span>(<span class="t-s">`言外 Subtext server on http://localhost:${config.port}  (LLM: ${llmConfigured() ? config.llm.model : 'NOT CONFIGURED'})`</span>);</span>
+<span class="ln hot" data-n="441">});</span></code></pre></template><template id="cref-6"><div class="cref-head"><span>server/src/voice/index.ts:35–45</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="35"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> <span class="t-f">capabilities</span>(): <span class="t-t">Promise</span>&lt;<span class="t-t">VoiceCapabilities</span>&gt; {</span>
+<span class="ln hot" data-n="36">  <span class="t-k">const</span> asr = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'transcribe'</span>);</span>
+<span class="ln hot" data-n="37">  <span class="t-k">const</span> tts = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'synthesize'</span>);</span>
+<span class="ln hot" data-n="38">  <span class="t-k">return</span> {</span>
+<span class="ln hot" data-n="39">    asr: asr ? <span class="t-s">'server'</span> : <span class="t-s">'browser'</span>,</span>
+<span class="ln hot" data-n="40">    tts: tts ? <span class="t-s">'server'</span> : <span class="t-s">'browser'</span>,</span>
+<span class="ln hot" data-n="41">    voiceClone: <span class="t-f">Boolean</span>(tts),</span>
+<span class="ln hot" data-n="42">    polish: <span class="t-k">true</span>,</span>
+<span class="ln hot" data-n="43">    provider: asr?.<span class="t-p">name</span> || tts?.<span class="t-p">name</span>,</span>
+<span class="ln hot" data-n="44">  };</span>
+<span class="ln hot" data-n="45">}</span></code></pre></template><template id="cref-7"><div class="cref-head"><span>server/src/voice/index.ts:134</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="131">r.<span class="t-k">get</span>(<span class="t-s">'/capabilities'</span>, <span class="t-k">async</span> (_req, res) =&gt; res.<span class="t-f">json</span>(<span class="t-k">await</span> <span class="t-f">capabilities</span>()));</span>
+<span class="ln" data-n="132"> </span>
+<span class="ln" data-n="133"><span class="t-c">// raw audio body; query: userId, convId</span></span>
+<span class="ln hot" data-n="134">r.<span class="t-f">post</span>(<span class="t-s">'/transcribe'</span>, express.<span class="t-f">raw</span>({ <span class="t-k">type</span>: () =&gt; <span class="t-k">true</span>, limit: <span class="t-s">'25mb'</span> }), <span class="t-k">async</span> (req, res) =&gt; {</span>
+<span class="ln" data-n="135">  <span class="t-k">const</span> p = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'transcribe'</span>);</span>
+<span class="ln" data-n="136">  <span class="t-k">if</span> (!p?.<span class="t-p">transcribe</span>) <span class="t-k">return</span> res.<span class="t-f">status</span>(<span class="t-n">501</span>).<span class="t-f">json</span>({ error: <span class="t-s">'no server ASR provider; use browser recognition'</span> });</span>
+<span class="ln" data-n="137">  <span class="t-k">const</span> convId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">convId</span> || <span class="t-s">''</span>);</span>
+<span class="ln" data-n="138">  <span class="t-k">const</span> userId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">userId</span> || <span class="t-s">''</span>);</span>
+<span class="ln" data-n="139">  <span class="t-k">const</span> conv = store.<span class="t-f">conversation</span>(convId);</span></code></pre></template><template id="cref-8"><div class="cref-head"><span>server/src/voice/index.ts:140</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="137"><span class="t-k">const</span> convId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">convId</span> || <span class="t-s">''</span>);</span>
+<span class="ln" data-n="138"><span class="t-k">const</span> userId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">userId</span> || <span class="t-s">''</span>);</span>
+<span class="ln" data-n="139"><span class="t-k">const</span> conv = store.<span class="t-f">conversation</span>(convId);</span>
+<span class="ln hot" data-n="140"><span class="t-k">const</span> langs = conv ? [...<span class="t-k">new</span> <span class="t-f">Set</span>(<span class="t-f">membersOf</span>(conv).<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">nativeLang</span>))] : [];</span>
+<span class="ln" data-n="141"><span class="t-k">try</span> {</span>
+<span class="ln" data-n="142">  <span class="t-k">const</span> out = <span class="t-k">await</span> p.<span class="t-f">transcribe</span>(req.<span class="t-p">body</span> <span class="t-k">as</span> <span class="t-t">Buffer</span>, <span class="t-f">String</span>(req.<span class="t-p">headers</span>[<span class="t-s">'content-type'</span>] || <span class="t-s">'audio/webm'</span>), { langs, userId, convId });</span>
+<span class="ln" data-n="143">  res.<span class="t-f">json</span>(out);</span>
+<span class="ln" data-n="144">} <span class="t-k">catch</span> (e: any) {</span>
+<span class="ln" data-n="145">  res.<span class="t-f">status</span>(<span class="t-n">502</span>).<span class="t-f">json</span>({ error: e?.<span class="t-p">message</span> || <span class="t-f">String</span>(e) });</span></code></pre></template><template id="cref-9"><div class="cref-head"><span>server/src/voice/index.ts:143</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="140">  <span class="t-k">const</span> langs = conv ? [...<span class="t-k">new</span> <span class="t-f">Set</span>(<span class="t-f">membersOf</span>(conv).<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">nativeLang</span>))] : [];</span>
+<span class="ln" data-n="141">  <span class="t-k">try</span> {</span>
+<span class="ln" data-n="142">    <span class="t-k">const</span> out = <span class="t-k">await</span> p.<span class="t-f">transcribe</span>(req.<span class="t-p">body</span> <span class="t-k">as</span> <span class="t-t">Buffer</span>, <span class="t-f">String</span>(req.<span class="t-p">headers</span>[<span class="t-s">'content-type'</span>] || <span class="t-s">'audio/webm'</span>), { langs, userId, convId });</span>
+<span class="ln hot" data-n="143">    res.<span class="t-f">json</span>(out);</span>
+<span class="ln" data-n="144">  } <span class="t-k">catch</span> (e: any) {</span>
+<span class="ln" data-n="145">    res.<span class="t-f">status</span>(<span class="t-n">502</span>).<span class="t-f">json</span>({ error: e?.<span class="t-p">message</span> || <span class="t-f">String</span>(e) });</span>
+<span class="ln" data-n="146">  }</span>
+<span class="ln" data-n="147">});</span>
+<span class="ln" data-n="148"> </span></code></pre></template><template id="cref-10"><div class="cref-head"><span>server/src/voice/index.ts:136</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="133"><span class="t-c">// raw audio body; query: userId, convId</span></span>
+<span class="ln" data-n="134">r.<span class="t-f">post</span>(<span class="t-s">'/transcribe'</span>, express.<span class="t-f">raw</span>({ <span class="t-k">type</span>: () =&gt; <span class="t-k">true</span>, limit: <span class="t-s">'25mb'</span> }), <span class="t-k">async</span> (req, res) =&gt; {</span>
+<span class="ln" data-n="135">  <span class="t-k">const</span> p = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'transcribe'</span>);</span>
+<span class="ln hot" data-n="136">  <span class="t-k">if</span> (!p?.<span class="t-p">transcribe</span>) <span class="t-k">return</span> res.<span class="t-f">status</span>(<span class="t-n">501</span>).<span class="t-f">json</span>({ error: <span class="t-s">'no server ASR provider; use browser recognition'</span> });</span>
+<span class="ln" data-n="137">  <span class="t-k">const</span> convId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">convId</span> || <span class="t-s">''</span>);</span>
+<span class="ln" data-n="138">  <span class="t-k">const</span> userId = <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">userId</span> || <span class="t-s">''</span>);</span>
+<span class="ln" data-n="139">  <span class="t-k">const</span> conv = store.<span class="t-f">conversation</span>(convId);</span>
+<span class="ln" data-n="140">  <span class="t-k">const</span> langs = conv ? [...<span class="t-k">new</span> <span class="t-f">Set</span>(<span class="t-f">membersOf</span>(conv).<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">nativeLang</span>))] : [];</span>
+<span class="ln" data-n="141">  <span class="t-k">try</span> {</span></code></pre></template><template id="cref-11"><div class="cref-head"><span>server/src/voice/index.ts:102</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="99"><span class="t-k">if</span> (m.<span class="t-p">sentVia</span> !== <span class="t-s">'voice'</span>) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="100"><span class="t-k">const</span> p = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'synthesize'</span>);</span>
+<span class="ln" data-n="101"><span class="t-k">if</span> (!p?.<span class="t-p">synthesize</span>) <span class="t-k">return</span>; <span class="t-c">// browser speechSynthesis fallback on the client</span></span>
+<span class="ln hot" data-n="102"><span class="t-k">const</span> refPath = m.<span class="t-p">voice</span>?.<span class="t-p">audioUrl</span> ? path.<span class="t-f">join</span>(<span class="t-f">audioDir</span>(), path.<span class="t-f">basename</span>(m.<span class="t-p">voice</span>.<span class="t-p">audioUrl</span>)) : <span class="t-k">undefined</span>;</span>
+<span class="ln" data-n="103"><span class="t-k">const</span> style = <span class="t-t">JSON</span>.<span class="t-f">stringify</span>({ emotion: m.<span class="t-p">voice</span>?.<span class="t-p">emotion</span>, prosody: m.<span class="t-p">voice</span>?.<span class="t-p">prosody</span> });</span>
+<span class="ln" data-n="104"><span class="t-k">await</span> <span class="t-t">Promise</span>.<span class="t-f">all</span>(</span>
+<span class="ln" data-n="105">  <span class="t-t">Object</span>.<span class="t-f">values</span>(m.<span class="t-p">renderings</span>).<span class="t-f">map</span>(<span class="t-k">async</span> (r) =&gt; {</span>
+<span class="ln" data-n="106">    <span class="t-k">const</span> text = r.<span class="t-p">status</span> === <span class="t-s">'done'</span> ? r.<span class="t-p">text</span> : r.<span class="t-p">status</span> === <span class="t-s">'same-lang'</span> ? m.<span class="t-p">original</span>.<span class="t-p">text</span> : <span class="t-k">undefined</span>;</span>
+<span class="ln" data-n="107">    <span class="t-k">if</span> (!text) <span class="t-k">return</span>;</span></code></pre></template><template id="cref-12"><div class="cref-head"><span>server/src/voice/index.ts:111</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="108"><span class="t-k">try</span> {</span>
+<span class="ln" data-n="109">  <span class="t-k">const</span> out = <span class="t-k">await</span> p.<span class="t-p">synthesize</span>!(text, r.<span class="t-p">lang</span>, {</span>
+<span class="ln" data-n="110">    speakerUserId: m.<span class="t-p">authorId</span>,</span>
+<span class="ln hot" data-n="111">    referenceAudioPath: refPath &amp;&amp; fs.<span class="t-f">existsSync</span>(refPath) ? refPath : <span class="t-k">undefined</span>,</span>
+<span class="ln" data-n="112">    style,</span>
+<span class="ln" data-n="113">  });</span>
+<span class="ln" data-n="114">  <span class="t-k">const</span> ext = out.<span class="t-p">mime</span>.<span class="t-f">includes</span>(<span class="t-s">'wav'</span>) ? <span class="t-s">'wav'</span> : out.<span class="t-p">mime</span>.<span class="t-f">includes</span>(<span class="t-s">'ogg'</span>) ? <span class="t-s">'ogg'</span> : <span class="t-s">'mp3'</span>;</span>
+<span class="ln" data-n="115">  <span class="t-k">const</span> file = <span class="t-s">`tts-${m.id}-${r.recipientId}.${ext}`</span>;</span>
+<span class="ln" data-n="116">  fs.<span class="t-f">writeFileSync</span>(path.<span class="t-f">join</span>(<span class="t-f">audioDir</span>(), file), out.<span class="t-p">audio</span>);</span></code></pre></template><template id="cref-13"><div class="cref-head"><span>server/src/voice/provider.ts:23–24</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="23"><span class="t-c">/** JSON string: {emotion, prosody, instruct} */</span></span>
+<span class="ln hot" data-n="24">style?: string;</span></code></pre></template><template id="cref-14"><div class="cref-head"><span>server/src/voice/index.ts:103</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="100"><span class="t-k">const</span> p = <span class="t-k">await</span> <span class="t-f">activeProvider</span>(<span class="t-s">'synthesize'</span>);</span>
+<span class="ln" data-n="101"><span class="t-k">if</span> (!p?.<span class="t-p">synthesize</span>) <span class="t-k">return</span>; <span class="t-c">// browser speechSynthesis fallback on the client</span></span>
+<span class="ln" data-n="102"><span class="t-k">const</span> refPath = m.<span class="t-p">voice</span>?.<span class="t-p">audioUrl</span> ? path.<span class="t-f">join</span>(<span class="t-f">audioDir</span>(), path.<span class="t-f">basename</span>(m.<span class="t-p">voice</span>.<span class="t-p">audioUrl</span>)) : <span class="t-k">undefined</span>;</span>
+<span class="ln hot" data-n="103"><span class="t-k">const</span> style = <span class="t-t">JSON</span>.<span class="t-f">stringify</span>({ emotion: m.<span class="t-p">voice</span>?.<span class="t-p">emotion</span>, prosody: m.<span class="t-p">voice</span>?.<span class="t-p">prosody</span> });</span>
+<span class="ln" data-n="104"><span class="t-k">await</span> <span class="t-t">Promise</span>.<span class="t-f">all</span>(</span>
+<span class="ln" data-n="105">  <span class="t-t">Object</span>.<span class="t-f">values</span>(m.<span class="t-p">renderings</span>).<span class="t-f">map</span>(<span class="t-k">async</span> (r) =&gt; {</span>
+<span class="ln" data-n="106">    <span class="t-k">const</span> text = r.<span class="t-p">status</span> === <span class="t-s">'done'</span> ? r.<span class="t-p">text</span> : r.<span class="t-p">status</span> === <span class="t-s">'same-lang'</span> ? m.<span class="t-p">original</span>.<span class="t-p">text</span> : <span class="t-k">undefined</span>;</span>
+<span class="ln" data-n="107">    <span class="t-k">if</span> (!text) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="108">    <span class="t-k">try</span> {</span></code></pre></template><template id="cref-15"><div class="cref-head"><span>server/src/voice/index.ts:114</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="111">    referenceAudioPath: refPath &amp;&amp; fs.<span class="t-f">existsSync</span>(refPath) ? refPath : <span class="t-k">undefined</span>,</span>
+<span class="ln" data-n="112">    style,</span>
+<span class="ln" data-n="113">  });</span>
+<span class="ln hot" data-n="114">  <span class="t-k">const</span> ext = out.<span class="t-p">mime</span>.<span class="t-f">includes</span>(<span class="t-s">'wav'</span>) ? <span class="t-s">'wav'</span> : out.<span class="t-p">mime</span>.<span class="t-f">includes</span>(<span class="t-s">'ogg'</span>) ? <span class="t-s">'ogg'</span> : <span class="t-s">'mp3'</span>;</span>
+<span class="ln" data-n="115">  <span class="t-k">const</span> file = <span class="t-s">`tts-${m.id}-${r.recipientId}.${ext}`</span>;</span>
+<span class="ln" data-n="116">  fs.<span class="t-f">writeFileSync</span>(path.<span class="t-f">join</span>(<span class="t-f">audioDir</span>(), file), out.<span class="t-p">audio</span>);</span>
+<span class="ln" data-n="117">  r.<span class="t-p">tts</span> = { audioUrl: <span class="t-s">`/audio/${file}`</span>, voicePreserved: <span class="t-f">Boolean</span>(out.<span class="t-p">voicePreserved</span>), style: m.<span class="t-p">voice</span>?.<span class="t-p">emotion</span> };</span>
+<span class="ln" data-n="118">} <span class="t-k">catch</span> (e: any) {</span>
+<span class="ln" data-n="119">  console.<span class="t-f">error</span>(<span class="t-s">'[tts]'</span>, e?.<span class="t-p">message</span>);</span></code></pre></template><template id="cref-16"><div class="cref-head"><span>server/src/config.ts:16</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="13"><span class="t-k">export</span> <span class="t-k">const</span> config = {</span>
+<span class="ln" data-n="14">  port: <span class="t-f">Number</span>(process.<span class="t-p">env</span>.<span class="t-p">PORT</span> || <span class="t-n">8787</span>),</span>
+<span class="ln" data-n="15">  host: process.<span class="t-p">env</span>.<span class="t-p">HOST</span> || <span class="t-s">'0.0.0.0'</span>,</span>
+<span class="ln hot" data-n="16">  dataDir: path.<span class="t-f">resolve</span>(<span class="t-t">ROOT</span>, process.<span class="t-p">env</span>.<span class="t-p">DATA_DIR</span> || <span class="t-s">'data'</span>),</span>
+<span class="ln" data-n="17">  llm: {</span>
+<span class="ln" data-n="18">    baseUrl: (process.<span class="t-p">env</span>.<span class="t-p">LLM_BASE_URL</span> || <span class="t-s">'https://api.deepseek.com'</span>).<span class="t-f">replace</span>(/\/$/, <span class="t-s">''</span>),</span>
+<span class="ln" data-n="19">    apiKey: process.<span class="t-p">env</span>.<span class="t-p">LLM_API_KEY</span> || <span class="t-s">''</span>,</span>
+<span class="ln" data-n="20">    <span class="t-c">/** main model: renderings, misunderstanding, private Q&amp;A */</span></span>
+<span class="ln" data-n="21">    model: process.<span class="t-p">env</span>.<span class="t-p">LLM_MODEL</span> || <span class="t-s">'deepseek-chat'</span>,</span></code></pre></template><template id="cref-17"><div class="cref-head"><span>server/src/store.ts:27</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="24"> </span>
+<span class="ln" data-n="25"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">loadStore</span>(): boolean {</span>
+<span class="ln" data-n="26">  fs.<span class="t-f">mkdirSync</span>(config.<span class="t-p">dataDir</span>, { recursive: <span class="t-k">true</span> });</span>
+<span class="ln hot" data-n="27">  fs.<span class="t-f">mkdirSync</span>(path.<span class="t-f">join</span>(config.<span class="t-p">dataDir</span>, <span class="t-s">'audio'</span>), { recursive: <span class="t-k">true</span> });</span>
+<span class="ln" data-n="28">  <span class="t-k">if</span> (fs.<span class="t-f">existsSync</span>(<span class="t-f">dbFile</span>())) {</span>
+<span class="ln" data-n="29">    <span class="t-k">try</span> {</span>
+<span class="ln" data-n="30">      db = <span class="t-t">JSON</span>.<span class="t-f">parse</span>(fs.<span class="t-f">readFileSync</span>(<span class="t-f">dbFile</span>(), <span class="t-s">'utf8'</span>));</span>
+<span class="ln" data-n="31">      <span class="t-k">return</span> <span class="t-k">true</span>;</span>
+<span class="ln" data-n="32">    } <span class="t-k">catch</span> (e) {</span></code></pre></template><template id="cref-18"><div class="cref-head"><span>server/src/voice/index.ts:160–167</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="160">r.<span class="t-f">post</span>(<span class="t-s">'/upload'</span>, express.<span class="t-f">raw</span>({ <span class="t-k">type</span>: () =&gt; <span class="t-k">true</span>, limit: <span class="t-s">'25mb'</span> }), (req, res) =&gt; {</span>
+<span class="ln hot" data-n="161">  <span class="t-k">const</span> mime = <span class="t-f">String</span>(req.<span class="t-p">headers</span>[<span class="t-s">'content-type'</span>] || <span class="t-s">'audio/webm'</span>);</span>
+<span class="ln hot" data-n="162">  <span class="t-k">const</span> ext = mime.<span class="t-f">includes</span>(<span class="t-s">'wav'</span>) ? <span class="t-s">'wav'</span> : mime.<span class="t-f">includes</span>(<span class="t-s">'ogg'</span>) ? <span class="t-s">'ogg'</span> : mime.<span class="t-f">includes</span>(<span class="t-s">'mp4'</span>) || mime.<span class="t-f">includes</span>(<span class="t-s">'m4a'</span>) ? <span class="t-s">'m4a'</span> : mime.<span class="t-f">includes</span>(<span class="t-s">'mpeg'</span>) ? <span class="t-s">'mp3'</span> : <span class="t-s">'webm'</span>;</span>
+<span class="ln hot" data-n="163">  <span class="t-k">const</span> file = <span class="t-s">`rec-${newId()}.${ext}`</span>;</span>
+<span class="ln hot" data-n="164">  fs.<span class="t-f">writeFileSync</span>(path.<span class="t-f">join</span>(<span class="t-f">audioDir</span>(), file), req.<span class="t-p">body</span> <span class="t-k">as</span> <span class="t-t">Buffer</span>);</span>
+<span class="ln hot" data-n="165">  <span class="t-f">logEvent</span>({ name: <span class="t-s">'voice.recorded'</span>, userId: <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">userId</span> || <span class="t-s">''</span>), convId: <span class="t-f">String</span>(req.<span class="t-p">query</span>.<span class="t-p">convId</span> || <span class="t-s">''</span>) });</span>
+<span class="ln hot" data-n="166">  res.<span class="t-f">json</span>({ audioUrl: <span class="t-s">`/audio/${file}`</span> });</span>
+<span class="ln hot" data-n="167">});</span></code></pre></template><template id="cref-19"><div class="cref-head"><span>server/src/index.ts:370</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="367"> </span>
+<span class="ln" data-n="368"><span class="t-c">// ---- voice</span></span>
+<span class="ln" data-n="369">app.<span class="t-f">use</span>(<span class="t-s">'/api/voice'</span>, <span class="t-f">voiceRouter</span>());</span>
+<span class="ln hot" data-n="370">app.<span class="t-f">use</span>(<span class="t-s">'/audio'</span>, express.<span class="t-k">static</span>(path.<span class="t-f">join</span>(config.<span class="t-p">dataDir</span>, <span class="t-s">'audio'</span>)));</span>
+<span class="ln" data-n="371"> </span>
+<span class="ln" data-n="372"><span class="t-c">// ---- static web build (production)</span></span>
+<span class="ln" data-n="373"><span class="t-k">const</span> webDist = path.<span class="t-f">join</span>(<span class="t-t">ROOT</span>, <span class="t-s">'web'</span>, <span class="t-s">'dist'</span>);</span>
+<span class="ln" data-n="374"><span class="t-k">if</span> (fs.<span class="t-f">existsSync</span>(webDist)) {</span>
+<span class="ln" data-n="375">  app.<span class="t-f">use</span>(express.<span class="t-k">static</span>(webDist));</span></code></pre></template><template id="cref-20"><div class="cref-head"><span>server/src/index.ts:376</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="373"><span class="t-k">const</span> webDist = path.<span class="t-f">join</span>(<span class="t-t">ROOT</span>, <span class="t-s">'web'</span>, <span class="t-s">'dist'</span>);</span>
+<span class="ln" data-n="374"><span class="t-k">if</span> (fs.<span class="t-f">existsSync</span>(webDist)) {</span>
+<span class="ln" data-n="375">  app.<span class="t-f">use</span>(express.<span class="t-k">static</span>(webDist));</span>
+<span class="ln hot" data-n="376">  app.<span class="t-k">get</span>(/^\/(?!api|audio|ws).*/, (_req, res) =&gt; res.<span class="t-f">sendFile</span>(path.<span class="t-f">join</span>(webDist, <span class="t-s">'index.html'</span>)));</span>
+<span class="ln" data-n="377">}</span>
+<span class="ln" data-n="378"> </span>
+<span class="ln" data-n="379"><span class="t-c">// ---------------------------------------------------------------- WebSocket</span></span>
+<span class="ln" data-n="380"><span class="t-k">const</span> server = http.<span class="t-f">createServer</span>(app);</span>
+<span class="ln" data-n="381"><span class="t-k">const</span> wss = <span class="t-k">new</span> <span class="t-f">WebSocketServer</span>({ server, path: <span class="t-s">'/ws'</span> });</span></code></pre></template>
+  <nav class="pn" aria-label="上一篇和下一篇"><a class="pv" href="voice.html"><small>上一篇</small><b>语音整理与语音对语音</b></a><a class="nx" href="models.html"><small>下一篇</small><b>模型接入与推理强度</b></a></nav>
+  <div class="edit">这一页有错或过时了？改 <code>landing/docs/_src/content/engineering/voice-provider.md</code> 后重新运行 <code>node landing/docs/_src/build.mjs</code>。</div>
+</article>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-in"><div class="toc-h">本页目录</div><ol><li class="l2"><a href="#接口" data-id="接口">接口</a></li><li class="l2"><a href="#注册与选用" data-id="注册与选用">注册与选用</a></li><li class="l2"><a href="#transcribe识别" data-id="transcribe识别">transcribe：识别</a></li><li class="l2"><a href="#synthesize合成" data-id="synthesize合成">synthesize：合成</a></li><li class="l2"><a href="#音频文件放在哪" data-id="音频文件放在哪">音频文件放在哪</a></li><li class="l2"><a href="#最小示例" data-id="最小示例">最小示例</a></li><li class="l2"><a href="#设计取舍" data-id="设计取舍">设计取舍</a></li></ol><button type="button" class="totop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>回到顶部</button></div></aside>
+</div>
+<footer class="foot"><div class="foot-in">
+<a class="logo sm" href="../../index.html"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+<span>跨文化、跨语言的上下文感知聊天 · 复旦「社会计算」课程项目 · MIT</span>
+<nav aria-label="页脚"><a href="../../index.html">产品首页</a><a href="../start/quickstart.html">本地运行</a><a href="../faq.html">常见问题</a><a href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<div class="palette" id="palette" hidden><div class="pal-scrim" data-close-pal></div><div class="pal" role="dialog" aria-modal="true" aria-label="搜索文档"><div class="pal-in"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><input id="pal-q" type="search" placeholder="搜索功能、接口、文件名或概念" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd data-close-pal>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span class="pal-count"></span></div></div></div>
+<div class="cref-pop" id="cref-pop" hidden role="dialog" aria-label="代码出处"></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

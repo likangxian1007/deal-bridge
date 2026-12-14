@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>本地运行 · 言外文档</title>
+<meta name="description" content="从克隆仓库到在本机跑起言外服务端：安装依赖、配置模型、启动、用健康检查和演示数据确认一切正常，以及如何重置数据。">
+<meta name="theme-color" content="#FFFFFF">
+<script>try{var t=localStorage.getItem("docs-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="is-article" data-root="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="nav-in">
+  <button type="button" class="icon-btn menu-btn" aria-label="打开目录" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+  <a class="logo" href="../../index.html" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+  <a class="docs-tag" href="../index.html">文档</a>
+  <nav class="nav-links" aria-label="文档栏目"><a href="intro.html" class="on" aria-current="true">开始</a><a href="../engineering/index.html">工程细节</a><a href="../design/index.html">设计与研究</a><a href="../roadmap.html">路线图</a><a href="../changelog.html">更新日志</a></nav>
+  <button type="button" class="search-btn" data-search aria-label="搜索文档"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="icon-btn theme-btn" aria-label="切换深色或浅色" title="切换深色或浅色"><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 9.6A5.8 5.8 0 0 1 6.4 2.4a5.8 5.8 0 1 0 7.2 7.2z"/></svg></button>
+  <a class="icon-btn gh" href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</div></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="文档目录"><div class="side-in"><div class="side-top"><a class="side-home" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>文档首页</a></div><section class="ss open"><div class="ss-head"><a class="ss-link" href="index.html">开始</a><button type="button" class="ss-tog" aria-expanded="true" aria-label="展开或收起开始"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">开始</div><ul><li><a href="intro.html">言外是什么</a></li><li><a href="quickstart.html" class="on" aria-current="page">本地运行</a></li><li><a href="config.html">配置项</a></li><li><a href="deploy.html">部署与自托管</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><a class="ss-link" href="../engineering/index.html">工程细节</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起工程细节"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">总览</div><ul><li><a href="../engineering/overview.html">系统总览</a></li><li><a href="../engineering/stack.html">技术选型与取舍</a></li><li><a href="../engineering/data-model.html">数据模型</a></li></ul><div class="sg">言外协调者</div><ul><li><a href="../engineering/memory.html">会话记忆</a></li><li><a href="../engineering/rendering.html">个性化渲染</a></li><li><a href="../engineering/precheck.html">发送前检查</a></li><li><a href="../engineering/misunderstanding.html">误会检测</a></li><li><a href="../engineering/ask.html">私下问言外</a></li><li><a href="../engineering/glossary.html">群词典</a></li><li><a href="../engineering/summary.html">滚动摘要</a></li></ul><div class="sg">实时与存储</div><ul><li><a href="../engineering/realtime.html">实时推送与可见性</a></li><li><a href="../engineering/storage.html">存储与评估事件</a></li><li><a href="../engineering/experiment.html">实验条件 A/B/B</a></li></ul><div class="sg">语音</div><ul><li><a href="../engineering/voice.html">语音整理与语音对语音</a></li><li><a href="../engineering/voice-provider.html">接入语音服务</a></li></ul><div class="sg">模型</div><ul><li><a href="../engineering/models.html">模型接入与推理强度</a></li><li><a href="../engineering/prompts.html">提示词设计</a></li></ul><div class="sg">参考</div><ul><li><a href="../engineering/api.html">HTTP 接口</a></li><li><a href="../engineering/websocket.html">WebSocket 协议</a></li><li><a href="../engineering/testing.html">测试</a></li></ul><div class="sg">工程难点</div><ul><li><a href="../engineering/glossary-scale.html">词条变多之后</a></li><li><a href="../engineering/context-length.html">长对话的上下文</a></li><li><a href="../engineering/latency.html">延迟与两段式渲染</a></li><li><a href="../engineering/voice-latency.html">语音链路的延迟与准确率</a></li><li><a href="../engineering/persona-scale.html">个人档案的规模与边界</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><a class="ss-link" href="../design/index.html">设计与研究</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起设计与研究"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">设计</div><ul><li><a href="../design/design.html">产品设计文档</a></li></ul><div class="sg">评估</div><ul><li><a href="../design/evaluation.html">评估方案</a></li><li><a href="../design/report-outline.html">课程报告框架</a></li></ul><div class="sg">用户调研</div><ul><li><a href="../design/research.html">调研材料总览</a></li><li><a href="../design/research-interview-guide-speaker.html">访谈提纲：说话方</a></li><li><a href="../design/research-interview-guide-receiver.html">访谈提纲：接收方</a></li><li><a href="../design/research-survey-speaker.html">问卷：说话方</a></li><li><a href="../design/research-survey-receiver.html">问卷：接收方</a></li><li><a href="../design/research-vignettes.html">情境题</a></li><li><a href="../design/research-dyad-annotation-task.html">双人标注任务</a></li><li><a href="../design/research-results-template.html">结果整理模板</a></li><li><a href="../design/research-consent.html">知情同意书</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><span class="ss-link">更多</span><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起更多"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><ul><li><a href="../roadmap.html">路线图</a></li><li><a href="../faq.html">常见问题</a></li><li><a href="../changelog.html">更新日志</a></li></ul></div></div></section><div class="side-foot">按代码核对 · <code>d5c66e0</code></div></div></aside><div class="scrim" data-close-side></div>
+<main class="doc" id="main">
+<article class="art" data-page="/start/quickstart">
+  <nav class="crumbs" aria-label="位置"><a href="index.html">开始</a><i aria-hidden="true">/</i><span>开始</span></nav>
+  <h1>本地运行</h1>
+  <p class="desc">从克隆仓库到在本机跑起言外服务端：安装依赖、配置模型、启动、用健康检查和演示数据确认一切正常，以及如何重置数据。</p>
+  <div class="meta"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.4"/></svg>约 4 分钟读完</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 13.4 3.6v4c0 3.4-2.4 5.6-5.4 6.8-3-1.2-5.4-3.4-5.4-6.8v-4z"/><path d="m5.6 8 1.7 1.7L10.6 6.3"/></svg>按代码核对：2026年12月14日 · <code>d5c66e0</code></span></div>
+  <details class="mtoc"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M8.5 8h5M8.5 12h5M2.5 3v7.5a1.5 1.5 0 0 0 1.5 1.5h2"/><path d="M2.5 6.5h3.5"/></svg>本页目录<span class="n">9</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ol><li class="l2"><a href="#准备" data-id="准备">准备</a></li><li class="l2"><a href="#安装" data-id="安装">安装</a></li><li class="l2"><a href="#配置模型" data-id="配置模型">配置模型</a></li><li class="l2"><a href="#启动" data-id="启动">启动</a></li><li class="l2"><a href="#健康检查" data-id="健康检查">健康检查</a></li><li class="l2"><a href="#演示数据" data-id="演示数据">演示数据</a></li><li class="l2"><a href="#看看效果" data-id="看看效果">看看效果</a></li><li class="l2"><a href="#重置数据" data-id="重置数据">重置数据</a></li><li class="l2"><a href="#常见问题" data-id="常见问题">常见问题</a></li></ol></details>
+  <div class="prose"><p>这一页带你在自己的电脑上把言外的服务端跑起来。跑通之后，你会有一个监听在 <code>http://localhost:8787</code> 的服务器，里面已经有一组四人演示数据，消息由你配置的大模型实时渲染成每个人的母语译文。</p>
+<aside class="callout c-warn"><div class="c-title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.6 13.5H1.4z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg><span>Web 界面尚在开发</span></div><div class="c-body"><p>仓库目前只有服务端，没有 <code>web/</code> 目录。跑起来之后可以用 <code>curl</code>、WebSocket 客户端或者仓库自带的冒烟脚本和它交互，下文会给出具体做法。</p></div></aside>
+<h2 id="准备"><a class="hd" href="#准备" aria-label="本节链接">#</a>准备</h2>
+<ul><li><strong>Node.js 20 或更高版本</strong>。根目录 <code>package.json</code> 声明了 <code>&quot;node&quot;: &quot;&gt;=20&quot;</code> <button type="button" class="cref" data-ref="1" aria-expanded="false" title="package.json:11–13"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>package.json:11–13</button>。</li><li><strong>一个大模型 API key</strong>。默认用 DeepSeek，任何兼容 OpenAI <code>/chat/completions</code> 的服务都可以，也可以用本机的 Ollama，不需要 key。</li><li>不需要数据库。数据存在本地 JSON 文件里。</li></ul>
+<h2 id="安装"><a class="hd" href="#安装" aria-label="本节链接">#</a>安装</h2>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">git</span> clone https://github.com/likangxian1007/deal-bridge.git
+<span class="t-f">cd</span> deal-bridge
+<span class="t-f">npm</span> install</code></pre></figure>
+<p>在仓库根目录执行 <code>npm install</code> 即可。根目录用 npm workspaces 管理 <code>server</code> 包 <button type="button" class="cref" data-ref="2" aria-expanded="false" title="package.json:8–10"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>package.json:8–10</button>，依赖会一次装好。服务端依赖很少：Express、<code>ws</code>、<code>dotenv</code>、<code>nanoid</code>，开发依赖里有直接运行 TypeScript 的 <code>tsx</code> <button type="button" class="cref" data-ref="3" aria-expanded="false" title="server/package.json:13–25"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>package.json:13–25</button>。</p>
+<h2 id="配置模型"><a class="hd" href="#配置模型" aria-label="本节链接">#</a>配置模型</h2>
+<p>复制示例配置，填入 key：</p>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">cp</span> .env.example .env     <span class="t-c"> # Windows 上用 copy .env.example .env</span></code></pre></figure>
+<p>最少只需要填一项：</p>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-p">LLM_API_KEY</span>=<span class="t-s">sk-...</span></code></pre></figure>
+<p><code>.env</code> 放在仓库根目录，服务端启动时从那里读取 <button type="button" class="cref" data-ref="4" aria-expanded="false" title="server/src/config.ts:5–6"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>config.ts:5–6</button>。它已经在 <code>.gitignore</code> 里，不会被提交。</p>
+<p>用本机 Ollama 时不填 key，改三项：</p>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-p">LLM_BASE_URL</span>=<span class="t-s">http://localhost:11434/v1</span>
+<span class="t-p">LLM_MODEL</span>=<span class="t-s">qwen2.5:14b</span>
+<span class="t-p">LLM_REASONING_FLAVOR</span>=<span class="t-s">none</span></code></pre></figure>
+<p>服务端判断&quot;模型已配置&quot;的条件是填了 key，或者 <code>LLM_BASE_URL</code> 指向 <code>localhost</code> / <code>127.0.0.1</code> <button type="button" class="cref" data-ref="5" aria-expanded="false" title="server/src/config.ts:41"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>config.ts:41</button>，所以本地模型不填 key 也能用。全部配置项见 <a href="config.html">配置项</a>。</p>
+<h2 id="启动"><a class="hd" href="#启动" aria-label="本节链接">#</a>启动</h2>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">npm</span> run dev</code></pre></figure>
+<p>它会用 <code>tsx watch</code> 启动服务端，改了源码自动重启 <button type="button" class="cref" data-ref="6" aria-expanded="false" title="server/package.json:7"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>package.json:7</button>。启动成功后终端打印一行 <button type="button" class="cref" data-ref="7" aria-expanded="false" title="server/src/index.ts:439–441"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:439–441</button>：</p>
+<figure class="codefig"><pre class="code"><code>言外 Subtext server on http://localhost:8787  (LLM: deepseek-chat)</code></pre></figure>
+<p>括号里显示 <code>NOT CONFIGURED</code> 时，说明 key 没读到，检查 <code>.env</code> 是否在仓库根目录、变量名是否拼对。</p>
+<h2 id="健康检查"><a class="hd" href="#健康检查" aria-label="本节链接">#</a>健康检查</h2>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">curl</span> http://localhost:8787/api/health</code></pre></figure>
+<p>正常时返回：</p>
+<figure class="codefig"><figcaption><span class="lang">json</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code>{<span class="t-p">&quot;ok&quot;</span>: <span class="t-k">true</span>, <span class="t-p">&quot;llm&quot;</span>: <span class="t-k">true</span>, <span class="t-p">&quot;model&quot;</span>: <span class="t-s">&quot;deepseek-chat&quot;</span>}</code></pre></figure>
+<p><code>llm</code> 只表示配置齐了 <button type="button" class="cref" data-ref="8" aria-expanded="false" title="server/src/index.ts:45"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:45</button>，服务端不会为健康检查真的请求一次模型。key 是否有效，要看演示消息有没有渲染出来。</p>
+<h2 id="演示数据"><a class="hd" href="#演示数据" aria-label="本节链接">#</a>演示数据</h2>
+<p>第一次启动时，如果数据目录里还没有 <code>db.json</code>，并且 <code>SEED_DEMO</code> 没有关掉，服务端会写入一组演示数据 <button type="button" class="cref" data-ref="9" aria-expanded="false" title="server/src/index.ts:29–42"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:29–42</button>。场景是复旦和首尔某高校的联合课题组 <button type="button" class="cref" data-ref="10" aria-expanded="false" title="server/src/seed.ts:1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>seed.ts:1</button>：</p>
+<div class="tbl"><table><thead><tr><th>用户 ID</th><th>名字</th><th>母语</th><th>其他语言</th><th>和其他人的关系</th></tr></thead><tbody><tr><td><code>u_kk</code></td><td>kk</td><td>中文</td><td>英语流利、韩语入门</td><td>지민 的后辈，其他人的同辈</td></tr>
+<tr><td><code>u_jimin</code></td><td>지민</td><td>韩语</td><td>中文、英语日常</td><td>所有人的前辈，习惯用敬语</td></tr>
+<tr><td><code>u_lucas</code></td><td>Lucas</td><td>英语</td><td>中文入门</td><td>지민 的后辈，其他人的同辈；说话直接随意</td></tr>
+<tr><td><code>u_yuki</code></td><td>Yuki</td><td>日语</td><td>英语流利、中文入门</td><td>지민 的后辈，其他人的同辈；异议表达委婉</td></tr></tbody></table></div>
+<p>档案定义在 <button type="button" class="cref" data-ref="11" aria-expanded="false" title="server/src/seed.ts:10–59"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>seed.ts:10–59</button>。还有两个会话：</p>
+<ul><li><code>c_group</code>「首尔×上海 联合课题组」：四人群聊，词典里预置了一个由 Lucas 锁定的术语 <code>SNA</code> <button type="button" class="cref" data-ref="12" aria-expanded="false" title="server/src/seed.ts:63–91"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>seed.ts:63–91</button>。</li><li><code>c_dm_kk_jimin</code>：kk 和 지민 的私聊 <button type="button" class="cref" data-ref="13" aria-expanded="false" title="server/src/seed.ts:92–100"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>seed.ts:92–100</button>。</li></ul>
+<p>以及五条预先写好的消息，包括 kk 夸 Lucas 的 PPT&quot;绝绝子&quot;&quot;yyds&quot;、Yuki 委婉地对图表颜色提出异议、지민 在私聊里说&quot;改天一起吃饭&quot; <button type="button" class="cref" data-ref="14" aria-expanded="false" title="server/src/seed.ts:104–110"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>seed.ts:104–110</button>。这些都是故意挑的：网络梗、敬语、日式委婉、客套邀约，正好覆盖言外要处理的几类情况。</p>
+<p>模型已配置时，服务端会在后台按顺序渲染这五条消息，每条都能看到前面的上下文 <button type="button" class="cref" data-ref="15" aria-expanded="false" title="server/src/index.ts:34–41"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:34–41</button>，全部完成后终端打印 <code>[seed] demo messages rendered</code>。</p>
+<h2 id="看看效果"><a class="hd" href="#看看效果" aria-label="本节链接">#</a>看看效果</h2>
+<p>没有界面时，最直接的办法是用某个用户的身份取快照：</p>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">curl</span> &quot;http://localhost:8787/api/bootstrap?userId=u_lucas&quot;</code></pre></figure>
+<p>返回 Lucas 能看到的全部会话和消息。别人发的每条消息，<code>renderings</code> 里只有 Lucas 自己的那一份英文译文，<code>annotations</code> 里通常有对&quot;绝绝子&quot;之类词语的解释。换成 <code>userId=u_kk</code> 再取一次，kk 自己发的那条消息里能看到所有接收方的译文，这是作者独有的预览。字段含义见 <a href="../engineering/api.html">HTTP 接口</a>。</p>
+<p>想看实时推送和言外的几种能力，保持服务器运行，另开一个终端跑冒烟脚本：</p>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">npm</span> run smoke</code></pre></figure>
+<p>它会模拟三个成员同时在线，依次触发误会提示、发送前检查、私下问答和语音整理，把模型的真实输出打印出来。详见 <a href="../engineering/testing.html">测试</a>。</p>
+<h2 id="重置数据"><a class="hd" href="#重置数据" aria-label="本节链接">#</a>重置数据</h2>
+<p>数据都在仓库根目录的 <code>data/</code> 下：<code>db.json</code> 是全部用户、会话和消息，<code>events.jsonl</code> 是评估事件，<code>audio/</code> 是录音 <button type="button" class="cref" data-ref="16" aria-expanded="false" title="server/src/store.ts:19–20"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>store.ts:19–20</button>。重置有两种办法。</p>
+<p><strong>停服后删文件</strong>。先 <code>Ctrl+C</code> 停掉服务器，删除 <code>data/db.json</code>，再 <code>npm run dev</code>。服务器启动时发现没有 <code>db.json</code>，就会重新写入演示数据。</p>
+<aside class="callout c-tip"><div class="c-title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5h4M6.6 14.5h2.8M8 1.6a4.6 4.6 0 0 0-2.7 8.3c.5.4.7.9.7 1.4v.2h4v-.2c0-.5.2-1 .7-1.4A4.6 4.6 0 0 0 8 1.6z"/></svg><span>一定要先停服再删</span></div><div class="c-body"><p>运行中的服务器把数据库放在内存里，收到 <code>Ctrl+C</code> 时还会再落盘一次 <button type="button" class="cref" data-ref="17" aria-expanded="false" title="server/src/index.ts:443–446"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:443–446</button>。如果先删文件再停服，删掉的文件会被原样写回来。</p></div></aside>
+<p><strong>调用重置接口</strong>。不停服，直接：</p>
+<figure class="codefig"><figcaption><span class="lang">bash</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code><span class="t-f">curl</span> <span class="t-k">-X</span> POST http://localhost:8787/api/demo/reset</code></pre></figure>
+<p>它清空数据库、删除 <code>events.jsonl</code>、重新写入演示数据并在后台重新渲染 <button type="button" class="cref" data-ref="18" aria-expanded="false" title="server/src/index.ts:357–366"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:357–366</button>。<code>audio/</code> 下的文件不会被删。</p>
+<h2 id="常见问题"><a class="hd" href="#常见问题" aria-label="本节链接">#</a>常见问题</h2>
+<p><strong>演示消息一直没有译文。</strong> 第一次启动时如果模型没配置，演示数据照样会写入，但不会渲染 <button type="button" class="cref" data-ref="19" aria-expanded="false" title="server/src/index.ts:34"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:34</button>。之后补上 key 重启也不会自动补渲染，因为 <code>db.json</code> 已经存在。调一次 <code>/api/demo/reset</code>，或者对每条消息调 <code>POST /api/messages/:id/retry</code>。</p>
+<p><strong>端口被占用。</strong> 在 <code>.env</code> 里设 <code>PORT=其他端口</code>。</p>
+<p><strong>终端报 <code>db.json is corrupt</code>。</strong> 文件损坏时服务端会打印这条错误，然后当作空库启动并重新写入演示数据 <button type="button" class="cref" data-ref="20" aria-expanded="false" title="server/src/store.ts:28–36"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>store.ts:28–36</button>。写入演示数据时会立即落盘 <button type="button" class="cref" data-ref="21" aria-expanded="false" title="server/src/index.ts:33"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>index.ts:33</button>，损坏的文件随即被覆盖；需要留证据的话，先停服把它复制出来再启动。</p>
+<p><strong>模型请求超时。</strong> 默认 45 秒超时，可以用 <code>LLM_TIMEOUT_MS</code> 调整，见 <a href="config.html">配置项</a>。完整渲染失败后，译文会降级成快模型的普通直译并标记 <code>fallback</code>，不会卡住聊天 <button type="button" class="cref" data-ref="22" aria-expanded="false" title="server/src/coordinator/index.ts:155–161"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:155–161</button>。</p></div>
+  <template id="cref-1"><div class="cref-head"><span>package.json:11–13</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="11"><span class="t-p">&quot;engines&quot;</span>: {</span>
+<span class="ln hot" data-n="12">  <span class="t-p">&quot;node&quot;</span>: <span class="t-s">&quot;&gt;=20&quot;</span></span>
+<span class="ln hot" data-n="13">},</span></code></pre></template><template id="cref-2"><div class="cref-head"><span>package.json:8–10</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="8"><span class="t-p">&quot;workspaces&quot;</span>: [</span>
+<span class="ln hot" data-n="9">  <span class="t-s">&quot;server&quot;</span></span>
+<span class="ln hot" data-n="10">],</span></code></pre></template><template id="cref-3"><div class="cref-head"><span>server/package.json:13–25</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="13"><span class="t-p">&quot;dependencies&quot;</span>: {</span>
+<span class="ln hot" data-n="14">  <span class="t-p">&quot;dotenv&quot;</span>: <span class="t-s">&quot;^18.0.10&quot;</span>,</span>
+<span class="ln hot" data-n="15">  <span class="t-p">&quot;express&quot;</span>: <span class="t-s">&quot;^5.3.0&quot;</span>,</span>
+<span class="ln hot" data-n="16">  <span class="t-p">&quot;nanoid&quot;</span>: <span class="t-s">&quot;^6.0.2&quot;</span>,</span>
+<span class="ln hot" data-n="17">  <span class="t-p">&quot;ws&quot;</span>: <span class="t-s">&quot;^8.23.2&quot;</span></span>
+<span class="ln hot" data-n="18">},</span>
+<span class="ln hot" data-n="19"><span class="t-p">&quot;devDependencies&quot;</span>: {</span>
+<span class="ln hot" data-n="20">  <span class="t-p">&quot;@types/express&quot;</span>: <span class="t-s">&quot;^5.0.6&quot;</span>,</span>
+<span class="ln hot" data-n="21">  <span class="t-p">&quot;@types/node&quot;</span>: <span class="t-s">&quot;^26.6.12&quot;</span>,</span>
+<span class="ln hot" data-n="22">  <span class="t-p">&quot;@types/ws&quot;</span>: <span class="t-s">&quot;^8.18.2&quot;</span>,</span>
+<span class="ln hot" data-n="23">  <span class="t-p">&quot;tsx&quot;</span>: <span class="t-s">&quot;^4.23.16&quot;</span>,</span>
+<span class="ln hot" data-n="24">  <span class="t-p">&quot;typescript&quot;</span>: <span class="t-s">&quot;^7.0.2&quot;</span></span>
+<span class="ln hot" data-n="25">}</span></code></pre></template><template id="cref-4"><div class="cref-head"><span>server/src/config.ts:5–6</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="5"><span class="t-k">export</span> <span class="t-k">const</span> <span class="t-t">ROOT</span> = path.<span class="t-f">resolve</span>(path.<span class="t-f">dirname</span>(<span class="t-f">fileURLToPath</span>(<span class="t-k">import</span>.<span class="t-p">meta</span>.<span class="t-p">url</span>)), <span class="t-s">'..'</span>, <span class="t-s">'..'</span>);</span>
+<span class="ln hot" data-n="6"><span class="t-f">loadEnv</span>({ path: path.<span class="t-f">join</span>(<span class="t-t">ROOT</span>, <span class="t-s">'.env'</span>) });</span></code></pre></template><template id="cref-5"><div class="cref-head"><span>server/src/config.ts:41</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="38">  seedDemo: <span class="t-f">bool</span>(process.<span class="t-p">env</span>.<span class="t-p">SEED_DEMO</span>, <span class="t-k">true</span>),</span>
+<span class="ln" data-n="39">};</span>
+<span class="ln" data-n="40"> </span>
+<span class="ln hot" data-n="41"><span class="t-k">export</span> <span class="t-k">const</span> llmConfigured = () =&gt; <span class="t-f">Boolean</span>(config.<span class="t-p">llm</span>.<span class="t-p">apiKey</span>) || /localhost|<span class="t-n">127</span>\.<span class="t-n">0</span>\.<span class="t-n">0</span>\.<span class="t-n">1</span>/.<span class="t-f">test</span>(config.<span class="t-p">llm</span>.<span class="t-p">baseUrl</span>);</span>
+<span class="ln" data-n="42"> </span></code></pre></template><template id="cref-6"><div class="cref-head"><span>server/package.json:7</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="4"><span class="t-p">&quot;private&quot;</span>: <span class="t-k">true</span>,</span>
+<span class="ln" data-n="5"><span class="t-p">&quot;type&quot;</span>: <span class="t-s">&quot;module&quot;</span>,</span>
+<span class="ln" data-n="6"><span class="t-p">&quot;scripts&quot;</span>: {</span>
+<span class="ln hot" data-n="7">  <span class="t-p">&quot;dev&quot;</span>: <span class="t-s">&quot;tsx watch --clear-screen=false src/index.ts&quot;</span>,</span>
+<span class="ln" data-n="8">  <span class="t-p">&quot;start&quot;</span>: <span class="t-s">&quot;tsx src/index.ts&quot;</span>,</span>
+<span class="ln" data-n="9">  <span class="t-p">&quot;typecheck&quot;</span>: <span class="t-s">&quot;tsc --noEmit&quot;</span>,</span>
+<span class="ln" data-n="10">  <span class="t-p">&quot;test&quot;</span>: <span class="t-s">&quot;tsx --test test/*.test.ts&quot;</span>,</span>
+<span class="ln" data-n="11">  <span class="t-p">&quot;smoke&quot;</span>: <span class="t-s">&quot;tsx scripts/smoke.ts&quot;</span></span>
+<span class="ln" data-n="12">},</span></code></pre></template><template id="cref-7"><div class="cref-head"><span>server/src/index.ts:439–441</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="439">server.<span class="t-f">listen</span>(config.<span class="t-p">port</span>, config.<span class="t-p">host</span>, () =&gt; {</span>
+<span class="ln hot" data-n="440">  console.<span class="t-f">log</span>(<span class="t-s">`言外 Subtext server on http://localhost:${config.port}  (LLM: ${llmConfigured() ? config.llm.model : 'NOT CONFIGURED'})`</span>);</span>
+<span class="ln hot" data-n="441">});</span></code></pre></template><template id="cref-8"><div class="cref-head"><span>server/src/index.ts:45</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="42">}</span>
+<span class="ln" data-n="43"> </span>
+<span class="ln" data-n="44"><span class="t-c">// ---------------------------------------------------------------- REST</span></span>
+<span class="ln hot" data-n="45">app.<span class="t-k">get</span>(<span class="t-s">'/api/health'</span>, (_req, res) =&gt; res.<span class="t-f">json</span>({ ok: <span class="t-k">true</span>, llm: <span class="t-f">llmConfigured</span>(), model: config.<span class="t-p">llm</span>.<span class="t-p">model</span> }));</span>
+<span class="ln" data-n="46"> </span>
+<span class="ln" data-n="47">app.<span class="t-k">get</span>(<span class="t-s">'/api/users'</span>, (_req, res) =&gt; res.<span class="t-f">json</span>(store.<span class="t-f">users</span>()));</span>
+<span class="ln" data-n="48"> </span>
+<span class="ln" data-n="49">app.<span class="t-f">post</span>(<span class="t-s">'/api/users'</span>, (req, res) =&gt; {</span>
+<span class="ln" data-n="50">  <span class="t-k">const</span> b = req.<span class="t-p">body</span> ?? {};</span></code></pre></template><template id="cref-9"><div class="cref-head"><span>server/src/index.ts:29–42</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="29"><span class="t-k">async</span> <span class="t-k">function</span> <span class="t-f">seedIfEmpty</span>() {</span>
+<span class="ln hot" data-n="30">  <span class="t-k">const</span> existed = <span class="t-f">loadStore</span>();</span>
+<span class="ln hot" data-n="31">  <span class="t-k">if</span> (existed || !config.<span class="t-p">seedDemo</span>) <span class="t-k">return</span>;</span>
+<span class="ln hot" data-n="32">  <span class="t-k">const</span> msgs = <span class="t-f">seedDemo</span>();</span>
+<span class="ln hot" data-n="33">  <span class="t-f">saveNow</span>();</span>
+<span class="ln hot" data-n="34">  <span class="t-k">if</span> (!<span class="t-f">llmConfigured</span>()) <span class="t-k">return</span>;</span>
+<span class="ln hot" data-n="35">  <span class="t-c">// render seed messages in order so each sees the previous context</span></span>
+<span class="ln hot" data-n="36">  (<span class="t-k">async</span> () =&gt; {</span>
+<span class="ln hot" data-n="37">    <span class="t-k">for</span> (<span class="t-k">const</span> m <span class="t-k">of</span> msgs) {</span>
+<span class="ln hot" data-n="38">      <span class="t-k">await</span> <span class="t-f">renderMessage</span>(m).<span class="t-k">catch</span>(() =&gt; {});</span>
+<span class="ln hot" data-n="39">    }</span>
+<span class="ln hot" data-n="40">    console.<span class="t-f">log</span>(<span class="t-s">'[seed] demo messages rendered'</span>);</span>
+<span class="ln hot" data-n="41">  })();</span>
+<span class="ln hot" data-n="42">}</span></code></pre></template><template id="cref-10"><div class="cref-head"><span>server/src/seed.ts:1</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="1"><span class="t-c">// Demo data (docs/design.md §3): a Fudan × Seoul joint project group and a one-to-one chat.</span></span>
+<span class="ln" data-n="2"><span class="t-c">// Seed messages are rendered live by 言外 on first boot, so the demo shows real model output.</span></span>
+<span class="ln" data-n="3"><span class="t-k">import</span> { newId, store } <span class="t-k">from</span> <span class="t-s">'./store.js'</span>;</span>
+<span class="ln" data-n="4"><span class="t-k">import</span> <span class="t-k">type</span> { <span class="t-t">Conversation</span>, <span class="t-t">Message</span>, <span class="t-t">Relation</span>, <span class="t-t">User</span> } <span class="t-k">from</span> <span class="t-s">'../../shared/types.js'</span>;</span>
+<span class="ln" data-n="5"> </span>
+<span class="ln" data-n="6"><span class="t-k">const</span> rel = (kind: <span class="t-t">Relation</span>[<span class="t-s">'kind'</span>], closeness: <span class="t-t">Relation</span>[<span class="t-s">'closeness'</span>]): <span class="t-t">Relation</span> =&gt; ({ kind, closeness });</span></code></pre></template><template id="cref-11"><div class="cref-head"><span>server/src/seed.ts:10–59</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="10"><span class="t-k">const</span> users: <span class="t-t">User</span>[] = [</span>
+<span class="ln hot" data-n="11">  {</span>
+<span class="ln hot" data-n="12">    id: <span class="t-s">'u_kk'</span>,</span>
+<span class="ln hot" data-n="13">    name: <span class="t-s">'kk'</span>,</span>
+<span class="ln hot" data-n="14">    avatar: <span class="t-s">'柯'</span>,</span>
+<span class="ln hot" data-n="15">    color: <span class="t-s">'#E4572E'</span>,</span>
+<span class="ln hot" data-n="16">    nativeLang: <span class="t-s">'zh'</span>,</span>
+<span class="ln hot" data-n="17">    region: <span class="t-s">'中国·上海'</span>,</span>
+<span class="ln hot" data-n="18">    culture: <span class="t-s">'复旦本科生，95 后，常用网络流行语'</span>,</span>
+<span class="ln hot" data-n="19">    levels: { en: <span class="t-s">'fluent'</span>, ko: <span class="t-s">'beginner'</span> },</span>
+<span class="ln hot" data-n="20">    relations: { u_jimin: <span class="t-f">rel</span>(<span class="t-s">'junior'</span>, <span class="t-s">'friendly'</span>), u_lucas: <span class="t-f">rel</span>(<span class="t-s">'peer'</span>, <span class="t-s">'friendly'</span>), u_yuki: <span class="t-f">rel</span>(<span class="t-s">'peer'</span>, <span class="t-s">'friendly'</span>) },</span>
+<span class="ln hot" data-n="21">    createdAt: now,</span>
+<span class="ln hot" data-n="22">  },</span>
+<span class="ln hot" data-n="23">  {</span>
+<span class="ln hot" data-n="24">    id: <span class="t-s">'u_jimin'</span>,</span>
+<span class="ln hot" data-n="25">    name: <span class="t-s">'지민'</span>,</span>
+<span class="ln hot" data-n="26">    avatar: <span class="t-s">'지'</span>,</span>
+<span class="ln hot" data-n="27">    color: <span class="t-s">'#3D7DCA'</span>,</span>
+<span class="ln hot" data-n="28">    nativeLang: <span class="t-s">'ko'</span>,</span>
+<span class="ln hot" data-n="29">    region: <span class="t-s">'韩国·首尔'</span>,</span>
+<span class="ln hot" data-n="30">    culture: <span class="t-s">'首尔某高校研究生，交换项目里高一届，习惯用敬语'</span>,</span>
+<span class="ln hot" data-n="31">    levels: { zh: <span class="t-s">'daily'</span>, en: <span class="t-s">'daily'</span> },</span>
+<span class="ln hot" data-n="32">    relations: { u_kk: <span class="t-f">rel</span>(<span class="t-s">'senior'</span>, <span class="t-s">'friendly'</span>), u_lucas: <span class="t-f">rel</span>(<span class="t-s">'senior'</span>, <span class="t-s">'friendly'</span>), u_yuki: <span class="t-f">rel</span>(<span class="t-s">'senior'</span>, <span class="t-s">'friendly'</span>) },</span>
+<span class="ln hot" data-n="33">    createdAt: now,</span>
+<span class="ln hot" data-n="34">  },</span>
+<span class="ln hot" data-n="35">  {</span>
+<span class="ln hot" data-n="36">    id: <span class="t-s">'u_lucas'</span>,</span>
+<span class="ln hot" data-n="37">    name: <span class="t-s">'Lucas'</span>,</span>
+<span class="ln hot" data-n="38">    avatar: <span class="t-s">'L'</span>,</span>
+<span class="ln hot" data-n="39">    color: <span class="t-s">'#2A9D8F'</span>,</span>
+<span class="ln hot" data-n="40">    nativeLang: <span class="t-s">'en'</span>,</span>
+<span class="ln hot" data-n="41">    region: <span class="t-s">'USA · Austin'</span>,</span>
+<span class="ln hot" data-n="42">    culture: <span class="t-s">'Exchange student from Texas, direct and casual'</span>,</span>
+<span class="ln hot" data-n="43">    levels: { zh: <span class="t-s">'beginner'</span> },</span>
+<span class="ln hot" data-n="44">    relations: { u_kk: <span class="t-f">rel</span>(<span class="t-s">'peer'</span>, <span class="t-s">'friendly'</span>), u_jimin: <span class="t-f">rel</span>(<span class="t-s">'junior'</span>, <span class="t-s">'friendly'</span>), u_yuki: <span class="t-f">rel</span>(<span class="t-s">'peer'</span>, <span class="t-s">'friendly'</span>) },</span>
+<span class="ln hot" data-n="45">    createdAt: now,</span>
+<span class="ln hot" data-n="46">  },</span>
+<span class="ln hot" data-n="47">  {</span>
+<span class="ln hot" data-n="48">    id: <span class="t-s">'u_yuki'</span>,</span>
+<span class="ln hot" data-n="49">    name: <span class="t-s">'Yuki'</span>,</span>
+<span class="ln hot" data-n="50">    avatar: <span class="t-s">'ゆ'</span>,</span>
+<span class="ln hot" data-n="51">    color: <span class="t-s">'#B5589E'</span>,</span>
+<span class="ln hot" data-n="52">    nativeLang: <span class="t-s">'ja'</span>,</span>
+<span class="ln hot" data-n="53">    region: <span class="t-s">'日本·東京'</span>,</span>
+<span class="ln hot" data-n="54">    culture: <span class="t-s">'東京の大学からの交換留学生。異議は婉曲に伝えるタイプ'</span>,</span>
+<span class="ln hot" data-n="55">    levels: { en: <span class="t-s">'fluent'</span>, zh: <span class="t-s">'beginner'</span> },</span>
+<span class="ln hot" data-n="56">    relations: { u_kk: <span class="t-f">rel</span>(<span class="t-s">'peer'</span>, <span class="t-s">'friendly'</span>), u_jimin: <span class="t-f">rel</span>(<span class="t-s">'junior'</span>, <span class="t-s">'friendly'</span>), u_lucas: <span class="t-f">rel</span>(<span class="t-s">'peer'</span>, <span class="t-s">'friendly'</span>) },</span>
+<span class="ln hot" data-n="57">    createdAt: now,</span>
+<span class="ln hot" data-n="58">  },</span>
+<span class="ln hot" data-n="59">];</span></code></pre></template><template id="cref-12"><div class="cref-head"><span>server/src/seed.ts:63–91</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="63"><span class="t-k">const</span> group: <span class="t-t">Conversation</span> = {</span>
+<span class="ln hot" data-n="64">  id: <span class="t-s">'c_group'</span>,</span>
+<span class="ln hot" data-n="65">  kind: <span class="t-s">'group'</span>,</span>
+<span class="ln hot" data-n="66">  title: <span class="t-s">'首尔×上海 联合课题组'</span>,</span>
+<span class="ln hot" data-n="67">  memberIds: users.<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">id</span>),</span>
+<span class="ln hot" data-n="68">  createdAt: now,</span>
+<span class="ln hot" data-n="69">  glossary: [</span>
+<span class="ln hot" data-n="70">    {</span>
+<span class="ln hot" data-n="71">      id: <span class="t-f">newId</span>(),</span>
+<span class="ln hot" data-n="72">      term: <span class="t-s">'SNA'</span>,</span>
+<span class="ln hot" data-n="73">      lang: <span class="t-s">'en'</span>,</span>
+<span class="ln hot" data-n="74">      kind: <span class="t-s">'term'</span>,</span>
+<span class="ln hot" data-n="75">      meanings: {</span>
+<span class="ln hot" data-n="76">        zh: <span class="t-s">'社会网络分析（Social Network Analysis），本课题的主要方法'</span>,</span>
+<span class="ln hot" data-n="77">        ko: <span class="t-s">'사회 연결망 분석 (Social Network Analysis)'</span>,</span>
+<span class="ln hot" data-n="78">        en: <span class="t-s">'Social Network Analysis — the main method of our project'</span>,</span>
+<span class="ln hot" data-n="79">        ja: <span class="t-s">'社会ネットワーク分析（Social Network Analysis）'</span>,</span>
+<span class="ln hot" data-n="80">      },</span>
+<span class="ln hot" data-n="81">      source: <span class="t-s">'member'</span>,</span>
+<span class="ln hot" data-n="82">      lockedBy: <span class="t-s">'u_lucas'</span>,</span>
+<span class="ln hot" data-n="83">      version: <span class="t-n">1</span>,</span>
+<span class="ln hot" data-n="84">      history: [],</span>
+<span class="ln hot" data-n="85">      createdBy: <span class="t-s">'u_lucas'</span>,</span>
+<span class="ln hot" data-n="86">      createdAt: now,</span>
+<span class="ln hot" data-n="87">      updatedAt: now,</span>
+<span class="ln hot" data-n="88">    },</span>
+<span class="ln hot" data-n="89">  ],</span>
+<span class="ln hot" data-n="90">  settings,</span>
+<span class="ln hot" data-n="91">};</span></code></pre></template><template id="cref-13"><div class="cref-head"><span>server/src/seed.ts:92–100</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="92"><span class="t-k">const</span> dm: <span class="t-t">Conversation</span> = {</span>
+<span class="ln hot" data-n="93">  id: <span class="t-s">'c_dm_kk_jimin'</span>,</span>
+<span class="ln hot" data-n="94">  kind: <span class="t-s">'dm'</span>,</span>
+<span class="ln hot" data-n="95">  title: <span class="t-s">'지민'</span>,</span>
+<span class="ln hot" data-n="96">  memberIds: [<span class="t-s">'u_kk'</span>, <span class="t-s">'u_jimin'</span>],</span>
+<span class="ln hot" data-n="97">  createdAt: now,</span>
+<span class="ln hot" data-n="98">  glossary: [],</span>
+<span class="ln hot" data-n="99">  settings,</span>
+<span class="ln hot" data-n="100">};</span></code></pre></template><template id="cref-14"><div class="cref-head"><span>server/src/seed.ts:104–110</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="104"><span class="t-k">const</span> scripted: [string, string, string][] = [</span>
+<span class="ln hot" data-n="105">  [<span class="t-s">'c_group'</span>, <span class="t-s">'u_jimin'</span>, <span class="t-s">'다들 발표 자료 준비하느라 수고하셨습니다! 내일 회의 전에 한 번 더 맞춰봐요.'</span>],</span>
+<span class="ln hot" data-n="106">  [<span class="t-s">'c_group'</span>, <span class="t-s">'u_kk'</span>, <span class="t-s">'我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds'</span>],</span>
+<span class="ln hot" data-n="107">  [<span class="t-s">'c_group'</span>, <span class="t-s">'u_lucas'</span>, <span class="t-s">&quot;Haha thanks!! Honestly the data page was kinda rushed, but it's not bad I guess 😅&quot;</span>],</span>
+<span class="ln hot" data-n="108">  [<span class="t-s">'c_group'</span>, <span class="t-s">'u_yuki'</span>, <span class="t-s">'データのページ、とても良いと思います。ただ、グラフの色はちょっと検討させてください。'</span>],</span>
+<span class="ln hot" data-n="109">  [<span class="t-s">'c_dm_kk_jimin'</span>, <span class="t-s">'u_jimin'</span>, <span class="t-s">'kk씨, 오늘 발표 진짜 잘했어요! 언제 밥 한번 먹어요 ㅎㅎ'</span>],</span>
+<span class="ln hot" data-n="110">];</span></code></pre></template><template id="cref-15"><div class="cref-head"><span>server/src/index.ts:34–41</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="34"><span class="t-k">if</span> (!<span class="t-f">llmConfigured</span>()) <span class="t-k">return</span>;</span>
+<span class="ln hot" data-n="35"><span class="t-c">// render seed messages in order so each sees the previous context</span></span>
+<span class="ln hot" data-n="36">(<span class="t-k">async</span> () =&gt; {</span>
+<span class="ln hot" data-n="37">  <span class="t-k">for</span> (<span class="t-k">const</span> m <span class="t-k">of</span> msgs) {</span>
+<span class="ln hot" data-n="38">    <span class="t-k">await</span> <span class="t-f">renderMessage</span>(m).<span class="t-k">catch</span>(() =&gt; {});</span>
+<span class="ln hot" data-n="39">  }</span>
+<span class="ln hot" data-n="40">  console.<span class="t-f">log</span>(<span class="t-s">'[seed] demo messages rendered'</span>);</span>
+<span class="ln hot" data-n="41">})();</span></code></pre></template><template id="cref-16"><div class="cref-head"><span>server/src/store.ts:19–20</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="19"><span class="t-k">const</span> dbFile = () =&gt; path.<span class="t-f">join</span>(config.<span class="t-p">dataDir</span>, <span class="t-s">'db.json'</span>);</span>
+<span class="ln hot" data-n="20"><span class="t-k">const</span> eventsFile = () =&gt; path.<span class="t-f">join</span>(config.<span class="t-p">dataDir</span>, <span class="t-s">'events.jsonl'</span>);</span></code></pre></template><template id="cref-17"><div class="cref-head"><span>server/src/index.ts:443–446</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="443">process.<span class="t-f">on</span>(<span class="t-s">'SIGINT'</span>, () =&gt; {</span>
+<span class="ln hot" data-n="444">  <span class="t-f">saveNow</span>();</span>
+<span class="ln hot" data-n="445">  process.<span class="t-f">exit</span>(<span class="t-n">0</span>);</span>
+<span class="ln hot" data-n="446">});</span></code></pre></template><template id="cref-18"><div class="cref-head"><span>server/src/index.ts:357–366</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="357">app.<span class="t-f">post</span>(<span class="t-s">'/api/demo/reset'</span>, (_req, res) =&gt; {</span>
+<span class="ln hot" data-n="358">  <span class="t-f">resetStore</span>();</span>
+<span class="ln hot" data-n="359">  fs.<span class="t-f">rmSync</span>(path.<span class="t-f">join</span>(config.<span class="t-p">dataDir</span>, <span class="t-s">'events.jsonl'</span>), { force: <span class="t-k">true</span> });</span>
+<span class="ln hot" data-n="360">  <span class="t-k">const</span> msgs = <span class="t-f">seedDemo</span>();</span>
+<span class="ln hot" data-n="361">  <span class="t-f">saveNow</span>();</span>
+<span class="ln hot" data-n="362">  (<span class="t-k">async</span> () =&gt; {</span>
+<span class="ln hot" data-n="363">    <span class="t-k">for</span> (<span class="t-k">const</span> m <span class="t-k">of</span> msgs) <span class="t-k">await</span> <span class="t-f">renderMessage</span>(m).<span class="t-k">catch</span>(() =&gt; {});</span>
+<span class="ln hot" data-n="364">  })();</span>
+<span class="ln hot" data-n="365">  res.<span class="t-f">json</span>({ ok: <span class="t-k">true</span> });</span>
+<span class="ln hot" data-n="366">});</span></code></pre></template><template id="cref-19"><div class="cref-head"><span>server/src/index.ts:34</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="31"><span class="t-k">if</span> (existed || !config.<span class="t-p">seedDemo</span>) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="32"><span class="t-k">const</span> msgs = <span class="t-f">seedDemo</span>();</span>
+<span class="ln" data-n="33"><span class="t-f">saveNow</span>();</span>
+<span class="ln hot" data-n="34"><span class="t-k">if</span> (!<span class="t-f">llmConfigured</span>()) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="35"><span class="t-c">// render seed messages in order so each sees the previous context</span></span>
+<span class="ln" data-n="36">(<span class="t-k">async</span> () =&gt; {</span>
+<span class="ln" data-n="37">  <span class="t-k">for</span> (<span class="t-k">const</span> m <span class="t-k">of</span> msgs) {</span>
+<span class="ln" data-n="38">    <span class="t-k">await</span> <span class="t-f">renderMessage</span>(m).<span class="t-k">catch</span>(() =&gt; {});</span>
+<span class="ln" data-n="39">  }</span></code></pre></template><template id="cref-20"><div class="cref-head"><span>server/src/store.ts:28–36</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="28"><span class="t-k">if</span> (fs.<span class="t-f">existsSync</span>(<span class="t-f">dbFile</span>())) {</span>
+<span class="ln hot" data-n="29">  <span class="t-k">try</span> {</span>
+<span class="ln hot" data-n="30">    db = <span class="t-t">JSON</span>.<span class="t-f">parse</span>(fs.<span class="t-f">readFileSync</span>(<span class="t-f">dbFile</span>(), <span class="t-s">'utf8'</span>));</span>
+<span class="ln hot" data-n="31">    <span class="t-k">return</span> <span class="t-k">true</span>;</span>
+<span class="ln hot" data-n="32">  } <span class="t-k">catch</span> (e) {</span>
+<span class="ln hot" data-n="33">    console.<span class="t-f">error</span>(<span class="t-s">'[store] db.json is corrupt, starting fresh'</span>, e);</span>
+<span class="ln hot" data-n="34">  }</span>
+<span class="ln hot" data-n="35">}</span>
+<span class="ln hot" data-n="36"><span class="t-k">return</span> <span class="t-k">false</span>;</span></code></pre></template><template id="cref-21"><div class="cref-head"><span>server/src/index.ts:33</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="30"><span class="t-k">const</span> existed = <span class="t-f">loadStore</span>();</span>
+<span class="ln" data-n="31"><span class="t-k">if</span> (existed || !config.<span class="t-p">seedDemo</span>) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="32"><span class="t-k">const</span> msgs = <span class="t-f">seedDemo</span>();</span>
+<span class="ln hot" data-n="33"><span class="t-f">saveNow</span>();</span>
+<span class="ln" data-n="34"><span class="t-k">if</span> (!<span class="t-f">llmConfigured</span>()) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="35"><span class="t-c">// render seed messages in order so each sees the previous context</span></span>
+<span class="ln" data-n="36">(<span class="t-k">async</span> () =&gt; {</span>
+<span class="ln" data-n="37">  <span class="t-k">for</span> (<span class="t-k">const</span> m <span class="t-k">of</span> msgs) {</span>
+<span class="ln" data-n="38">    <span class="t-k">await</span> <span class="t-f">renderMessage</span>(m).<span class="t-k">catch</span>(() =&gt; {});</span></code></pre></template><template id="cref-22"><div class="cref-head"><span>server/src/coordinator/index.ts:155–161</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="155">} <span class="t-k">catch</span> (e: any) {</span>
+<span class="ln hot" data-n="156">  fullDone = <span class="t-k">true</span>;</span>
+<span class="ln hot" data-n="157">  console.<span class="t-f">error</span>(<span class="t-s">'[render] failed'</span>, e?.<span class="t-p">message</span>);</span>
+<span class="ln hot" data-n="158">  <span class="t-k">const</span> quickOnes = targets.<span class="t-f">filter</span>((u) =&gt; m.<span class="t-p">renderings</span>[u.<span class="t-p">id</span>]?.<span class="t-p">refining</span>);</span>
+<span class="ln hot" data-n="159">  <span class="t-k">for</span> (<span class="t-k">const</span> u <span class="t-k">of</span> quickOnes) m.<span class="t-p">renderings</span>[u.<span class="t-p">id</span>] = { ...<span class="t-p">m</span>.<span class="t-p">renderings</span>[u.<span class="t-p">id</span>], refining: <span class="t-k">false</span>, fallback: <span class="t-k">true</span> };</span>
+<span class="ln hot" data-n="160">  <span class="t-k">await</span> <span class="t-f">fallbackRender</span>(m, targets.<span class="t-f">filter</span>((u) =&gt; !quickOnes.<span class="t-f">includes</span>(u)), e?.<span class="t-p">message</span> || <span class="t-f">String</span>(e));</span>
+<span class="ln hot" data-n="161">}</span></code></pre></template>
+  <nav class="pn" aria-label="上一篇和下一篇"><a class="pv" href="intro.html"><small>上一篇</small><b>言外是什么</b></a><a class="nx" href="config.html"><small>下一篇</small><b>配置项</b></a></nav>
+  <div class="edit">这一页有错或过时了？改 <code>landing/docs/_src/content/start/quickstart.md</code> 后重新运行 <code>node landing/docs/_src/build.mjs</code>。</div>
+</article>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-in"><div class="toc-h">本页目录</div><ol><li class="l2"><a href="#准备" data-id="准备">准备</a></li><li class="l2"><a href="#安装" data-id="安装">安装</a></li><li class="l2"><a href="#配置模型" data-id="配置模型">配置模型</a></li><li class="l2"><a href="#启动" data-id="启动">启动</a></li><li class="l2"><a href="#健康检查" data-id="健康检查">健康检查</a></li><li class="l2"><a href="#演示数据" data-id="演示数据">演示数据</a></li><li class="l2"><a href="#看看效果" data-id="看看效果">看看效果</a></li><li class="l2"><a href="#重置数据" data-id="重置数据">重置数据</a></li><li class="l2"><a href="#常见问题" data-id="常见问题">常见问题</a></li></ol><button type="button" class="totop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>回到顶部</button></div></aside>
+</div>
+<footer class="foot"><div class="foot-in">
+<a class="logo sm" href="../../index.html"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+<span>跨文化、跨语言的上下文感知聊天 · 复旦「社会计算」课程项目 · MIT</span>
+<nav aria-label="页脚"><a href="../../index.html">产品首页</a><a href="quickstart.html">本地运行</a><a href="../faq.html">常见问题</a><a href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<div class="palette" id="palette" hidden><div class="pal-scrim" data-close-pal></div><div class="pal" role="dialog" aria-modal="true" aria-label="搜索文档"><div class="pal-in"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><input id="pal-q" type="search" placeholder="搜索功能、接口、文件名或概念" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd data-close-pal>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span class="pal-count"></span></div></div></div>
+<div class="cref-pop" id="cref-pop" hidden role="dialog" aria-label="代码出处"></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

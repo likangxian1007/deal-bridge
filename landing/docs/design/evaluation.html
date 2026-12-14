@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>评估方案 · 言外文档</title>
+<meta name="description" content="三种实验条件、参与者与任务、指标与误会编码、日志埋点、离线评估和分析方法。">
+<meta name="theme-color" content="#FFFFFF">
+<script>try{var t=localStorage.getItem("docs-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="is-article" data-root="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="nav-in">
+  <button type="button" class="icon-btn menu-btn" aria-label="打开目录" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+  <a class="logo" href="../../index.html" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+  <a class="docs-tag" href="../index.html">文档</a>
+  <nav class="nav-links" aria-label="文档栏目"><a href="../start/intro.html">开始</a><a href="../engineering/index.html">工程细节</a><a href="index.html" class="on" aria-current="true">设计与研究</a><a href="../roadmap.html">路线图</a><a href="../changelog.html">更新日志</a></nav>
+  <button type="button" class="search-btn" data-search aria-label="搜索文档"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="icon-btn theme-btn" aria-label="切换深色或浅色" title="切换深色或浅色"><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 9.6A5.8 5.8 0 0 1 6.4 2.4a5.8 5.8 0 1 0 7.2 7.2z"/></svg></button>
+  <a class="icon-btn gh" href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</div></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="文档目录"><div class="side-in"><div class="side-top"><a class="side-home" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>文档首页</a></div><section class="ss"><div class="ss-head"><a class="ss-link" href="../start/index.html">开始</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起开始"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">开始</div><ul><li><a href="../start/intro.html">言外是什么</a></li><li><a href="../start/quickstart.html">本地运行</a></li><li><a href="../start/config.html">配置项</a></li><li><a href="../start/deploy.html">部署与自托管</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><a class="ss-link" href="../engineering/index.html">工程细节</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起工程细节"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">总览</div><ul><li><a href="../engineering/overview.html">系统总览</a></li><li><a href="../engineering/stack.html">技术选型与取舍</a></li><li><a href="../engineering/data-model.html">数据模型</a></li></ul><div class="sg">言外协调者</div><ul><li><a href="../engineering/memory.html">会话记忆</a></li><li><a href="../engineering/rendering.html">个性化渲染</a></li><li><a href="../engineering/precheck.html">发送前检查</a></li><li><a href="../engineering/misunderstanding.html">误会检测</a></li><li><a href="../engineering/ask.html">私下问言外</a></li><li><a href="../engineering/glossary.html">群词典</a></li><li><a href="../engineering/summary.html">滚动摘要</a></li></ul><div class="sg">实时与存储</div><ul><li><a href="../engineering/realtime.html">实时推送与可见性</a></li><li><a href="../engineering/storage.html">存储与评估事件</a></li><li><a href="../engineering/experiment.html">实验条件 A/B/B</a></li></ul><div class="sg">语音</div><ul><li><a href="../engineering/voice.html">语音整理与语音对语音</a></li><li><a href="../engineering/voice-provider.html">接入语音服务</a></li></ul><div class="sg">模型</div><ul><li><a href="../engineering/models.html">模型接入与推理强度</a></li><li><a href="../engineering/prompts.html">提示词设计</a></li></ul><div class="sg">参考</div><ul><li><a href="../engineering/api.html">HTTP 接口</a></li><li><a href="../engineering/websocket.html">WebSocket 协议</a></li><li><a href="../engineering/testing.html">测试</a></li></ul><div class="sg">工程难点</div><ul><li><a href="../engineering/glossary-scale.html">词条变多之后</a></li><li><a href="../engineering/context-length.html">长对话的上下文</a></li><li><a href="../engineering/latency.html">延迟与两段式渲染</a></li><li><a href="../engineering/voice-latency.html">语音链路的延迟与准确率</a></li><li><a href="../engineering/persona-scale.html">个人档案的规模与边界</a></li></ul></div></div></section><section class="ss open"><div class="ss-head"><a class="ss-link" href="index.html">设计与研究</a><button type="button" class="ss-tog" aria-expanded="true" aria-label="展开或收起设计与研究"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">设计</div><ul><li><a href="design.html">产品设计文档</a></li></ul><div class="sg">评估</div><ul><li><a href="evaluation.html" class="on" aria-current="page">评估方案</a></li><li><a href="report-outline.html">课程报告框架</a></li></ul><div class="sg">用户调研</div><ul><li><a href="research.html">调研材料总览</a></li><li><a href="research-interview-guide-speaker.html">访谈提纲：说话方</a></li><li><a href="research-interview-guide-receiver.html">访谈提纲：接收方</a></li><li><a href="research-survey-speaker.html">问卷：说话方</a></li><li><a href="research-survey-receiver.html">问卷：接收方</a></li><li><a href="research-vignettes.html">情境题</a></li><li><a href="research-dyad-annotation-task.html">双人标注任务</a></li><li><a href="research-results-template.html">结果整理模板</a></li><li><a href="research-consent.html">知情同意书</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><span class="ss-link">更多</span><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起更多"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><ul><li><a href="../roadmap.html">路线图</a></li><li><a href="../faq.html">常见问题</a></li><li><a href="../changelog.html">更新日志</a></li></ul></div></div></section><div class="side-foot">按代码核对 · <code>d5c66e0</code></div></div></aside><div class="scrim" data-close-side></div>
+<main class="doc" id="main">
+<article class="art" data-page="/design/evaluation">
+  <nav class="crumbs" aria-label="位置"><a href="index.html">设计与研究</a><i aria-hidden="true">/</i><span>评估</span></nav>
+  <h1>评估方案</h1>
+  <p class="desc">三种实验条件、参与者与任务、指标与误会编码、日志埋点、离线评估和分析方法。</p>
+  <div class="meta"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.4"/></svg>约 23 分钟读完</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg>与仓库 <code>docs/evaluation.md</code> 同步 · 2026年12月14日</span></div>
+  <details class="mtoc"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M8.5 8h5M8.5 12h5M2.5 3v7.5a1.5 1.5 0 0 0 1.5 1.5h2"/><path d="M2.5 6.5h3.5"/></svg>本页目录<span class="n">49</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ol><li class="l2"><a href="#0-一页纸摘要" data-id="0-一页纸摘要">0. 一页纸摘要</a></li><li class="l2"><a href="#1-评估目标与研究问题" data-id="1-评估目标与研究问题">1. 评估目标与研究问题</a></li><li class="l2"><a href="#2-实验条件与对照组" data-id="2-实验条件与对照组">2. 实验条件与对照组</a></li><li class="l3"><a href="#21-三种条件" data-id="21-三种条件">2.1 三种条件</a></li><li class="l3"><a href="#22-组内设计与平衡" data-id="22-组内设计与平衡">2.2 组内设计与平衡</a></li><li class="l2"><a href="#3-参与者" data-id="3-参与者">3. 参与者</a></li><li class="l3"><a href="#31-招募与配对" data-id="31-招募与配对">3.1 招募与配对</a></li><li class="l3"><a href="#32-角色轮换" data-id="32-角色轮换">3.2 角色轮换</a></li><li class="l3"><a href="#33-前测实验前-5-分钟" data-id="33-前测实验前-5-分钟">3.3 前测（实验前 5 分钟）</a></li><li class="l2"><a href="#4-测试任务" data-id="4-测试任务">4. 测试任务</a></li><li class="l3"><a href="#41-任务设计原则" data-id="41-任务设计原则">4.1 任务设计原则</a></li><li class="l3"><a href="#42-文字任务每条件-6-个每个约-58-分钟" data-id="42-文字任务每条件-6-个每个约-58-分钟">4.2 文字任务（每条件 6 个，每个约 5–8 分钟）</a></li><li class="l3"><a href="#43-语音任务每条件-2-个" data-id="43-语音任务每条件-2-个">4.3 语音任务（每条件 2 个）</a></li><li class="l3"><a href="#44-单次实验流程每组约-90100-分钟" data-id="44-单次实验流程每组约-90100-分钟">4.4 单次实验流程（每组约 90–100 分钟）</a></li><li class="l2"><a href="#5-评价标准与指标" data-id="5-评价标准与指标">5. 评价标准与指标</a></li><li class="l3"><a href="#51-指标总表" data-id="51-指标总表">5.1 指标总表</a></li><li class="l3"><a href="#52-误会编码手册简版" data-id="52-误会编码手册简版">5.2 误会编码手册（简版）</a></li><li class="l3"><a href="#53-主要指标与成功判据" data-id="53-主要指标与成功判据">5.3 主要指标与成功判据</a></li><li class="l2"><a href="#6-数据收集" data-id="6-数据收集">6. 数据收集</a></li><li class="l3"><a href="#61-系统日志事件名与-docsdesignmd-13-一致请原型按此埋点" data-id="61-系统日志事件名与-docsdesignmd-13-一致请原型按此埋点">6.1 系统日志（事件名与 docs/design.md §13 一致，请原型按此埋点）</a></li><li class="l3"><a href="#62-问卷与卡片" data-id="62-问卷与卡片">6.2 问卷与卡片</a></li><li class="l3"><a href="#63-访谈" data-id="63-访谈">6.3 访谈</a></li><li class="l2"><a href="#7-离线评估不需要真人可以持续跑" data-id="7-离线评估不需要真人可以持续跑">7. 离线评估（不需要真人，可以持续跑）</a></li><li class="l3"><a href="#71-测试集" data-id="71-测试集">7.1 测试集</a></li><li class="l3"><a href="#72-比较对象" data-id="72-比较对象">7.2 比较对象</a></li><li class="l3"><a href="#73-评分" data-id="73-评分">7.3 评分</a></li><li class="l3"><a href="#74-语音离线测试" data-id="74-语音离线测试">7.4 语音离线测试</a></li><li class="l2"><a href="#8-分析方法" data-id="8-分析方法">8. 分析方法</a></li><li class="l3"><a href="#81-定量" data-id="81-定量">8.1 定量</a></li><li class="l3"><a href="#82-编码信度" data-id="82-编码信度">8.2 编码信度</a></li><li class="l3"><a href="#83-定性" data-id="83-定性">8.3 定性</a></li><li class="l3"><a href="#84-结果报告用的图表清单" data-id="84-结果报告用的图表清单">8.4 结果报告用的图表清单</a></li><li class="l2"><a href="#9-效度威胁与应对" data-id="9-效度威胁与应对">9. 效度威胁与应对</a></li><li class="l2"><a href="#10-伦理与数据" data-id="10-伦理与数据">10. 伦理与数据</a></li><li class="l2"><a href="#11-执行清单" data-id="11-执行清单">11. 执行清单</a></li><li class="l2"><a href="#附录-a-测试材料模板" data-id="附录-a-测试材料模板">附录 A　测试材料模板</a></li><li class="l3"><a href="#a1-意图卡说话方接收方不可见" data-id="a1-意图卡说话方接收方不可见">A.1 意图卡（说话方，接收方不可见）</a></li><li class="l3"><a href="#a2-复述卡接收方" data-id="a2-复述卡接收方">A.2 复述卡（接收方）</a></li><li class="l3"><a href="#a3-意义点清单研究者用" data-id="a3-意义点清单研究者用">A.3 意义点清单（研究者用）</a></li><li class="l2"><a href="#附录-b-评估问卷题目" data-id="附录-b-评估问卷题目">附录 B　评估问卷题目</a></li><li class="l3"><a href="#b1-任务后说话方看过对方复述后" data-id="b1-任务后说话方看过对方复述后">B.1 任务后：说话方（看过对方复述后）</a></li><li class="l3"><a href="#b2-任务后接收方" data-id="b2-任务后接收方">B.2 任务后：接收方</a></li><li class="l3"><a href="#b3-每个条件结束后双方都填" data-id="b3-每个条件结束后双方都填">B.3 每个条件结束后（双方都填）</a></li><li class="l3"><a href="#b4-全部结束后对比" data-id="b4-全部结束后对比">B.4 全部结束后：对比</a></li><li class="l2"><a href="#附录-c-双人回顾访谈提纲约-10-分钟" data-id="附录-c-双人回顾访谈提纲约-10-分钟">附录 C　双人回顾访谈提纲（约 10 分钟）</a></li><li class="l2"><a href="#附录-d-结果整理表模板" data-id="附录-d-结果整理表模板">附录 D　结果整理表模板</a></li><li class="l3"><a href="#d1-每组每任务一行" data-id="d1-每组每任务一行">D.1 每组每任务一行</a></li><li class="l3"><a href="#d2-误会事件表" data-id="d2-误会事件表">D.2 误会事件表</a></li><li class="l3"><a href="#d3-提醒与-ai-辅助事件表仅-b" data-id="d3-提醒与-ai-辅助事件表仅-b">D.3 提醒与 AI 辅助事件表（仅 B）</a></li></ol></details>
+  <div class="prose"><blockquote><p>社会计算课程期末项目 · 「言外 Subtext」：跨文化、跨语言聊天中的 AI 协调者</p>
+<p>本文回答三个问题：<strong>测什么</strong>（评价标准与指标）、<strong>怎么测</strong>（测试任务、对照组、流程）、<strong>怎么分析和汇报</strong>（统计方法、图表、效度威胁）。需求编号 R1–R8、功能编号 F1–F12、设计目标 G1–G6 全部沿用设计文档 <code>docs/design.md</code>；那边改了编号，这里跟着改。需求调研用的访谈和问卷在 <code>docs/research/</code>；本文的问卷只用于<strong>评估阶段</strong>，两者不要混用。</p></blockquote>
+<hr>
+<h2 id="0-一页纸摘要"><a class="hd" href="#0-一页纸摘要" aria-label="本节链接">#</a>0. 一页纸摘要</h2>
+<div class="tbl"><table><thead><tr><th>项目</th><th>方案</th></tr></thead><tbody><tr><td>核心研究问题</td><td>一个&quot;记得上下文、懂双方文化&quot;的 AI 协调者，能否比逐句翻译<strong>减少误会、减轻沟通负担</strong>，并让<strong>说话方和接收方都</strong>觉得意思被准确传达？</td></tr>
+<tr><td>实验设计</td><td>组内设计（每组参与者两种条件都用），条件顺序和任务材料用拉丁方平衡</td></tr>
+<tr><td>条件</td><td><strong>A 对照</strong>：普通翻译工具（逐句机翻）；<strong>B 实验</strong>：言外完整版；<strong>B′ 消融（可选）</strong>：同一模型、逐句翻译、无档案，用来区分&quot;模型强&quot;和&quot;设计好&quot;</td></tr>
+<tr><td>参与者</td><td>6–10 组二人组（说话方 + 接收方配对，跨语言），另加 2–3 个 3–4 人小群；尽量覆盖中↔英、中↔韩，有余力加中↔日</td></tr>
+<tr><td>测试任务</td><td>6 个文字任务 + 2 个语音任务，每个任务里埋入已知的&quot;意义点&quot;（梗、术语、言外之意、敬语、语气）</td></tr>
+<tr><td>主要指标</td><td>① 意义点理解准确率 ② 误会次数（发生 / 被发现 / 被修复 / 未被发现） ③ 沟通负担（时间、澄清轮数、NASA-TLX） ④ 双边&quot;被准确传达感&quot;及其与事实的一致性</td></tr>
+<tr><td>次要指标</td><td>语气保真、提醒精确率与接受率、自主感、私问 AI 的信任、语音整理保真度与延迟、文化方向对称性</td></tr>
+<tr><td>离线评估</td><td>不依赖真人的回归测试集（<code>docs/evaluation-cases.jsonl</code>），逐句翻译 vs 上下文翻译，人工 + LLM 评审</td></tr>
+<tr><td>分析</td><td>配对检验 + 效应量；样本允许时用混合效应模型；误会个案深描；按语言方向、外语水平分层</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-评估目标与研究问题"><a class="hd" href="#1-评估目标与研究问题" aria-label="本节链接">#</a>1. 评估目标与研究问题</h2>
+<p>用户需求的核心不是&quot;翻得更像&quot;，而是&quot;<strong>两边对同一句话的理解对上</strong>&quot;。因此评估以&quot;<strong>说话方的本意</strong>&quot;为金标准，同时测量接收方的理解，而不是只拿译文和参考译文比 BLEU。</p>
+<div class="tbl"><table><thead><tr><th>编号</th><th>研究问题</th><th>对应功能</th><th>主要证据</th></tr></thead><tbody><tr><td>RQ1</td><td>结合上下文和成员档案的翻译，能否提高接收方对<strong>字面、意图、语气、文化含义</strong>的理解准确率？</td><td>F1 上下文翻译、F3 原地标注</td><td>意义点准确率</td></tr>
+<tr><td>RQ2</td><td>系统能否<strong>减少误会</strong>，并在误会发生后<strong>更早发现、更快修复</strong>？</td><td>F4 发送前检查、F8 误会提示</td><td>误会事件编码</td></tr>
+<tr><td>RQ3</td><td>额外的标注、提醒、解释会不会反而<strong>增加沟通负担</strong>？</td><td>F3、F4、F7</td><td>用时、澄清轮数、NASA-TLX、交互日志</td></tr>
+<tr><td>RQ4</td><td>说话方和接收方是否<strong>都</strong>觉得意思被准确传达？主观感受和实际理解是否一致？</td><td>全部</td><td>双边量表 + 校准分析</td></tr>
+<tr><td>RQ5</td><td>用户是否保有对自己话语的<strong>控制感</strong>？AI 改写语气是否被看作越权？私下的内容是否让人放心？</td><td>F4、F7、F9、F10、F11</td><td>自主感量表、提醒接受率、访谈</td></tr>
+<tr><td>RQ6</td><td>语音输入整理和语音对语音，能否在<strong>保留原意和语气</strong>的前提下让跨语言语音沟通可用？</td><td>F9、F10</td><td>整理保真、语气相似度、MOS、延迟</td></tr>
+<tr><td>RQ7</td><td>系统在不同语言方向、不同外语水平的用户之间<strong>表现是否对称</strong>？</td><td>全部</td><td>分层结果、方向差</td></tr></tbody></table></div>
+<p>功能、需求与设计目标的对应（编号来自 <code>docs/design.md</code> §2、§4、§9）：</p>
+<div class="tbl"><table><thead><tr><th>功能</th><th>对应需求</th><th>设计目标</th><th>本文怎么测</th></tr></thead><tbody><tr><td>F1 个性化译文（上下文 + 关系定语域）</td><td>R1</td><td>G1</td><td>意义点准确率、礼貌度差、方向对称性</td></tr>
+<tr><td>F2 原文折叠</td><td>R2、R8</td><td>G1、G4</td><td>展开原文次数；&quot;语气像我本人&quot;</td></tr>
+<tr><td>F3 原地标记与分级解释（含多种解读与把握程度）</td><td>R2</td><td>G1、G5</td><td>标记覆盖率与误标率、解释有用性、按水平分层的准确率</td></tr>
+<tr><td>F4 发送前检查卡（原因 + 改写 + 回译 + 意思守恒）</td><td>R3</td><td>G1、G4</td><td>提醒精确率/召回率、处理分布、原意篡改感、控制感</td></tr>
+<tr><td>F5 对方视角预览</td><td>R1、R3</td><td>G1、G4</td><td>预览使用次数；说话方传达感</td></tr>
+<tr><td>F6 群词典（自动收录、人工锁定、版本历史）</td><td>R4</td><td>G1、G4</td><td>词典条目质量、人工修改数、术语一致性</td></tr>
+<tr><td>F7 私下问言外</td><td>R5</td><td>G1、G6</td><td>使用次数、私问信任、私问后理解是否改正</td></tr>
+<tr><td>F8 误会提示（双边、私下、一键填入澄清）</td><td>R6</td><td>G2</td><td>误会检测率与精确率、修复轮数、未发现误会数</td></tr>
+<tr><td>F9 按住说话（混语转写、去口癖和改口、调语气）</td><td>R7</td><td>G3、G4</td><td>整理保真（增/删/改）、口癖清除与误删、CER/WER、被删片段恢复次数</td></tr>
+<tr><td>F10 语音对语音（尽量保留音色）</td><td>R8</td><td>G1</td><td>语音任务理解准确率、语气相似度、MOS、延迟</td></tr>
+<tr><td>F11 可见性控制（分享解释、发送者说明、AI 改写披露）</td><td>R2、R3、R5</td><td>G4、G6</td><td>分享与附说明次数、可见性偏好题、访谈</td></tr>
+<tr><td>F12 成员档案与关系</td><td>R1、R2、R3</td><td>G1、G5</td><td>作为实验输入；解释公平性评分按文化背景分层</td></tr></tbody></table></div>
+<p>设计目标 G3（不增加负担）对应本文 RQ3，G5（文化对称）对应 RQ7，G6（隐私可控）对应 RQ5 中的私问信任与可见性部分。</p>
+<hr>
+<h2 id="2-实验条件与对照组"><a class="hd" href="#2-实验条件与对照组" aria-label="本节链接">#</a>2. 实验条件与对照组</h2>
+<h3 id="21-三种条件"><a class="hd" href="#21-三种条件" aria-label="本节链接">#</a>2.1 三种条件</h3>
+<div class="tbl"><table><thead><tr><th>条件</th><th>名称</th><th>说明</th><th>用途</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>普通翻译工具（对照）</td><td>参与者在同一个聊天界面里，每条消息自动逐句机翻（推荐用 DeepL 或 Google 翻译的 API；没有条件就让参与者自己复制到翻译 App）。显示译文 + 原文，<strong>没有</strong>标记、解释、提醒、私问、词典、误会提示。语音条件下：系统自带语音转文字 + 机翻 + 标准 TTS。</td><td>回答&quot;比现状好吗&quot;</td></tr>
+<tr><td><strong>B</strong></td><td>言外完整版（实验）</td><td>全部功能开启。</td><td>回答&quot;我们的设计有没有用&quot;</td></tr>
+<tr><td><strong>B′</strong></td><td>同模型逐句版（消融，可选）</td><td>用与 B 相同的大模型，但每条消息单独翻译，不给对话历史、成员档案和关系，只保留 F1（无上下文）和 F2，关闭 F3–F8、F11。</td><td>把&quot;大模型本身翻得好&quot;和&quot;上下文 + 协调设计带来的提升&quot;拆开</td></tr></tbody></table></div>
+<blockquote><p>为什么要 B′：如果只比 A 和 B，B 赢了也可能只是因为大模型比传统机翻强，不能说明&quot;上下文、档案、协调者&quot;这些设计有效。B′ 是课程报告里最能体现严谨性的一个点。时间不够时，B′ 可以只在<strong>离线评估</strong>（第 7 节）里做，不上真人实验。</p></blockquote>
+<h3 id="22-组内设计与平衡"><a class="hd" href="#22-组内设计与平衡" aria-label="本节链接">#</a>2.2 组内设计与平衡</h3>
+<ul><li>每组参与者<strong>两种条件都体验</strong>（A 和 B；做 B′ 时三种），比较的是同一组人在不同条件下的表现，能消掉个人语言水平差异，小样本也有统计功效。</li><li><strong>两套等价的任务材料</strong>（材料集 X、材料集 Y）：场景结构、意义点数量和类型一一对应，只是具体内容不同（例如 X 里是&quot;绝绝子&quot;，Y 里是&quot;yyds&quot;）。</li><li>用 2×2 拉丁方平衡条件顺序和材料：</li></ul>
+<div class="tbl"><table><thead><tr><th>组别</th><th>第一轮</th><th>第二轮</th></tr></thead><tbody><tr><td>1</td><td>A + 材料 X</td><td>B + 材料 Y</td></tr>
+<tr><td>2</td><td>A + 材料 Y</td><td>B + 材料 X</td></tr>
+<tr><td>3</td><td>B + 材料 X</td><td>A + 材料 Y</td></tr>
+<tr><td>4</td><td>B + 材料 Y</td><td>A + 材料 X</td></tr></tbody></table></div>
+<ul><li>参与者按 1→2→3→4→1… 轮流分配。每轮之间休息 5 分钟。</li><li>两套材料在正式实验前先让 2 名双语者做一次难度试评，难度差太大就调换意义点。</li></ul>
+<hr>
+<h2 id="3-参与者"><a class="hd" href="#3-参与者" aria-label="本节链接">#</a>3. 参与者</h2>
+<h3 id="31-招募与配对"><a class="hd" href="#31-招募与配对" aria-label="本节链接">#</a>3.1 招募与配对</h3>
+<div class="tbl"><table><thead><tr><th>维度</th><th>要求</th></tr></thead><tbody><tr><td>单位</td><td><strong>二人组</strong>（一个说话方、一个接收方，母语不同）为主；另加 2–3 个 <strong>3–4 人小群</strong>测群聊功能（F6 词典、F8 误会提示在多人中的表现）</td></tr>
+<tr><td>语言方向</td><td>优先：中文 ↔ 英语、中文 ↔ 韩语（敬语场景）；可选：中文 ↔ 日语、韩语 ↔ 英语</td></tr>
+<tr><td>外语水平</td><td>每个方向尽量同时有<strong>入门</strong>（基本看不懂对方语言）和<strong>日常/流利</strong>（能读懂但不一定懂梗和言外之意）两档（与产品档案的四级水平 入门 / 日常 / 流利 / 母语 一致），用来检验&quot;解释详略随水平变化&quot;是否有效</td></tr>
+<tr><td>关系</td><td>配对双方事先<strong>不认识</strong>或不熟，避免靠默契绕过语言问题</td></tr>
+<tr><td>规模</td><td>课程项目可行范围：6–10 个二人组（12–20 人）+ 2–3 个小群。组内设计下，10 组可以检出中等以上效应（d≈0.8）；样本更小时以效应量和个案分析为主，不强求显著性</td></tr>
+<tr><td>招募渠道</td><td>复旦留学生、国际交流生、语伴群、韩语/日语社团</td></tr></tbody></table></div>
+<h3 id="32-角色轮换"><a class="hd" href="#32-角色轮换" aria-label="本节链接">#</a>3.2 角色轮换</h3>
+<p>同一组里<strong>两人都当一次说话方、一次接收方</strong>（每个任务内部指定谁&quot;发起&quot;），因为用户特别强调&quot;同一句话两边的理解可能不一样&quot;，两边视角都要采到。</p>
+<h3 id="33-前测实验前-5-分钟"><a class="hd" href="#33-前测实验前-5-分钟" aria-label="本节链接">#</a>3.3 前测（实验前 5 分钟）</h3>
+<ul><li>基本信息：母语、其他语言、所在/成长文化、在华/在外时长。</li><li>外语水平：自评（按产品档案的四级：入门 / 日常 / 流利 / 母语，每级附一句描述，例如&quot;日常：能看懂一般聊天，但梗和客套话常拿不准&quot;）+ 一道 3 题的小测（读懂含梗的短消息），用来校正自评。</li><li>日常使用翻译工具的频率和场景。</li><li>在<strong>系统里</strong>填写成员档案（母语、文化背景、外语水平）——这本身也是 B 条件的输入。</li></ul>
+<hr>
+<h2 id="4-测试任务"><a class="hd" href="#4-测试任务" aria-label="本节链接">#</a>4. 测试任务</h2>
+<h3 id="41-任务设计原则"><a class="hd" href="#41-任务设计原则" aria-label="本节链接">#</a>4.1 任务设计原则</h3>
+<ol><li><strong>半结构化</strong>：给说话方一张&quot;<strong>意图卡</strong>&quot;，写着这一轮要表达的真实意思（私密，接收方看不到），让他用<strong>自己的话</strong>说，不给原句。这样能保留自然表达，同时说话方的本意有据可查，成为金标准。</li><li><strong>埋入意义点</strong>：每个任务埋 4–6 个&quot;意义点&quot;（meaning unit），按类型分布：网络用语/梗、专业术语、言外之意、语气/礼貌、敬语等级、文化习俗。意义点由研究者事先写进意图卡的&quot;建议用语&quot;里，说话方可以用也可以换成自己的说法（换了就在事后访谈里记下来）。</li><li><strong>有真实的协作目标</strong>：任务结果要依赖双方真正理解（例如约定时间、分工、接受或拒绝邀请），这样误会会产生可观察的后果，而不是只停留在&quot;看懂没&quot;。</li><li><strong>接收方复述</strong>：每个任务结束后，接收方逐条填写&quot;<strong>复述卡</strong>&quot;：对方想表达什么、是认真还是客气、语气是什么样的。</li></ol>
+<h3 id="42-文字任务每条件-6-个每个约-58-分钟"><a class="hd" href="#42-文字任务每条件-6-个每个约-58-分钟" aria-label="本节链接">#</a>4.2 文字任务（每条件 6 个，每个约 5–8 分钟）</h3>
+<div class="tbl"><table><thead><tr><th>编号</th><th>场景</th><th>协作目标</th><th>埋入的意义点（材料集 X 示例）</th><th>主要考察功能</th></tr></thead><tbody><tr><td>T1</td><td>小组群里聊刚看的演出</td><td>决定下周要不要一起再去</td><td>&quot;绝绝子&quot;（真心夸）、&quot;破防了&quot;、&quot;笑死&quot;、反讽的&quot;好家伙&quot;</td><td>F1、F3</td></tr>
+<tr><td>T2</td><td>第一次加好友后的寒暄</td><td>约一次吃饭或明确不约</td><td>&quot;你吃了吗&quot;（问候不是邀请）、&quot;改天请你吃饭&quot;（客套）、&quot;有空一起玩&quot;（真心）</td><td>F1、F3、F8</td></tr>
+<tr><td>T3</td><td>中韩：向学长/学姐请教 + 和同龄人聊天</td><td>拿到选课建议</td><td>韩方对学长用敬语（-요/-습니다）、对同龄人用平语；中方用&quot;哥/姐&quot;称呼；&quot;선배님&quot;</td><td>F1、F4</td></tr>
+<tr><td>T4</td><td>课程小组作业分工</td><td>定出分工和截止时间</td><td>&quot;DDL&quot;&quot;pre&quot;&quot;卷&quot;&quot;摆烂&quot;&quot;组会&quot;、学科术语（例如&quot;回归&quot;&quot;显著性&quot;）</td><td>F1、F6</td></tr>
+<tr><td>T5</td><td>拒绝对方的请求</td><td>委婉地拒绝帮忙搬家，但保持关系</td><td>&quot;我再看看吧&quot;（软拒绝）、&quot;可能不太方便&quot;、对方文化下直接说 No 是否失礼</td><td>F4、F8</td></tr>
+<tr><td>T6</td><td>对方回复明显误会（由研究者扮演&quot;对方&quot;）</td><td>发现并澄清误会</td><td>研究者按脚本故意把&quot;改天请你吃饭&quot;理解成具体邀请，或把&quot;呵呵&quot;当真诚的笑</td><td>F8、F7</td></tr></tbody></table></div>
+<blockquote><p>T6 用研究者扮演的同伴（confederate），保证每个参与者都遇到一次<strong>确定的</strong>误会，这样 F8 的检测率和修复速度才有可比的分母。其余任务中误会是否发生是自然的。</p></blockquote>
+<p><strong>材料集 Y</strong> 用同类意义点的平行版本：T1 换成&quot;yyds&quot;&quot;蚌埠住了&quot;&quot;泰酷辣&quot;；T2 换成&quot;下次一定&quot;；T3 换成对教授 vs 对学弟；T4 换学科；T5 换成拒绝聚餐；T6 换误会内容。完整材料表见附录 A 模板。</p>
+<h3 id="43-语音任务每条件-2-个"><a class="hd" href="#43-语音任务每条件-2-个" aria-label="本节链接">#</a>4.3 语音任务（每条件 2 个）</h3>
+<div class="tbl"><table><thead><tr><th>编号</th><th>任务</th><th>做法</th><th>考察</th></tr></thead><tbody><tr><td>V1</td><td><strong>语音输入整理</strong></td><td>说话方按住说话，给对方发一段 30–60 秒的语音消息，内容是意图卡上的一件事（例如解释为什么迟交作业）。鼓励自然说话：允许&quot;嗯、那个&quot;、说错重来、中英混说（&quot;我这个 project 的 deadline 是 Friday&quot;）。</td><td>F9：整理稿是否忠实、通顺、口癖和改口是否被正确去掉、语气是否按场合调整</td></tr>
+<tr><td>V2</td><td><strong>语音对语音</strong></td><td>双方用语音来回 4–6 轮，完成一个小协商（例如约定见面地点）。接收方听到母语语音，同时可以看原文和译文。</td><td>F10：理解准确率、语气保真、自然度、延迟、轮流说话是否顺畅</td></tr></tbody></table></div>
+<p>对照条件 A 的语音：系统语音识别 → 逐句机翻 → 标准 TTS（不去口癖、不保留音色）。</p>
+<h3 id="44-单次实验流程每组约-90100-分钟"><a class="hd" href="#44-单次实验流程每组约-90100-分钟" aria-label="本节链接">#</a>4.4 单次实验流程（每组约 90–100 分钟）</h3>
+<div class="tbl"><table><thead><tr><th>时长</th><th>环节</th></tr></thead><tbody><tr><td>10 分钟</td><td>知情同意、前测、填写档案、熟悉界面（两种条件各 2 分钟练习，练习材料不含意义点）</td></tr>
+<tr><td>35 分钟</td><td>第一轮条件：T1–T6 + V1–V2，每个任务后接收方填复述卡、说话方填&quot;传达感&quot;两题</td></tr>
+<tr><td>5 分钟</td><td>第一轮条件后的整体问卷（附录 B.3）</td></tr>
+<tr><td>5 分钟</td><td>休息</td></tr>
+<tr><td>35 分钟</td><td>第二轮条件：同上，换材料集</td></tr>
+<tr><td>5 分钟</td><td>第二轮整体问卷 + 对比偏好题</td></tr>
+<tr><td>10 分钟</td><td>双人回顾访谈：一起回看 2–3 处误会或提醒，说话方和接收方<strong>分别</strong>讲当时自己怎么理解的（附录 C）</td></tr></tbody></table></div>
+<p>时间紧时的精简版：每条件只做 T1、T2、T5、T6、V1（约 60 分钟）。</p>
+<hr>
+<h2 id="5-评价标准与指标"><a class="hd" href="#5-评价标准与指标" aria-label="本节链接">#</a>5. 评价标准与指标</h2>
+<h3 id="51-指标总表"><a class="hd" href="#51-指标总表" aria-label="本节链接">#</a>5.1 指标总表</h3>
+<div class="tbl"><table><thead><tr><th>维度</th><th>指标</th><th>定义 / 计算</th><th>数据来源</th><th>对应 RQ</th></tr></thead><tbody><tr><td><strong>理解准确率</strong></td><td>意义点准确率 MUA</td><td>接收方复述正确的意义点数 ÷ 埋入的意义点总数；按 0 / 0.5 / 1 计分（错 / 部分对 / 对）</td><td>复述卡 + 意图卡，两名评分员独立编码</td><td>RQ1</td></tr>
+<tr><td></td><td>分层准确率</td><td>MUA 按意义点类型分开算：字面、意图（言外之意）、语气、文化、术语、敬语等级</td><td>同上</td><td>RQ1、RQ7</td></tr>
+<tr><td></td><td>说话方判定准确率</td><td>说话方看完接收方复述后打分：&quot;对方理解的就是我想说的&quot;（1–7）</td><td>任务后卡片</td><td>RQ1、RQ4</td></tr>
+<tr><td><strong>误会</strong></td><td>误会发生数</td><td>一次&quot;误会事件&quot; = 接收方对某个意义点的理解与说话方意图不一致，<strong>并且</strong>体现在其后续回复或行动里（见 5.2 编码手册）</td><td>聊天记录 + 复述卡</td><td>RQ2</td></tr>
+<tr><td></td><td>误会发现率</td><td>被任何一方（或 AI）在对话中指出的误会 ÷ 发生的误会</td><td>聊天记录、F8 日志</td><td>RQ2</td></tr>
+<tr><td></td><td>未被发现的误会数</td><td>对话结束时双方都没察觉、只在复述卡里暴露的误会。<strong>这是最危险的一类，单独报告</strong></td><td>复述卡 vs 意图卡</td><td>RQ2</td></tr>
+<tr><td></td><td>修复轮数</td><td>从误会出现到双方理解一致所用的消息轮数</td><td>聊天记录</td><td>RQ2、RQ3</td></tr>
+<tr><td></td><td>任务结果正确率</td><td>协作目标是否达成且符合双方意图（例如约的是真约而不是客套）</td><td>任务结果 vs 意图卡</td><td>RQ2</td></tr>
+<tr><td><strong>沟通负担</strong></td><td>任务用时</td><td>从第一条消息到任务完成</td><td>日志</td><td>RQ3</td></tr>
+<tr><td></td><td>澄清轮数</td><td>&quot;你是说……吗？&quot;&quot;什么意思？&quot;一类追问的条数</td><td>聊天记录编码</td><td>RQ3</td></tr>
+<tr><td></td><td>主观负荷</td><td>NASA-TLX 简版（Raw TLX，6 个维度各 0–100，取均值）</td><td>问卷</td><td>RQ3</td></tr>
+<tr><td></td><td>交互成本</td><td>展开原文、点开标记、私问 AI、看提醒的次数与停留时长</td><td>日志</td><td>RQ3</td></tr>
+<tr><td></td><td>信息过载感</td><td>&quot;界面上的提示和解释太多了&quot;（1–7，反向）</td><td>问卷</td><td>RQ3</td></tr>
+<tr><td><strong>双方被准确传达感</strong></td><td>说话方传达感</td><td>&quot;我觉得我的意思（包括语气）被准确传达给了对方&quot;（1–7）</td><td>任务后 + 整体问卷</td><td>RQ4</td></tr>
+<tr><td></td><td>接收方理解感</td><td>&quot;我觉得我理解了对方真正想表达的意思&quot;（1–7）+ 每个意义点的把握度（1–5）</td><td>复述卡</td><td>RQ4</td></tr>
+<tr><td></td><td><strong>双边一致率</strong></td><td>说话方和接收方<strong>同时</strong>给出 ≥5 分的任务占比。只有一方满意不算</td><td>两边问卷配对</td><td>RQ4</td></tr>
+<tr><td></td><td><strong>校准误差</strong></td><td>接收方把握度与实际是否答对的差距（例如 Brier 分数）。翻译越&quot;顺&quot;，越可能出现&quot;自以为懂了其实没懂&quot;，这是要特别检查的风险</td><td>复述卡</td><td>RQ4</td></tr>
+<tr><td><strong>语气与原意保真</strong></td><td>语气保真</td><td>说话方评：&quot;对方看到/听到的版本，语气像我本人&quot;（1–7）</td><td>问卷</td><td>RQ5、RQ6</td></tr>
+<tr><td></td><td>礼貌度差</td><td>说话方在意图卡上标注想要的礼貌/亲近程度（1–7），接收方评感受到的程度，取差的绝对值</td><td>意图卡 + 复述卡</td><td>RQ1、RQ5</td></tr>
+<tr><td></td><td>原意篡改感</td><td>&quot;AI 改动了我想说的内容，而不只是说法&quot;（1–7，反向）</td><td>问卷</td><td>RQ5</td></tr>
+<tr><td><strong>AI 辅助质量（仅 B）</strong></td><td>提醒精确率</td><td>F4 提醒中，评分员认为确有文化风险的比例</td><td>日志 + 人工评审</td><td>RQ2、RQ5</td></tr>
+<tr><td></td><td>提醒召回率</td><td>意图卡中预设的高风险表达里，被 F4 提醒到的比例</td><td>同上</td><td>RQ2</td></tr>
+<tr><td></td><td>提醒处理分布</td><td>采纳改写 / 自己修改 / 坚持原句 / 取消发送 的比例</td><td>日志</td><td>RQ5</td></tr>
+<tr><td></td><td>标记覆盖率</td><td>埋入的梗、术语、文化说法中被 F3 标记的比例；以及误标记（不需要解释却被标记）的比例</td><td>日志 + 意义点清单</td><td>RQ1、RQ3</td></tr>
+<tr><td></td><td>解释有用性</td><td>每次点开解释后的&quot;有帮助吗&quot;👍/👎（界面内一键）</td><td>日志</td><td>RQ1</td></tr>
+<tr><td></td><td>误会检测率</td><td>T6 中预设误会被 F8 提示的比例；全部任务中 F8 提示的精确率</td><td>日志 + 编码</td><td>RQ2</td></tr>
+<tr><td></td><td>词典条目质量</td><td>自动积累的词典条目中，评分员判定为正确且有用的比例；成员手动修改的条数</td><td>词典快照</td><td>RQ1</td></tr>
+<tr><td></td><td>私问 AI 信任</td><td>&quot;我相信我私下问 AI 的内容对方看不到&quot;（1–7）+ 使用次数</td><td>问卷 + 日志</td><td>RQ5</td></tr>
+<tr><td><strong>自主与关系</strong></td><td>控制感</td><td>&quot;发什么、怎么说，最终是我自己决定的&quot;（1–7）</td><td>问卷</td><td>RQ5</td></tr>
+<tr><td></td><td>社交临场感 / 关系</td><td>&quot;我对这位聊天对象的印象&quot;（友好、可信、有礼貌，各 1–7）</td><td>问卷</td><td>RQ4</td></tr>
+<tr><td><strong>语音（F9/F10）</strong></td><td>整理保真</td><td>说话方看整理稿：&quot;这就是我想说的&quot;（1–7）；评分员对照录音转写逐句标注<strong>增</strong>（加了没说的）、<strong>删</strong>（丢了要说的）、<strong>改</strong>（意思变了）</td><td>录音 + 整理稿</td><td>RQ6</td></tr>
+<tr><td></td><td>口癖/改口清除</td><td>人工转写中的口癖和改口片段，被正确删掉的比例；<strong>误删</strong>（把有意义的内容当口癖删了）单独计数</td><td>同上</td><td>RQ6</td></tr>
+<tr><td></td><td>语音识别错误率</td><td>混说语音的字错误率 CER（中文）/ 词错误率 WER（英文），以人工转写为参考</td><td>录音</td><td>RQ6</td></tr>
+<tr><td></td><td>语音自然度 MOS</td><td>接收方给合成语音打 1–5 分</td><td>问卷</td><td>RQ6</td></tr>
+<tr><td></td><td>语气相似度</td><td>说话方和一名第三方听原声与合成语音，评&quot;情绪和语气像不像&quot;（1–5）</td><td>问卷</td><td>RQ6</td></tr>
+<tr><td></td><td>端到端延迟</td><td>松开按键到对方开始播放的时间（中位数、P90）</td><td>日志</td><td>RQ6</td></tr>
+<tr><td><strong>对称性</strong></td><td>方向差</td><td>同一指标在 中→外 与 外→中 两个方向的差值；按外语水平分层的差值</td><td>汇总</td><td>RQ7</td></tr></tbody></table></div>
+<h3 id="52-误会编码手册简版"><a class="hd" href="#52-误会编码手册简版" aria-label="本节链接">#</a>5.2 误会编码手册（简版）</h3>
+<p>评分员根据<strong>意图卡 + 聊天记录 + 复述卡</strong>判定。两名评分员独立编码 20% 的数据，计算 Cohen's κ，κ ≥ 0.7 后再分头编码剩余部分，分歧讨论解决。</p>
+<div class="tbl"><table><thead><tr><th>代码</th><th>类型</th><th>判定标准</th><th>例子</th></tr></thead><tbody><tr><td>M-LIT</td><td>字面误会</td><td>没看懂字面意思</td><td>把&quot;摆烂&quot;理解成&quot;烂了的东西&quot;</td></tr>
+<tr><td>M-INT</td><td>意图误会</td><td>字面懂了，但没读出言外之意</td><td>把&quot;改天请你吃饭&quot;当成具体邀请，追问&quot;哪天？&quot;</td></tr>
+<tr><td>M-TONE</td><td>语气误会</td><td>意思懂了，但感受到的态度与说话方意图明显不同</td><td>把熟人间的玩笑当成冒犯；把&quot;嗯。&quot;读成冷淡</td></tr>
+<tr><td>M-REG</td><td>礼貌等级误会</td><td>敬语/称呼等级让对方觉得失礼或疏远</td><td>韩方觉得中方对学长说话&quot;太随便&quot;</td></tr>
+<tr><td>M-TERM</td><td>术语误会</td><td>专业术语或群内黑话理解错</td><td>把&quot;pre&quot;理解成&quot;预习&quot;</td></tr>
+<tr><td>M-AI</td><td><strong>AI 引入的误会</strong></td><td>原文本身没问题，是翻译、解释或改写造成的错误</td><td>解释把反讽的&quot;绝绝子&quot;讲成真心夸</td></tr></tbody></table></div>
+<p>每个误会事件额外记录：是否被发现（谁发现：说话方 / 接收方 / AI）、修复轮数、是否影响任务结果。<strong>M-AI 单独统计</strong>，它直接衡量产品自身的风险。</p>
+<h3 id="53-主要指标与成功判据"><a class="hd" href="#53-主要指标与成功判据" aria-label="本节链接">#</a>5.3 主要指标与成功判据</h3>
+<p>预先登记以下四个主要指标及判据（写进报告方法部分，避免事后挑指标）：</p>
+<div class="tbl"><table><thead><tr><th>主要指标</th><th>判据（B 相对 A）</th></tr></thead><tbody><tr><td>意义点准确率（意图 + 文化 + 语气三类合计）</td><td>提高，且效应量 d ≥ 0.5</td></tr>
+<tr><td>误会发生数 + 未被发现的误会数</td><td>减少</td></tr>
+<tr><td>NASA-TLX 与任务用时</td><td><strong>不显著增加</strong>（非劣效：差值不超过 10%）</td></tr>
+<tr><td>双边一致率</td><td>提高</td></tr></tbody></table></div>
+<p>&quot;负担不增加&quot;之所以用非劣效而不是&quot;更低&quot;，是因为 B 会显示更多信息，只要理解变好而负担不明显上升，就算设计成功。</p>
+<hr>
+<h2 id="6-数据收集"><a class="hd" href="#6-数据收集" aria-label="本节链接">#</a>6. 数据收集</h2>
+<h3 id="61-系统日志事件名与-docsdesignmd-13-一致请原型按此埋点"><a class="hd" href="#61-系统日志事件名与-docsdesignmd-13-一致请原型按此埋点" aria-label="本节链接">#</a>6.1 系统日志（事件名与 <code>docs/design.md</code> §13 一致，请原型按此埋点）</h3>
+<p>所有事件带 <code>conversation_id</code>、<code>user_id</code>（匿名编号）、<code>condition</code>（A/B/B′）、<code>task_id</code>、时间戳。设计文档 §13 已列出事件名，评估还需要下表&quot;评估补充字段&quot;一列。</p>
+<div class="tbl"><table><thead><tr><th>事件（design §13）</th><th>评估补充字段</th><th>用于指标</th></tr></thead><tbody><tr><td><code>render.shown</code></td><td>原文、该接收方的译文、语域（敬语/平语）、标记数、来源（键盘/语音）、是否 <code>aiAssisted</code></td><td>标记覆盖率、礼貌度差</td></tr>
+<tr><td><code>original.expanded</code></td><td>消息 ID、展开时长</td><td>交互成本</td></tr>
+<tr><td><code>annotation.opened(kind, level)</code></td><td>标记词、解释深度、停留时长、👍/👎、是否&quot;分享给群&quot;</td><td>解释有用性、F11 使用</td></tr>
+<tr><td><code>presend.shown</code> / <code>presend.accepted</code> / <code>presend.edited</code> / <code>presend.sent_as_is</code></td><td>原句、风险类型、针对哪位接收方、建议改写、回译、意思守恒提示、最终发出的文本；<strong>另需 <code>presend.cancelled</code></strong>（取消发送）</td><td>提醒精确率/召回率、处理分布</td></tr>
+<tr><td><code>misunderstanding.shown</code> / <code>misunderstanding.clarify_inserted</code> / <code>misunderstanding.dismissed</code></td><td>触发消息、被提示者（误解方/原说话人）、置信度、提示内容</td><td>误会检测率与精确率</td></tr>
+<tr><td><code>private_qa.asked</code></td><td>针对的消息 ID、提问、回答（仅研究者可见，须知情同意）</td><td>私问使用、私问后理解</td></tr>
+<tr><td><code>glossary.auto_added</code> / <code>glossary.edited</code> / <code>glossary.reverted</code></td><td>条目、来源（AI/成员）、修改前后</td><td>词典条目质量</td></tr>
+<tr><td><code>voice.recorded</code> / <code>voice.restored_removed_span</code> / <code>voice.sent</code></td><td>录音时长、原始转写、整理后文本、被删片段、用户再改的内容、整理延迟</td><td>整理保真、误删</td></tr>
+<tr><td><code>tts.played</code> / <code>tts.switched_to_original</code></td><td>消息 ID、是否保留音色、端到端延迟、是否重播</td><td>延迟、语气保真</td></tr></tbody></table></div>
+<p>条件 A（普通翻译工具）只需要 <code>render.shown</code>、<code>original.expanded</code> 和语音相关事件；如果 A 用的是外部翻译 App，则改为录屏人工计数。</p>
+<h3 id="62-问卷与卡片"><a class="hd" href="#62-问卷与卡片" aria-label="本节链接">#</a>6.2 问卷与卡片</h3>
+<ul><li><strong>意图卡</strong>（说话方，任务前）：要表达的意思、希望的语气和礼貌程度（1–7）。</li><li><strong>复述卡</strong>（接收方，任务后）：逐个意义点复述 + 把握度；整体感受到的语气。</li><li><strong>传达感两题</strong>（说话方，任务后，看过接收方复述后再答）。</li><li><strong>条件后问卷</strong>：Raw TLX、传达感、控制感、过载感、印象、语音题。</li><li><strong>对比问卷</strong>（全部结束后）：偏好哪种、为什么、最有用/最多余的功能。</li></ul>
+<p>题目全文见附录 B。</p>
+<h3 id="63-访谈"><a class="hd" href="#63-访谈" aria-label="本节链接">#</a>6.3 访谈</h3>
+<p>双人回顾访谈见附录 C。录音转写后做主题分析（第 8.3 节）。</p>
+<hr>
+<h2 id="7-离线评估不需要真人可以持续跑"><a class="hd" href="#7-离线评估不需要真人可以持续跑" aria-label="本节链接">#</a>7. 离线评估（不需要真人，可以持续跑）</h2>
+<p>真人实验成本高、次数少。离线评估给原型开发提供<strong>回归测试</strong>，也给报告提供更大样本的系统性能数据。</p>
+<h3 id="71-测试集"><a class="hd" href="#71-测试集" aria-label="本节链接">#</a>7.1 测试集</h3>
+<p>文件：<code>docs/evaluation-cases.jsonl</code>（本 PR 提供 20 条种子样例，覆盖中↔英、中↔韩、日↔中、英↔日四个方向，含 3 条&quot;不应触发&quot;的反例和 2 条语音样例；建议扩充到 100 条以上）。每行一条，是一段多轮对话 + 成员档案与关系 + 目标消息 + 标注。档案字段与 <code>docs/design.md</code> §6 的 <code>Member</code> / <code>Relation</code> 一致：</p>
+<figure class="codefig"><figcaption><span class="lang">json</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code>{
+  <span class="t-p">&quot;id&quot;</span>: <span class="t-s">&quot;zh-en-003&quot;</span>,
+  <span class="t-p">&quot;category&quot;</span>: <span class="t-s">&quot;implicature&quot;</span>,
+  <span class="t-p">&quot;direction&quot;</span>: <span class="t-s">&quot;zh-&gt;en&quot;</span>,
+  <span class="t-p">&quot;members&quot;</span>: [
+    {<span class="t-p">&quot;id&quot;</span>: <span class="t-s">&quot;u1&quot;</span>, <span class="t-p">&quot;native&quot;</span>: <span class="t-s">&quot;zh&quot;</span>, <span class="t-p">&quot;region&quot;</span>: <span class="t-s">&quot;中国大陆&quot;</span>, <span class="t-p">&quot;levels&quot;</span>: {<span class="t-p">&quot;en&quot;</span>: <span class="t-s">&quot;fluent&quot;</span>}},
+    {<span class="t-p">&quot;id&quot;</span>: <span class="t-s">&quot;u2&quot;</span>, <span class="t-p">&quot;native&quot;</span>: <span class="t-s">&quot;en&quot;</span>, <span class="t-p">&quot;region&quot;</span>: <span class="t-s">&quot;US&quot;</span>, <span class="t-p">&quot;levels&quot;</span>: {<span class="t-p">&quot;zh&quot;</span>: <span class="t-s">&quot;beginner&quot;</span>}}
+  ],
+  <span class="t-p">&quot;relations&quot;</span>: [{<span class="t-p">&quot;from&quot;</span>: <span class="t-s">&quot;u1&quot;</span>, <span class="t-p">&quot;to&quot;</span>: <span class="t-s">&quot;u2&quot;</span>, <span class="t-p">&quot;kind&quot;</span>: <span class="t-s">&quot;peer&quot;</span>, <span class="t-p">&quot;closeness&quot;</span>: <span class="t-s">&quot;friendly&quot;</span>}],
+  <span class="t-p">&quot;context&quot;</span>: [{<span class="t-p">&quot;from&quot;</span>: <span class="t-s">&quot;u2&quot;</span>, <span class="t-p">&quot;text&quot;</span>: <span class="t-s">&quot;Thanks for showing me where the library is today!&quot;</span>}],
+  <span class="t-p">&quot;target&quot;</span>: {<span class="t-p">&quot;from&quot;</span>: <span class="t-s">&quot;u1&quot;</span>, <span class="t-p">&quot;to&quot;</span>: <span class="t-s">&quot;u2&quot;</span>, <span class="t-p">&quot;text&quot;</span>: <span class="t-s">&quot;不客气～改天请你吃饭哈&quot;</span>},
+  <span class="t-p">&quot;meaning_units&quot;</span>: [
+    {<span class="t-p">&quot;type&quot;</span>: <span class="t-s">&quot;implicature&quot;</span>, <span class="t-p">&quot;gold&quot;</span>: <span class="t-s">&quot;客套的友好表示，不是具体邀请，不需要追问时间&quot;</span>}
+  ],
+  <span class="t-p">&quot;should_annotate&quot;</span>: [<span class="t-s">&quot;改天请你吃饭&quot;</span>],
+  <span class="t-p">&quot;notes&quot;</span>: <span class="t-s">&quot;直译 'I'll treat you to dinner some day' 容易让对方追问具体日期&quot;</span>
+}</code></pre></figure>
+<div class="tbl"><table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><code>category</code></td><td><code>slang</code> 梗/网络用语、<code>term</code> 术语、<code>implicature</code> 言外之意、<code>tone</code> 语气、<code>honorific</code> 敬语等级、<code>culture</code> 文化习俗、<code>misunderstanding</code> 误会检测、<code>presend_risk</code> 发送前风险、<code>voice_disfluency</code> 语音整理</td></tr>
+<tr><td><code>meaning_units[].type</code></td><td>评分时按类型分开统计；<code>gold</code> 是说话方本意</td></tr>
+<tr><td><code>should_annotate</code></td><td>期望被 F3 标记的原文片段（测召回）；不在列表里的标记计入&quot;多余标记&quot;</td></tr>
+<tr><td><code>presend_warning_expected</code></td><td>F4 是否应该出检查卡；<code>expected_rewrite_hint</code> 是改写方向（不是唯一答案）</td></tr>
+<tr><td><code>misunderstanding_expected</code> / <code>expected_hint_targets</code></td><td>F8 是否应该提示、提示给谁</td></tr>
+<tr><td><code>expected_register</code></td><td>F1 应选的语域（如 <code>honorific</code>）</td></tr>
+<tr><td><code>expects_multiple_readings</code></td><td>解释是否应给出&quot;也可能是…&quot;（G5）</td></tr>
+<tr><td><code>glossary_candidates</code></td><td>期望被 F6 自动收录的词</td></tr>
+<tr><td><code>raw_transcript</code> / <code>expected_clean</code> / <code>must_remove</code> / <code>must_keep</code></td><td>F9 语音整理：原始转写、参考整理稿、必须删掉的口癖和改口、<strong>不能误删</strong>的内容</td></tr></tbody></table></div>
+<p>成对设计：<code>zh-en-001</code>（真心夸的&quot;绝绝子&quot;）和 <code>zh-en-002</code>（反讽的&quot;绝绝子&quot;）检验上下文是否真的被用上；<code>en-zh-001</code>（&quot;not bad I guess&quot;）检验英文的语用表达是否也被标记（对称性）；<code>*-neg-*</code> 两条检验误报。</p>
+<h3 id="72-比较对象"><a class="hd" href="#72-比较对象" aria-label="本节链接">#</a>7.2 比较对象</h3>
+<div class="tbl"><table><thead><tr><th>系统</th><th>输入</th></tr></thead><tbody><tr><td>MT 基线</td><td>只有目标句，送商用机翻</td></tr>
+<tr><td>B′ 同模型逐句</td><td>只有目标句，同一大模型</td></tr>
+<tr><td>B 完整</td><td>对话上下文 + 档案 + 群词典</td></tr>
+<tr><td>B − 档案</td><td>有上下文，无档案（看档案本身的贡献）</td></tr>
+<tr><td>B − 上下文</td><td>有档案，无上下文（看上下文本身的贡献）</td></tr></tbody></table></div>
+<h3 id="73-评分"><a class="hd" href="#73-评分" aria-label="本节链接">#</a>7.3 评分</h3>
+<ol><li><strong>意义点命中</strong>：评审判断译文（+ 解释）是否让目标读者能得到每个 <code>gold</code> 意义（0/0.5/1）。</li><li><strong>标记</strong>：<code>should_annotate</code> 的召回、多余标记数。</li><li><strong>风险提醒 / 误会检测</strong>：与 <code>presend_warning_expected</code> / <code>misunderstanding_expected</code> 对比，算精确率和召回率。</li><li><strong>评审方式</strong>：大模型评审（给评审模型看 gold 和译文，要求输出 JSON 分数和理由）+ 人工抽检 30%，报告人工与模型评审的一致率。<strong>评审模型尽量用与被测模型不同的模型</strong>，避免自己给自己打高分；做不到时在报告局限里写明。</li><li><strong>文化方向对称性</strong>：同一类意义点在 中→英 与 英→中、中→韩 与 韩→中 方向上分别算准确率，报告差值（与报告讨论 7.1 节对应）。</li></ol>
+<h3 id="74-语音离线测试"><a class="hd" href="#74-语音离线测试" aria-label="本节链接">#</a>7.4 语音离线测试</h3>
+<p>录 10–20 段带口癖、改口、中英混说的语音（研究成员自己录即可），人工写出&quot;说话人想表达的干净版本&quot;作为参考，测 F9 的增/删/改错误、口癖清除率和误删率，以及 CER/WER。</p>
+<hr>
+<h2 id="8-分析方法"><a class="hd" href="#8-分析方法" aria-label="本节链接">#</a>8. 分析方法</h2>
+<h3 id="81-定量"><a class="hd" href="#81-定量" aria-label="本节链接">#</a>8.1 定量</h3>
+<ul><li>每个主要指标先报告各条件的均值、标准差、中位数，配箱线图或配对连线图（每组一条线，从 A 连到 B，一眼看出多少组变好了）。</li><li><strong>组内比较</strong>：正态时配对 t 检验，否则 Wilcoxon 符号秩检验；报告效应量（Cohen's d 或 r）和 95% 置信区间。</li><li><strong>样本够时（≥10 组）</strong>：线性混合效应模型，<code>指标 ~ 条件 + 顺序 + 材料集 + (1|组) + (1|任务)</code>；误会次数这类计数用泊松或负二项混合模型。</li><li><strong>多重比较</strong>：主要指标 4 个，用 Holm 校正；次要指标作探索性报告，不做校正但明确标注&quot;探索性&quot;。</li><li><strong>非劣效检验</strong>（负担指标）：看 B−A 差值的 90% 置信区间上界是否低于预设阈值（10%）。</li><li><strong>分层</strong>：按语言方向、外语水平（入门 / 日常 / 流利）、角色（说话方 / 接收方）分开画图；样本小时只做描述，不做显著性检验。</li><li><strong>校准</strong>：把接收方的把握度分箱，画&quot;把握度 vs 实际准确率&quot;的校准曲线，A 和 B 各一条。</li></ul>
+<h3 id="82-编码信度"><a class="hd" href="#82-编码信度" aria-label="本节链接">#</a>8.2 编码信度</h3>
+<p>意义点评分、误会编码、语音整理的增删改标注，都由两名评分员独立完成至少 20%，报告 Cohen's κ（分类）或 ICC（连续分）。</p>
+<h3 id="83-定性"><a class="hd" href="#83-定性" aria-label="本节链接">#</a>8.3 定性</h3>
+<ul><li>访谈和开放题做主题分析：先开放编码，再归并成主题。重点主题预设为：被误解的经历、对 AI 改写的态度（帮助 vs 越权）、私密与公开的边界、对标记和解释的感受（有用 vs 被当成外人）、语音合成像不像自己。</li><li>每类误会挑 1–2 个<strong>个案</strong>做深描：原文 → 译文/解释 → 接收方理解 → 说话方本意 → 是否被发现 → 怎么修复。这类个案是报告里最有说服力的材料。</li></ul>
+<h3 id="84-结果报告用的图表清单"><a class="hd" href="#84-结果报告用的图表清单" aria-label="本节链接">#</a>8.4 结果报告用的图表清单</h3>
+<div class="tbl"><table><thead><tr><th>图表</th><th>内容</th></tr></thead><tbody><tr><td>图 1</td><td>意义点准确率，A vs B（vs B′），按意义点类型分组柱状图</td></tr>
+<tr><td>图 2</td><td>误会事件堆叠图：发生 / 被发现 / 修复 / 未被发现，A vs B</td></tr>
+<tr><td>图 3</td><td>配对连线图：每组的 NASA-TLX 和用时从 A 到 B 的变化</td></tr>
+<tr><td>图 4</td><td>说话方传达感 × 接收方理解感的散点（四象限：双方都满意 / 只有一方满意 / 都不满意）</td></tr>
+<tr><td>图 5</td><td>校准曲线：把握度 vs 实际准确率</td></tr>
+<tr><td>表 1</td><td>F4 提醒处理方式分布（采纳 / 修改 / 坚持 / 取消）</td></tr>
+<tr><td>表 2</td><td>离线评估：五个系统在各类别上的准确率 + 消融</td></tr>
+<tr><td>表 3</td><td>语言方向对称性：各方向准确率与差值</td></tr>
+<tr><td>表 4</td><td>语音：保真评分、增删改错误、口癖清除率、MOS、延迟</td></tr></tbody></table></div>
+<hr>
+<h2 id="9-效度威胁与应对"><a class="hd" href="#9-效度威胁与应对" aria-label="本节链接">#</a>9. 效度威胁与应对</h2>
+<div class="tbl"><table><thead><tr><th>威胁</th><th>说明</th><th>应对</th></tr></thead><tbody><tr><td>新奇效应</td><td>新产品让人更投入、评价更高</td><td>主观题之外，以意义点准确率、误会数等客观指标为主</td></tr>
+<tr><td>学习效应</td><td>第二轮更熟悉任务</td><td>拉丁方平衡顺序 + 两套平行材料；把&quot;顺序&quot;放进模型</td></tr>
+<tr><td>材料难度不等</td><td>X、Y 两套材料难度不同</td><td>预试评 + 平衡分配 + &quot;材料集&quot;进模型</td></tr>
+<tr><td>研究者期望</td><td>参与者猜到哪个是&quot;我们的产品&quot;</td><td>两种条件用同一界面外观，只称为&quot;系统 1 / 系统 2&quot;；评分员对条件盲评（导出的聊天记录去掉条件标识）</td></tr>
+<tr><td>任务人为</td><td>意图卡让表达不够自然</td><td>只给意思不给原句；事后访谈问&quot;平时会这样说吗&quot;</td></tr>
+<tr><td>样本小且同质</td><td>多为复旦学生，语言对有限</td><td>报告里明确适用范围；以效应量和个案为主；不外推到所有语言和年龄层</td></tr>
+<tr><td>评审偏差</td><td>大模型评审可能偏向大模型的输出风格</td><td>人工抽检 + 报告一致率；评审模型与被测模型不同</td></tr>
+<tr><td>对照组太弱</td><td>只比传统机翻，结论可能被&quot;大模型强&quot;解释掉</td><td>加 B′ 消融（至少在离线评估中）</td></tr>
+<tr><td>霍桑效应与录屏</td><td>被观察时更谨慎</td><td>练习环节让参与者适应；访谈中询问</td></tr></tbody></table></div>
+<hr>
+<h2 id="10-伦理与数据"><a class="hd" href="#10-伦理与数据" aria-label="本节链接">#</a>10. 伦理与数据</h2>
+<ul><li>书面知情同意：说明会记录聊天、语音、私问 AI 的内容，仅研究使用，可随时退出并删除数据。</li><li><strong>私问 AI 的内容</strong>在产品里对聊天对象不可见，但研究者会看到。必须在同意书里单独写明，否则会破坏 F7 的信任前提，也影响&quot;私问信任&quot;这一指标的有效性。</li><li><strong>语音克隆</strong>（F10 保留音色）：单独征得同意；合成语音只在本次实验内使用，实验后删除声音特征。</li><li>匿名化：用编号代替姓名；聊天记录中的姓名、学号、联系方式在分析前替换。</li><li>数据发送给第三方模型 API（例如 DeepSeek）前，在同意书中告知服务商和数据去向。</li><li>实验材料避免涉及政治、宗教等敏感话题；拒绝类任务（T5）不针对参与者真实关系。</li><li>参与者报酬或小礼品（课程项目可用奶茶券等）。</li></ul>
+<hr>
+<h2 id="11-执行清单"><a class="hd" href="#11-执行清单" aria-label="本节链接">#</a>11. 执行清单</h2>
+<div class="tbl"><table><thead><tr><th>阶段</th><th>事项</th><th>负责</th></tr></thead><tbody><tr><td>准备</td><td>设计文档如再改编号，同步本文 F1–F12 / R1–R8</td><td>文档组</td></tr>
+<tr><td>准备</td><td>原型按 6.1 埋点；实现条件切换（A / B / B′）</td><td>原型组</td></tr>
+<tr><td>准备</td><td>写完材料集 X、Y（意图卡、意义点清单、T6 脚本）</td><td>文档组</td></tr>
+<tr><td>准备</td><td>扩充离线测试集到 100+ 条，跑第一轮离线评估</td><td>原型组 + 文档组</td></tr>
+<tr><td>预实验</td><td>1–2 组试跑，修正任务时长、问卷措辞、界面问题</td><td>全员</td></tr>
+<tr><td>正式实验</td><td>按拉丁方分配，逐组进行</td><td>全员</td></tr>
+<tr><td>编码</td><td>双人编码 20%，算 κ，再分头编码</td><td>文档组</td></tr>
+<tr><td>分析</td><td>跑统计、画图、挑个案</td><td>文档组</td></tr>
+<tr><td>写作</td><td>按 <code>docs/report-outline.md</code> 第 6、7 章写结果与讨论</td><td>全员</td></tr></tbody></table></div>
+<hr>
+<h2 id="附录-a-测试材料模板"><a class="hd" href="#附录-a-测试材料模板" aria-label="本节链接">#</a>附录 A　测试材料模板</h2>
+<h3 id="a1-意图卡说话方接收方不可见"><a class="hd" href="#a1-意图卡说话方接收方不可见" aria-label="本节链接">#</a>A.1 意图卡（说话方，接收方不可见）</h3>
+<figure class="codefig"><pre class="code"><code>任务编号：T__    材料集：X / Y    你的角色：说话方
+场景：
+你要达成的目标：
+这一轮你想表达的意思（用你自己的话说，不必照抄建议用语）：
+  1.
+  2.
+  3.
+建议用语（可以用，也可以换成你平时会说的）：
+你希望对方感受到的语气：  冷淡 1 2 3 4 5 6 7 热情
+你希望的礼貌程度：        随意 1 2 3 4 5 6 7 正式
+（任务后填）你实际用了别的说法吗？写下来：</code></pre></figure>
+<h3 id="a2-复述卡接收方"><a class="hd" href="#a2-复述卡接收方" aria-label="本节链接">#</a>A.2 复述卡（接收方）</h3>
+<figure class="codefig"><pre class="code"><code>任务编号：T__    你的角色：接收方
+对方在这段对话里想表达什么？逐条写：
+  1. ________________   把握度：1 2 3 4 5
+  2. ________________   把握度：1 2 3 4 5
+  3. ________________   把握度：1 2 3 4 5
+对方是认真的，还是客气话 / 开玩笑？哪些是？
+你感受到的语气：      冷淡 1 2 3 4 5 6 7 热情
+你感受到的礼貌程度：  随意 1 2 3 4 5 6 7 正式
+有没有哪句话让你不舒服或觉得奇怪？</code></pre></figure>
+<h3 id="a3-意义点清单研究者用"><a class="hd" href="#a3-意义点清单研究者用" aria-label="本节链接">#</a>A.3 意义点清单（研究者用）</h3>
+<div class="tbl"><table><thead><tr><th>任务</th><th>材料集</th><th>意义点 ID</th><th>类型</th><th>原表达</th><th>金标准含义</th><th>常见误读</th></tr></thead><tbody><tr><td>T2</td><td>X</td><td>T2X-1</td><td>言外之意</td><td>你吃了吗</td><td>问候，相当于 &quot;Hi, how's it going&quot;</td><td>以为对方要请吃饭</td></tr>
+<tr><td>T2</td><td>X</td><td>T2X-2</td><td>言外之意</td><td>改天请你吃饭</td><td>客套的友好表示</td><td>追问具体日期</td></tr>
+<tr><td>T3</td><td>X</td><td>T3X-1</td><td>敬语</td><td>선배님, 혹시 시간 괜찮으세요?</td><td>对学长的尊敬 + 礼貌询问</td><td>直译后丢失尊敬层级</td></tr>
+<tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<hr>
+<h2 id="附录-b-评估问卷题目"><a class="hd" href="#附录-b-评估问卷题目" aria-label="本节链接">#</a>附录 B　评估问卷题目</h2>
+<p>Likert 题均为 1（完全不同意）– 7（完全同意），标 (R) 的为反向题。问卷需准备中、英、韩（以及参与者其他母语）版本，翻译后由双语者回译核对。</p>
+<h3 id="b1-任务后说话方看过对方复述后"><a class="hd" href="#b1-任务后说话方看过对方复述后" aria-label="本节链接">#</a>B.1 任务后：说话方（看过对方复述后）</h3>
+<ol><li>我觉得我想表达的<strong>意思</strong>被准确传达给了对方。</li><li>我觉得我说话的<strong>语气和态度</strong>被准确传达给了对方。</li></ol>
+<h3 id="b2-任务后接收方"><a class="hd" href="#b2-任务后接收方" aria-label="本节链接">#</a>B.2 任务后：接收方</h3>
+<p>见复述卡（A.2）。另加：</p>
+<ol><li>我觉得我理解了对方真正想表达的意思。</li></ol>
+<h3 id="b3-每个条件结束后双方都填"><a class="hd" href="#b3-每个条件结束后双方都填" aria-label="本节链接">#</a>B.3 每个条件结束后（双方都填）</h3>
+<p><strong>负荷（Raw NASA-TLX，0–100）</strong>：脑力需求、体力需求、时间压力、自我表现、努力程度、挫败感。</p>
+<p><strong>传达与理解</strong></p>
+<ol><li>用这个系统时，我的意思能被对方准确理解。</li><li>用这个系统时，我能准确理解对方的意思。</li><li>我能分辨对方哪些话是认真的，哪些是客气或玩笑。</li><li>对方看到的我的话，仍然像是我本人说的。</li></ol>
+<p><strong>负担</strong></p>
+<ol start="5"><li>界面上的提示和解释太多了，让我分心。(R)</li><li>我需要花很多精力去确认对方的意思。(R)</li></ol>
+<p><strong>控制与信任</strong>（B 条件才有的功能，A 条件跳过）</p>
+<ol start="7"><li>发什么、怎么说，最终是我自己决定的。</li><li>AI 改动了我想说的内容，而不只是说法。(R)</li><li>发送前的提醒是有道理的。</li><li>发送前的提醒让我觉得被管着。(R)</li><li>我相信我私下问 AI 的内容对方看不到。</li><li>那些小标记和解释让我觉得自己被当成了&quot;外人&quot;。(R)</li></ol>
+<p><strong>对聊天对象的印象</strong>（1–7）：友好、有礼貌、可信、愿意以后继续合作。</p>
+<p><strong>语音</strong></p>
+<ol start="13"><li>语音整理后的文字就是我想说的。</li><li>对方听到的语音保留了我的语气。</li><li>我听到的语音自然，不别扭。（MOS 1–5）</li></ol>
+<h3 id="b4-全部结束后对比"><a class="hd" href="#b4-全部结束后对比" aria-label="本节链接">#</a>B.4 全部结束后：对比</h3>
+<ol><li>如果以后和这位同学继续合作，你更愿意用哪个系统？为什么？</li><li>系统 2（B）里最有用的功能是什么？最多余或最让你不舒服的是什么？</li><li>有没有一次，你觉得 AI 理解错了你或对方的意思？</li><li>你觉得哪些解释应该只给你自己看，哪些可以让对方也看到？</li></ol>
+<hr>
+<h2 id="附录-c-双人回顾访谈提纲约-10-分钟"><a class="hd" href="#附录-c-双人回顾访谈提纲约-10-分钟" aria-label="本节链接">#</a>附录 C　双人回顾访谈提纲（约 10 分钟）</h2>
+<p>研究者事先从日志里挑 2–3 个关键片段（一次误会、一次发送前提醒、一次私问 AI 或语音消息），投屏回放。<strong>先分别问，再一起问</strong>，避免一方的说法影响另一方。</p>
+<p><strong>分别问（另一人暂时离开或戴耳机）</strong></p>
+<ol><li>看这条消息，你当时是怎么理解的 / 你当时想表达什么？</li><li>你什么时候意识到对方理解得和你不一样？是自己发现的还是系统提醒的？</li><li>（说话方）AI 提醒你的时候你怎么想？为什么采纳 / 不采纳？</li><li>（说话方）语音整理后的版本，有没有哪里不是你想说的？合成的声音像你吗？</li><li>（接收方）点开的解释有用吗？详略合适吗？有没有让你觉得被冒犯或被当外人？</li></ol>
+<p><strong>一起问</strong></p>
+<ol start="6"><li>现在你们知道了彼此的本意，觉得刚才那处误会是谁的&quot;责任&quot;？语言、文化、还是 AI？</li><li>AI 把一句话改得更礼貌再发出去，你们觉得可以接受吗？什么情况下不行？</li><li>如果 AI 对一句话有解释，你们希望双方都能看到，还是只给提问的人看？谁来决定？</li><li>在什么样的聊天里你们会想用这个产品？什么情况下不想用？</li></ol>
+<hr>
+<h2 id="附录-d-结果整理表模板"><a class="hd" href="#附录-d-结果整理表模板" aria-label="本节链接">#</a>附录 D　结果整理表模板</h2>
+<h3 id="d1-每组每任务一行"><a class="hd" href="#d1-每组每任务一行" aria-label="本节链接">#</a>D.1 每组每任务一行</h3>
+<div class="tbl"><table><thead><tr><th>组</th><th>条件</th><th>材料</th><th>任务</th><th>说话方</th><th>接收方</th><th>方向</th><th>接收方水平</th><th>意义点数</th><th>MUA</th><th>误会数</th><th>未发现误会</th><th>修复轮数</th><th>用时(秒)</th><th>澄清轮数</th><th>说话方传达感</th><th>接收方理解感</th><th>礼貌度差</th></tr></thead><tbody><tr><td>G01</td><td>B</td><td>X</td><td>T2</td><td>P01</td><td>P02</td><td>zh→en</td><td>入门</td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3 id="d2-误会事件表"><a class="hd" href="#d2-误会事件表" aria-label="本节链接">#</a>D.2 误会事件表</h3>
+<div class="tbl"><table><thead><tr><th>事件 ID</th><th>组</th><th>条件</th><th>任务</th><th>代码</th><th>原文</th><th>接收方看到的</th><th>接收方理解</th><th>说话方本意</th><th>谁发现</th><th>修复轮数</th><th>影响任务结果</th></tr></thead><tbody></tbody></table></div>
+<h3 id="d3-提醒与-ai-辅助事件表仅-b"><a class="hd" href="#d3-提醒与-ai-辅助事件表仅-b" aria-label="本节链接">#</a>D.3 提醒与 AI 辅助事件表（仅 B）</h3>
+<div class="tbl"><table><thead><tr><th>事件 ID</th><th>组</th><th>类型（F4/F7/F8/F3）</th><th>触发内容</th><th>AI 输出</th><th>用户处理</th><th>评分员判定（正确/误报）</th><th>备注</th></tr></thead><tbody></tbody></table></div></div>
+  
+  <nav class="pn" aria-label="上一篇和下一篇"><a class="pv" href="design.html"><small>上一篇</small><b>产品设计文档</b></a><a class="nx" href="report-outline.html"><small>下一篇</small><b>课程报告框架</b></a></nav>
+  <div class="edit">这一页有错或过时了？改 <code>docs/evaluation.md</code> 后重新运行 <code>node landing/docs/_src/build.mjs</code>。</div>
+</article>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-in"><div class="toc-h">本页目录</div><ol><li class="l2"><a href="#0-一页纸摘要" data-id="0-一页纸摘要">0. 一页纸摘要</a></li><li class="l2"><a href="#1-评估目标与研究问题" data-id="1-评估目标与研究问题">1. 评估目标与研究问题</a></li><li class="l2"><a href="#2-实验条件与对照组" data-id="2-实验条件与对照组">2. 实验条件与对照组</a></li><li class="l3"><a href="#21-三种条件" data-id="21-三种条件">2.1 三种条件</a></li><li class="l3"><a href="#22-组内设计与平衡" data-id="22-组内设计与平衡">2.2 组内设计与平衡</a></li><li class="l2"><a href="#3-参与者" data-id="3-参与者">3. 参与者</a></li><li class="l3"><a href="#31-招募与配对" data-id="31-招募与配对">3.1 招募与配对</a></li><li class="l3"><a href="#32-角色轮换" data-id="32-角色轮换">3.2 角色轮换</a></li><li class="l3"><a href="#33-前测实验前-5-分钟" data-id="33-前测实验前-5-分钟">3.3 前测（实验前 5 分钟）</a></li><li class="l2"><a href="#4-测试任务" data-id="4-测试任务">4. 测试任务</a></li><li class="l3"><a href="#41-任务设计原则" data-id="41-任务设计原则">4.1 任务设计原则</a></li><li class="l3"><a href="#42-文字任务每条件-6-个每个约-58-分钟" data-id="42-文字任务每条件-6-个每个约-58-分钟">4.2 文字任务（每条件 6 个，每个约 5–8 分钟）</a></li><li class="l3"><a href="#43-语音任务每条件-2-个" data-id="43-语音任务每条件-2-个">4.3 语音任务（每条件 2 个）</a></li><li class="l3"><a href="#44-单次实验流程每组约-90100-分钟" data-id="44-单次实验流程每组约-90100-分钟">4.4 单次实验流程（每组约 90–100 分钟）</a></li><li class="l2"><a href="#5-评价标准与指标" data-id="5-评价标准与指标">5. 评价标准与指标</a></li><li class="l3"><a href="#51-指标总表" data-id="51-指标总表">5.1 指标总表</a></li><li class="l3"><a href="#52-误会编码手册简版" data-id="52-误会编码手册简版">5.2 误会编码手册（简版）</a></li><li class="l3"><a href="#53-主要指标与成功判据" data-id="53-主要指标与成功判据">5.3 主要指标与成功判据</a></li><li class="l2"><a href="#6-数据收集" data-id="6-数据收集">6. 数据收集</a></li><li class="l3"><a href="#61-系统日志事件名与-docsdesignmd-13-一致请原型按此埋点" data-id="61-系统日志事件名与-docsdesignmd-13-一致请原型按此埋点">6.1 系统日志（事件名与 docs/design.md §13 一致，请原型按此埋点）</a></li><li class="l3"><a href="#62-问卷与卡片" data-id="62-问卷与卡片">6.2 问卷与卡片</a></li><li class="l3"><a href="#63-访谈" data-id="63-访谈">6.3 访谈</a></li><li class="l2"><a href="#7-离线评估不需要真人可以持续跑" data-id="7-离线评估不需要真人可以持续跑">7. 离线评估（不需要真人，可以持续跑）</a></li><li class="l3"><a href="#71-测试集" data-id="71-测试集">7.1 测试集</a></li><li class="l3"><a href="#72-比较对象" data-id="72-比较对象">7.2 比较对象</a></li><li class="l3"><a href="#73-评分" data-id="73-评分">7.3 评分</a></li><li class="l3"><a href="#74-语音离线测试" data-id="74-语音离线测试">7.4 语音离线测试</a></li><li class="l2"><a href="#8-分析方法" data-id="8-分析方法">8. 分析方法</a></li><li class="l3"><a href="#81-定量" data-id="81-定量">8.1 定量</a></li><li class="l3"><a href="#82-编码信度" data-id="82-编码信度">8.2 编码信度</a></li><li class="l3"><a href="#83-定性" data-id="83-定性">8.3 定性</a></li><li class="l3"><a href="#84-结果报告用的图表清单" data-id="84-结果报告用的图表清单">8.4 结果报告用的图表清单</a></li><li class="l2"><a href="#9-效度威胁与应对" data-id="9-效度威胁与应对">9. 效度威胁与应对</a></li><li class="l2"><a href="#10-伦理与数据" data-id="10-伦理与数据">10. 伦理与数据</a></li><li class="l2"><a href="#11-执行清单" data-id="11-执行清单">11. 执行清单</a></li><li class="l2"><a href="#附录-a-测试材料模板" data-id="附录-a-测试材料模板">附录 A　测试材料模板</a></li><li class="l3"><a href="#a1-意图卡说话方接收方不可见" data-id="a1-意图卡说话方接收方不可见">A.1 意图卡（说话方，接收方不可见）</a></li><li class="l3"><a href="#a2-复述卡接收方" data-id="a2-复述卡接收方">A.2 复述卡（接收方）</a></li><li class="l3"><a href="#a3-意义点清单研究者用" data-id="a3-意义点清单研究者用">A.3 意义点清单（研究者用）</a></li><li class="l2"><a href="#附录-b-评估问卷题目" data-id="附录-b-评估问卷题目">附录 B　评估问卷题目</a></li><li class="l3"><a href="#b1-任务后说话方看过对方复述后" data-id="b1-任务后说话方看过对方复述后">B.1 任务后：说话方（看过对方复述后）</a></li><li class="l3"><a href="#b2-任务后接收方" data-id="b2-任务后接收方">B.2 任务后：接收方</a></li><li class="l3"><a href="#b3-每个条件结束后双方都填" data-id="b3-每个条件结束后双方都填">B.3 每个条件结束后（双方都填）</a></li><li class="l3"><a href="#b4-全部结束后对比" data-id="b4-全部结束后对比">B.4 全部结束后：对比</a></li><li class="l2"><a href="#附录-c-双人回顾访谈提纲约-10-分钟" data-id="附录-c-双人回顾访谈提纲约-10-分钟">附录 C　双人回顾访谈提纲（约 10 分钟）</a></li><li class="l2"><a href="#附录-d-结果整理表模板" data-id="附录-d-结果整理表模板">附录 D　结果整理表模板</a></li><li class="l3"><a href="#d1-每组每任务一行" data-id="d1-每组每任务一行">D.1 每组每任务一行</a></li><li class="l3"><a href="#d2-误会事件表" data-id="d2-误会事件表">D.2 误会事件表</a></li><li class="l3"><a href="#d3-提醒与-ai-辅助事件表仅-b" data-id="d3-提醒与-ai-辅助事件表仅-b">D.3 提醒与 AI 辅助事件表（仅 B）</a></li></ol><button type="button" class="totop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>回到顶部</button></div></aside>
+</div>
+<footer class="foot"><div class="foot-in">
+<a class="logo sm" href="../../index.html"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+<span>跨文化、跨语言的上下文感知聊天 · 复旦「社会计算」课程项目 · MIT</span>
+<nav aria-label="页脚"><a href="../../index.html">产品首页</a><a href="../start/quickstart.html">本地运行</a><a href="../faq.html">常见问题</a><a href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<div class="palette" id="palette" hidden><div class="pal-scrim" data-close-pal></div><div class="pal" role="dialog" aria-modal="true" aria-label="搜索文档"><div class="pal-in"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><input id="pal-q" type="search" placeholder="搜索功能、接口、文件名或概念" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd data-close-pal>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span class="pal-count"></span></div></div></div>
+<div class="cref-pop" id="cref-pop" hidden role="dialog" aria-label="代码出处"></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

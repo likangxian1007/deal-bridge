@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>会话记忆 · 言外文档</title>
+<meta name="description" content="言外的五种能力共享同一份会话记忆：成员档案、关系、词典、滚动摘要和最近 20 条原文；标注密度按读者对原文语言的水平分五级。">
+<meta name="theme-color" content="#FFFFFF">
+<script>try{var t=localStorage.getItem("docs-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234D6BFE'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%E8%A8%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="is-article" data-root="../">
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="nav-in">
+  <button type="button" class="icon-btn menu-btn" aria-label="打开目录" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+  <a class="logo" href="../../index.html" aria-label="言外 Subtext 首页"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+  <a class="docs-tag" href="../index.html">文档</a>
+  <nav class="nav-links" aria-label="文档栏目"><a href="../start/intro.html">开始</a><a href="index.html" class="on" aria-current="true">工程细节</a><a href="../design/index.html">设计与研究</a><a href="../roadmap.html">路线图</a><a href="../changelog.html">更新日志</a></nav>
+  <button type="button" class="search-btn" data-search aria-label="搜索文档"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <button type="button" class="icon-btn theme-btn" aria-label="切换深色或浅色" title="切换深色或浅色"><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 9.6A5.8 5.8 0 0 1 6.4 2.4a5.8 5.8 0 1 0 7.2 7.2z"/></svg></button>
+  <a class="icon-btn gh" href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</div></header>
+<div class="shell">
+<aside class="side" id="side" aria-label="文档目录"><div class="side-in"><div class="side-top"><a class="side-home" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>文档首页</a></div><section class="ss"><div class="ss-head"><a class="ss-link" href="../start/index.html">开始</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起开始"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">开始</div><ul><li><a href="../start/intro.html">言外是什么</a></li><li><a href="../start/quickstart.html">本地运行</a></li><li><a href="../start/config.html">配置项</a></li><li><a href="../start/deploy.html">部署与自托管</a></li></ul></div></div></section><section class="ss open"><div class="ss-head"><a class="ss-link" href="index.html">工程细节</a><button type="button" class="ss-tog" aria-expanded="true" aria-label="展开或收起工程细节"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">总览</div><ul><li><a href="overview.html">系统总览</a></li><li><a href="stack.html">技术选型与取舍</a></li><li><a href="data-model.html">数据模型</a></li></ul><div class="sg">言外协调者</div><ul><li><a href="memory.html" class="on" aria-current="page">会话记忆</a></li><li><a href="rendering.html">个性化渲染</a></li><li><a href="precheck.html">发送前检查</a></li><li><a href="misunderstanding.html">误会检测</a></li><li><a href="ask.html">私下问言外</a></li><li><a href="glossary.html">群词典</a></li><li><a href="summary.html">滚动摘要</a></li></ul><div class="sg">实时与存储</div><ul><li><a href="realtime.html">实时推送与可见性</a></li><li><a href="storage.html">存储与评估事件</a></li><li><a href="experiment.html">实验条件 A/B/B</a></li></ul><div class="sg">语音</div><ul><li><a href="voice.html">语音整理与语音对语音</a></li><li><a href="voice-provider.html">接入语音服务</a></li></ul><div class="sg">模型</div><ul><li><a href="models.html">模型接入与推理强度</a></li><li><a href="prompts.html">提示词设计</a></li></ul><div class="sg">参考</div><ul><li><a href="api.html">HTTP 接口</a></li><li><a href="websocket.html">WebSocket 协议</a></li><li><a href="testing.html">测试</a></li></ul><div class="sg">工程难点</div><ul><li><a href="glossary-scale.html">词条变多之后</a></li><li><a href="context-length.html">长对话的上下文</a></li><li><a href="latency.html">延迟与两段式渲染</a></li><li><a href="voice-latency.html">语音链路的延迟与准确率</a></li><li><a href="persona-scale.html">个人档案的规模与边界</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><a class="ss-link" href="../design/index.html">设计与研究</a><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起设计与研究"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><div class="sg">设计</div><ul><li><a href="../design/design.html">产品设计文档</a></li></ul><div class="sg">评估</div><ul><li><a href="../design/evaluation.html">评估方案</a></li><li><a href="../design/report-outline.html">课程报告框架</a></li></ul><div class="sg">用户调研</div><ul><li><a href="../design/research.html">调研材料总览</a></li><li><a href="../design/research-interview-guide-speaker.html">访谈提纲：说话方</a></li><li><a href="../design/research-interview-guide-receiver.html">访谈提纲：接收方</a></li><li><a href="../design/research-survey-speaker.html">问卷：说话方</a></li><li><a href="../design/research-survey-receiver.html">问卷：接收方</a></li><li><a href="../design/research-vignettes.html">情境题</a></li><li><a href="../design/research-dyad-annotation-task.html">双人标注任务</a></li><li><a href="../design/research-results-template.html">结果整理模板</a></li><li><a href="../design/research-consent.html">知情同意书</a></li></ul></div></div></section><section class="ss"><div class="ss-head"><span class="ss-link">更多</span><button type="button" class="ss-tog" aria-expanded="false" aria-label="展开或收起更多"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="ss-body"><div><ul><li><a href="../roadmap.html">路线图</a></li><li><a href="../faq.html">常见问题</a></li><li><a href="../changelog.html">更新日志</a></li></ul></div></div></section><div class="side-foot">按代码核对 · <code>d5c66e0</code></div></div></aside><div class="scrim" data-close-side></div>
+<main class="doc" id="main">
+<article class="art" data-page="/engineering/memory">
+  <nav class="crumbs" aria-label="位置"><a href="index.html">工程细节</a><i aria-hidden="true">/</i><span>言外协调者</span></nav>
+  <h1>会话记忆</h1>
+  <p class="desc">言外的五种能力共享同一份会话记忆：成员档案、关系、词典、滚动摘要和最近 20 条原文；标注密度按读者对原文语言的水平分五级。</p>
+  <div class="meta"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.4"/></svg>约 5 分钟读完</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 13.4 3.6v4c0 3.4-2.4 5.6-5.4 6.8-3-1.2-5.4-3.4-5.4-6.8v-4z"/><path d="m5.6 8 1.7 1.7L10.6 6.3"/></svg>按代码核对：2026年12月14日 · <code>d5c66e0</code></span></div>
+  <details class="mtoc"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M8.5 8h5M8.5 12h5M2.5 3v7.5a1.5 1.5 0 0 0 1.5 1.5h2"/><path d="M2.5 6.5h3.5"/></svg>本页目录<span class="n">8</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ol><li class="l2"><a href="#memoryblock记忆的五个部分" data-id="memoryblock记忆的五个部分">memoryBlock：记忆的五个部分</a></li><li class="l2"><a href="#成员档案describemember" data-id="成员档案describemember">成员档案：describeMember</a></li><li class="l2"><a href="#群词典glossaryblock" data-id="群词典glossaryblock">群词典：glossaryBlock</a></li><li class="l2"><a href="#摘要与最近原文" data-id="摘要与最近原文">摘要与最近原文</a></li><li class="l2"><a href="#谁在读这份记忆" data-id="谁在读这份记忆">谁在读这份记忆</a></li><li class="l2"><a href="#explainpolicy按外语水平分级的标注策略" data-id="explainpolicy按外语水平分级的标注策略">explainPolicy：按外语水平分级的标注策略</a></li><li class="l2"><a href="#共同立场" data-id="共同立场">共同立场</a></li><li class="l2"><a href="#设计取舍" data-id="设计取舍">设计取舍</a></li></ol></details>
+  <div class="prose"><p>言外不是一个一直在跑的 agent，而是一组由事件触发的能力：个性化渲染、误会检测、私下问答、发送前检查、语音整理。它们之所以表现得像&quot;同一个了解这个群的人&quot;，是因为每次调用模型时都带上同一份会话记忆。这份记忆不存在任何地方，而是每次调用时由 <code>server/src/coordinator/context.ts</code> 现场拼出来的一段文本 <button type="button" class="cref" data-ref="1" aria-expanded="false" title="server/src/coordinator/context.ts:1–2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:1–2</button>。</p>
+<p>用户能感受到的效果：改了自己的档案或关系，下一条消息的译文和标注就会跟着变；群里约定过的词，后面的译文都按约定翻；聊了很久之后，言外仍然记得前面定下的事和大家的称呼习惯。</p>
+<h2 id="memoryblock记忆的五个部分"><a class="hd" href="#memoryblock记忆的五个部分" aria-label="本节链接">#</a>memoryBlock：记忆的五个部分</h2>
+<p><code>memoryBlock</code> 依次输出会话概况、成员档案、群词典、早先对话的摘要、最近的消息原文 <button type="button" class="cref" data-ref="2" aria-expanded="false" title="server/src/coordinator/context.ts:83–101"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:83–101</button>：</p>
+<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>server/src/coordinator/context.ts:83–101</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code numbered"><code><span class="ln hot" data-n="83"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">memoryBlock</span>(conv: <span class="t-t">Conversation</span>, opts: { upToId?: string } = {}): string {</span>
+<span class="ln hot" data-n="84">  <span class="t-k">const</span> members = <span class="t-f">membersOf</span>(conv);</span>
+<span class="ln hot" data-n="85">  <span class="t-k">return</span> [</span>
+<span class="ln hot" data-n="86">    <span class="t-s">`## Conversation`</span>,</span>
+<span class="ln hot" data-n="87">    <span class="t-s">`${conv.kind === 'dm' ? 'One-to-one chat' : 'Group chat'} &quot;${conv.title}&quot; with ${members.length} members.`</span>,</span>
+<span class="ln hot" data-n="88">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="89">    <span class="t-s">`## Members (profiles are self-reported)`</span>,</span>
+<span class="ln hot" data-n="90">    members.<span class="t-f">map</span>((u) =&gt; <span class="t-f">describeMember</span>(u, members)).<span class="t-f">join</span>(<span class="t-s">'\n'</span>),</span>
+<span class="ln hot" data-n="91">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="92">    <span class="t-s">`## Group glossary (agreed meanings; follow them)`</span>,</span>
+<span class="ln hot" data-n="93">    <span class="t-f">glossaryBlock</span>(conv),</span>
+<span class="ln hot" data-n="94">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="95">    <span class="t-s">`## Summary of earlier conversation`</span>,</span>
+<span class="ln hot" data-n="96">    conv.<span class="t-p">summary</span> || <span class="t-s">'(none yet)'</span>,</span>
+<span class="ln hot" data-n="97">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="98">    <span class="t-s">`## Recent messages, oldest first (original text as written)`</span>,</span>
+<span class="ln hot" data-n="99">    <span class="t-f">recentBlock</span>(conv, opts.<span class="t-p">upToId</span>),</span>
+<span class="ln hot" data-n="100">  ].<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span>
+<span class="ln hot" data-n="101">}</span></code></pre></figure>
+<p>以演示数据里的课题组为例，拼出来大致是这样（示意，消息 id 和部分内容已省略）：</p>
+<figure class="codefig"><figcaption><span class="lang">text</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code"><code>## Conversation
+Group chat &quot;首尔×上海 联合课题组&quot; with 4 members.
+
+## Members (profiles are self-reported)
+- kk [id=u_kk] native=zh, region=中国·上海
+  other languages: en: fluent, ko: beginner
+  background: 复旦本科生，95 后，常用网络流行语
+  relations: kk is 지민's junior (friendly); kk is Lucas's peer (friendly); kk is Yuki's peer (friendly)
+- 지민 [id=u_jimin] native=ko, region=韩国·首尔
+  ...
+
+## Group glossary (agreed meanings; follow them)
+- &quot;SNA&quot; [term, member-locked: MUST follow] zh: 社会网络分析（Social Network Analysis），本课题的主要方法 | ko: ... | en: ... | ja: ...
+
+## Summary of earlier conversation
+(none yet)
+
+## Recent messages, oldest first (original text as written)
+[...] 지민: 다들 발표 자료 준비하느라 수고하셨습니다! 내일 회의 전에 한 번 더 맞춰봐요.
+[...] kk: 我刚看了 Lucas 做的那版 PPT，绝绝子！数据那页 yyds</code></pre></figure>
+<p>下面逐个说明每部分怎么来的。</p>
+<h2 id="成员档案describemember"><a class="hd" href="#成员档案describemember" aria-label="本节链接">#</a>成员档案：describeMember</h2>
+<p>每个成员一段，包括母语、地区、其他语言水平、背景、与群里其他人的关系、对解释深度的偏好 <button type="button" class="cref" data-ref="3" aria-expanded="false" title="server/src/coordinator/context.ts:19–40"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:19–40</button>。</p>
+<ul><li>语言水平只列母语以外的语言，没有就写 <code>none</code> <button type="button" class="cref" data-ref="4" aria-expanded="false" title="server/src/coordinator/context.ts:20–23"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:20–23</button> <button type="button" class="cref" data-ref="5" aria-expanded="false" title="server/src/coordinator/context.ts:33"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:33</button>。</li><li>关系只列出本人填写过、且对方也在这个会话里的那几条 <button type="button" class="cref" data-ref="6" aria-expanded="false" title="server/src/coordinator/context.ts:24–30"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:24–30</button>。关系是单向自填的，A 说自己是 B 的后辈，不代表 B 填了自己是 A 的前辈；两人的说法都会出现在档案里，由模型综合判断。</li><li>小节标题明确写着 &quot;profiles are self-reported&quot;，提醒模型这些是成员自报的，不是事实。</li></ul>
+<p>渲染和发送前检查还会为每个接收方单独附一行关系说明，由 <code>relationLine</code> 生成，同时给出英文和中文两种表述 <button type="button" class="cref" data-ref="7" aria-expanded="false" title="server/src/coordinator/context.ts:42–46"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:42–46</button>。没填关系时写 &quot;relation unknown&quot;，模型会按原文的语气处理语域。</p>
+<h2 id="群词典glossaryblock"><a class="hd" href="#群词典glossaryblock" aria-label="本节链接">#</a>群词典：glossaryBlock</h2>
+<p>列出所有未删除的词条，每条带类型和各语言释义；成员改过（锁定）的条目额外标注 <code>member-locked: MUST follow</code> <button type="button" class="cref" data-ref="8" aria-expanded="false" title="server/src/coordinator/context.ts:52–63"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:52–63</button>。系统提示词里也有对应的总原则：&quot;遵循群词典，成员锁定的条目具有约束力&quot; <button type="button" class="cref" data-ref="9" aria-expanded="false" title="server/src/coordinator/prompts.ts:11"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/prompts.ts:11</button>。</p>
+<p>这是让术语在整段对话里保持一致的主要手段。比如演示数据里 Lucas 锁定了 <code>SNA</code> 的释义，之后任何消息里出现 SNA，译文和解释都按这个释义来。词典本身如何积累见 <a href="rendering.html">个性化渲染</a> 中的&quot;词典候选收录&quot;一节，成员编辑、锁定和回滚见 <a href="glossary.html">群词典</a>。</p>
+<h2 id="摘要与最近原文"><a class="hd" href="#摘要与最近原文" aria-label="本节链接">#</a>摘要与最近原文</h2>
+<ul><li><strong>摘要</strong>：直接取 <code>conv.summary</code>，还没有时写 <code>(none yet)</code>。摘要由后台按消息数量滚动更新，详见 <a href="summary.html">滚动摘要</a>。</li><li><strong>最近原文</strong>：<code>recentBlock</code> 取最近 <code>CONTEXT_MESSAGES</code> 条消息（默认 20）<button type="button" class="cref" data-ref="10" aria-expanded="false" title="server/src/config.ts:36"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>config.ts:36</button>，按时间从旧到新排列 <button type="button" class="cref" data-ref="11" aria-expanded="false" title="server/src/coordinator/context.ts:72–81"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:72–81</button>。</li></ul>
+<p>每条消息由 <code>messageLine</code> 格式化为 <code>[消息id] 作者名 [voice] (replying to 消息id): 原文</code> <button type="button" class="cref" data-ref="12" aria-expanded="false" title="server/src/coordinator/context.ts:65–70"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:65–70</button>。注意这里放的<strong>永远是原文</strong>，不是任何人看到的译文。模型自己读多语言原文，避免&quot;译文的译文&quot;带来的误差累积，也不偏向任何一个成员的语言视角。带上消息 id 是为了让误会检测能指出&quot;误读的是哪一条&quot;（<code>about_message_id</code>）。</p>
+<p><code>upToId</code> 参数决定窗口的终点：传入时只取这条消息<strong>之前</strong>的消息，不含它本身和之后的 <button type="button" class="cref" data-ref="13" aria-expanded="false" title="server/src/coordinator/context.ts:75–78"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:75–78</button>。渲染和误会检测都传当前消息的 id，所以对一条旧消息点重试时，模型看到的仍然是它发出时的上下文，而不是之后的对话。</p>
+<h2 id="谁在读这份记忆"><a class="hd" href="#谁在读这份记忆" aria-label="本节链接">#</a>谁在读这份记忆</h2>
+<div class="tbl"><table><thead><tr><th>能力</th><th>用法</th><th>出处</th></tr></thead><tbody><tr><td><a href="rendering.html">完整个性化渲染</a></td><td><code>memoryBlock(conv, { upToId: m.id })</code></td><td><button type="button" class="cref" data-ref="14" aria-expanded="false" title="server/src/coordinator/index.ts:119"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:119</button></td></tr>
+<tr><td><a href="misunderstanding.html">误会检测</a></td><td><code>memoryBlock(conv, { upToId: m.id })</code></td><td><button type="button" class="cref" data-ref="15" aria-expanded="false" title="server/src/coordinator/index.ts:397"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:397</button></td></tr>
+<tr><td><a href="ask.html">私下问答</a></td><td><code>memoryBlock(conv)</code>，含最新消息</td><td><button type="button" class="cref" data-ref="16" aria-expanded="false" title="server/src/coordinator/index.ts:485"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:485</button></td></tr>
+<tr><td><a href="precheck.html">发送前检查</a></td><td><code>memoryBlock(conv)</code>，含最新消息</td><td><button type="button" class="cref" data-ref="17" aria-expanded="false" title="server/src/coordinator/index.ts:535"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:535</button></td></tr>
+<tr><td><a href="voice.html">语音整理</a></td><td><code>memoryBlock(conv)</code>，含最新消息</td><td><button type="button" class="cref" data-ref="18" aria-expanded="false" title="server/src/voice/index.ts:69"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>voice/index.ts:69</button></td></tr>
+<tr><td>快速首译</td><td>只用 <code>recentBlock(conv, m.id, 6)</code>，最近 6 条，不带档案和词典</td><td><button type="button" class="cref" data-ref="19" aria-expanded="false" title="server/src/coordinator/index.ts:284"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:284</button></td></tr></tbody></table></div>
+<p>快速首译刻意不读完整记忆：它的目标是一两秒内给出一个能看的译文，提示词越短越快（见 <a href="rendering.html">个性化渲染</a>）。</p>
+<h2 id="explainpolicy按外语水平分级的标注策略"><a class="hd" href="#explainpolicy按外语水平分级的标注策略" aria-label="本节链接">#</a>explainPolicy：按外语水平分级的标注策略</h2>
+<p>同一句话，对完全不会中文的人和中文日常够用的人，需要解释的地方完全不同。渲染时，服务端为每个接收方单独计算一段&quot;标注策略&quot;，附在提示词里该接收方那一行的后面 <button type="button" class="cref" data-ref="20" aria-expanded="false" title="server/src/coordinator/index.ts:111–116"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:111–116</button>。</p>
+<p>策略由接收方对<strong>原文语言</strong>的水平决定 <button type="button" class="cref" data-ref="21" aria-expanded="false" title="server/src/coordinator/context.ts:103–120"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:103–120</button>：</p>
+<figure class="codefig"><figcaption><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg><span>server/src/coordinator/context.ts:103–120</span><button type="button" class="copy" aria-label="复制代码">复制</button></figcaption><pre class="code numbered"><code><span class="ln hot" data-n="103"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">explainPolicy</span>(reader: <span class="t-t">User</span>, sourceLang: string): string {</span>
+<span class="ln hot" data-n="104">  <span class="t-k">const</span> lv = <span class="t-f">levelOf</span>(reader, sourceLang);</span>
+<span class="ln hot" data-n="105">  <span class="t-k">const</span> more = reader.<span class="t-p">explainDepthOverride</span> === <span class="t-s">'more'</span>;</span>
+<span class="ln hot" data-n="106">  <span class="t-k">const</span> less = reader.<span class="t-p">explainDepthOverride</span> === <span class="t-s">'less'</span>;</span>
+<span class="ln hot" data-n="107">  <span class="t-k">const</span> table: <span class="t-t">Record</span>&lt;string, string&gt; = {</span>
+<span class="ln hot" data-n="108">    none: <span class="t-s">'Reader cannot read the source language at all. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed (2-4 sentences), include an example and how to respond; include pronunciation (romanization) for short key phrases.'</span>,</span>
+<span class="ln hot" data-n="109">    beginner:</span>
+<span class="ln hot" data-n="110">      <span class="t-s">'Reader is a BEGINNER in the source language. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed with example, usage context and pronunciation (romanization).'</span>,</span>
+<span class="ln hot" data-n="111">    daily:</span>
+<span class="ln hot" data-n="112">      <span class="t-s">'Reader has DAILY-level proficiency in the source language. Annotate slang/memes, culture-bound expressions and subtext only. Explanations: 1-2 sentences, compare to an equivalent expression in the reader’s native language when one exists.'</span>,</span>
+<span class="ln hot" data-n="113">    fluent: <span class="t-s">'Reader is FLUENT in the source language. Annotate only subtext and strongly culture-bound expressions. Explanations: one short line.'</span>,</span>
+<span class="ln hot" data-n="114">    native: <span class="t-s">'Reader is native in the source language. Do not annotate, except group-specific terms.'</span>,</span>
+<span class="ln hot" data-n="115">  };</span>
+<span class="ln hot" data-n="116">  <span class="t-k">let</span> s = table[lv] ?? table.<span class="t-p">none</span>;</span>
+<span class="ln hot" data-n="117">  <span class="t-k">if</span> (more) s += <span class="t-s">' The reader asked for MORE detail than default.'</span>;</span>
+<span class="ln hot" data-n="118">  <span class="t-k">if</span> (less) s += <span class="t-s">' The reader asked for LESS detail than default.'</span>;</span>
+<span class="ln hot" data-n="119">  <span class="t-k">return</span> s;</span>
+<span class="ln hot" data-n="120">}</span></code></pre></figure>
+<p>整理成表：</p>
+<div class="tbl"><table><thead><tr><th>读者对原文语言的水平</th><th>标注哪些</th><th>解释深度</th></tr></thead><tbody><tr><td><code>none</code> 不会</td><td>梗、术语、文化、语气、敬语</td><td>详细（2 到 4 句），附例句和怎么回应；短的关键短语附罗马字读音</td></tr>
+<tr><td><code>beginner</code> 入门</td><td>梗、术语、文化、语气、敬语</td><td>详细，附例句、使用场合和罗马字读音</td></tr>
+<tr><td><code>daily</code> 日常</td><td>梗、文化相关说法、言外之意</td><td>1 到 2 句，有对应说法时类比读者母语里的说法</td></tr>
+<tr><td><code>fluent</code> 流利</td><td>只标言外之意和强文化相关的说法</td><td>一行</td></tr>
+<tr><td><code>native</code> 母语</td><td>不标，群内特有术语除外</td><td>—</td></tr></tbody></table></div>
+<p>几点细节：</p>
+<ul><li>水平通过 <code>levelOf</code> 查询，没填过的语言一律按 <code>none</code> 处理 <button type="button" class="cref" data-ref="22" aria-expanded="false" title="shared/types.ts:366–370"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>types.ts:366–370</button>。</li><li>用户在档案里设置了 <code>explainDepthOverride</code> 时，在策略末尾追加一句&quot;读者要求比默认更详细 / 更简略&quot; <button type="button" class="cref" data-ref="23" aria-expanded="false" title="server/src/coordinator/context.ts:117–118"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/context.ts:117–118</button>，具体怎么调由模型把握。</li><li>这里的&quot;原文语言&quot;用的是本地按字符区段猜出的语言 <code>guess</code>，而不是模型返回的 <code>source_lang</code> <button type="button" class="cref" data-ref="24" aria-expanded="false" title="server/src/coordinator/index.ts:84"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:84</button> <button type="button" class="cref" data-ref="25" aria-expanded="false" title="server/src/coordinator/index.ts:114"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:114</button>，因为策略要在调用模型之前写进提示词。对于中英混写的消息，猜测结果以汉字为主时判为中文 <button type="button" class="cref" data-ref="26" aria-expanded="false" title="server/src/coordinator/lang.ts:22"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/lang.ts:22</button>。</li><li>与原文语言相同母语的成员根本不在翻译目标里 <button type="button" class="cref" data-ref="27" aria-expanded="false" title="server/src/coordinator/index.ts:75–77"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/index.ts:75–77</button>，所以 <code>native</code> 这一档只在成员把某门非母语的水平填成 <code>native</code> 时才会用到。</li></ul>
+<p>以演示数据为例，kk 发的中文消息：지민 的中文是 <code>daily</code>，Lucas 和 Yuki 是 <code>beginner</code>，所以 지민 只会看到&quot;绝绝子&quot;&quot;yyds&quot;这类梗的简短说明，而 Lucas 和 Yuki 会看到更详细的解释和读音。反过来，지민 发的韩语消息对 kk 是 <code>beginner</code>，对 Lucas 和 Yuki 是 <code>none</code>。</p>
+<aside class="callout c-note"><div class="c-title"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.2v4M8 4.8v.1"/></svg><span>与设计文档的差异</span></div><div class="c-body"><p><a href="../design/design.html#71-个性化渲染的规则">设计文档 §7.1</a> 的分级表从&quot;入门&quot;开始，实现多了一档 <code>none</code>。另外，<code>none</code> 和 <code>beginner</code> 两档的策略文本里没有列出&quot;言外之意&quot;，而 <code>daily</code> 及以上才列出。系统提示词对言外之意类标注另有要求（必须给出备选解读）<button type="button" class="cref" data-ref="28" aria-expanded="false" title="server/src/coordinator/prompts.ts:26"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/prompts.ts:26</button>，但策略本身并未要求对低水平读者标注言外之意。</p></div></aside>
+<h2 id="共同立场"><a class="hd" href="#共同立场" aria-label="本节链接">#</a>共同立场</h2>
+<p>所有能力的系统提示词都以同一段 <code>STANCE</code> 开头：言外不是群成员，不在聊天里发言；判断要以上下文和成员档案为依据；文化对称，不把任何一种文化当作默认；不添加说话人没有表达的礼貌、情绪或内容；遵循群词典 <button type="button" class="cref" data-ref="29" aria-expanded="false" title="server/src/coordinator/prompts.ts:4–11"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>coordinator/prompts.ts:4–11</button>。记忆提供事实，这段立场约束模型怎么使用这些事实。</p>
+<h2 id="设计取舍"><a class="hd" href="#设计取舍" aria-label="本节链接">#</a>设计取舍</h2>
+<p><strong>每次现拼，不做缓存。</strong> 改档案、改词典之后，下一次调用立刻生效，不存在缓存失效的问题；也没有一份&quot;AI 自己的笔记&quot;会和成员看到的事实不一致。代价是每次调用都重复发送全部档案和词典，提示词长度随成员数和词典大小增长。当前词典进提示词时没有条数上限，会话里收录的词越多，每次调用越贵、越慢。</p>
+<p><strong>只给原文，不给译文。</strong> 模型需要能读懂会话里出现的所有语言，这对主流大模型不是问题；好处是不会把某一次翻译的错误带进后面的上下文。</p>
+<p><strong>档案自报、照单全收。</strong> <a href="../design/design.html#12-设计中的伦理取舍报告讨论部分的设计侧依据">设计文档 §12</a> 已经指出：档案错了，语域和解释也会错。代码里唯一的应对是在提示词里标明&quot;self-reported&quot;，没有做任何校验或推断。</p></div>
+  <template id="cref-1"><div class="cref-head"><span>server/src/coordinator/context.ts:1–2</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="1"><span class="t-c">// Builds the shared conversation memory every 言外 capability reads:</span></span>
+<span class="ln hot" data-n="2"><span class="t-c">// member profiles + relations + glossary + rolling summary + recent originals.</span></span></code></pre></template><template id="cref-2"><div class="cref-head"><span>server/src/coordinator/context.ts:83–101</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="83"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">memoryBlock</span>(conv: <span class="t-t">Conversation</span>, opts: { upToId?: string } = {}): string {</span>
+<span class="ln hot" data-n="84">  <span class="t-k">const</span> members = <span class="t-f">membersOf</span>(conv);</span>
+<span class="ln hot" data-n="85">  <span class="t-k">return</span> [</span>
+<span class="ln hot" data-n="86">    <span class="t-s">`## Conversation`</span>,</span>
+<span class="ln hot" data-n="87">    <span class="t-s">`${conv.kind === 'dm' ? 'One-to-one chat' : 'Group chat'} &quot;${conv.title}&quot; with ${members.length} members.`</span>,</span>
+<span class="ln hot" data-n="88">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="89">    <span class="t-s">`## Members (profiles are self-reported)`</span>,</span>
+<span class="ln hot" data-n="90">    members.<span class="t-f">map</span>((u) =&gt; <span class="t-f">describeMember</span>(u, members)).<span class="t-f">join</span>(<span class="t-s">'\n'</span>),</span>
+<span class="ln hot" data-n="91">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="92">    <span class="t-s">`## Group glossary (agreed meanings; follow them)`</span>,</span>
+<span class="ln hot" data-n="93">    <span class="t-f">glossaryBlock</span>(conv),</span>
+<span class="ln hot" data-n="94">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="95">    <span class="t-s">`## Summary of earlier conversation`</span>,</span>
+<span class="ln hot" data-n="96">    conv.<span class="t-p">summary</span> || <span class="t-s">'(none yet)'</span>,</span>
+<span class="ln hot" data-n="97">    <span class="t-s">``</span>,</span>
+<span class="ln hot" data-n="98">    <span class="t-s">`## Recent messages, oldest first (original text as written)`</span>,</span>
+<span class="ln hot" data-n="99">    <span class="t-f">recentBlock</span>(conv, opts.<span class="t-p">upToId</span>),</span>
+<span class="ln hot" data-n="100">  ].<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span>
+<span class="ln hot" data-n="101">}</span></code></pre></template><template id="cref-3"><div class="cref-head"><span>server/src/coordinator/context.ts:19–40</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="19"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">describeMember</span>(u: <span class="t-t">User</span>, others: <span class="t-t">User</span>[]): string {</span>
+<span class="ln hot" data-n="20">  <span class="t-k">const</span> levels = <span class="t-t">Object</span>.<span class="t-f">entries</span>(u.<span class="t-p">levels</span>)</span>
+<span class="ln hot" data-n="21">    .<span class="t-f">filter</span>(([l]) =&gt; l !== u.<span class="t-p">nativeLang</span>)</span>
+<span class="ln hot" data-n="22">    .<span class="t-f">map</span>(([l, lv]) =&gt; <span class="t-s">`${l}: ${lv}`</span>)</span>
+<span class="ln hot" data-n="23">    .<span class="t-f">join</span>(<span class="t-s">', '</span>);</span>
+<span class="ln hot" data-n="24">  <span class="t-k">const</span> rels = others</span>
+<span class="ln hot" data-n="25">    .<span class="t-f">filter</span>((o) =&gt; o.<span class="t-p">id</span> !== u.<span class="t-p">id</span> &amp;&amp; u.<span class="t-p">relations</span>[o.<span class="t-p">id</span>])</span>
+<span class="ln hot" data-n="26">    .<span class="t-f">map</span>((o) =&gt; {</span>
+<span class="ln hot" data-n="27">      <span class="t-k">const</span> r = u.<span class="t-p">relations</span>[o.<span class="t-p">id</span>];</span>
+<span class="ln hot" data-n="28">      <span class="t-k">return</span> <span class="t-s">`${u.name} is ${o.name}'s ${r.kind === 'peer' ? 'peer' : r.kind} (${r.closeness})`</span>;</span>
+<span class="ln hot" data-n="29">    })</span>
+<span class="ln hot" data-n="30">    .<span class="t-f">join</span>(<span class="t-s">'; '</span>);</span>
+<span class="ln hot" data-n="31">  <span class="t-k">return</span> [</span>
+<span class="ln hot" data-n="32">    <span class="t-s">`- ${u.name} [id=${u.id}] native=${u.nativeLang}, region=${u.region}`</span>,</span>
+<span class="ln hot" data-n="33">    levels ? <span class="t-s">`  other languages: ${levels}`</span> : <span class="t-s">'  other languages: none'</span>,</span>
+<span class="ln hot" data-n="34">    u.<span class="t-p">culture</span> ? <span class="t-s">`  background: ${u.culture}`</span> : <span class="t-s">''</span>,</span>
+<span class="ln hot" data-n="35">    rels ? <span class="t-s">`  relations: ${rels}`</span> : <span class="t-s">''</span>,</span>
+<span class="ln hot" data-n="36">    u.<span class="t-p">explainDepthOverride</span> ? <span class="t-s">`  prefers ${u.explainDepthOverride === 'more' ? 'MORE detailed' : 'LESS detailed'} explanations`</span> : <span class="t-s">''</span>,</span>
+<span class="ln hot" data-n="37">  ]</span>
+<span class="ln hot" data-n="38">    .<span class="t-f">filter</span>(<span class="t-t">Boolean</span>)</span>
+<span class="ln hot" data-n="39">    .<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span>
+<span class="ln hot" data-n="40">}</span></code></pre></template><template id="cref-4"><div class="cref-head"><span>server/src/coordinator/context.ts:20–23</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="20"><span class="t-k">const</span> levels = <span class="t-t">Object</span>.<span class="t-f">entries</span>(u.<span class="t-p">levels</span>)</span>
+<span class="ln hot" data-n="21">  .<span class="t-f">filter</span>(([l]) =&gt; l !== u.<span class="t-p">nativeLang</span>)</span>
+<span class="ln hot" data-n="22">  .<span class="t-f">map</span>(([l, lv]) =&gt; <span class="t-s">`${l}: ${lv}`</span>)</span>
+<span class="ln hot" data-n="23">  .<span class="t-f">join</span>(<span class="t-s">', '</span>);</span></code></pre></template><template id="cref-5"><div class="cref-head"><span>server/src/coordinator/context.ts:33</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="30">  .<span class="t-f">join</span>(<span class="t-s">'; '</span>);</span>
+<span class="ln" data-n="31"><span class="t-k">return</span> [</span>
+<span class="ln" data-n="32">  <span class="t-s">`- ${u.name} [id=${u.id}] native=${u.nativeLang}, region=${u.region}`</span>,</span>
+<span class="ln hot" data-n="33">  levels ? <span class="t-s">`  other languages: ${levels}`</span> : <span class="t-s">'  other languages: none'</span>,</span>
+<span class="ln" data-n="34">  u.<span class="t-p">culture</span> ? <span class="t-s">`  background: ${u.culture}`</span> : <span class="t-s">''</span>,</span>
+<span class="ln" data-n="35">  rels ? <span class="t-s">`  relations: ${rels}`</span> : <span class="t-s">''</span>,</span>
+<span class="ln" data-n="36">  u.<span class="t-p">explainDepthOverride</span> ? <span class="t-s">`  prefers ${u.explainDepthOverride === 'more' ? 'MORE detailed' : 'LESS detailed'} explanations`</span> : <span class="t-s">''</span>,</span>
+<span class="ln" data-n="37">]</span>
+<span class="ln" data-n="38">  .<span class="t-f">filter</span>(<span class="t-t">Boolean</span>)</span></code></pre></template><template id="cref-6"><div class="cref-head"><span>server/src/coordinator/context.ts:24–30</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="24"><span class="t-k">const</span> rels = others</span>
+<span class="ln hot" data-n="25">  .<span class="t-f">filter</span>((o) =&gt; o.<span class="t-p">id</span> !== u.<span class="t-p">id</span> &amp;&amp; u.<span class="t-p">relations</span>[o.<span class="t-p">id</span>])</span>
+<span class="ln hot" data-n="26">  .<span class="t-f">map</span>((o) =&gt; {</span>
+<span class="ln hot" data-n="27">    <span class="t-k">const</span> r = u.<span class="t-p">relations</span>[o.<span class="t-p">id</span>];</span>
+<span class="ln hot" data-n="28">    <span class="t-k">return</span> <span class="t-s">`${u.name} is ${o.name}'s ${r.kind === 'peer' ? 'peer' : r.kind} (${r.closeness})`</span>;</span>
+<span class="ln hot" data-n="29">  })</span>
+<span class="ln hot" data-n="30">  .<span class="t-f">join</span>(<span class="t-s">'; '</span>);</span></code></pre></template><template id="cref-7"><div class="cref-head"><span>server/src/coordinator/context.ts:42–46</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="42"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">relationLine</span>(<span class="t-k">from</span>: <span class="t-t">User</span>, to: <span class="t-t">User</span>): string {</span>
+<span class="ln hot" data-n="43">  <span class="t-k">const</span> r = <span class="t-k">from</span>.<span class="t-p">relations</span>[to.<span class="t-p">id</span>];</span>
+<span class="ln hot" data-n="44">  <span class="t-k">if</span> (!r) <span class="t-k">return</span> <span class="t-s">`${from.name} → ${to.name}: relation unknown`</span>;</span>
+<span class="ln hot" data-n="45">  <span class="t-k">return</span> <span class="t-s">`${from.name} is ${to.name}'s ${r.kind} (${r.closeness}) — 中文：${from.name} 是 ${to.name} 的${RELATION_LABEL[r.kind]}，关系${CLOSENESS_LABEL[r.closeness]}`</span>;</span>
+<span class="ln hot" data-n="46">}</span></code></pre></template><template id="cref-8"><div class="cref-head"><span>server/src/coordinator/context.ts:52–63</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="52"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">glossaryBlock</span>(conv: <span class="t-t">Conversation</span>): string {</span>
+<span class="ln hot" data-n="53">  <span class="t-k">const</span> items = conv.<span class="t-p">glossary</span>.<span class="t-f">filter</span>((g) =&gt; !g.<span class="t-p">removed</span>);</span>
+<span class="ln hot" data-n="54">  <span class="t-k">if</span> (!items.<span class="t-p">length</span>) <span class="t-k">return</span> <span class="t-s">'(empty)'</span>;</span>
+<span class="ln hot" data-n="55">  <span class="t-k">return</span> items</span>
+<span class="ln hot" data-n="56">    .<span class="t-f">map</span>((g) =&gt; {</span>
+<span class="ln hot" data-n="57">      <span class="t-k">const</span> meanings = <span class="t-t">Object</span>.<span class="t-f">entries</span>(g.<span class="t-p">meanings</span>)</span>
+<span class="ln hot" data-n="58">        .<span class="t-f">map</span>(([l, m]) =&gt; <span class="t-s">`${l}: ${m}`</span>)</span>
+<span class="ln hot" data-n="59">        .<span class="t-f">join</span>(<span class="t-s">' | '</span>);</span>
+<span class="ln hot" data-n="60">      <span class="t-k">return</span> <span class="t-s">`- &quot;${g.term}&quot; [${g.kind}${g.lockedBy ? ', member-locked: MUST follow' : ''}] ${meanings}${g.note ? ` (note: ${g.note})`</span> : <span class="t-s">''</span>}`;</span>
+<span class="ln hot" data-n="61">    })</span>
+<span class="ln hot" data-n="62">    .<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span>
+<span class="ln hot" data-n="63">}</span></code></pre></template><template id="cref-9"><div class="cref-head"><span>server/src/coordinator/prompts.ts:11</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="8">- <span class="t-t">Ground</span> every judgement <span class="t-k">in</span> the conversation context and the members' self-reported profiles and relations.</span>
+<span class="ln" data-n="9">- <span class="t-t">Be</span> culturally symmetric: no culture is the <span class="t-k">default</span>. <span class="t-p">Explain</span> <span class="t-k">with</span> <span class="t-s">&quot;in X culture this usually means…&quot;</span>, offer alternative readings, and state your confidence honestly.</span>
+<span class="ln" data-n="10">- <span class="t-t">Never</span> add politeness, emotion or content the speaker did not express; never soften or sharpen. <span class="t-p">Keep</span> the speaker's voice, emoji and energy.</span>
+<span class="ln hot" data-n="11">- <span class="t-t">Follow</span> the group glossary; member-locked entries are binding.<span class="t-s">`;</span>
+<span class="ln" data-n="12"> </span>
+<span class="ln" data-n="13">export const RENDER_SYSTEM = `</span>${<span class="t-t">STANCE</span>}</span>
+<span class="ln" data-n="14"> </span>
+<span class="ln" data-n="15"><span class="t-t">TASK</span>: render <span class="t-t">ONE</span> <span class="t-k">new</span> message <span class="t-k">for</span> each listed recipient.</span>
+<span class="ln" data-n="16"> </span></code></pre></template><template id="cref-10"><div class="cref-head"><span>server/src/config.ts:36</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="33">  deeplKey: process.<span class="t-p">env</span>.<span class="t-p">DEEPL_API_KEY</span> || <span class="t-s">''</span>,</span>
+<span class="ln" data-n="34">  <span class="t-c">/** reasoning effort for personalised rendering: off | low | high */</span></span>
+<span class="ln" data-n="35">  renderEffort: (process.<span class="t-p">env</span>.<span class="t-p">RENDER_EFFORT</span> || <span class="t-s">'low'</span>) <span class="t-k">as</span> <span class="t-s">'off'</span> | <span class="t-s">'low'</span> | <span class="t-s">'high'</span>,</span>
+<span class="ln hot" data-n="36">  contextMessages: <span class="t-f">Number</span>(process.<span class="t-p">env</span>.<span class="t-p">CONTEXT_MESSAGES</span> || <span class="t-n">20</span>),</span>
+<span class="ln" data-n="37">  summaryEvery: <span class="t-f">Number</span>(process.<span class="t-p">env</span>.<span class="t-p">SUMMARY_EVERY</span> || <span class="t-n">16</span>),</span>
+<span class="ln" data-n="38">  seedDemo: <span class="t-f">bool</span>(process.<span class="t-p">env</span>.<span class="t-p">SEED_DEMO</span>, <span class="t-k">true</span>),</span>
+<span class="ln" data-n="39">};</span>
+<span class="ln" data-n="40"> </span>
+<span class="ln" data-n="41"><span class="t-k">export</span> <span class="t-k">const</span> llmConfigured = () =&gt; <span class="t-f">Boolean</span>(config.<span class="t-p">llm</span>.<span class="t-p">apiKey</span>) || /localhost|<span class="t-n">127</span>\.<span class="t-n">0</span>\.<span class="t-n">0</span>\.<span class="t-n">1</span>/.<span class="t-f">test</span>(config.<span class="t-p">llm</span>.<span class="t-p">baseUrl</span>);</span></code></pre></template><template id="cref-11"><div class="cref-head"><span>server/src/coordinator/context.ts:72–81</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="72"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">recentBlock</span>(conv: <span class="t-t">Conversation</span>, upToId?: string, n = config.<span class="t-p">contextMessages</span>): string {</span>
+<span class="ln hot" data-n="73">  <span class="t-k">const</span> all = store.<span class="t-f">messages</span>(conv.<span class="t-p">id</span>).<span class="t-f">filter</span>((m) =&gt; m.<span class="t-p">authorId</span> !== <span class="t-s">'system'</span>);</span>
+<span class="ln hot" data-n="74">  <span class="t-k">let</span> end = all.<span class="t-p">length</span>;</span>
+<span class="ln hot" data-n="75">  <span class="t-k">if</span> (upToId) {</span>
+<span class="ln hot" data-n="76">    <span class="t-k">const</span> idx = all.<span class="t-f">findIndex</span>((m) =&gt; m.<span class="t-p">id</span> === upToId);</span>
+<span class="ln hot" data-n="77">    <span class="t-k">if</span> (idx &gt;= <span class="t-n">0</span>) end = idx;</span>
+<span class="ln hot" data-n="78">  }</span>
+<span class="ln hot" data-n="79">  <span class="t-k">const</span> slice = all.<span class="t-f">slice</span>(<span class="t-t">Math</span>.<span class="t-f">max</span>(<span class="t-n">0</span>, end - n), end);</span>
+<span class="ln hot" data-n="80">  <span class="t-k">return</span> slice.<span class="t-p">length</span> ? slice.<span class="t-f">map</span>(messageLine).<span class="t-f">join</span>(<span class="t-s">'\n'</span>) : <span class="t-s">'(no earlier messages)'</span>;</span>
+<span class="ln hot" data-n="81">}</span></code></pre></template><template id="cref-12"><div class="cref-head"><span>server/src/coordinator/context.ts:65–70</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="65"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">messageLine</span>(m: <span class="t-t">Message</span>): string {</span>
+<span class="ln hot" data-n="66">  <span class="t-k">const</span> author = store.<span class="t-f">user</span>(m.<span class="t-p">authorId</span>)?.<span class="t-p">name</span> ?? m.<span class="t-p">authorId</span>;</span>
+<span class="ln hot" data-n="67">  <span class="t-k">const</span> reply = m.<span class="t-p">replyTo</span> ? <span class="t-s">` (replying to ${m.replyTo})`</span> : <span class="t-s">''</span>;</span>
+<span class="ln hot" data-n="68">  <span class="t-k">const</span> via = m.<span class="t-p">sentVia</span> === <span class="t-s">'voice'</span> ? <span class="t-s">' [voice]'</span> : <span class="t-s">''</span>;</span>
+<span class="ln hot" data-n="69">  <span class="t-k">return</span> <span class="t-s">`[${m.id}] ${author}${via}${reply}: ${m.original.text}`</span>;</span>
+<span class="ln hot" data-n="70">}</span></code></pre></template><template id="cref-13"><div class="cref-head"><span>server/src/coordinator/context.ts:75–78</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="75"><span class="t-k">if</span> (upToId) {</span>
+<span class="ln hot" data-n="76">  <span class="t-k">const</span> idx = all.<span class="t-f">findIndex</span>((m) =&gt; m.<span class="t-p">id</span> === upToId);</span>
+<span class="ln hot" data-n="77">  <span class="t-k">if</span> (idx &gt;= <span class="t-n">0</span>) end = idx;</span>
+<span class="ln hot" data-n="78">}</span></code></pre></template><template id="cref-14"><div class="cref-head"><span>server/src/coordinator/index.ts:119</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="116">  .<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span>
+<span class="ln" data-n="117"><span class="t-k">const</span> memberLangs = [...<span class="t-k">new</span> <span class="t-f">Set</span>(<span class="t-f">membersOf</span>(conv).<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">nativeLang</span>))].<span class="t-f">join</span>(<span class="t-s">', '</span>);</span>
+<span class="ln" data-n="118"><span class="t-k">const</span> user = [</span>
+<span class="ln hot" data-n="119">  <span class="t-f">memoryBlock</span>(conv, { upToId: m.<span class="t-p">id</span> }),</span>
+<span class="ln" data-n="120">  <span class="t-s">''</span>,</span>
+<span class="ln" data-n="121">  <span class="t-s">`## NEW message to render`</span>,</span>
+<span class="ln" data-n="122">  <span class="t-f">messageLine</span>(m),</span>
+<span class="ln" data-n="123">  m.<span class="t-p">sentVia</span> === <span class="t-s">'voice'</span> ? <span class="t-s">'(This was spoken and auto-cleaned from voice; keep it natural and spoken in tone.)'</span> : <span class="t-s">''</span>,</span>
+<span class="ln" data-n="124">  m.<span class="t-p">senderNote</span> ? <span class="t-s">`(Sender's note to everyone: ${m.senderNote})`</span> : <span class="t-s">''</span>,</span></code></pre></template><template id="cref-15"><div class="cref-head"><span>server/src/coordinator/index.ts:397</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="394"> </span>
+<span class="ln" data-n="395"><span class="t-k">const</span> flagged = conv.<span class="t-p">nudgeKeys</span> ?? [];</span>
+<span class="ln" data-n="396"><span class="t-k">const</span> user = [</span>
+<span class="ln hot" data-n="397">  <span class="t-f">memoryBlock</span>(conv, { upToId: m.<span class="t-p">id</span> }),</span>
+<span class="ln" data-n="398">  <span class="t-s">''</span>,</span>
+<span class="ln" data-n="399">  <span class="t-s">`## NEW message`</span>,</span>
+<span class="ln" data-n="400">  <span class="t-f">messageLine</span>(m),</span>
+<span class="ln" data-n="401">  <span class="t-s">''</span>,</span>
+<span class="ln" data-n="402">  <span class="t-s">`## Already flagged (do not repeat)`</span>,</span></code></pre></template><template id="cref-16"><div class="cref-head"><span>server/src/coordinator/index.ts:485</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="482"><span class="t-k">const</span> target = messageId ? store.<span class="t-f">message</span>(convId, messageId) : <span class="t-k">undefined</span>;</span>
+<span class="ln" data-n="483"><span class="t-k">const</span> rendering = target?.<span class="t-p">renderings</span>[userId];</span>
+<span class="ln" data-n="484"><span class="t-k">const</span> user = [</span>
+<span class="ln hot" data-n="485">  <span class="t-f">memoryBlock</span>(conv),</span>
+<span class="ln" data-n="486">  <span class="t-s">''</span>,</span>
+<span class="ln" data-n="487">  <span class="t-s">`## Asker`</span>,</span>
+<span class="ln" data-n="488">  <span class="t-s">`${asker.name} (id=${asker.id}), native ${langName(asker.nativeLang)}. Answer in ${langName(asker.nativeLang)}.`</span>,</span>
+<span class="ln" data-n="489">  target ? <span class="t-s">`## The message they ask about\n${messageLine(target)}`</span> : <span class="t-s">''</span>,</span>
+<span class="ln" data-n="490">  rendering?.<span class="t-p">text</span> ? <span class="t-s">`What the asker saw (their rendering): ${rendering.text}`</span> : <span class="t-s">''</span>,</span></code></pre></template><template id="cref-17"><div class="cref-head"><span>server/src/coordinator/index.ts:535</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="532"><span class="t-k">if</span> (!conv || !sender) <span class="t-k">throw</span> <span class="t-k">new</span> <span class="t-f">Error</span>(<span class="t-s">'unknown conversation or user'</span>);</span>
+<span class="ln" data-n="533"><span class="t-k">const</span> recipients = <span class="t-f">membersOf</span>(conv).<span class="t-f">filter</span>((u) =&gt; u.<span class="t-p">id</span> !== senderId);</span>
+<span class="ln" data-n="534"><span class="t-k">const</span> user = [</span>
+<span class="ln hot" data-n="535">  <span class="t-f">memoryBlock</span>(conv),</span>
+<span class="ln" data-n="536">  <span class="t-s">''</span>,</span>
+<span class="ln" data-n="537">  <span class="t-s">`## Sender`</span>,</span>
+<span class="ln" data-n="538">  <span class="t-s">`${sender.name} (id=${sender.id}), native ${langName(sender.nativeLang)}. Write issues/meaning_check in ${langName(sender.nativeLang)}.`</span>,</span>
+<span class="ln" data-n="539">  <span class="t-s">`## Recipients`</span>,</span>
+<span class="ln" data-n="540">  recipients.<span class="t-f">map</span>((u) =&gt; <span class="t-s">`- ${u.id} (${u.name}): reads ${langName(u.nativeLang)}. ${relationLine(sender, u)}`</span>).<span class="t-f">join</span>(<span class="t-s">'\n'</span>),</span></code></pre></template><template id="cref-18"><div class="cref-head"><span>server/src/voice/index.ts:69</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="66"><span class="t-k">if</span> (!conv || !speaker) <span class="t-k">throw</span> <span class="t-k">new</span> <span class="t-f">Error</span>(<span class="t-s">'unknown conversation or user'</span>);</span>
+<span class="ln" data-n="67"><span class="t-k">const</span> others = <span class="t-f">membersOf</span>(conv).<span class="t-f">filter</span>((u) =&gt; u.<span class="t-p">id</span> !== speaker.<span class="t-p">id</span>);</span>
+<span class="ln" data-n="68"><span class="t-k">const</span> user = [</span>
+<span class="ln hot" data-n="69">  <span class="t-f">memoryBlock</span>(conv),</span>
+<span class="ln" data-n="70">  <span class="t-s">''</span>,</span>
+<span class="ln" data-n="71">  <span class="t-s">`## Speaker`</span>,</span>
+<span class="ln" data-n="72">  <span class="t-s">`${speaker.name}, native ${langName(speaker.nativeLang)}. ${conv.kind === 'dm' ? 'One-to-one chat.' : 'Group chat.'}`</span>,</span>
+<span class="ln" data-n="73">  others.<span class="t-f">map</span>((o) =&gt; <span class="t-f">relationLine</span>(speaker, o)).<span class="t-f">join</span>(<span class="t-s">'\n'</span>),</span>
+<span class="ln" data-n="74">  args.<span class="t-p">emotion</span> ? <span class="t-s">`Detected emotion: ${args.emotion}`</span> : <span class="t-s">''</span>,</span></code></pre></template><template id="cref-19"><div class="cref-head"><span>server/src/coordinator/index.ts:284</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="281">}</span>
+<span class="ln" data-n="282"> </span>
+<span class="ln" data-n="283"><span class="t-k">async</span> <span class="t-k">function</span> <span class="t-f">quickRender</span>(conv: <span class="t-t">Conversation</span>, m: <span class="t-t">Message</span>, author: <span class="t-t">User</span>, targets: <span class="t-t">User</span>[]): <span class="t-t">Promise</span>&lt;<span class="t-t">Record</span>&lt;string, string&gt; | <span class="t-k">null</span>&gt; {</span>
+<span class="ln hot" data-n="284">  <span class="t-k">const</span> ctx = <span class="t-f">recentBlock</span>(conv, m.<span class="t-p">id</span>, <span class="t-n">6</span>);</span>
+<span class="ln" data-n="285">  <span class="t-k">const</span> out = <span class="t-k">await</span> chatJSON&lt;<span class="t-t">Record</span>&lt;string, string&gt;&gt;({</span>
+<span class="ln" data-n="286">    system:</span>
+<span class="ln" data-n="287">      <span class="t-s">'Translate the NEW chat message for each recipient, using the recent messages only as context. Keep the speaker\'s tone, emoji and register appropriate to the relation. Translate slang by meaning, not letters. Return ONLY JSON mapping recipient_id to translation.'</span>,</span>
+<span class="ln" data-n="288">    user: [</span>
+<span class="ln" data-n="289">      <span class="t-s">`Recent messages:\n${ctx}`</span>,</span></code></pre></template><template id="cref-20"><div class="cref-head"><span>server/src/coordinator/index.ts:111–116</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="111"><span class="t-k">const</span> recipientsBlock = targets</span>
+<span class="ln hot" data-n="112">  .<span class="t-f">map</span>(</span>
+<span class="ln hot" data-n="113">    (u) =&gt;</span>
+<span class="ln hot" data-n="114">      <span class="t-s">`- recipient_id=${u.id} (${u.name}): translate into ${langName(u.nativeLang)}. ${relationLine(author, u)}.\n  Annotation policy: ${explainPolicy(u, guess)}`</span>,</span>
+<span class="ln hot" data-n="115">  )</span>
+<span class="ln hot" data-n="116">  .<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span></code></pre></template><template id="cref-21"><div class="cref-head"><span>server/src/coordinator/context.ts:103–120</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="103"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">explainPolicy</span>(reader: <span class="t-t">User</span>, sourceLang: string): string {</span>
+<span class="ln hot" data-n="104">  <span class="t-k">const</span> lv = <span class="t-f">levelOf</span>(reader, sourceLang);</span>
+<span class="ln hot" data-n="105">  <span class="t-k">const</span> more = reader.<span class="t-p">explainDepthOverride</span> === <span class="t-s">'more'</span>;</span>
+<span class="ln hot" data-n="106">  <span class="t-k">const</span> less = reader.<span class="t-p">explainDepthOverride</span> === <span class="t-s">'less'</span>;</span>
+<span class="ln hot" data-n="107">  <span class="t-k">const</span> table: <span class="t-t">Record</span>&lt;string, string&gt; = {</span>
+<span class="ln hot" data-n="108">    none: <span class="t-s">'Reader cannot read the source language at all. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed (2-4 sentences), include an example and how to respond; include pronunciation (romanization) for short key phrases.'</span>,</span>
+<span class="ln hot" data-n="109">    beginner:</span>
+<span class="ln hot" data-n="110">      <span class="t-s">'Reader is a BEGINNER in the source language. Annotate slang, terms, culture, tone and honorifics. Explanations: detailed with example, usage context and pronunciation (romanization).'</span>,</span>
+<span class="ln hot" data-n="111">    daily:</span>
+<span class="ln hot" data-n="112">      <span class="t-s">'Reader has DAILY-level proficiency in the source language. Annotate slang/memes, culture-bound expressions and subtext only. Explanations: 1-2 sentences, compare to an equivalent expression in the reader’s native language when one exists.'</span>,</span>
+<span class="ln hot" data-n="113">    fluent: <span class="t-s">'Reader is FLUENT in the source language. Annotate only subtext and strongly culture-bound expressions. Explanations: one short line.'</span>,</span>
+<span class="ln hot" data-n="114">    native: <span class="t-s">'Reader is native in the source language. Do not annotate, except group-specific terms.'</span>,</span>
+<span class="ln hot" data-n="115">  };</span>
+<span class="ln hot" data-n="116">  <span class="t-k">let</span> s = table[lv] ?? table.<span class="t-p">none</span>;</span>
+<span class="ln hot" data-n="117">  <span class="t-k">if</span> (more) s += <span class="t-s">' The reader asked for MORE detail than default.'</span>;</span>
+<span class="ln hot" data-n="118">  <span class="t-k">if</span> (less) s += <span class="t-s">' The reader asked for LESS detail than default.'</span>;</span>
+<span class="ln hot" data-n="119">  <span class="t-k">return</span> s;</span>
+<span class="ln hot" data-n="120">}</span></code></pre></template><template id="cref-22"><div class="cref-head"><span>shared/types.ts:366–370</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="366"><span class="t-k">export</span> <span class="t-k">function</span> <span class="t-f">levelOf</span>(user: <span class="t-t">User</span>, lang: string): <span class="t-t">Level</span> {</span>
+<span class="ln hot" data-n="367">  <span class="t-k">if</span> (!lang) <span class="t-k">return</span> <span class="t-s">'none'</span>;</span>
+<span class="ln hot" data-n="368">  <span class="t-k">if</span> (user.<span class="t-p">nativeLang</span> === lang) <span class="t-k">return</span> <span class="t-s">'native'</span>;</span>
+<span class="ln hot" data-n="369">  <span class="t-k">return</span> user.<span class="t-p">levels</span>[lang] ?? <span class="t-s">'none'</span>;</span>
+<span class="ln hot" data-n="370">}</span></code></pre></template><template id="cref-23"><div class="cref-head"><span>server/src/coordinator/context.ts:117–118</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="117"><span class="t-k">if</span> (more) s += <span class="t-s">' The reader asked for MORE detail than default.'</span>;</span>
+<span class="ln hot" data-n="118"><span class="t-k">if</span> (less) s += <span class="t-s">' The reader asked for LESS detail than default.'</span>;</span></code></pre></template><template id="cref-24"><div class="cref-head"><span>server/src/coordinator/index.ts:84</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="81"><span class="t-k">if</span> (!conv) <span class="t-k">return</span>;</span>
+<span class="ln" data-n="82"><span class="t-k">const</span> author = store.<span class="t-f">user</span>(m.<span class="t-p">authorId</span>);</span>
+<span class="ln" data-n="83"><span class="t-k">if</span> (!author) <span class="t-k">return</span>;</span>
+<span class="ln hot" data-n="84"><span class="t-k">const</span> guess = <span class="t-f">guessLang</span>(m.<span class="t-p">original</span>.<span class="t-p">text</span>);</span>
+<span class="ln" data-n="85">m.<span class="t-p">original</span>.<span class="t-p">lang</span> ??= guess;</span>
+<span class="ln" data-n="86"> </span>
+<span class="ln" data-n="87"><span class="t-c">// mark recipients</span></span>
+<span class="ln" data-n="88"><span class="t-k">for</span> (<span class="t-k">const</span> u <span class="t-k">of</span> <span class="t-f">membersOf</span>(conv)) {</span>
+<span class="ln" data-n="89">  <span class="t-k">if</span> (u.<span class="t-p">id</span> === m.<span class="t-p">authorId</span>) <span class="t-k">continue</span>;</span></code></pre></template><template id="cref-25"><div class="cref-head"><span>server/src/coordinator/index.ts:114</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="111"><span class="t-k">const</span> recipientsBlock = targets</span>
+<span class="ln" data-n="112">  .<span class="t-f">map</span>(</span>
+<span class="ln" data-n="113">    (u) =&gt;</span>
+<span class="ln hot" data-n="114">      <span class="t-s">`- recipient_id=${u.id} (${u.name}): translate into ${langName(u.nativeLang)}. ${relationLine(author, u)}.\n  Annotation policy: ${explainPolicy(u, guess)}`</span>,</span>
+<span class="ln" data-n="115">  )</span>
+<span class="ln" data-n="116">  .<span class="t-f">join</span>(<span class="t-s">'\n'</span>);</span>
+<span class="ln" data-n="117"><span class="t-k">const</span> memberLangs = [...<span class="t-k">new</span> <span class="t-f">Set</span>(<span class="t-f">membersOf</span>(conv).<span class="t-f">map</span>((u) =&gt; u.<span class="t-p">nativeLang</span>))].<span class="t-f">join</span>(<span class="t-s">', '</span>);</span>
+<span class="ln" data-n="118"><span class="t-k">const</span> user = [</span>
+<span class="ln" data-n="119">  <span class="t-f">memoryBlock</span>(conv, { upToId: m.<span class="t-p">id</span> }),</span></code></pre></template><template id="cref-26"><div class="cref-head"><span>server/src/coordinator/lang.ts:22</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="19">  }</span>
+<span class="ln" data-n="20">  <span class="t-k">if</span> (hangul &gt; <span class="t-n">0</span> &amp;&amp; hangul * <span class="t-n">2</span> &gt;= han) <span class="t-k">return</span> <span class="t-s">'ko'</span>;</span>
+<span class="ln" data-n="21">  <span class="t-k">if</span> (kana &gt; <span class="t-n">0</span>) <span class="t-k">return</span> <span class="t-s">'ja'</span>;</span>
+<span class="ln hot" data-n="22">  <span class="t-k">if</span> (han &gt; <span class="t-n">0</span> &amp;&amp; han * <span class="t-n">2</span> &gt;= latin / <span class="t-n">3</span>) <span class="t-k">return</span> <span class="t-s">'zh'</span>;</span>
+<span class="ln" data-n="23">  <span class="t-k">if</span> (cyr &gt; latin) <span class="t-k">return</span> <span class="t-s">'ru'</span>;</span>
+<span class="ln" data-n="24">  <span class="t-k">if</span> (thai &gt; latin) <span class="t-k">return</span> <span class="t-s">'th'</span>;</span>
+<span class="ln" data-n="25">  <span class="t-k">if</span> (arabic &gt; latin) <span class="t-k">return</span> <span class="t-s">'ar'</span>;</span>
+<span class="ln" data-n="26">  <span class="t-k">return</span> <span class="t-s">'en'</span>;</span>
+<span class="ln" data-n="27">}</span></code></pre></template><template id="cref-27"><div class="cref-head"><span>server/src/coordinator/index.ts:75–77</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="75"><span class="t-k">function</span> <span class="t-f">targetsFor</span>(conv: <span class="t-t">Conversation</span>, m: <span class="t-t">Message</span>, srcLang: string): <span class="t-t">User</span>[] {</span>
+<span class="ln hot" data-n="76">  <span class="t-k">return</span> <span class="t-f">membersOf</span>(conv).<span class="t-f">filter</span>((u) =&gt; u.<span class="t-p">id</span> !== m.<span class="t-p">authorId</span> &amp;&amp; u.<span class="t-p">nativeLang</span> !== srcLang);</span>
+<span class="ln hot" data-n="77">}</span></code></pre></template><template id="cref-28"><div class="cref-head"><span>server/src/coordinator/prompts.ts:26</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln" data-n="23">   - <span class="t-s">&quot;source&quot;</span>: the corresponding words <span class="t-k">in</span> the original message.</span>
+<span class="ln" data-n="24">   - <span class="t-s">&quot;title&quot;</span>: <span class="t-n">2</span>-<span class="t-n">6</span> word label, <span class="t-k">in</span> the reader's native language.</span>
+<span class="ln" data-n="25">   - <span class="t-s">&quot;short&quot;</span>: one-line explanation <span class="t-k">in</span> the reader's native language. <span class="t-s">&quot;detail&quot;</span>: longer <span class="t-f">explanation</span> (or <span class="t-k">null</span>). <span class="t-s">&quot;example&quot;</span>: a usage <span class="t-f">example</span> (or <span class="t-k">null</span>). <span class="t-s">&quot;pronunciation&quot;</span>: romanization <span class="t-k">of</span> the source <span class="t-f">phrase</span> (or <span class="t-k">null</span>).</span>
+<span class="ln hot" data-n="26">   - <span class="t-s">&quot;readings&quot;</span>: possible meanings <span class="t-k">with</span> confidence <span class="t-s">&quot;high&quot;</span>/<span class="t-s">&quot;medium&quot;</span>/<span class="t-s">&quot;low&quot;</span>, main reading first. <span class="t-p">Subtext</span> and tone annotations <span class="t-t">MUST</span> include at least one genuinely plausible alternative; <span class="t-k">for</span> other kinds add alternatives only when they are realistic <span class="t-k">in</span> <span class="t-k">this</span> <span class="t-f">context</span> (never invent far-fetched sarcastic readings).</span>
+<span class="ln" data-n="27">   - <span class="t-s">&quot;glossary_term&quot;</span>: the glossary term <span class="t-k">this</span> relates to, <span class="t-k">if</span> <span class="t-f">any</span> (exact term), <span class="t-k">else</span> <span class="t-k">null</span>.</span>
+<span class="ln" data-n="28">   - <span class="t-t">Do</span> not annotate ordinary words. <span class="t-p">Typical</span>: <span class="t-n">0</span>-<span class="t-n">3</span> annotations. <span class="t-p">Write</span> explanations <span class="t-k">from</span> the reader's cultural <span class="t-f">standpoint</span> (compare <span class="t-k">with</span> an equivalent <span class="t-k">in</span> their culture when one exists).</span>
+<span class="ln" data-n="29"> </span>
+<span class="ln" data-n="30"><span class="t-p">Also</span> output:</span>
+<span class="ln" data-n="31">- <span class="t-s">&quot;source_lang&quot;</span>: main language code <span class="t-k">of</span> the <span class="t-k">new</span> <span class="t-f">message</span> (zh, ko, en, ja, ...); <span class="t-s">&quot;langs&quot;</span>: all languages used.</span></code></pre></template><template id="cref-29"><div class="cref-head"><span>server/src/coordinator/prompts.ts:4–11</span><button type="button" class="copy" aria-label="复制代码">复制</button></div><pre class="code numbered"><code><span class="ln hot" data-n="4"><span class="t-k">export</span> <span class="t-k">const</span> <span class="t-t">STANCE</span> = <span class="t-s">`You are 言外 (Subtext), the invisible coordinator inside a cross-cultural, cross-language chat.</span>
+<span class="ln hot" data-n="5">You are not a chat member and never speak in the chat. You help each person understand what others actually mean</span>
+<span class="ln hot" data-n="6">(meaning, intent, tone, politeness, subtext) and help senders avoid unintended offense — while the people stay in charge.</span>
+<span class="ln hot" data-n="7">Principles:</span>
+<span class="ln hot" data-n="8">- Ground every judgement in the conversation context and the members' self-reported profiles and relations.</span>
+<span class="ln hot" data-n="9">- Be culturally symmetric: no culture is the default. Explain with &quot;in X culture this usually means…&quot;, offer alternative readings, and state your confidence honestly.</span>
+<span class="ln hot" data-n="10">- Never add politeness, emotion or content the speaker did not express; never soften or sharpen. Keep the speaker's voice, emoji and energy.</span>
+<span class="ln hot" data-n="11">- Follow the group glossary; member-locked entries are binding.`</span>;</span></code></pre></template>
+  <nav class="pn" aria-label="上一篇和下一篇"><a class="pv" href="data-model.html"><small>上一篇</small><b>数据模型</b></a><a class="nx" href="rendering.html"><small>下一篇</small><b>个性化渲染</b></a></nav>
+  <div class="edit">这一页有错或过时了？改 <code>landing/docs/_src/content/engineering/memory.md</code> 后重新运行 <code>node landing/docs/_src/build.mjs</code>。</div>
+</article>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-in"><div class="toc-h">本页目录</div><ol><li class="l2"><a href="#memoryblock记忆的五个部分" data-id="memoryblock记忆的五个部分">memoryBlock：记忆的五个部分</a></li><li class="l2"><a href="#成员档案describemember" data-id="成员档案describemember">成员档案：describeMember</a></li><li class="l2"><a href="#群词典glossaryblock" data-id="群词典glossaryblock">群词典：glossaryBlock</a></li><li class="l2"><a href="#摘要与最近原文" data-id="摘要与最近原文">摘要与最近原文</a></li><li class="l2"><a href="#谁在读这份记忆" data-id="谁在读这份记忆">谁在读这份记忆</a></li><li class="l2"><a href="#explainpolicy按外语水平分级的标注策略" data-id="explainpolicy按外语水平分级的标注策略">explainPolicy：按外语水平分级的标注策略</a></li><li class="l2"><a href="#共同立场" data-id="共同立场">共同立场</a></li><li class="l2"><a href="#设计取舍" data-id="设计取舍">设计取舍</a></li></ol><button type="button" class="totop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>回到顶部</button></div></aside>
+</div>
+<footer class="foot"><div class="foot-in">
+<a class="logo sm" href="../../index.html"><span class="logo-mark">言</span><b>言外</b><i>Subtext</i></a>
+<span>跨文化、跨语言的上下文感知聊天 · 复旦「社会计算」课程项目 · MIT</span>
+<nav aria-label="页脚"><a href="../../index.html">产品首页</a><a href="../start/quickstart.html">本地运行</a><a href="../faq.html">常见问题</a><a href="https://github.com/likangxian1007/deal-bridge" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<div class="palette" id="palette" hidden><div class="pal-scrim" data-close-pal></div><div class="pal" role="dialog" aria-modal="true" aria-label="搜索文档"><div class="pal-in"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg><input id="pal-q" type="search" placeholder="搜索功能、接口、文件名或概念" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd data-close-pal>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span class="pal-count"></span></div></div></div>
+<div class="cref-pop" id="cref-pop" hidden role="dialog" aria-label="代码出处"></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>
