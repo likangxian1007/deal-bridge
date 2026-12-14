@@ -497,13 +497,37 @@ function ReplyPane({
         </div>
       )}
       {busy && <div className="xp-sk" aria-busy="true" />}
-      {res && !busy && <ReplyCard r={res} meId={meId} contactId={contact?.id} />}
+      {res && !busy && <ReplyCard r={res} meId={meId} contact={contact} onRetry={go} />}
     </div>
   );
 }
 
-function ReplyCard({ r, meId, contactId }: { r: ExternalReplyResult; meId: string; contactId?: string }) {
-  const key = contactId ?? 'contact';
+/** Show what will be copied, with any fragment left in the source language marked 〔未译：…〕. */
+function OutText({ text, untranslated }: { text: string; untranslated: string[] }) {
+  if (!untranslated.length) return <>{text}</>;
+  const alts = untranslated.map((u) => u.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).join('|');
+  const re = new RegExp('(' + alts + ')', 'g');
+  return (
+    <>
+      {text.split(re).map((part, i) =>
+        untranslated.includes(part) ? (
+          <mark key={i} className="xp-untr" lang="zh">
+            〔未译：{part}〕
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+/**
+ * 帮我回 · 写 result (docs/ui/spec.md §6.1). The check, the 普通机翻 vs 言外 comparison, "X 会读到" and the copy
+ * button all read the same `out` string of one server result, so they can never disagree.
+ */
+function ReplyCard({ r, meId, contact, onRetry }: { r: ExternalReplyResult; meId: string; contact?: ExternalContact; onRetry: () => void }) {
+  const contactId = contact?.id;
   const [view, setView] = useState<'draft' | 'rewrite'>('draft');
   const commits = [...(r.meaningCheck?.newCommitments ?? []), ...(r.meaningCheck?.keyFactsChanged ?? [])];
   const [ok, setOk] = useState(false);
@@ -514,11 +538,14 @@ function ReplyCard({ r, meId, contactId }: { r: ExternalReplyResult; meId: strin
     setOk(false);
   }, [r]);
   const useRewrite = view === 'rewrite' && !!r.translation.rewrite;
+  // the one text everything below shows and copies
   const out = useRewrite ? r.translation.rewrite! : r.translation.draft;
   const missing = useRewrite ? r.translation.rewriteMissing ?? [] : r.translation.draftMissing;
-  const preview = (useRewrite ? r.rewritePreview : r.draftPreview)?.[key];
-  const note = r.registerNotes?.[key];
-  const blocked = useRewrite && commits.length > 0 && !ok;
+  const untranslated = (useRewrite ? r.translation.rewriteUntranslated : r.translation.draftUntranslated) ?? [];
+  const contrasts = (useRewrite ? r.contrasts?.rewrite : r.contrasts?.draft) ?? [];
+  const needsConfirm = useRewrite && commits.length > 0 && !ok;
+  const cantCopy = !out.trim() || untranslated.length > 0;
+  const who = contact?.name ?? 'TA';
 
   return (
     <div ref={ref} className="card xp-res" aria-live="polite">
@@ -564,14 +591,45 @@ function ReplyCard({ r, meId, contactId }: { r: ExternalReplyResult; meId: strin
         </label>
       )}
       <div className="xp-out">
-        <span className="lbl">发给 TA 的{langZh(r.translation.lang)}</span>
-        <p lang={r.translation.lang}>{out}</p>
-        {preview && (
-          <small className="xp-back">
-            TA 读起来的意思：<span>{preview}</span>
-          </small>
+        <div className="xp-to">
+          <span className="xp-av" aria-hidden="true" lang={contact?.nativeLang}>
+            {[...who][0]}
+          </span>
+          <span className="xp-to-t">
+            <b>
+              <span lang={contact?.nativeLang}>{who}</span> 会读到（{langZh(r.translation.lang)}）
+            </b>
+            {r.register && (
+              <small>
+                口吻：{r.register.label}
+                {r.register.why ? ` · ${r.register.why}` : ''}
+              </small>
+            )}
+          </span>
+        </div>
+        <p lang={r.translation.lang}>
+          <OutText text={out} untranslated={untranslated} />
+        </p>
+        {contrasts.length > 0 && (
+          <dl className="xp-cmp" aria-label="普通机翻和 言外 的对照">
+            <div className="xp-cmp-h" aria-hidden="true">
+              <span>你写的</span>
+              <span>普通机翻</span>
+              <span>言外译为</span>
+            </div>
+            {contrasts.map((c) => (
+              <div key={c.span} className="xp-cmp-r">
+                <dt>{c.span}</dt>
+                <dd className="plain" lang={r.translation.lang}>
+                  <s>{c.plain}</s>
+                </dd>
+                <dd className="ours" lang={r.translation.lang}>
+                  {c.ours}
+                </dd>
+              </div>
+            ))}
+          </dl>
         )}
-        {note && <small className="xp-back">{note}</small>}
         {missing.length > 0 && (
           <span className="kf-warn">
             <Icon n="alert" />
@@ -579,11 +637,24 @@ function ReplyCard({ r, meId, contactId }: { r: ExternalReplyResult; meId: strin
           </span>
         )}
       </div>
+      {cantCopy && (
+        <div className="xp-problem" role="status">
+          <Icon n="alert" />
+          <span>
+            {untranslated.length
+              ? `有一段没译出来（${untranslated.map((u) => `「${u}」`).join('')}）。复制出去会夹着中文，${who} 读不懂，所以这次不给复制。`
+              : '这次没拿到译文，所以不给复制。'}
+            <button className="ob" onClick={onRetry}>
+              重新检查
+            </button>
+          </span>
+        </div>
+      )}
       <div className="xp-res-a">
         <span className="xp-hint muted">复制后回到微信或 Kakao，粘贴、发送都由你来。</span>
         <button
           className="btn zhu"
-          disabled={blocked}
+          disabled={needsConfirm || cantCopy}
           onClick={async () => {
             const done = await copyText(out);
             if (done) {
@@ -593,7 +664,7 @@ function ReplyCard({ r, meId, contactId }: { r: ExternalReplyResult; meId: strin
           }}
         >
           <Icon n="copy" />
-          复制译文
+          复制{who === 'TA' ? '' : `给 ${who} 的`}译文
         </button>
       </div>
     </div>

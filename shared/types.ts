@@ -414,6 +414,17 @@ export interface ExternalReplyResult extends PrecheckResult {
   contactId?: string;
   /** the contact's language the reply is translated into */
   targetLang: string;
+  /**
+   * The register the translation was written in, decided by the server from the contact's relation and profile
+   * before the model is called (docs/ui/spec.md §6.1: 서연 → 합쇼체 business; 지민 → 해요체 + 선배님).
+   */
+  register?: ReplyRegister;
+  /**
+   * docs/ui/spec.md §6.1: the check, the comparison, "TA 会读到" and the copied text all come from this ONE
+   * result. Every `ours` below is verified to appear verbatim in the matching translation, so the comparison can
+   * never contradict what is copied.
+   */
+  contrasts?: { draft: ReplyContrast[]; rewrite?: ReplyContrast[] };
   /** ready to copy into the other app */
   translation: {
     lang: string;
@@ -422,7 +433,29 @@ export interface ExternalReplyResult extends PrecheckResult {
     /** numbers of the draft / rewrite that the translation lost (key-fact check); [] = ok */
     draftMissing: string[];
     rewriteMissing?: string[];
+    /** source-language fragments still left in the translation (e.g. Chinese inside Korean): copying is blocked */
+    draftUntranslated?: string[];
+    rewriteUntranslated?: string[];
   };
+}
+
+export type ReplyRegisterKey = 'business' | 'to-senior' | 'polite' | 'casual';
+export interface ReplyRegister {
+  key: ReplyRegisterKey;
+  /** Chinese UI line, e.g. 商务敬语（합쇼체） / 前后辈之间的 해요체 · 称「선배님」 */
+  label: string;
+  /** why this register (Chinese), e.g. 你是 TA 的后辈 · 友好 */
+  why: string;
+}
+
+/** 普通机翻 vs 言外, for one span of the sender's text */
+export interface ReplyContrast {
+  /** exact words of the sender's text (draft or rewrite) */
+  span: string;
+  /** what a generic machine translator would produce */
+  plain: string;
+  /** the exact words used in 言外's translation */
+  ours: string;
 }
 
 // ---------- F19 on-site confirmation sheet ----------

@@ -267,6 +267,11 @@ export function seedDemo(): Message[] {
   store.putConversation(group);
   store.putConversation(dm);
 
+  // 帮我回 (docs/ui/spec.md §6.1): two contacts kk talks to in KakaoTalk, so the register visibly follows the
+  // recipient — 서연 (a client) gets business 합쇼체, 지민 (kk's senior in the research group) gets 해요체 + 선배님.
+  store.putExternalContact({ id: 'xc_seoyeon', ownerId: 'u_kk', name: '서연', nativeLang: 'ko', relation: rel('junior', 'formal'), persona: '首尔服装品牌 Soye 的代表，家里面料生意的客户', createdAt: now });
+  store.putExternalContact({ id: 'xc_jimin', ownerId: 'u_kk', name: '지민', nativeLang: 'ko', relation: rel('junior', 'friendly'), persona: '课题组前辈，首尔大学传播学硕士生', createdAt: now - 1 });
+
   // The conversation list is newest first, so c_trade (written last) opens first for kk and 박서연.
   const selfCorrection = '我们下周二，不对，下周三交货。';
   const scripted: [string, string, string, VoiceInfo?][] = [
