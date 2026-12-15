@@ -150,5 +150,93 @@
   "src": "这批货克重不够，手感偏薄。",
   "gt": "이번 제품은 무게가 부족하고 너무 얇습니다.",
   "mode": "经典"
+ },
+ {
+  "id": "ctx-hao-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "这个有弄好吗？",
+  "gt": "Has this been taken care of?",
+  "mode": "高级"
+ },
+ {
+  "id": "ctx-kai2-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "那个开了没？",
+  "gt": "Is that turned on?",
+  "mode": "高级"
+ },
+ {
+  "id": "ctx-kai-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "那个开了没？",
+  "gt": "저쪽 문 열려 있나요?",
+  "mode": "经典"
+ },
+ {
+  "id": "ctx-kai-ctx-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "上次那批货的发票，你帮我催一下财务。\n那个开了没？",
+  "gt": "Could you check with the finance department about the invoice for that last shipment?\nHas it been issued yet?",
+  "mode": "高级"
+ },
+ {
+  "id": "ctx-chulai-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "出来了没？",
+  "gt": "너 커밍아웃했어?",
+  "mode": "经典"
+ },
+ {
+  "id": "ctx-da-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "你打了没？",
+  "gt": "Have you gotten the shot?",
+  "mode": "高级"
+ },
+ {
+  "id": "ctx-chulai2-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "那个出来了没？",
+  "gt": "그 게임 벌써 나왔나요?",
+  "mode": "经典"
+ },
+ {
+  "id": "ctx-chulai-ctx-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "上周送去 SGS 的面料检测。\n出来了没？",
+  "gt": "지난주에 원단 샘플을 SGS에 보내 테스트를 의뢰했습니다.\n\n결과는 나왔나요?",
+  "mode": "经典"
+ },
+ {
+  "id": "ctx-kai-ctx-ko",
+  "sl": "zh-CN",
+  "tl": "ko",
+  "src": "上次那批货的发票，你帮我催一下财务。\n那个开了没？",
+  "gt": "최근 선적 건에 대한 송장 관련해서 재무팀에 확인해 주시겠어요?\n\n송장이 발행되었나요?",
+  "mode": "经典"
+ },
+ {
+  "id": "ctx-da-ctx-en",
+  "sl": "zh-CN",
+  "tl": "en",
+  "src": "客户说下午三点以后都在，你给他打个电话。\n你打了没？",
+  "gt": "The client said they’ll be available anytime after 3:00 PM; give them a call.\nHave you called yet?",
+  "mode": "高级"
+ },
+ {
+  "id": "ctx-kai-ja",
+  "sl": "zh-CN",
+  "tl": "ja",
+  "src": "那个开了没？",
+  "gt": "あれ、開いた？",
+  "mode": "高级"
  }
 ]

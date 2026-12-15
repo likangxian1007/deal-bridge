@@ -188,6 +188,9 @@ h1 .mk{font-size:inherit}
 .hx-mic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand)}
 .hx-mic svg{width:12px;height:12px}
 .hx-said{background:var(--mine-bg);border-color:var(--mine-line);border-radius:4px 16px 16px 16px}
+.hx-prev{display:flex;flex-wrap:wrap;gap:2px 8px;min-width:0;margin:0 0 6px;padding:2px 0 2px 10px;border-left:2px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+.hx-prev b{font-weight:600;color:var(--ink-2)}
+.hx-prev span{min-width:0;overflow-wrap:anywhere}
 .hx-del{color:var(--ink-4);background:linear-gradient(var(--bad),var(--bad)) no-repeat 0 58%/0% 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .v.on .hx-del{animation:strike .5s var(--e-out) .6s forwards}
 @keyframes strike{to{background-size:100% 1.5px}}
@@ -871,7 +874,7 @@ footer a:hover{color:var(--ink)}
       <div class="hx-foot">
         <span class="hx-foot-l" id="heroCasesL">换个例子</span>
         <div class="chips" id="heroCases" role="radiogroup" aria-labelledby="heroCasesL"></div>
-        <a class="hx-proof" href="docs/more/google-translate.html">Google 译文为 2026-12-15 实测 · 看截图 →</a>
+        <a class="hx-proof" href="docs/more/google-translate.html">Google 译文均为网页版实测 · 看截图 →</a>
       </div>
     </div>
   </div>
@@ -885,7 +888,7 @@ footer a:hover{color:var(--ink)}
     <div class="sec-head rv">
       <div class="kicker">The problem</div>
       <h2 id="h-problem">字面都翻对了，<br>分寸和行话却丢了。</h2>
-      <p>Google 翻译已经能处理大部分网络梗，“绝绝子”会译成 Absolutely amazing。真正丢掉的，是光看一句话看不出来的东西：该怎么称呼对方、语气该多客气、这个词在你的行业里指什么，还有话里没明说的意思。对方按字面理解，误会就悄悄发生了。下面三条都是 Google 翻译网页版的实测输出。<a class="proof" href="docs/more/google-translate.html">看实测截图 →</a></p>
+      <p>Google 翻译已经能处理大部分网络梗，“绝绝子”会译成 Absolutely amazing。真正丢掉的，是光看一句话看不出来的东西：该怎么称呼对方、语气该多客气、这个词在你的行业里指什么，话里没明说的意思，还有全靠上文才看得懂的短句：前面在说面料检测，单翻一句“出来了没？”，Google 译成了韩语的“你出柜了吗？”。对方按字面理解，误会就悄悄发生了。下面三条都是 Google 翻译网页版的实测输出。<a class="proof" href="docs/more/google-translate.html">看实测截图 →</a></p>
     </div>
     <div class="lost">
       <article class="lcard rv">
@@ -1432,8 +1435,8 @@ document.addEventListener('click', e => {
 });
 
 /* ================= NOTES (popover) ================= */
-const KIND = { slang: '网络梗', term: '术语', hon: '称呼 · 敬语', sub: '言外之意', cul: '文化', tone: '语气', brand: '关于名字', trade: '外贸术语', miss: 'Google 译错了', clean: '语音整理' };
-const KCOL = { slang: 'slang', term: 'slang', trade: 'slang', hon: 'hon', cul: 'hon', sub: 'sub', brand: 'sub', tone: 'tone', miss: 'bad', clean: 'ok' };
+const KIND = { slang: '网络梗', term: '术语', hon: '称呼 · 敬语', sub: '言外之意', cul: '文化', tone: '语气', ctx: '上下文', brand: '关于名字', trade: '外贸术语', miss: 'Google 译错了', clean: '语音整理' };
+const KCOL = { slang: 'slang', term: 'slang', trade: 'slang', hon: 'hon', cul: 'hon', sub: 'sub', brand: 'sub', tone: 'tone', ctx: 'tone', miss: 'bad', clean: 'ok' };
 const confHtml = c => c ? `<span class="conf">把握 <i>${[1, 2, 3].map(i => `<b class="${i <= c ? 'f' : ''}"></b>`).join('')}</i> ${['', '低', '中', '高'][c]}</span>` : '';
 const whyHtml = (t, off) => `<div class="n-why" ${off ? 'style="background:var(--bad-soft);color:var(--bad)"' : ''}>${ICON.id}<span>${t}</span></div>`;
 function body(main, extra, conf, alt) {
@@ -1530,7 +1533,7 @@ $('#toastUndo').addEventListener('click', () => { const u = toastUndo; clearTime
 /* ================= HERO ================= */
 // 三个卖点各一个页签；Google 译文全部来自 docs/evidence/google-translate（2026-12-15 实测），一字不改
 const PROOF = '<a class="n-link" href="docs/more/google-translate.html">看实测截图</a>';
-const miss = (main, extra) => `<div class="n-body">${main}</div>${extra ? `<div class="n-gloss n-plain">${extra}</div>` : ''}<div class="n-foot"><span>Google 翻译网页版 · 2026-12-15 实测</span>${PROOF}</div>`;
+const miss = (main, extra, day = '15') => `<div class="n-body">${main}</div>${extra ? `<div class="n-gloss n-plain">${extra}</div>` : ''}<div class="n-foot"><span>Google 翻译网页版 · 2026-12-${day} 实测</span>${PROOF}</div>`;
 const mkb = (k, cls, t) => `<button class="mk ${cls}" data-note="${k}" aria-expanded="false">${t}</button>`;
 const bad = (k, t) => mkb(k, 't-bad', t);
 const PROF = 'kk 的档案：义乌服装面料外贸，主要走阿里国际站';
@@ -1545,7 +1548,10 @@ const HX = {
       y: ['ja', `${mkb('y-wz1', 't-hon', '王社長')}、契約書をメールでお送りしました。${mkb('y-wz2', 't-tone', 'お手すきの際にご確認いただけますと幸いです')}。`] },
     { id: 'sd', chip: '收到 · 韩语', dir: '中文 → 韩语', ctx: ['rel', '对方：韩国公司的上级，刚给你派了活'], src: '收到，马上安排。',
       g: ['ko', `${bad('g-sd', '받았습니다')}. 즉시 처리하겠습니다.`],
-      y: ['ko', `${mkb('y-sd', 't-hon', '네, 알겠습니다')}. 바로 진행하겠습니다.`] }
+      y: ['ko', `${mkb('y-sd', 't-hon', '네, 알겠습니다')}. 바로 진행하겠습니다.`] },
+    { id: 'cl', chip: '出来了没 · 韩语', dir: '中文 → 韩语', ctx: ['rel', '对方：韩国客户公司的采购부장，比你年长'], prev: ['上一条 · kk', '上周送去 SGS 的面料检测。'], src: '出来了没？',
+      g: ['ko', `${bad('g-cl', '너 커밍아웃했어?')}`],
+      y: ['ko', `${mkb('y-cl2', 't-hon', '부장님')}, ${mkb('y-cl1', 't-tone', 'SGS 시험 결과')} 나왔나요?`] }
   ],
   trade: [
     { id: 'kz', chip: '克重 · 英语', dir: '中文 → 英语 · 发给海外买家', ctx: ['prof', PROF], src: '这批货克重不够，手感偏薄。',
@@ -1581,6 +1587,9 @@ Object.assign(NOTES, {
   'y-wz2': { kind: 'tone', title: 'お手すきの際に…幸いです', html: () => body('“您方便的时候确认一下就太好了”：对客户请托时更郑重、也不催促的说法。') },
   'g-sd': { kind: 'miss', title: '받았습니다 = 东西收到了', html: () => miss('「받았습니다」是“（东西）收到了”，像在说快递签收了。回上级的“收到”，意思是“知道了、明白了”。') },
   'y-sd': { kind: 'hon', title: '네, 알겠습니다', html: () => body('“好的，明白了”：韩国职场回上级“收到”的说法，接着「바로 진행하겠습니다」表示马上去办。') + whyHtml('依据：对方是你的上级') },
+  'g-cl': { kind: 'miss', title: '커밍아웃 = 出柜', html: () => miss('只看“出来了没”这一句，Google 猜成了“你出柜了吗？”，还用了朋友之间的平语。聊天翻译一条一条地翻，看不到上一条在说检测。', '对照：把上一条消息一起贴进去，Google 就译成「결과는 나왔나요?」（结果出来了吗？）。错的原因是看不到上文。', '16') },
+  'y-cl1': { kind: 'ctx', title: '出来了没 → 检测结果出来了吗', html: () => body('言外翻译时带着这段对话的上文：上一条说的是送 SGS 的面料检测，所以“出来了”指检测结果出来了。省掉的主语补回来，对方一读就懂。') + whyHtml('依据：上一条消息“上周送去 SGS 的面料检测。”') },
+  'y-cl2': { kind: 'hon', title: '부장님', html: () => body('对方是客户公司的采购부장，问进度时先称呼「부장님」，句尾用「-나요」的礼貌问句，不用朋友之间的平语。') + whyHtml('依据：对方是韩国客户公司的采购부장') },
   'g-kz': { kind: 'miss', title: 'underweight', html: () => miss('“克重不够”被理解成货物缺斤少两。在面料行业，克重是每平方米布的克数（GSM），决定布料厚薄。', '对照：句子里自带“面料”时（“这个面料的克重是多少？”），Google 能译成 fabric weight。可平时说话不会每句都带上背景。') },
   'y-kz': { kind: 'term', title: '克重 → fabric GSM', html: () => body('GSM = grams per square metre，面料厚薄的指标。“不够”译成 below spec：低于约定的规格。', '', 3) + whyHtml('依据 ' + PROF) },
   'g-xb': { kind: 'miss', title: 'credit insurance', html: () => miss('“信保”被译成信用保险。在阿里国际站上，“走信保”是走 Trade Assurance（信用保障订单）。', '对照：“我们支持信保下单。”这种自带“下单”线索的句子，Google 能译对 Trade Assurance。') },
@@ -1604,7 +1613,7 @@ const langAttr = l => `lang="${l}" class="${l}"`;
 function hxHtml(c) {
   return `<div class="hx-src">
       <div class="hx-meta">${c.voice ? `<span class="hx-mic" aria-hidden="true">${ICON.mic}</span>` : '<span class="av kk xs" aria-hidden="true">kk</span>'}<b>${c.voice ? 'kk 按住说的' : 'kk 写的'}</b><span>${c.dir}</span></div>
-      <div class="bubble hx-said">${c.src}</div>
+      ${c.prev ? `<div class="hx-prev"><b>${c.prev[0]}</b><span>${c.prev[1]}</span></div>` : ''}<div class="bubble hx-said">${c.src}</div>
       <div class="hx-ctx"><span class="cchip ${c.ctx[0]}">${c.ctx[0] === 'prof' ? ICON.id : ICON.rel}<span>${c.ctx[1]}</span></span></div>
     </div>
     <div class="hx-out g"><div class="hx-lab"><b>Google 翻译（实测）</b><span class="tip">点红线看错在哪</span></div><p ${langAttr(c.g[0])}>${c.g[1]}</p></div>

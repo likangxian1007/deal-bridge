@@ -62,7 +62,7 @@ export function Welcome() {
             <span className="wl-pt-t">
               <b>语气与称呼</b>
               <span>
-                对韩国公司说「部长」，译成 <span lang="ko">부장님</span>，不是政府的 <span lang="ko">장관님</span>；回上级的「收到」是“知道了”，不是“包裹已签收”。
+                对韩国公司说「部长」，译成 <span lang="ko">부장님</span>，不是政府的 <span lang="ko">장관님</span>；回上级的「收到」是“知道了”，不是“包裹已签收”。上文在说面料送检，「出来了没？」问的是检测结果；Google 单翻这一句，会译成韩语的“你出柜了吗”。
               </span>
             </span>
           </li>

@@ -1,6 +1,6 @@
 ---
 title: Google 翻译实测
-desc: 2026-12-15 在 translate.google.com 上逐条实测：网络梗已经大多能翻，仍然翻坏的是称呼敬语、行业行话、言外之意和口语里的改口。言外的三个主打能力就从这里来。
+desc: 在 translate.google.com 上逐条实测：网络梗已经大多能翻，仍然翻坏的是称呼敬语、行业行话、言外之意、口语里的改口，以及全靠上文的短句。言外的三个主打能力就从这里来。
 order: 15
 out: more/google-translate.html
 tables: cards
@@ -16,7 +16,7 @@ tables: cards
 
 ## 怎么测的
 
-- **时间**：2026-12-15。
+- **时间**：2026-12-15；第 5 节为 2026-12-16 补测。
 - **工具**：translate.google.com 网页版，在浏览器里逐条输入，每条都截了图。
 - **模式**：中→英、中→日、日→中走 Google 新的「高级」模式（大模型）；中→韩、韩→中走「经典」模式。截图输入框右下角能看到当时的模式。
 - **原始记录**：仓库 `docs/evidence/google-translate/`，`README.md` 是逐条说明，`results.json` 是原文、方向、Google 译文和模式的机器可读版本。
@@ -24,7 +24,7 @@ tables: cards
 表里「言外的目标译法」一列是按言外的规则应当给出的译法，用来说明差距在哪，不是同一天的模型输出记录。实际输出以模型为准。
 
 > [!note] 选例子的规矩
-> 对外说"普通翻译会翻错"时，只用这一页「翻坏了」四节里的例子。最后一节「已经翻得不错的」里的句子不再当主例子。
+> 对外说"普通翻译会翻错"时，只用这一页「翻坏了」五节里的例子。最后一节「已经翻得不错的」里的句子不再当主例子。
 
 ## 1. 称呼与敬语
 
@@ -102,6 +102,34 @@ Google 逐句翻译，不知道「王总」是你的客户、「部长」是你�
 ![加一百改两百 · 中→英：改口留在译文里](/docs/evidence/google-translate/voice-ramble-en.jpg)
 
 言外的语音整理在翻译之前做：先纠正听错的词，去掉"嗯、那个"和说错重来的部分，整理成你想说的那句话，再按每位读者翻译。删掉的片段可以逐段恢复。见 [语音整理与语音对语音](/engineering/voice)。
+
+## 5. 上下文：单看这一句，意思只能靠猜
+
+2026-12-16 补测。聊天软件里的翻译是一条一条翻的，前面在聊什么它看不到。中文聊天里很多短句省掉了主语和宾语，比如“出来了没”“那个开了没”“你打了没”，意思全靠上文。下面每一句都测了两次：一次只翻这一句，这是聊天翻译的实际情况；一次把上一条消息一起贴进去。
+
+| 上文（逐句翻译看不到） | 这一句 | 方向 | Google 只翻这一句 | 问题 | 带上上文后 |
+|---|---|---|---|---|---|
+| 上周送去 SGS 的面料检测。 | 出来了没？ | 中→韩 | 너 커밍아웃했어? | 成了“你出柜了吗？”，而且对客户用了平语 | 결과는 나왔나요? |
+| 同上 | 那个出来了没？ | 中→韩 | 그 게임 벌써 나왔나요? | 凭空多出一个“游戏”：“那个游戏出了吗？” | |
+| 上次那批货的发票，你帮我催一下财务。 | 那个开了没？ | 中→英 | Is that turned on? | “开发票”成了“开机” | Has it been issued yet? |
+| 同上 | 那个开了没？ | 中→韩 | 저쪽 문 열려 있나요? | 成了“那边的门开着吗？” | 송장이 발행되었나요? |
+| 同上 | 那个开了没？ | 中→日 | あれ、開いた？ | 成了“那个打开了吗？” | |
+| 客户说下午三点以后都在，你给他打个电话。 | 你打了没？ | 中→英 | Have you gotten the shot? | “打电话”成了“打针” | Have you called yet? |
+
+![出来了没 · 中→韩，只翻这一句：「너 커밍아웃했어?」](/docs/evidence/google-translate/ctx-chulai-ko.jpg)
+![出来了没 · 中→韩，带上文：「결과는 나왔나요?」](/docs/evidence/google-translate/ctx-chulai-ctx-ko.jpg)
+![那个出来了没 · 中→韩：「그 게임 벌써 나왔나요?」](/docs/evidence/google-translate/ctx-chulai2-ko.jpg)
+![那个开了没 · 中→英，只翻这一句：Is that turned on?](/docs/evidence/google-translate/ctx-kai2-en.jpg)
+![那个开了没 · 中→英，带上文：Has it been issued yet?](/docs/evidence/google-translate/ctx-kai-ctx-en.jpg)
+![那个开了没 · 中→韩：「저쪽 문 열려 있나요?」](/docs/evidence/google-translate/ctx-kai-ko.jpg)
+![那个开了没 · 中→韩，带上文：「송장이 발행되었나요?」](/docs/evidence/google-translate/ctx-kai-ctx-ko.jpg)
+![那个开了没 · 中→日：「あれ、開いた？」](/docs/evidence/google-translate/ctx-kai-ja.jpg)
+![你打了没 · 中→英，只翻这一句：Have you gotten the shot?](/docs/evidence/google-translate/ctx-da-en.jpg)
+![你打了没 · 中→英，带上文：Have you called yet?](/docs/evidence/google-translate/ctx-da-ctx-en.jpg)
+
+带上上文，Google 就翻对了，所以错的原因不是它不认识这些词，而是它看不到上文。言外每次翻译都会带上这段对话的滚动摘要和最近 20 条原文，「出来了没」会被译成「시험 결과 나왔나요?」（检测结果出来了吗？），并按你和对方的关系用敬语。见 [上下文长度](/engineering/context-length)。
+
+最早想到的「这个86要等到什么时候，还没好吗？」接「这个有弄好吗？」，Google 单句译成 Has this been taken care of?，没有翻错，所以没有收进上表。
 
 ## 已经翻得不错的
 
