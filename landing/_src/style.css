@@ -172,6 +172,9 @@ h1 .mk{font-size:inherit}
 .hx-mic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand)}
 .hx-mic svg{width:12px;height:12px}
 .hx-said{background:var(--mine-bg);border-color:var(--mine-line);border-radius:4px 16px 16px 16px}
+.hx-prev{display:flex;flex-wrap:wrap;gap:2px 8px;min-width:0;margin:0 0 6px;padding:2px 0 2px 10px;border-left:2px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+.hx-prev b{font-weight:600;color:var(--ink-2)}
+.hx-prev span{min-width:0;overflow-wrap:anywhere}
 .hx-del{color:var(--ink-4);background:linear-gradient(var(--bad),var(--bad)) no-repeat 0 58%/0% 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .v.on .hx-del{animation:strike .5s var(--e-out) .6s forwards}
 @keyframes strike{to{background-size:100% 1.5px}}

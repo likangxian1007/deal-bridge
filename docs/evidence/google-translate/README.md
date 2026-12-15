@@ -2,7 +2,7 @@
 
 **测试时间**：2026-12-15，translate.google.com 网页版（浏览器实际操作，每条都有截图）。中→英、中→日走的是 Google 新的「高级」模式（大模型），中→韩、韩→中走「经典」模式；截图右下角能看到当时的模式。
 
-**结论先说**：梗和网络用语 Google 已经大多能翻（绝绝子 → Absolutely amazing，画饼 → dangling a carrot），中→英的语气也被高级模式修得不错。它仍然翻坏、而且翻坏了用户自己看不出来的，集中在四类：**称呼与敬语**、**行业行话**、**言外之意**、**口语里说错重来的部分**。对外展示只用下面「翻坏了」表里的例子。
+**结论先说**：梗和网络用语 Google 已经大多能翻（绝绝子 → Absolutely amazing，画饼 → dangling a carrot），中→英的语气也被高级模式修得不错。它仍然翻坏、而且翻坏了用户自己看不出来的，集中在五类：**称呼与敬语**、**行业行话**、**言外之意**、**口语里说错重来的部分**，以及**省掉主语宾语、全靠上文的短句**（第 5 节，2026-12-16 补测）。对外展示只用下面「翻坏了」表里的例子。
 
 ## 翻坏了（可以当对外例子）
 
@@ -45,6 +45,21 @@
 | 我们下周二，不对，下周三交货。 | 中→英 | We’ll make the delivery next Tuesday—no, wait, next Wednesday. | 说错的“周二”原样发给客户 | We’ll deliver next Wednesday. | [voice-selfcorrect-en.jpg](voice-selfcorrect-en.jpg) |
 | 我们下周二，不对，下周三交货。 | 中→韩 | 다음 주 화요일에 배송해 드릴게요. 아니, 다음 주 수요일에 배송해 드릴게요. | 两个日期各说一遍，对方可能记错 | 다음 주 수요일에 납품하겠습니다. | [voice-selfcorrect-ko.jpg](voice-selfcorrect-ko.jpg) |
 | 价格的话嗯就按上次说的那个来吧然后数量再加一百个不对加两百个 | 中→英 | … let’s add another 100... no, make that 200 more. | 数量改口留在译文里，谈价时最危险 | Price as we agreed last time, and add 200 more units. | [voice-ramble-en.jpg](voice-ramble-en.jpg) |
+
+### 5. 上下文：单看这一句，意思是猜的
+
+**测试时间**：2026-12-16，同样在网页版。聊天软件里的翻译是一条消息一条消息地翻，前面在聊什么，翻译看不到。中文聊天里大量的短句省掉了主语和宾语（“出来了没”“那个开了没”“你打了没”），意思全靠上文。下表每一句都测了两次：只翻这一句（聊天翻译的实际情况），和把上一条消息一起贴进去。只要带上上文，Google 就翻对了，说明错的原因确实是缺上下文。
+
+| 上文（翻译看不到） | 这一句 | 方向 | Google 只翻这一句 | 问题 | 带上上文后 Google 的译文 | 言外应给出 | 截图 |
+|---|---|---|---|---|---|---|---|
+| 上周送去 SGS 的面料检测。 | 出来了没？ | 中→韩 | 너 커밍아웃했어? | 成了“你出柜了吗？”，还是对客户用的平语 | 결과는 나왔나요? | 시험 결과 나왔나요? | [单句](ctx-chulai-ko.jpg) · [带上文](ctx-chulai-ctx-ko.jpg) |
+| 同上 | 那个出来了没？ | 中→韩 | 그 게임 벌써 나왔나요? | 凭空多出一个“游戏”：“那个游戏出了吗？” | | 그 시험 결과 나왔나요? | [单句](ctx-chulai2-ko.jpg) |
+| 上次那批货的发票，你帮我催一下财务。 | 那个开了没？ | 中→英 | Is that turned on? | “开发票”成了“开机” | Has it been issued yet? | Has the invoice been issued yet? | [单句](ctx-kai2-en.jpg) · [带上文](ctx-kai-ctx-en.jpg) |
+| 同上 | 那个开了没？ | 中→韩 | 저쪽 문 열려 있나요? | 成了“那边的门开着吗？” | 송장이 발행되었나요? | 송장 발행됐나요? | [单句](ctx-kai-ko.jpg) · [带上文](ctx-kai-ctx-ko.jpg) |
+| 同上 | 那个开了没？ | 中→日 | あれ、開いた？ | “那个打开了吗？” | | 請求書はもう発行されましたか？ | [单句](ctx-kai-ja.jpg) |
+| 客户说下午三点以后都在，你给他打个电话。 | 你打了没？ | 中→英 | Have you gotten the shot? | “打电话”成了“打针” | Have you called yet? | Have you called the client yet? | [单句](ctx-da-en.jpg) · [带上文](ctx-da-ctx-en.jpg) |
+
+kk 最早想到的例子「这个86要等到什么时候，还没好吗？」之后的「这个有弄好吗？」，Google 单句译成 Has this been taken care of?（[截图](ctx-hao-en.jpg)），没有错，所以没收进上表。
 
 ## 没翻坏（不要再当主例子）
 
