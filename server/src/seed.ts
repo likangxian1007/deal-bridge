@@ -64,7 +64,7 @@ function tradeGlossary(now: number): GlossaryEntry[] {
 }
 
 /** Bump when the demo seed gains new scenarios; older dbs are backed up and reseeded on boot. */
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 export function seedDemo(): Message[] {
   const now = Date.now();
@@ -288,6 +288,11 @@ export function seedDemo(): Message[] {
     ['c_trade_junho', 'u_kk', '部长，这个需求下周一给不了，最快周三。'],
     ['c_trade_junho', 'u_junho', '네, 그럼 수요일 오전까지 꼭 부탁드립니다. 받는 대로 발주 진행하겠습니다.'],
     ['c_trade_junho', 'u_kk', '收到，马上安排。'],
+    // Context: on its own 「出来了没？」 is ambiguous. Google Translate (zh→ko, 2026-12-16) renders it 「너 커밍아웃했어?」
+    // ("have you come out?"). The previous message says what is meant: the SGS fabric test result.
+    ['c_trade_junho', 'u_junho', '참, 보내주신 원단은 지난주에 SGS에 시험 의뢰했습니다.'],
+    ['c_trade_junho', 'u_kk', '出来了没？'],
+    ['c_trade_junho', 'u_junho', '아직이요. 이번 주 금요일에 나온다고 해서, 나오는 대로 공유드리겠습니다.'],
     ['c_trade', 'u_seoyeon', '사장님, 보내주신 린넨 원단 샘플 잘 받았습니다. 단가를 미터당 10위안까지 맞춰주실 수 있을까요?'],
     ['c_trade', 'u_kk', '朴总，这个价格我们真的做不了，最低12块。'],
     ['c_trade', 'u_seoyeon', '알겠습니다. 그럼 12위안으로 진행하겠습니다. 결제는 어떻게 하면 될까요?'],
