@@ -16,6 +16,9 @@ BRANCH=${1:-main}
 # shellcheck disable=SC1091
 [ -f $BASE/deploy.conf ] && . $BASE/deploy.conf
 DOMAIN=${DOMAIN:?deploy.conf 里要有 DOMAIN=...}
+# DOMAIN 可以是多个地址（空格分隔），第一个是主地址
+read -ra ADDRS <<< "$DOMAIN"
+PRIMARY=${ADDRS[0]}
 
 log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
@@ -54,16 +57,21 @@ elif [ -d landing ]; then
 fi
 rm -rf "$STAGE/docs/_src" "$STAGE/node_modules"
 if [ ! -f "$STAGE/index.html" ]; then
-  sed "s/__DOMAIN__/$DOMAIN/g" deploy/placeholder.html > "$STAGE/index.html"
+  sed "s/__DOMAIN__/$PRIMARY/g" deploy/placeholder.html > "$STAGE/index.html"
 fi
-sed "s/__DOMAIN__/$DOMAIN/g" deploy/app-pending.html > "$STAGE/app-pending.html"
+sed "s/__DOMAIN__/$PRIMARY/g" deploy/app-pending.html > "$STAGE/app-pending.html"
   chmod -R a+rX "$STAGE"
 rm -rf "$SITE.old"; [ -d "$SITE" ] && mv "$SITE" "$SITE.old"; mv "$STAGE" "$SITE"; rm -rf "$SITE.old"
 
 log "更新服务配置"
 install -m 644 deploy/yanwai.service /etc/systemd/system/yanwai.service
-if [[ $DOMAIN =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then TLS=ip; else TLS=domain; fi
-sed -e "s/__DOMAIN__/$DOMAIN/g" -e "s/__TLS__/$TLS/g" deploy/Caddyfile > /etc/caddy/Caddyfile
+{
+  cat deploy/Caddyfile
+  for a in "${ADDRS[@]}"; do
+    if [[ $a =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then tls=ip; else tls=domain; fi
+    printf '%s {\n\timport tls_%s\n\timport yanwai_site\n}\n\n' "$a" "$tls"
+  done
+} > /etc/caddy/Caddyfile
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 || { echo "Caddyfile 校验失败"; caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile; exit 1; }
 systemctl daemon-reload
 systemctl enable --quiet yanwai caddy
@@ -79,9 +87,9 @@ for i in $(seq 1 30); do
   if out=$(curl -fsS http://127.0.0.1:8787/api/health 2>/dev/null); then
     echo "后端：$out"
     echo
-    echo "落地页：  https://$DOMAIN/"
-    echo "文档：    https://$DOMAIN/docs/"
-    echo "聊天应用：https://$DOMAIN/app/"
+    echo "落地页：  https://$PRIMARY/"
+    echo "文档：    https://$PRIMARY/docs/"
+    echo "聊天应用：https://$PRIMARY/app/"
     exit 0
   fi
   sleep 1

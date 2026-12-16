@@ -15,7 +15,7 @@
 | `/srv/yanwai/app/.env` | 模型 key 等配置，不进 git |
 | `/srv/yanwai/data` | 聊天数据、录音、评估事件（`DATA_DIR`），更新不会动它 |
 | `/srv/yanwai/site` | 落地页和文档站的构建产物 |
-| `/srv/yanwai/deploy.conf` | `DOMAIN=...`（公网 IP 或域名） |
+| `/srv/yanwai/deploy.conf` | `DOMAIN="..."`（一个或多个地址，空格分隔，域名或公网 IP；第一个是主地址） |
 
 ## 首次安装
 
@@ -30,7 +30,7 @@ REPO=git@github-yanwai:likangxian1007/deal-bridge.git bash /srv/yanwai/app/deplo
 
 仓库公开后也可以一条命令：`curl -fsSL https://raw.githubusercontent.com/likangxian1007/deal-bridge/main/deploy/setup.sh | sudo bash`。
 
-一个地址提供全部内容：`https://<地址>/` 落地页，`/docs/` 文档，`/app/` 聊天应用。不设 `DOMAIN` 时直接用服务器公网 IP：Caddy 向 Let's Encrypt 申请 IP 证书（短期证书，自动续期），所以纯 IP 也是 HTTPS，麦克风能用。以后换成域名：把域名解析到服务器，改 `/srv/yanwai/deploy.conf` 里的 `DOMAIN=chat.example.com`，再跑一次 `sudo yanwai-update`。Web 界面还没构建出来时，`/app/` 显示一个说明页。
+一个地址提供全部内容：`https://<地址>/` 落地页，`/docs/` 文档，`/app/` 聊天应用。不设 `DOMAIN` 时直接用服务器公网 IP：Caddy 向 Let's Encrypt 申请 IP 证书（短期证书，自动续期），所以纯 IP 也是 HTTPS，麦克风能用。加域名：把域名解析到服务器（Cloudflare 上用灰云、仅 DNS，让 Caddy 自己签证书），在 `/srv/yanwai/deploy.conf` 写 `DOMAIN="chat.example.com 203.0.113.5"`（域名和 IP 都能访问），再跑一次 `sudo yanwai-update`。Web 界面还没构建出来时，`/app/` 显示一个说明页。
 
 ## 更新
 

@@ -1,6 +1,7 @@
 # 由 deploy/update.sh 生成到 /etc/caddy/Caddyfile：
-#   __DOMAIN__ 换成 deploy.conf 里的 DOMAIN（公网 IP 或域名），__TLS__ 换成 ip 或 domain。
-# 一个地址同时提供落地页、文档和聊天应用：
+#   deploy.conf 里的 DOMAIN 可以写多个地址（空格分隔，域名或公网 IP），
+#   脚本在文件末尾为每个地址生成一个站点：import tls_ip 或 tls_domain，再 import yanwai_site。
+# 每个地址都同时提供落地页、文档和聊天应用：
 #   /         落地页        /docs/    站内文档        /app/     聊天应用
 #   /api /ws /audio /assets /join     聊天应用的后端（Node，127.0.0.1:8787）
 # 证书自动申请、自动续期（麦克风权限要求 HTTPS）。
@@ -17,8 +18,7 @@
 (tls_domain) {
 }
 
-__DOMAIN__ {
-	import tls___TLS__
+(yanwai_site) {
 	encode zstd gzip
 
 	# 聊天界面。Web 界面还没构建出来时（后端返回 404），先显示一个说明页
@@ -48,3 +48,5 @@ __DOMAIN__ {
 		header /docs/assets/* Cache-Control "public, max-age=3600"
 	}
 }
+
+# 以下站点由 update.sh 生成
