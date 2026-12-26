@@ -1,0 +1,323 @@
+{
+  "condition": "B",
+  "variant": "nocontext",
+  "model": "deepseek-flash",
+  "fast_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "cases_file": "heldout-cases.jsonl",
+  "cases_sha256": "0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823",
+  "at": "2026-12-26T12:45:23.777Z",
+  "summary": {
+    "glossary": {
+      "n": 6,
+      "sum": 0
+    },
+    "annotation_recall": {
+      "n": 6,
+      "sum": 0
+    },
+    "multiple_readings": {
+      "n": 6,
+      "sum": 0
+    },
+    "meaning": {
+      "n": 1,
+      "sum": 1
+    }
+  },
+  "results": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 913
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 814
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 869
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 813
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 826
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 853
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 875
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 820
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 803
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 851
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 847
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 785
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 831
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 841
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 811
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 814
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 774
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 1419
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 1187
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 824
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "이미 건물 아래에 도착했어. 내려와서 좀 받아 가.",
+      "status": "done",
+      "register": "반말",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "좀 받아 가",
+          "source": "拿一下",
+          "short": "「一下」把命令说得软一些，是同辈间自然的口语请求，不是生气或催促。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The reader sees the prior message asking about the monitor delivery, so the omitted subject is inferred as the monitor. The translation '이미 건물 아래에 도착했어' conveys that something arrived downstairs, and the following request to come down clarifies it is not the speaker."
+        }
+      ],
+      "ms": 17134
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 844
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 829
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 865
+    }
+  ]
+}

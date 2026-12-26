@@ -1,0 +1,31 @@
+diff --git a/server/scripts/eval-offline.ts b/server/scripts/eval-offline.ts
+index faac67a..12e2834 100644
+--- a/server/scripts/eval-offline.ts
++++ b/server/scripts/eval-offline.ts
+@@ -32,6 +32,7 @@ const { store, loadStore, newId } = await import('../src/store.js');
+ const coord = await import('../src/coordinator/index.js');
+ const { polish } = await import('../src/voice/index.js');
+ const { chatJSON } = await import('../src/llm.js');
++const { makeFact } = await import('../src/coordinator/persona.js');
+ type T = typeof import('../../shared/types.js');
+ type Message = import('../../shared/types.js').Message;
+ type User = import('../../shared/types.js').User;
+@@ -42,7 +43,7 @@ interface Case {
+   id: string;
+   category: string;
+   direction: string;
+-  members: { id: string; native: string; region?: string; levels?: Record<string, string> }[];
++  members: { id: string; native: string; region?: string; levels?: Record<string, string>; persona?: string[] }[];
+   relations: { from: string; to: string; kind: string; closeness: string }[];
+   context: { from: string; text: string }[];
+   target: { from: string; to?: string; text?: string; raw_transcript?: string };
+@@ -82,6 +83,9 @@ function setup(c: Case) {
+       nativeLang: m.native,
+       region: m.region || '',
+       levels: (m.levels || {}) as any,
++      // eval fix: the case's members[].persona (docs/evaluation.md §7.1) was never put in the store, so the
++      // persona-dependent term cases ran without a profile even in condition B
++      ...(m.persona?.length ? { persona: m.persona.map((text) => makeFact({ kind: 'domain', text, visibleTo: 'contacts' })) } : {}),
+       relations,
+       createdAt: Date.now(),
+     });

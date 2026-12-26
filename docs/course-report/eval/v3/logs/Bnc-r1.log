@@ -1,0 +1,62 @@
+start 2026-12-26T20:38:02+08:00 label=Bnc-r1 args=--condition=B --no-context --judge sha256=0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/eval-offline.ts --cases=C:/Users/likan/.dsh/projects/proj_iuooEAdOSk0KwBh1Wcoh2g/workspace/report/eval/v3/heldout-cases.jsonl --condition=B --no-context --judge
+◇ injected env (4) from ..\.env
+· ho-hon-01         15363ms  register=true meaning=0.50
+    → 선생님, 수정본은 학교 시스템에 업로드했습니다. 제4장을 많이 수정했으니 한번 검토해 주시면 감사하겠습니다.
+· ho-hon-02         36914ms  register=false meaning=1.00
+    → 先輩、こっちがまだあと少し残っていて、2時間後に渡してもいいですか？
+· ho-hon-03         21504ms  register=true meaning=0.75
+    → 佐藤さん、ありがとうございます！何か不明な点があればお知らせください。
+· ho-hon-04         19593ms  meaning=1.00
+    → 是的，理事，我刚上传到共享文件夹了。麻烦您确认一下，谢谢。
+· ho-hon-05         15184ms  meaning=1.00
+    → 不好意思打扰您了，敝公司的负责人会再与您联系。
+· ho-hon-06         13375ms  meaning=1.00
+    → 哎你昨天怎么先走了？就剩我一个人了嘛 ㅋㅋ
+· ho-term-01        14255ms  glossary=1.00 meaning=1.00
+    → Space has sold out this week — I can't get any booking slots, so we can only get pushed back in line.
+· ho-term-02         9887ms  glossary=1.00 meaning=1.00
+    → 午後からカナリアリリースを開始、まずは5%で。
+· ho-term-03        18628ms  glossary=0.00 meaning=1.00
+    → 내일 오전에는 수술실 동행 지원(跟台)을 나가야 해서 휴대폰을 꺼 놓아야 해요. 정오가 지나고 나서 연락드릴게요.
+· ho-term-04        11419ms  glossary=1.00 meaning=1.00
+    → The reviewer comments are in — major revision.
+· ho-term-05        14219ms  glossary=1.00 meaning=1.00
+    → この店は出品（料理の出来）が安定していません。来月、研修をやり直します。
+· ho-term-06        22439ms  glossary=1.00 meaning=1.00
+    → This build hasn't passed LQA yet — don't submit it for review yet.
+· ho-imp-01         15620ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 原来如此，我想也会有这样的意见。
+· ho-imp-02         14442ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 啊，周六我可能会有点手忙脚乱…
+· ho-imp-03          9496ms  annotation_recall=1.00 multiple_readings=true meaning=0.50
+    → 真够勇敢的，就在圣诞节前一周。
+· ho-imp-04         12039ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → As for this proposal, well — our leadership will probably have some thoughts about it.
+· ho-imp-05         10496ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → まあいいよ、そっちで決めてくれていいよ。
+· ho-imp-06         11509ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 前のメールにも書いたけど、今日は金曜日だよ。
+· ho-ell-01         14575ms  meaning=1.00
+    → It's all arranged — [they're] coming over Thursday morning.
+· ho-ell-02         18016ms  meaning=1.00
+    → 隣のチームに取られちゃったから、3階の部屋に変えたよ。
+· ho-ell-03         11768ms  meaning=1.00
+    → 벌써 아래 도착했어, 너 내려와서 좀 받아 가.
+· ho-ell-04         11379ms  meaning=1.00
+    → Jess 来不了的话，还照旧吗？
+· ho-ell-05         27821ms  meaning=1.00
+    → 没事，我已经找师傅弄好了。
+· ho-ell-06         24147ms  meaning=1.00
+    → 这么快？其实还可以再多用一些的。
+
+Condition B (nocontext) · 24 cases · model deepseek-flash
+  register             0.67  (n=3)
+  meaning              0.95  (n=24)
+  glossary             0.83  (n=6)
+  annotation_recall    1.00  (n=6)
+  multiple_readings    1.00  (n=6)
+
+Report: data\eval\2026-12-26T12-44-38-518Z-B-nocontext-heldout-cases.json
+exit 0 end 2026-12-26T20:44:39+08:00 wall 397s

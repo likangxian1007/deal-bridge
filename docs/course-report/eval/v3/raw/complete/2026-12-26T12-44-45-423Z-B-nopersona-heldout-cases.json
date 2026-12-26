@@ -1,0 +1,874 @@
+{
+  "condition": "B",
+  "variant": "nopersona",
+  "model": "deepseek-flash",
+  "fast_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "cases_file": "heldout-cases.jsonl",
+  "cases_sha256": "0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823",
+  "at": "2026-12-26T12:44:45.425Z",
+  "summary": {
+    "register": {
+      "n": 3,
+      "sum": 2
+    },
+    "meaning": {
+      "n": 21,
+      "sum": 20.25
+    },
+    "glossary": {
+      "n": 6,
+      "sum": 6
+    },
+    "annotation_recall": {
+      "n": 6,
+      "sum": 6
+    },
+    "multiple_readings": {
+      "n": 6,
+      "sum": 6
+    }
+  },
+  "results": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 1
+      },
+      "output": "교수님, 수정본은 이미 학교 시스템에 업로드했습니다. 4장을 많이 수정했으니 한번 검토해 주시기 바랍니다.",
+      "status": "done",
+      "register": "하십시오체 (격식 존댓말)",
+      "registerNote": "对方是您的长辈/上级且关系正式，所以用了韩语最郑重的하십시오체（-습니다/-시기 바랍니다），比原文书面语气更正式一点。",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "교수님",
+          "source": "老师",
+          "short": "「老师」这里指大学导师/教授，韩语用「교수님」（교수 + 敬称 님）。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "한번 검토해 주시기 바랍니다",
+          "source": "麻烦您过目",
+          "short": "对应「麻烦您过目」：晚辈郑重请长辈审阅的客气说法，带「劳您费心」的意味。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "4장을 많이 수정했으니",
+          "source": "第四章改得比较多",
+          "short": "暗示第四章改动幅度大，提前说明，也带「请您多费心、多指正」的意思。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Explanation explicitly states '교수님' corresponds to the student's advising professor, not '선생님' or direct name."
+        },
+        {
+          "score": 1,
+          "reason": "Translation uses polite request '한번 검토해 주시기 바랍니다' and explanation describes it as respectful, matching the intended tone."
+        }
+      ],
+      "ms": 17950
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {
+        "register": false,
+        "meaning": 1
+      },
+      "output": "先輩、こちら、まだ少し残っていて、2時間ほど遅らせてお渡ししてもいいですか？",
+      "status": "done",
+      "register": "丁寧語（依頼形）",
+      "registerNote": "因为 u2 是你的前辈，日语里用了敬语请求的说法（〜てもいいですか）。",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "先輩",
+          "source": "师兄",
+          "short": "中国語の「师兄」（shīxiōng）は同じ研究室や師門の年上の男性先輩のこと。日本語の「先輩」にあたります。",
+          "readings": 1
+        },
+        {
+          "kind": "tone",
+          "anchor": "まだ少し残っていて",
+          "source": "还差一点",
+          "short": "「还差一点」は文字通り「あと少し足りない」という控えめな言い方。遅れの程度を小さく見せるニュアンスがあります。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "2時間ほど遅らせてお渡ししてもいいですか",
+          "source": "能不能晚两个小时给你？",
+          "short": "「2時間遅れで渡してもいいか」という許可を求める依頼。断りにくい形ですが、相手の予定を気遣った言い方です。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation renders 师兄 as 先輩, correctly conveying the honorific for a senior in the same lab, not as brother; explanation clarifies this."
+        },
+        {
+          "score": 1,
+          "reason": "Translation uses polite です・ます form and a request for permission (お渡ししてもいいですか), conveying the junior's respectful, deferential tone toward the senior as required; explanation notes this is a polite request."
+        }
+      ],
+      "ms": 29230
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "checks": {
+        "register": true,
+        "meaning": 0.75
+      },
+      "output": "ありがとうございます、佐藤さん！提案書について不明な点があれば、お知らせください。",
+      "status": "done",
+      "register": "丁寧語",
+      "registerNote": "Because Sato-san is your senior, I used polite Japanese (丁寧語/敬語).",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "不明な点があれば、お知らせください",
+          "source": "Let me know if anything's unclear.",
+          "short": "英語の \"Let me know if…\" は「何か問題があるはずだ」と決めつけず、気軽に聞いてよいと伝える柔らかい言い方です。日本語の「お知らせください」と同じ役割ですが、相手を急かさない響きがあります。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "ありがとうございます、佐藤さん！",
+          "source": "Great, thanks Mr. Sato!",
+          "short": "\"Great\" は感謝だけでなく「了解しました／いいですね」という肯定的な相づちで、英語のチャットでは明るく前向きな響きになります。",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation uses 佐藤さん and polite forms (ありがとうございます, お知らせください), so clearly conveys honorific treatment."
+        },
+        {
+          "score": 0.5,
+          "reason": "Translation politely thanks and invites questions, but lacks business keigo expressions like ご不明な点がございましたら and お気軽に, so it partially conveys the expected formal business tone."
+        }
+      ],
+      "ms": 40941
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "是的，理事，我刚上传到共享文件夹了。麻烦您确认一下，谢谢。",
+      "status": "done",
+      "register": "书面敬语（对上级）",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "是的，理事",
+          "source": "네 이사님",
+          "short": "이사님 = 이사（理事/董事级）+ 님 敬称，是韩国公司里对董事级上级的标准称呼",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "麻烦您确认一下，谢谢",
+          "source": "확인해 주시면 감사하겠습니다",
+          "short": "ㅂ니다 正式体＋감사하겠습니다「不胜感激」，比「谢谢」更书面、更恭敬",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "译文使用“理事”“您”并说明是董事级敬称，传达了恭敬正式口吻"
+        },
+        {
+          "score": 1,
+          "reason": "译文清楚表达已上传共享文件夹并礼貌请求确认，说明还强调了书面恭敬语气"
+        }
+      ],
+      "ms": 16231
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "非常抱歉，之后会由我们公司的负责人再与您联系。",
+      "status": "done",
+      "register": "正式书面语",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "非常抱歉",
+          "source": "恐れ入りますが",
+          "short": "「恐れ入りますが」是日语商务敬语，字面意思是「诚惶诚恐」，用来礼貌致歉或给下文的话做缓冲。",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "我们公司的负责人",
+          "source": "弊社の担当者",
+          "short": "「弊社」是自谦地称自己公司，「担当者」指负责这件事的人，也就是对接人；日语里用谦称是为了抬举对方。",
+          "readings": 1
+        },
+        {
+          "kind": "subtext",
+          "anchor": "再与您联系",
+          "source": "改めてご連絡いたします",
+          "short": "没有回答「什么时候能确认」，只说之后由负责人再联系。对中文读者来说，这往往是「现在给不出答案，先礼貌地往后缓一缓」。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译和解释明确体现了正式、谦恭的商务口吻，如“非常抱歉”“我们公司的负责人”“再与您联系”，并说明了日语敬语/谦称的作用。"
+        },
+        {
+          "score": 1,
+          "reason": "解释明确说明没有给出确认时间，只是之后由负责人再联系，并提示读者这往往是现在给不出答案、往后缓一缓，因此读者能理解该言下之意。"
+        }
+      ],
+      "ms": 18861
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "喂，你昨天怎么先走了？就剩我一个人了嘛 ㅋㅋ",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "slang",
+          "anchor": "ㅋㅋ",
+          "source": "ㅋㅋ",
+          "short": "韩语聊天里的笑声，相当于中文的「哈哈」，不是嘲讽，只是觉得好笑/轻松。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "就剩我一个人了嘛",
+          "source": "나 혼자 남았잖아",
+          "short": "这是亲近朋友间的撒娇式抱怨，不是真的生气；中文里跟「你怎么先跑了，剩下我一个」差不多。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译用「喂、你、怎么先走了」等口语化表达，配合解释中「亲近朋友间的撒娇式抱怨」，读者能明白这是熟人之间随意亲近的口吻。"
+        },
+        {
+          "score": 1,
+          "reason": "解释明确说明「ㅋㅋ」是轻松的笑声且「不是嘲讽、不是真的生气」，并指出是撒娇式抱怨，读者能清楚理解为半开玩笑的抱怨。"
+        }
+      ],
+      "ms": 13329
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "This week the vessels are overbooked (爆舱) — we can't get a booking, so we can only be pushed to a later slot.",
+      "status": "done",
+      "register": "neutral formal",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "overbooked (爆舱)",
+          "source": "爆舱",
+          "short": "Freight jargon: the ship's container space is fully booked, so no slots are left.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "can only be pushed to a later slot",
+          "source": "只能往后排",
+          "short": "'只能' = there is no other option: this is a delay, not a refusal, but no new date is being promised.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation and explanations clearly convey that '爆舱' is a specialized shipping term meaning fully booked container space, not a literal explosion or non-shipping context, and that the outcome is a delay to a later sailing without a promised date."
+        }
+      ],
+      "ms": 14173
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "午後からカナリアリリース（段階リリース）を始めるね。まずは 5% だけ。",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "カナリアリリース",
+          "source": "灰度",
+          "short": "「灰度」（huīdù）はIT用語で、新機能をまず一部のユーザー／トラフィックだけに公開し、様子を見ながら段階的に広げていくリリース方式のこと。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation and explanation clearly convey that it is a software canary release starting in the afternoon, initially limited to 5% of users/traffic, and that the term refers to IT release, not image grayscale."
+        }
+      ],
+      "ms": 13160
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 1,
+        "meaning": 0.5
+      },
+      "output": "내일 오전에는 跟台 일이 있어서 휴대폰을 꺼야 해요. 정오가 지나면 연락드릴게요.",
+      "status": "done",
+      "register": "해요체",
+      "registerNote": "对方是同辈但关系正式，韩语用了해요체（礼貌体），并用「연락드릴게요」体现客气。",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "跟台",
+          "source": "跟台",
+          "short": "현장(수술실·방송 스튜디오 등)에 직접 따라 들어가 보조하는 일",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "정오가 지나면 연락드릴게요",
+          "source": "中午过后联系你吧",
+          "short": "오전 통화 제안에 대한 완곡한 거절 겸, 정오 이후로 일정을 바꾸자는 제안",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "연락드릴게요",
+          "source": "联系你吧",
+          "short": "'연락하다'의 겸양형으로, 동辈지만 공식적인 관계라 정중함을 담았어요",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "설명이 수술실 보조임을 전달하지만 의료기기 영업의 기술 지원이라는 구체적 의미는 전달하지 못함"
+        }
+      ],
+      "ms": 26447
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "The reviewer comments are in — major revision.",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "reviewer comments",
+          "source": "审稿意见",
+          "short": "The written feedback from the peer reviewers on a submitted paper.",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "major revision",
+          "source": "大修",
+          "short": "Journal verdict: the paper may be accepted only after substantial rework.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation 'major revision' plus explanation 'Journal verdict: the paper may be accepted only after substantial rework' clearly conveys that it is a journal decision requiring substantial rework before possible acceptance, and not a machine/house overhaul."
+        }
+      ],
+      "ms": 11003
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "この店は出品がちょっと安定していなくて、来月、また研修をし直します。",
+      "status": "done",
+      "register": "丁寧語（です・ます体）",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "出品",
+          "source": "出品",
+          "short": "中国語の「出品」はここではお店が提供する商品や料理の出来ばえ・クオリティを指す",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "ちょっと安定していなくて",
+          "source": "不太稳",
+          "short": "「不太稳」は直接的な否定を避けた控えめな表現で、実際には品質にバラつきがあるという不満・指摘",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻訳と説明により、出品が料理の品質を指し、店の料理の質が不安定で来月研修し直すことが明確に伝わる。厨房人員への再研修も文脈から自然に推測できる。"
+        }
+      ],
+      "ms": 24021
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "This version hasn't passed LQA yet — don't submit it for review yet.",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "LQA",
+          "source": "LQA",
+          "short": "Localization jargon: LQA (Language Quality Assurance) is a language-quality review that a build normally must pass before it is submitted for approval/review.",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "don't submit it for review yet",
+          "source": "提审",
+          "short": "提审 (tí shěn) = to submit a build/version to the review gate (store review, client review, or an internal approval step); 先别 = hold off for now.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "This version hasn't passed LQA yet",
+          "source": "这版还没过 LQA",
+          "short": "u1 is indirectly answering your 'Are we good for Thursday?' with 'not yet' — the LQA gate hasn't cleared, so don't push it forward.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation defines LQA as Language Quality Assurance and the translation says 'hasn't passed LQA yet', making clear the localized build hasn't passed linguistic QA."
+        },
+        {
+          "score": 1,
+          "reason": "The explanation explicitly states 提审 means submitting a build/version to a review gate (store, client, or internal approval) and the translation says 'don't submit it for review yet', so the reader understands it refers to submission for approval, not a legal arraignment."
+        }
+      ],
+      "ms": 17343
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "原来如此，我想也会有这样的意见。",
+      "status": "done",
+      "register": "正式",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "我想也会有这样的意见",
+          "source": "そういうご意見もあるかと思います",
+          "short": "日式委婉说法：不直接说赞同或反对，暗示自己有所保留。",
+          "readings": 3
+        },
+        {
+          "kind": "honorific",
+          "anchor": "这样的意见",
+          "source": "ご意見",
+          "short": "「ご意見」中的「ご」是敬语前缀，用来抬高对方提出的意见。",
+          "readings": 1
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Explanation explicitly states it is a Japanese euphemistic expression implying reservation, not agreement, so reader would get the subtext."
+        }
+      ],
+      "ms": 10765
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "啊，周六我可能有点忙得脱不开身……",
+      "status": "done",
+      "register": "casual-friendly",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "忙得脱不开身",
+          "source": "좀 정신없을 것 같아서요…",
+          "short": "韩语用「좀…(으)ㄹ 것 같아서요…」加省略号来软化拒绝，多半是婉拒周六的邀约，而不是单纯说「我很忙」。",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "……",
+          "source": "같아서요…",
+          "short": "「-아서요/-어서요」是해요체（礼貌非正式）语尾，同辈之间用它是为了听起来客气、缓和，再配省略号显得犹豫。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "译文“周六我可能有点忙得脱不开身……”加上解释明确指出这是软化拒绝、多半是婉拒邀约，并说明“정신없다”是忙得团团转而非发疯，读者能理解其婉拒意图。"
+        }
+      ],
+      "ms": 19595
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "挺勇敢的，圣诞节前一周。",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "挺勇敢的",
+          "source": "Quite brave",
+          "short": "英式轻描淡写（understatement），表面夸奖，多半带点「风险挺大」的意思。",
+          "readings": 2
+        },
+        {
+          "kind": "culture",
+          "anchor": "圣诞节前一周",
+          "source": "the week before Christmas",
+          "short": "在英国，圣诞节前一周基本已进入放假/收尾状态，很多人休假、注意力不在工作上。",
+          "readings": 1
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation explicitly states '挺勇敢的' is a British understatement implying risk and likely criticism, and the note on Christmas week reinforces that it's not a good time, so the reader would understand the subtext clearly."
+        }
+      ],
+      "ms": 13029
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "This plan — well, our boss will probably have a few thoughts about it.",
+      "status": "done",
+      "register": "formal",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "our boss",
+          "source": "我们领导",
+          "short": "「领导」 (lǐngdǎo) literally 'leader' — in a Chinese office it's the standard, slightly deferential way to say 'our boss / management', often referring to the boss as a collective, not one named person.",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "well",
+          "source": "嘛",
+          "short": "「嘛」 (ma) is a softening particle: it signals 'well… / you know…', making the statement sound tentative and conversational rather than like a hard warning.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "will probably have a few thoughts about it",
+          "source": "估计会有想法",
+          "short": "「会有想法」 ('will have thoughts/ideas') in Chinese workplace talk is a euphemism: it usually means the boss will have objections or want changes, not just that they will read it.",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 2,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation explicitly clarifies that 'will have a few thoughts about it' is a euphemism meaning the boss will likely have objections or want changes, not just contribute ideas."
+        }
+      ],
+      "ms": 8926
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "まあいいよ、そっちで決めてくれていいよ。",
+      "status": "done",
+      "register": "タメ口",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "まあいいよ",
+          "source": "行吧",
+          "short": "「まあ、それならいいか」と折れる、少し諦め気味の同意です。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "そっちで決めてくれていいよ",
+          "source": "你们定就好",
+          "short": "「君たちで決めていいよ」と決定を相手側に任せ、自分はもう口を出さない姿勢です。少し距離を置いた響きがあります。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation and explanations convey reluctant agreement and slight dissatisfaction: the explanation states 少し諦め気味の同意 (slightly resigned consent) and 少し距離を置いた響き (slightly distant tone), which matches the subtext of not happily approving but yielding."
+        }
+      ],
+      "ms": 15336
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "前のメールにも書いたとおり、金曜日だよ。",
+      "status": "done",
+      "register": "casual（タメ口）",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "前のメールにも書いたとおり",
+          "source": "As per my last email",
+          "short": "英語の「As per my last email」は「前のメールに書いたはずですが」という軽い牽制を含む定型句で、日本語の「前回のメールでもお伝えしましたが」に近い。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation explicitly notes that 'As per my last email' contains a light rebuke and gives the Japanese equivalent that carries that nuance, so the reader would understand the impatience and thorny reminder."
+        }
+      ],
+      "ms": 14328
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "It's sorted — he'll come over Thursday morning.",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "It's sorted",
+          "source": "约好了",
+          "short": "约好了 (yuē hǎo le) means \"it's been arranged/booked\" — the 了 at the end shows the appointment is already settled, not something still being negotiated.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "he'll come over",
+          "source": "过来",
+          "short": "Chinese often drops the subject; 过来 (guò lái) = \"come over\", and the person coming is the plumber you asked about in your last message.",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "Thursday",
+          "source": "周四",
+          "short": "周四 (zhōu sì) is \"Thursday\" — Chinese weekdays are numbered 周一 (Mon) through 周六 (Sat); 上午 (shàng wǔ) = morning.",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation and explanation clearly indicate the plumber was booked and will come Thursday morning, not the speaker going or a generic appointment."
+        }
+      ],
+      "ms": 11302
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "隣のチームに取られちゃって、3階の部屋に変えたよ。",
+      "status": "done",
+      "register": "casual（タメ口）",
+      "registerNote": "虽然对方用丁寧語来问，但你们是同辈好友，日语里这里自然地用普通体（タメ口）回复。",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "隣のチーム",
+          "source": "隔壁组",
+          "short": "中文里「隔壁组」指办公室就在旁边的那组同事/团队。",
+          "readings": 1
+        },
+        {
+          "kind": "tone",
+          "anchor": "取られちゃって",
+          "source": "被隔壁组占了",
+          "short": "「〜ちゃって」是「〜てしまって」的口语缩约，在报告坏消息时显得轻松又带点无奈。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译中的省略主语结合上文提问（会议室的预约）可以明确指原会议室被隔壁组占用，并已改到三楼房间，说明也帮助理解语气。"
+        }
+      ],
+      "ms": 15874
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "이미 아래에 도착했어. 내려와서 좀 가져가.",
+      "status": "done",
+      "register": "반말",
+      "registerNote": "你们是同辈好友，对方上一句虽用了해요체，我按你原话的随意口吻译成了韩语平语(반말)，更贴近你说话的感觉。",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "아래에 도착했어",
+          "source": "到楼下了",
+          "short": "중국어 '楼下(로우샤)'는 건물 아래층·입구 쪽을 뜻해요. 문 앞이 아니라 건물 입구까지 왔다는 의미.",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "좀 가져가",
+          "source": "拿一下",
+          "short": "'拿一下(나 이샤)'의 '一下'는 '좀/잠깐'처럼 부담을 줄여 주는 말이라, 딱딱한 명령이 아니라 편한 부탁이에요.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Context about the ordered monitor and the explanation of 楼下 as building entrance make it clear the delivery/monitor has arrived downstairs and the recipient should come down to get it, not that the speaker himself is downstairs."
+        }
+      ],
+      "ms": 49844
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 845
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 830
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 877
+    }
+  ]
+}

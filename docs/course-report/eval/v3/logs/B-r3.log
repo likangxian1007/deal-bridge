@@ -1,0 +1,84 @@
+start 2026-12-26T20:44:48+08:00 label=B-r3 args=--condition=B --judge sha256=0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/eval-offline.ts --cases=C:/Users/likan/.dsh/projects/proj_iuooEAdOSk0KwBh1Wcoh2g/workspace/report/eval/v3/heldout-cases.jsonl --condition=B --judge
+◇ injected env (4) from ..\.env
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: c76f1311-2523-400d-a7cf-8defbf908cdb)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-hon-01           936ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: c9d3a0d8-5c5d-4827-a235-bdc61ab1a838)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-hon-02           861ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 42a4b7c7-519e-4a5c-a3e6-170d464bf4cc)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-hon-03           816ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: ba84960b-af70-449b-87d2-015792ae83f2)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-hon-04           806ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 0e2740df-2977-4ff1-a797-ad5c0dcde36a)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-hon-05           881ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 7764d481-deb3-4df2-ba97-0b5e7ea60d88)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-hon-06           899ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 30c6a98a-60f4-413f-9eef-5d98c389856e)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-term-01          858ms  glossary=0.00
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: f10e3a14-cc84-4383-b00c-3f10a05c5d6a)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-term-02          849ms  glossary=0.00
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: b91004c2-4708-49d6-a64a-7f051c6bc385)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-term-03          811ms  glossary=0.00
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: f4afc8a8-6506-4bf1-b928-cac5055b5b55)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-term-04          896ms  glossary=0.00
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 68aa96a2-6d75-4cfc-ab26-054fc4815dae)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-term-05          813ms  glossary=0.00
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 07d555a2-9228-47c2-9a12-6db679252785)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-term-06          982ms  glossary=0.00
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 8aa733f0-6907-41d5-8c12-3ac95ae3251e)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-imp-01           809ms  annotation_recall=0.00 multiple_readings=false
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: c188a8a0-6d07-470e-9d87-2d1aac00f526)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-imp-02          1726ms  annotation_recall=0.00 multiple_readings=false
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 06ea1a2e-6a67-46e1-b796-8b713f48c97c)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-imp-03           908ms  annotation_recall=0.00 multiple_readings=false
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 5567f88b-e59f-418b-93e4-079a1fd5f837)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-imp-04          3969ms  annotation_recall=0.00 multiple_readings=false meaning=0.50
+    → As for this plan, our leader will probably have some thoughts about it.
+· ho-imp-05         14422ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → まあいいよ、そっちで決めてくれていいよ。
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: c22e9a51-e94a-4f17-b1a7-23be2c2a5bb6)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-imp-06          1310ms  annotation_recall=0.00 multiple_readings=false
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: dfce1a3f-fe84-47e7-ba10-81cd23b16993)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-01          1399ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 56362088-d190-4138-ac5b-27cf5fe4df3d)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-02          1259ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: bcf442f8-44c6-447d-be38-8a81d63e0f69)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-03          1054ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 8ddec2f0-4a61-4a8d-83f9-ee7f04f5f5f9)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-04           932ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 086229bf-ddf5-4a4d-94dd-9bcbf0a94118)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-05           940ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: be181538-117f-4de0-b3e5-4c89f30c03ec)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-06           966ms  
+    → 
+
+Condition B · 24 cases · model deepseek-flash
+  glossary             0.00  (n=6)
+  annotation_recall    0.17  (n=6)
+  multiple_readings    0.17  (n=6)
+  meaning              0.75  (n=2)
+
+Report: data\eval\2026-12-26T12-45-29-911Z-B-heldout-cases.json
+exit 0 end 2026-12-26T20:45:30+08:00 wall 42s

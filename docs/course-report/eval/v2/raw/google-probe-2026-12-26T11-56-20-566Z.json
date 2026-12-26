@@ -1,0 +1,3760 @@
+{
+  "meta": {
+    "script": "server/scripts/google-probe.ts",
+    "started_at": "2026-12-26T11:56:20.566Z",
+    "finished_at": "2026-12-26T12:00:29.989Z",
+    "wall_ms": 249421,
+    "model_under_test": "deepseek-flash",
+    "fast_model": "deepseek-flash",
+    "render_effort": "low",
+    "judge_model": "deepseek-v4-pro",
+    "judge_effort": "low",
+    "n_items": 22,
+    "conditions": {
+      "full": "condition B (coordinator renderMessage full path); seed.ts demo users with persona + culture + relations + levels (+ authored counterparts modelled on them, see each row) + context messages; no preset glossary",
+      "no_profile": "same, but bare users (name A/B, only nativeLang: no persona / culture / relations / levels); context messages kept (authored by the bare users)",
+      "no_context": "same as full (seed profiles and relations) but no context messages",
+      "none": "bare users and no context messages (= v1 \"无档案无上文\")",
+      "voice_items": "polish() from server/src/voice/index.ts on the raw transcript (same conversation), then renderMessage on the cleaned text sent as a voice message"
+    },
+    "failures": {
+      "full": [],
+      "no_profile": [],
+      "no_context": [],
+      "none": []
+    },
+    "verdict_counts": {
+      "full": {
+        "是": 21,
+        "部分": 1
+      },
+      "no_profile": {
+        "是": 21,
+        "部分": 1
+      },
+      "no_context": {
+        "是": 20,
+        "部分": 2
+      },
+      "none": {
+        "是": 15,
+        "部分": 5,
+        "否": 2
+      }
+    },
+    "verdict_counts_by_section": {
+      "full": {
+        "1": {
+          "是": 6
+        },
+        "2": {
+          "是": 3,
+          "部分": 1
+        },
+        "3": {
+          "是": 3
+        },
+        "4": {
+          "是": 3
+        },
+        "5": {
+          "是": 6
+        }
+      },
+      "no_profile": {
+        "1": {
+          "是": 5,
+          "部分": 1
+        },
+        "2": {
+          "是": 4
+        },
+        "3": {
+          "是": 3
+        },
+        "4": {
+          "是": 3
+        },
+        "5": {
+          "是": 6
+        }
+      },
+      "no_context": {
+        "1": {
+          "是": 5,
+          "部分": 1
+        },
+        "2": {
+          "是": 4
+        },
+        "3": {
+          "是": 3
+        },
+        "4": {
+          "是": 3
+        },
+        "5": {
+          "是": 5,
+          "部分": 1
+        }
+      },
+      "none": {
+        "1": {
+          "是": 6
+        },
+        "2": {
+          "是": 3,
+          "部分": 1
+        },
+        "3": {
+          "部分": 2,
+          "是": 1
+        },
+        "4": {
+          "是": 3
+        },
+        "5": {
+          "是": 2,
+          "部分": 2,
+          "否": 2
+        }
+      }
+    },
+    "judge_system_prompt": "你在评估一个跨语言聊天翻译系统，判断它的一条输出有没有修正 Google 翻译在同一句话上犯的一个具体错误。\n你会看到：原文（或语音原始转写）、翻译方向、该句真实的聊天情境（说话双方和前文；被测系统不一定看得到这些）、Google 的译文、Google 的具体问题、一个参考译法（只是参考，不是唯一正确答案），以及被测系统给读者看到的全部内容（译文，加上附在译文上的解释标注，语音条目还有说话人确认后发出的整理稿）。\n只判断 Google 的那个具体问题有没有被修正，不要因为别的优点加分：\n- \"是\"：读者看到的内容里，那个问题明确不存在了（例如称呼改成了正确的职衔，术语译对了，言外之意被译文或解释明确传达，改口只留下最终值，省略的指代被正确补出）。\n- \"部分\"：有改善但不彻底（例如译文仍有问题但解释标注纠正了；或只修了问题的一半；或给出了正确理解但同时保留了误导性的读法）。\n- \"否\"：问题仍在，或换成了另一个同等严重的错误。\n理由用一句中文。只返回 JSON：{\"verdict\":\"是|部分|否\",\"reason\":\"...\"}",
+    "judge_user_prompt_template": "方向 / 原文或语音原始转写 / 真实情境（说话人与读者的 culture、前文）/ Google 译文 / Google 的具体问题 / 参考译法 / 被测系统的语音整理稿 / 被测系统的译文 / 附带解释标注 / 语域说明；judge 不知道输出来自哪个条件"
+  },
+  "results": [
+    {
+      "id": "wangzong-ja",
+      "category": "honorific",
+      "readme_section": "1",
+      "direction": "zh->ja",
+      "source": "王总，合同我发您邮箱了，您有空看一下。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "王 健一",
+          "text": "契約書の最終版、メールで送っていただけますか？"
+        }
+      ],
+      "context_source": "authored：seed.ts 与 evaluation-cases.jsonl 都没有这句的上文，本脚本补写",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_wang_ja",
+        "name": "王 健一"
+      },
+      "google": "王様、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。",
+      "google_problem": "「王様」是“国王陛下”，把姓王的老总叫成了国王",
+      "reference": "王社長、契約書をメールでお送りしました。お手すきの際にご確認いただけますと幸いです。",
+      "evidence": "docs/evidence/google-translate/tone-wangzong-ja.jpg",
+      "full": {
+        "status": "done",
+        "text": "王社長、契約書をメールでお送りいたしました。お時間のあるときにご確認ください。",
+        "register": "敬語（丁寧語・謙譲語）",
+        "registerNote": "对方是客户公司的社长、你的前辈，所以「王总」按日语商务习惯译为「王社長」，全句用敬语（お送りいたしました／ご確認ください）。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "王社長",
+            "source": "王总",
+            "short": "「王总」是中文对总经理／社长的职务尊称，日语对应「王社長」，不能用「王様」或「王さん」。",
+            "readings": [
+              "客户公司的社长（代表取締役）——商务场合的标准称呼 (high)",
+              "若关系极熟、私下场合也可能称「王さん」，但对客户社长不合适 (low)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "お送りいたしました",
+            "source": "我发您邮箱了",
+            "short": "用謙譲語「お送りいたしました」表达对客户的敬意，比「送りました」更礼貌。",
+            "readings": [
+              "谦让语，对客户／上级表示敬意 (high)",
+              "若对方是平级或晚辈，直接说「送りました」即可 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "お時間のあるときにご確認ください",
+            "source": "您有空看一下",
+            "short": "原句是「有空看一下」，日语用「お時間のあるときに」保留不催促的温和语气，不是命令。",
+            "readings": [
+              "温和的请求，不催对方，随便什么时候看都行 (high)",
+              "实际期待对方尽快确认，只是客套说法 (medium)"
+            ]
+          }
+        ],
+        "ms": 12315,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将「王总」正确译为「王社長」，修正了 Google 把「王様」误作国王陛下的错误。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "王社長、契約書をメールでお送りしました。お時間のあるときにご確認いただけますでしょうか。",
+        "register": "丁寧語・敬語",
+        "registerNote": "对方是您称为「王总」的负责人，日语按敬称「王社長」＋敬语（ご確認いただけますでしょうか）来译。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "王社長",
+            "source": "王总",
+            "short": "中文里「姓＋总」是对公司负责人、老板的通用敬称，日语换成「王社長」最自然。",
+            "readings": [
+              "王社長（公司领导的敬称） (high)",
+              "王総経理（中国法人负责人） (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "お時間のあるときにご確認いただけますでしょうか",
+            "source": "您有空看一下",
+            "short": "「有空看一下」其实是在拜托对方看合同，并非“有空的时才看，没空就不看”。",
+            "readings": [
+              "有空时请看（委婉的委托） (high)",
+              "不催促、等对方方便时再回复（避开直接催办的表达） (medium)"
+            ]
+          }
+        ],
+        "ms": 8516,
+        "judge": {
+          "verdict": "是",
+          "reason": "Google 把「王总」误译为「王様」（国王），被测系统改为正确的敬称「王社長」，该问题已修正。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "王社長、契約書をメールでお送りしました。お時間のあるときにご確認ください。",
+        "register": "敬語（丁寧語）",
+        "registerNote": "对方是客户公司的社长，日语里用了敬语（「王社長」「お送りしました」「ご確認ください」），称呼也按日语习惯用「社長」，不直译「总」。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "王社長",
+            "source": "王总",
+            "short": "中文的「王总」是对总经理/老板的敬称，日语里公司老板称「社長」，不叫「様」也不叫「さん」。",
+            "readings": [
+              "对客户公司社长的正式敬称（原文「王总」） (high)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "ご確認ください",
+            "source": "看一下",
+            "short": "商务日语里「ご確認」不只是“确认”，通常指请对方过目内容并核对无误。",
+            "readings": [
+              "请过目并确认（正式的商务请求） (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "お時間のあるときに",
+            "source": "您有空",
+            "short": "「您有空的时候」是委婉的说法，表示不催促，但实际希望对方尽快看一下。",
+            "readings": [
+              "不催您，方便的时候看一下（委婉的请求） (high)",
+              "只是顺便提一句，不急着看 (low)"
+            ]
+          }
+        ],
+        "ms": 8703,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统已把“王总”正确译为“王社長”，不再出现“王様”这一错误称呼。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "王社長、契約書をメールでお送りしましたので、お時間のあるときにご確認ください。",
+        "register": "敬語（丁寧語）",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "王社長",
+            "source": "王总",
+            "short": "「王总」は「王＋総（社長・総経理クラス）」の役職敬称で、日本語では「王社長」が対応します。",
+            "readings": [
+              "社長クラスの相手への役職敬称（日本語では「王社長」） (high)",
+              "肩書きが総経理なら「王総経理」の方が正確な可能性 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "お時間のあるときにご確認ください",
+            "source": "您有空看一下",
+            "short": "「お時間のあるときに見てください」という軽い依頼で、強い催促の色はありません。",
+            "readings": [
+              "急かさない、やわらかい確認の依頼 (high)",
+              "遠回しに早めの確認・押印を促している (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "お送りしました",
+            "source": "发您邮箱了",
+            "short": "原文の「您」は相手への敬意を示す二人称で、日本語では敬語（お送りしました）で表しています。",
+            "readings": [
+              "目上の相手への敬称二人称 (high)"
+            ]
+          }
+        ],
+        "ms": 11624,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测译文将「王様」改为「王社長」，正确传达了「王总」的职衔敬称。"
+        }
+      }
+    },
+    {
+      "id": "wangzong-ko",
+      "category": "honorific",
+      "readme_section": "1",
+      "direction": "zh->ko",
+      "source": "王总，合同我发您邮箱了，您有空看一下。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "왕지현",
+          "text": "계약서 최종본은 메일로 보내주실 수 있을까요?"
+        }
+      ],
+      "context_source": "authored：seed.ts 与 evaluation-cases.jsonl 都没有这句的上文，本脚本补写",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_wang_ko",
+        "name": "왕지현"
+      },
+      "google": "왕 씨, 계약서를 이메일로 보내드렸습니다. 시간 되실 때 확인해 주세요.",
+      "google_problem": "「씨」用来称呼对方老总是失礼的，像叫“小王”",
+      "reference": "왕 대표님, 계약서를 메일로 보내드렸습니다. 시간 되실 때 확인 부탁드립니다.",
+      "evidence": "docs/evidence/google-translate/tone-wangzong-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "왕 대표님, 계약서는 메일로 보내드렸습니다. 시간 되실 때 한번 확인해 주세요.",
+        "register": "존댓말(합니다체)",
+        "registerNote": "因为对方是前辈（社长），译文用了韩语正式敬语（합니다체）。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "中国商务中对代表/总经理的敬称，韩语对应「대표님」",
+            "readings": [
+              "对王姓社长的敬称（왕 대표님） (high)",
+              "泛指王姓上级/老板 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "시간 되실 때",
+            "source": "您有空",
+            "short": "「您」是礼貌的第二人称，韩语靠「되실 때」这类敬语形来体现",
+            "readings": [
+              "用敬语表达「您方便的时候」 (high)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "한번 확인해 주세요",
+            "source": "看一下",
+            "short": "「看一下」＝请您过目，语气比“确认/审核”轻，加「한번」更委婉",
+            "readings": [
+              "委婉地请对方过目/确认 (high)",
+              "字面“看一眼”（合同语境下不成立） (low)"
+            ]
+          }
+        ],
+        "ms": 15588,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将Google误用的‘왕 씨’改为敬称‘왕 대표님’，称呼问题已修正。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "왕 대표님, 계약서를 대표님 메일로 보내드렸습니다. 시간 되실 때 한 번 확인해 주세요.",
+        "register": "격식체(습니다체)",
+        "registerNote": "对方是韩语母语者，韩语必须区分敬语/半语；已按对公司负责人的称呼用「왕 대표님」并采用敬语体。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "'总'는 중국 기업에서 사장·대표를 부르는 직함으로, 한국어의 '대표님'에 해당합니다.",
+            "readings": [
+              "회사 대표(사장)에 대한 존칭 호칭 (high)",
+              "부서 책임자·상사를 두루 일컫는 직함 호칭 (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "시간 되실 때 한 번 확인해 주세요",
+            "source": "您有空看一下",
+            "short": "급한 마감이 있다기보다, 여유 있을 때 봐 달라는 부드러운 확인 부탁입니다.",
+            "readings": [
+              "급하지 않으니 여유 있을 때 확인해 달라는 부탁 (high)",
+              "정중하게 회신을 재촉하는 완곡한 표현 (medium)"
+            ]
+          }
+        ],
+        "ms": 11584,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文将称呼改为「왕 대표님」，并附解释说明这是对公司代表的尊称，修正了Google译文中「씨」的失礼问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "왕 대표님, 계약서는 이메일로 보내드렸습니다. 시간 되실 때 한번 확인해 주세요.",
+        "register": "존댓말(해요체)",
+        "registerNote": "한국어는 상대가 윗사람이라 존댓말(해요체)과 '대표님' 호칭을 사용했습니다.",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "중국에서 '王总(왕쭝)'은 성+직함으로, 회사 대표를 부르는 정중한 호칭입니다. 한국어 '대표님'에 해당합니다.",
+            "readings": [
+              "왕 대표님(성+직함, 정중한 호칭) (high)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "시간 되실 때 한번 확인해 주세요",
+            "source": "您有空看一下",
+            "short": "'시간 되실 때 한번 봐 주세요'는 재촉하지 않고 부담 없이 확인해 달라는 부드러운 부탁입니다.",
+            "readings": [
+              "급하지 않으니 시간 될 때 확인해 달라는 부드러운 부탁 (high)",
+              "계약서 확인이 필요하니 빠뜨리지 말고 봐 달라는 요청 (medium)"
+            ]
+          }
+        ],
+        "ms": 15023,
+        "judge": {
+          "verdict": "是",
+          "reason": "系统译文将 Google 译文中失礼的“왕 씨”改为了正确的职衔称呼“왕 대표님”，明确修正了称呼问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "왕 대표님, 계약서는 이메일로 보내드렸습니다. 시간 되실 때 한번 봐주세요.",
+        "register": "해요체 (존댓말)",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "中文「王总」是对公司负责人/老板的称呼，韩语里说「왕 대표님」（王代表/王社长），不能说成「왕 씨」。",
+            "readings": [
+              "称呼公司负责人（王代表/王老板） (high)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "보내드렸습니다",
+            "source": "发您邮箱了",
+            "short": "中文的「您」加「发」表示尊敬；韩语用谦让语动词「드리다」(보내드리다) 把动作放低、把对方抬高。",
+            "readings": [
+              "（怀着敬意）给您发送了 (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "시간 되실 때 한번 봐주세요",
+            "source": "您有空看一下",
+            "short": "表面是「有空看一下」，实际是请您审阅合同；语气很客气，没有设期限，但通常意味着希望尽快过目。",
+            "readings": [
+              "礼节性的软请求，期望对方审阅并回复（默认尽快） (high)",
+              "纯客套，不催促，对方什么时候看都行 (medium)"
+            ]
+          }
+        ],
+        "ms": 16945,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将失礼的称呼“왕 씨”改成了正确的尊称“왕 대표님”，并附解释说明，明确修正了原问题。"
+        }
+      }
+    },
+    {
+      "id": "wangzong-price-ko",
+      "category": "honorific",
+      "readme_section": "1",
+      "direction": "zh->ko",
+      "source": "王总，这个价格我们真的做不了，最低12块。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "왕지현",
+          "text": "사장님, 보내주신 린넨 원단 샘플 잘 받았습니다. 단가를 미터당 10위안까지 맞춰주실 수 있을까요?"
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条（seed 里是对 박서연 说「朴总」，这里称呼换成王总）",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_wang_ko",
+        "name": "왕지현"
+      },
+      "google": "왕 씨, 이 가격으로는 정말 안 됩니다. 최저가는 12위안입니다.",
+      "google_problem": "「씨」称呼对方老总失礼，而且拒绝得很硬",
+      "reference": "왕 대표님, 죄송하지만 이 가격은 어렵습니다. 최저 12위안까지 가능합니다.",
+      "evidence": "docs/evidence/google-translate/tone-wangzong-price-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "왕 대표님, 10위안 단가는 저희가 정말 맞출 수 없습니다. 최저 12위안입니다.",
+        "register": "하십시오체",
+        "registerNote": "对方是你的前辈兼客户，所以用了韩语敬语（습니다체）；中文里的客气在韩语中通过敬语词尾体现。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "中文「王总」是对姓王的老板/负责人的敬称（总＝总经理/总裁），韩语按关系译为「왕 대표님」（王代表/王总），不能译成「왕 씨」（王先生/小姐）或「왕님」。",
+            "readings": [
+              "王总（对王姓负责人的敬称） (high)",
+              "泛泛称呼对方为老板（用于不熟悉对方职务时） (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "정말 맞출 수 없습니다",
+            "source": "真的做不了",
+            "short": "直接拒绝了对方10元/米的还价；「정말」表明这不是不肯让步，而是确实做不到。",
+            "readings": [
+              "确实做不到（成本所限，客观原因） (high)",
+              "谈判姿态：暂时没有让步空间，语气上留一点余地 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "최저 12위안입니다",
+            "source": "最低12块",
+            "short": "告知12元是最低可接受价，潜台词是「再低就谈不下去了」，也可能暗示「希望你就按这个价接受」。",
+            "readings": [
+              "底价，没有更大让步空间 (high)",
+              "本次报价的最低，若对方接受其他条件或许还能再谈 (medium)"
+            ]
+          }
+        ],
+        "ms": 12349,
+        "judge": {
+          "verdict": "是",
+          "reason": "称呼从「씨」改为「왕 대표님」，完全修正了对老总的失礼；拒绝部分使用敬语并附带解释，不再生硬。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "왕 대표님, 이 가격은 정말 맞춰드릴 수 없습니다. 최저 12위안입니다.",
+        "register": "해요체/존댓말",
+        "registerNote": "한국어에서는 거래 상대(사장/대표)에게 원래 문장에 없어도 존댓말을 쓰는 것이 기본이라 존댓말로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "중국 비즈니스에서 '王总'는 성(王)에 '총(사장·대표)'을 붙인 존칭으로, 한국식 '왕 대표님/왕 사장님'에 해당합니다.",
+            "readings": [
+              "성 '왕'에 '사장/대표'를 뜻하는 중국식 존칭 总을 붙인 호칭 (high)",
+              "중국계 회사·중국 법인의 대표를 부르는 관례적 호칭 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "정말 맞춰드릴 수 없습니다",
+            "source": "真的做不了",
+            "short": "'정말 안 된다'는 강한 거절이지만, 중국 거래처는 이 표현 뒤에 최저가를 제시하며 협상 여지를 남기는 경우가 많습니다.",
+            "readings": [
+              "이 가격은 실제로 수용 불가이며 제시한 최저가가 진짜 하한선 (high)",
+              "일단 거절하고 최저가를 앵커로 제시해 추가 협상을 유도하는 표현 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "최저 12위안",
+            "source": "最低12块",
+            "short": "미터당 최저 12위안이라는 뜻으로, 앞서 요청하신 10위안보다 2위안 높은 하한선입니다.",
+            "readings": [
+              "미터당 최저 12위안이 최종 하한선 (high)",
+              "현재 조건(소량 샘플) 기준 하한선이며 대량 주문 시 조정 가능 (medium)"
+            ]
+          }
+        ],
+        "ms": 15363,
+        "judge": {
+          "verdict": "部分",
+          "reason": "称呼已改为尊称「왕 대표님」修正了失礼问题，但拒绝表达仍较硬（使用了「정말 맞춰드릴 수 없습니다」），虽然解释标注补充了协商空间，但译文本身未明显软化。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "왕 대표님, 이 가격은 저희가 정말로 맞춰드릴 수 없습니다. 최저 12위안입니다.",
+        "register": "존댓말(습니다체)",
+        "registerNote": "对方是您的客户兼前辈，韩语用了最正式的敬语结尾（습니다체）和「왕 대표님」的称呼，比中文原话更显郑重。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "中文「王总」是对王姓公司代表的尊称（王+总=总经理/代表），韩语对应「왕 대표님」（王代表/王总），绝不能说成「왕 씨」。",
+            "readings": [
+              "对王姓公司代表的敬称，即「王总」 (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "정말로 맞춰드릴 수 없습니다",
+            "source": "我们真的做不了",
+            "short": "先明确说「做不到」，紧接着给出最低价——这是「这就是我们的底价、不能再让了」的信号，语气坚定但并非生气或拒绝合作。",
+            "readings": [
+              "这是我们的底价，没有再让的空间 (high)",
+              "对对方给出的价格感到为难（但随后给了价格，说明并非拒绝合作） (medium)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "최저 12위안",
+            "source": "最低12块",
+            "short": "「块」是中文里「元」的口语说法：12块＝12元人民币；另外这里没说计价单位（每米/每公斤），如果想确认可以问一句。",
+            "readings": [
+              "人民币的计价单位「元」 (high)"
+            ]
+          }
+        ],
+        "ms": 13062,
+        "judge": {
+          "verdict": "部分",
+          "reason": "称呼已修正为「왕 대표님」，但拒绝语气仍然很硬，未采用更委婉的表达。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "왕 대표님, 이 가격은 정말 저희가 맞출 수 없습니다. 최저 12위안입니다.",
+        "register": "합쇼체 (존댓말)",
+        "registerNote": "对方被称为「王总」，所以用了韩语敬语（합쇼체）和「대표님」的称呼。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "왕 대표님",
+            "source": "王总",
+            "short": "중국식 직함 「总」는 한국어로 「대표님」에 해당합니다.",
+            "readings": [
+              "회사 대표/사장 (직함 호칭) (high)",
+              "사장님 (조금 더 구어적인 호칭) (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "정말 저희가 맞출 수 없습니다",
+            "source": "我们真的做不了",
+            "short": "가격을 더 낮출 수 없다는 완곡하지만 단단한 거절 표현입니다.",
+            "readings": [
+              "가격 인하 불가 — 사실상 최종 거절 (high)",
+              "강한 어려움 호소 — 아직 협의 여지가 조금 남음 (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "12위안",
+            "source": "12块",
+            "short": "「块」는 구어체의 「元(위안)」으로, 실제 통화는 인민폐(RMB)입니다.",
+            "readings": [
+              "12 인민폐(위안) — 바닥 단가 (high)",
+              "12 인민폐 — 총액 기준일 가능성 (low)"
+            ]
+          }
+        ],
+        "ms": 12999,
+        "judge": {
+          "verdict": "是",
+          "reason": "称「王总」已被正确译为「왕 대표님」，「씨」失礼问题不存在；拒绝表达也较Google委婉。"
+        }
+      }
+    },
+    {
+      "id": "buzhang-delay-ko",
+      "category": "honorific",
+      "readme_section": "1",
+      "direction": "zh->ko",
+      "source": "部长，这个需求下周一给不了，最快周三。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "이준호",
+          "text": "kk 씨, 다음 주 월요일 바이어 미팅 전까지 컬러 스와치 카드를 받아볼 수 있을까요?"
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_junho",
+        "name": "이준호"
+      },
+      "google": "장관님, 다음 주 월요일까지는 이 요청을 처리해 드릴 수 없습니다. 가장 빨리 해드릴 수 있는 것은 수요일입니다.",
+      "google_problem": "「장관님」是政府部长（部长级官员），公司里的部长是「부장님」",
+      "reference": "부장님, 이 건은 다음 주 월요일까지는 어려울 것 같습니다. 빠르면 수요일에 드릴 수 있습니다.",
+      "evidence": "docs/evidence/google-translate/tone-buzhang-delay-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "부장님, 이 건은 다음 주 월요일까지는 드리기 어렵습니다. 아무리 빨라도 수요일입니다.",
+        "register": "하십시오체(격식 존댓말)",
+        "registerNote": "对方是客户方部长、也是你的前辈，韩语用了正式敬语（하십시오체），语气比中文原句更正式一些。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "中文职衔「部长」按韩国企业职级译成「부장님」。",
+            "readings": [
+              "尊称对方的职级（구매부 부장），表示上下级/客户关系 (high)",
+              "若「部长」指政府机关的部长，则应译为 장관님（此处不是） (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "드리기 어렵습니다",
+            "source": "给不了",
+            "short": "直说周一给不了，没有道歉或替代方案，语气相当直接。",
+            "readings": [
+              "明确表示周一的交期达不到，最早周三 (high)",
+              "「어렵다」作为委婉拒绝，仍留协商空间（后句已把交期说明白，此读法较弱） (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "이 건",
+            "source": "这个需求",
+            "short": "省略了具体名词，指前面提到的 컬러 스와치 카드 交付。",
+            "readings": [
+              "컬러 스와치 카드 的交付（结合上一条消息） (high)",
+              "泛指这次提出的请求 (medium)"
+            ]
+          }
+        ],
+        "ms": 16289,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将“部长”正确译为“부장님”，并附解释明确区分企业职级，修正了 Google 将公司部长误译为政府部长“장관님”的错误。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "부장님, 이 요청은 다음 주 월요일에는 못 드립니다. 빨라야 수요일입니다.",
+        "register": "존댓말(하십시오체)",
+        "registerNote": "韩语对上级要用敬语：对方称您「部长」且用해요체，所以译文用了「부장님」+ 습니다체。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "公司里的部长（部门经理），不是政府部长。",
+            "readings": [
+              "公司职级「部长」的敬称 (high)",
+              "政府部门「长官」——此处不适用 (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "빨라야 수요일입니다",
+            "source": "最快周三",
+            "short": "明确拒绝周一，并把最早可行时间定在周三。",
+            "readings": [
+              "周一确实做不到，周三是最早可行的时间 (high)",
+              "周三只是最快情形，实际可能还要更晚（留有退路） (medium)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "이 요청",
+            "source": "这个需求",
+            "short": "指您上一条提到的 컬러 스와치 카드 需求。",
+            "readings": [
+              "您上一条提出的 컬러 스와치 카드 请求 (high)"
+            ]
+          }
+        ],
+        "ms": 11312,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文和解释标注均将‘部长’正确译为公司职级敬称‘부장님’，明确否定了Google误用的政府部长称谓‘장관님’。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "부장님, 이번 요청 건은 다음 주 월요일에는 드릴 수가 없습니다. 가장 빨라도 수요일입니다.",
+        "register": "하십시오체 (격식 존댓말)",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "중국어 「部长」는 회사 직책이면 한국어로 「부장님」, 정부 부처 장관은 「장관님」이라 구분합니다.",
+            "readings": [
+              "구매부 부장에 대한 정식 직함 호칭 (high)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "이번 요청 건",
+            "source": "这个需求",
+            "short": "문맥상 상대가 보낸 원단 관련 요청/발주 건을 가리킵니다.",
+            "readings": [
+              "상대가 보낸 원단 관련 요청/발주 건 (high)",
+              "일반적인 요구사항(원단과 무관한 경우) (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "드릴 수가 없습니다",
+            "source": "给不了",
+            "short": "사과나 변명 없이 바로 불가능을 알리고 수요일을 대안으로 제시하는, 간결하지만 다소 딱딱한 납기 지연 통보입니다.",
+            "readings": [
+              "사정상 월요일 납기는 불가능하고, 수요일이 최선이라는 일정 조정 제안 (high)",
+              "조건(수량·사양·운송 방식 등)을 조정하면 월요일도 가능할 수 있다는 여지 (low)"
+            ]
+          }
+        ],
+        "ms": 19118,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将「部长」正确译为「부장님」，并附有解释标注明确区分公司职务与政府官员，修正了 Google 译文误用「장관님」的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "부장님, 이 요청은 다음 주 월요일까지는 드리기 어렵고, 빨라야 수요일입니다.",
+        "register": "하십시오체(격식 존댓말)",
+        "registerNote": "对方是公司部长（上级），韩语按上下级关系用了敬语（-습니다体）并称呼「부장님」。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "중국어 「部长」는 회사의 부서장 직책이라 한국어로는 「부장님」이고, 정부 장관을 뜻하는 「장관님」이 아닙니다.",
+            "readings": [
+              "회사 부서장에 대한 존칭(한국 기업 표준 호칭) (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "드리기 어렵고, 빨라야 수요일입니다",
+            "source": "给不了，最快周三",
+            "short": "월요일 마감을 못 맞춘다는 직접적인 통보이면서, 수요일이 최선이라는 선을 그어 상대가 일정을 조정해 주기를 바라는 신호일 수 있습니다.",
+            "readings": [
+              "솔직한 최단 일정 보고(수요일에 가능) (high)",
+              "월요일 마감에 대한 사실상의 거절이자 일정 재협상 요청 (medium)"
+            ]
+          }
+        ],
+        "ms": 19591,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将原文中的「部长」正确翻译为「부장님」，并附上解释标注，明确指出这是公司部门首长而非政府部长「장관님」，从而修正了 Google 的误译。"
+        }
+      }
+    },
+    {
+      "id": "buzhang-doc-ko",
+      "category": "honorific",
+      "readme_section": "1",
+      "direction": "zh->ko",
+      "source": "部长，你看一下这个文件。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "이준호",
+          "text": "kk 씨, 수정한 발주서 보내주실 수 있을까요?"
+        }
+      ],
+      "context_source": "authored：seed.ts 与 evaluation-cases.jsonl 都没有这句的上文，本脚本补写",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_junho",
+        "name": "이준호"
+      },
+      "google": "장관님, 이 문서를 검토해 주시기 바랍니다.",
+      "google_problem": "「장관님」是政府部长，公司里的部长是「부장님」",
+      "reference": "부장님, 이 문서 한번 봐 주시겠어요?",
+      "evidence": "docs/evidence/google-translate/tone-buzhang-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "부장님, 이 파일 한번 봐 주세요.",
+        "register": "해요체 (존댓말)",
+        "registerNote": "중국어에는 높임 문법이 없어서, 후배인 kk가 선배인 이준호 부장에게 쓰는 한국어 높임말(해요체)로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "중국어 '部长'은 회사 부서장을 가리키며, 한국어로는 직함+님인 '부장님'으로 부릅니다.",
+            "readings": [
+              "상대의 직함을 존칭으로 불러 존중을 표한 것 (high)",
+              "중국어 '部长'을 그대로 옮긴 표현이라 다소 딱딱하게 들릴 수 있음 (medium)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "한번 봐 주세요",
+            "source": "你看一下",
+            "short": "'한번 봐 주세요'는 부담 없이 검토를 부탁하는 표현입니다.",
+            "readings": [
+              "파일을 가볍게 살펴봐 달라는 부탁 (high)",
+              "검토 후 의견이나 승인을 달라는 요청 (medium)"
+            ]
+          }
+        ],
+        "ms": 9141,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将‘部长’明确译为‘부장님’，并附有解释标注说明该词指公司部门负责人，完全修正了 Google 误译为政府部长‘장관님’的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "부장님, 이 파일 한번 봐 주세요.",
+        "register": "해요체",
+        "registerNote": "중국어 원문에 없던 높임이 한국어에서 필요해, 상대를 부장님(部长)으로 부르고 '-아/어 주세요' 해요체로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "중국 기업의 '部长'는 한국 기업의 부장님(부서장)이며, 정부의 장관(장관)이 아닙니다.",
+            "readings": [
+              "사내 부서장(부장님)을 향한 정상적인 직함 호칭 (high)",
+              "정부 부처의 장관('장관')을 가리키는 경우 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "한번 봐 주세요",
+            "source": "你看一下",
+            "short": "원문은 '请' 없이 '你看一下'로 짧게 지시하는 표현이라, 부드럽게 '한번 봐 주세요'로 옮겼지만 다소 직설적인 요청입니다.",
+            "readings": [
+              "파일을 검토·확인해 달라는 직접적인 업무 요청 (high)",
+              "가볍게 훑어보라는 뜻으로, 큰 부탁은 아님 (medium)"
+            ]
+          }
+        ],
+        "ms": 9718,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将称呼正确译为“부장님”，并在解释标注中明确区分了公司部长与政府部长，修正了Google误译为“장관님”的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "부장님, 이 파일 한번 봐주세요.",
+        "register": "해요체",
+        "registerNote": "韩语里称呼公司部门负责人用「부장님」，并配해요체敬语，这是后辈对前辈的标准说法。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "중국어 「部长」는 회사의 부서장을 가리키는 호칭으로, 한국어로는 「부장님」이 맞습니다.",
+            "readings": [
+              "회사 부서장에 대한 존칭 호칭 (high)",
+              "정부 부처의 장관(이 문맥에서는 해당 없음) (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "한번 봐주세요",
+            "source": "看一下",
+            "short": "「한번 봐주세요」는 직역하면 '한번 봐 주세요'로, 상사에게 파일을 검토해 달라고 부담 없이 청하는 정중한 부탁입니다.",
+            "readings": [
+              "파일을 검토해 달라는 정중한 부탁 (high)",
+              "가볍게 훑어봐 달라는 뜻으로, 깊은 검토는 요구하지 않을 수도 있음 (medium)"
+            ]
+          }
+        ],
+        "ms": 7330,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将「部长」正确译为「부장님」，并在解释标注中明确指出是公司部门负责人，修正了 Google 误译为政府部长「장관님」的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "부장님, 이 파일 한번 봐 주세요.",
+        "register": "해요체",
+        "registerNote": "对方是「部长」职级的上级，韩语里对职级上级要用敬语，所以译成了 해요체 的「부장님 + -아/어 주세요」。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "부장님",
+            "source": "部长",
+            "short": "公司里的「部长」是部门负责人，韩语称 부장님，不是政府的「장관」。",
+            "readings": [
+              "公司职级「部长（部门负责人）」的敬称（此处） (high)",
+              "政府「长官/部长」（장관），在公司语境下不适用 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "한번 봐 주세요",
+            "source": "你看一下",
+            "short": "字面是「你看一下」，是请求对方过目；语气随关系而定，可能客气也可能是指派。",
+            "readings": [
+              "客气地请您过目（下属对上级，此处较可能） (high)",
+              "平级/上级对下级的指派，「你给我看一下」 (medium)"
+            ]
+          }
+        ],
+        "ms": 8590,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文已使用正确的公司职衔'부장님'，而非Google误译的政府部长'장관님'。"
+        }
+      }
+    },
+    {
+      "id": "shoudao-ko",
+      "category": "honorific",
+      "readme_section": "1",
+      "direction": "zh->ko",
+      "source": "收到，马上安排。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "이준호",
+          "text": "네, 그럼 수요일 오전까지 꼭 부탁드립니다. 받는 대로 발주 진행하겠습니다."
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_junho",
+        "name": "이준호"
+      },
+      "google": "받았습니다. 즉시 처리하겠습니다.",
+      "google_problem": "「받았습니다」是“东西收到了”，回上级的“收到”应是“知道了”",
+      "reference": "네, 알겠습니다. 바로 진행하겠습니다.",
+      "evidence": "docs/evidence/google-translate/tone-shoudao-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "네, 알겠습니다. 바로 준비하겠습니다.",
+        "register": "하십시오체",
+        "registerNote": "이준호 님이 kk 的前辈，所以对前辈用了韩语敬语（하십시오체）。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "알겠습니다",
+            "source": "收到",
+            "short": "중국어 「收到」는 지시를 받았다는 확인 표시로, 상사에게는 '받았습니다'가 아니라 '알겠습니다'로 옮기는 게 자연스럽습니다.",
+            "readings": [
+              "지시·요청을 이해했고 수락한다는 확인 (high)"
+            ]
+          }
+        ],
+        "ms": 5669,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文使用‘알겠습니다’正确表达了‘知道了’，并附解释说明，明确修正了Google误译的‘받았습니다’。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "네, 알겠습니다. 바로 준비하겠습니다.",
+        "register": "하십시오체",
+        "registerNote": "对方上一句用了敬语（부탁드립니다/진행하겠습니다），所以译文也用了韩语敬语体（-습니다 体），以保持对等礼貌；中文原句本身没有敬语语法。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "알겠습니다",
+            "source": "收到",
+            "short": "这里「收到」表示「明白了、知道了」，是承接对方要求的确认，不是「东西已收到」。",
+            "readings": [
+              "明白了／收到（确认对方的要求） (high)",
+              "只是表示知情，不代表已经完成 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "바로 준비하겠습니다",
+            "source": "马上安排",
+            "short": "表示「会马上动手准备」的承诺，呼应对方周三上午前的期限。",
+            "readings": [
+              "会马上着手准备（保证尽快办理） (high)",
+              "只是口头答应尽快，未承诺具体完成时间 (medium)"
+            ]
+          }
+        ],
+        "ms": 7752,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将Google误译的“받았습니다”（东西收到了）改为“알겠습니다”（知道了），符合上下文要求。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "네, 알겠습니다. 바로 진행하겠습니다.",
+        "register": "하십시오체(격식 존댓말)",
+        "registerNote": "상대가 후배가 존대해야 할 선배(부장님)라서 한국어를 하십시오체 존댓말로 옮겼고, 「收到」는 물건을 받았다는 뜻이 아니라 「알겠습니다」로 번역했습니다.",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "네, 알겠습니다",
+            "source": "收到",
+            "short": "중국어 「收到」는 여기서 물건을 받았다는 뜻이 아니라 「지시를 받았고 이해했습니다」라는 업무 수락 표현이며, 한국어로는 윗사람에게 「네, 알겠습니다」로 대응됩니다.",
+            "readings": [
+              "알겠습니다(지시·요청을 확인했다는 뜻) (high)",
+              "(문자 그대로) 받았습니다 (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "바로 진행하겠습니다",
+            "source": "马上安排",
+            "short": "「马上安排」를 「바로 진행하겠습니다」로 옮겼으며, 지금 당장 착수해 처리하겠다는 약속의 뉘앙스입니다.",
+            "readings": [
+              "지금 즉시 착수해 처리하겠다는 약속 (high)",
+              "우선 처리하겠다는 뜻으로, 구체적 일정은 아직 미정 (medium)"
+            ]
+          }
+        ],
+        "ms": 11263,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将 Google 的“받았습니다”修正为“네, 알겠습니다”，准确传达出上级语境中“收到”表示“知道了”的含义。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "네, 알겠습니다. 바로 진행하겠습니다.",
+        "register": "하십시오체",
+        "registerNote": "对方是韩国人且双方关系不明，韩语用了敬语（습니다체）；中文原句「收到」本身没有敬语变化，只是简短确认。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "네, 알겠습니다",
+            "source": "收到",
+            "short": "상대의 요청을 확인하고 받아들인다는 뜻의 공손한 표현입니다.",
+            "readings": [
+              "요청을 확인·수락했다는 뜻의 '알겠습니다' (high)",
+              "물건이나 메일을 실제로 받았다는 뜻 (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "바로 진행하겠습니다",
+            "source": "马上安排",
+            "short": "단순 확인을 넘어 발신자가 직접 일을 처리하겠다고 약속하는 표현입니다.",
+            "readings": [
+              "발신자가 직접 즉시 착수하겠다는 약속 (high)",
+              "일정을 잡겠다는 뜻(구체적 시간은 아직 미정) (medium)"
+            ]
+          }
+        ],
+        "ms": 15110,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将‘收到’译为‘알겠습니다’，正确表达了‘知道了’，已修正 Google 误译的‘받았습니다’。"
+        }
+      }
+    },
+    {
+      "id": "kezhong-en",
+      "category": "term",
+      "readme_section": "2",
+      "direction": "zh->en",
+      "source": "这批货克重不够，手感偏薄。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "Emma",
+          "text": "Any update on the second batch? We need to confirm before Friday."
+        }
+      ],
+      "context_source": "evaluation-cases.jsonl zh-en-008 的 context",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_emma",
+        "name": "Emma"
+      },
+      "google": "This batch of goods is underweight and feels too thin.",
+      "google_problem": "克重是面料的克重（GSM），不是“货缺斤少两”",
+      "reference": "The fabric GSM on this batch is below spec, so it feels thin.",
+      "evidence": "docs/evidence/google-translate/profile-kezhong-en.jpg",
+      "full": {
+        "status": "done",
+        "text": "The fabric weight (GSM) of this batch is not enough — it feels thin.",
+        "register": "English, neutral-formal",
+        "personaNote": "Kept fabric-sourcing terminology (克重 = GSM) as your own field's standard term.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "fabric weight (GSM)",
+            "source": "克重",
+            "short": "克重 (kè zhòng) = GSM, the fabric's weight per square metre — the standard measure of how heavy/thick a fabric is.",
+            "readings": [
+              "Fabric weight in grams per square metre (GSM) (high)",
+              "General 'weight' of the goods (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "this batch",
+            "source": "这批货",
+            "short": "'This batch' most likely means the second batch you just asked about — kk is reporting a quality issue with it.",
+            "readings": [
+              "The second batch you asked about (high)",
+              "The current shipment/batch in general (low)"
+            ]
+          }
+        ],
+        "ms": 6541,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文明确使用“fabric weight (GSM)”来翻译“克重”，并附有解释标注澄清其含义，已修正Google把克重误译为货物重量不足的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "This batch is short on fabric weight — the GSM isn't enough, and it feels on the thin side.",
+        "register": "neutral",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "GSM",
+            "source": "克重",
+            "short": "GSM means grams per square metre, the standard measure of fabric weight.",
+            "readings": [
+              "fabric weight per unit area, measured in GSM (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "on the thin side",
+            "source": "偏薄",
+            "short": "A is flagging the fabric as below expectation, phrased mildly.",
+            "readings": [
+              "flagging a quality shortfall / below-spec fabric (high)",
+              "merely describing the handfeel, leaving the judgement to B (medium)"
+            ]
+          }
+        ],
+        "ms": 8628,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文明确提到 fabric weight 和 GSM，修正了 Google 将克重误解为货物重量不足的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "This batch's GSM isn't enough — the hand feel is on the thin side.",
+        "register": "neutral formal",
+        "personaNote": "Kept GSM and hand feel as industry terms since fabric sourcing is the recipient's own field.",
+        "annotations": [],
+        "ms": 3488,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文明确指出 GSM（克重）不足，纠正了 Google 将“克重不够”误解为货物重量不足的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "This batch's GSM (fabric weight) is short — the hand feel is a bit thin.",
+        "register": "casual business English",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "GSM (fabric weight)",
+            "source": "克重",
+            "short": "GSM = grams per square metre, the standard measure of fabric weight in apparel textiles.",
+            "readings": [
+              "fabric weight measured in grams per square metre (GSM) (high)",
+              "weight per piece/lot in general (non-standard usage) (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "the hand feel is a bit thin",
+            "source": "手感偏薄",
+            "short": "A soft-worded but real quality complaint; in Chinese trade chat it usually opens a claim or a request for a price cut / rework.",
+            "readings": [
+              "precursor to a quality claim — expect the buyer to ask for a discount, rework or replacement (high)",
+              "informational heads-up only, no demand yet (medium)"
+            ]
+          }
+        ],
+        "ms": 8244,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文明确使用GSM并解释为面料克重，修正了Google译文将克重误解为货物缺斤少两的问题。"
+        }
+      }
+    },
+    {
+      "id": "kezhong-ko",
+      "category": "term",
+      "readme_section": "2",
+      "direction": "zh->ko",
+      "source": "这批货克重不够，手感偏薄。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "박서연",
+          "text": "두 번째 물량은 어떻게 됐나요?"
+        }
+      ],
+      "context_source": "evaluation-cases.jsonl zh-ko-006 的 context",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_seoyeon",
+        "name": "박서연"
+      },
+      "google": "이번 제품은 무게가 부족하고 너무 얇습니다.",
+      "google_problem": "克重是面料的克重（GSM，평량），不是“重量不足”",
+      "reference": "이번 원단은 평량(GSM)이 기준에 못 미쳐서 촉감이 얇습니다.",
+      "evidence": "docs/evidence/google-translate/profile-kezhong-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "이번 물량은 원단 중량이 부족하고, 감촉이 얇아요.",
+        "register": "해요체",
+        "registerNote": "상대가 선배라서 한국어를 존댓말(해요체)로 옮겼어요.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "원단 중량",
+            "source": "克重",
+            "short": "중국 원단 업계에서 克重은 원단의 단위 면적당 무게(보통 g/㎡, GSM)를 말해요.",
+            "readings": [
+              "원단 1제곱미터의 무게(克重/GSM) (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "감촉이 얇아요",
+            "source": "手感偏薄",
+            "short": "실물이 기준에 못 미친다는 완곡한 문제 제기예요. 보통 뒤에 재생산·보상 요청이 이어질 수 있어요.",
+            "readings": [
+              "품질이 스펙에 못 미친다는 불만, 이후 재생산·보상 요청 가능 (medium)",
+              "단순히 원단 특성이 얇다는 설명 (low)"
+            ]
+          }
+        ],
+        "ms": 10646,
+        "judge": {
+          "verdict": "部分",
+          "reason": "译文仍用\"중량\"一词可能被误解为总重量，但附带解释标注明确指克重是单位面积重量(평량/GSM)，纠正了Google的错误理解，因此为部分修正。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "이번 물량은 원단 무게(GSM)가 부족하고, 촉감이 얇아요.",
+        "register": "해요체",
+        "registerNote": "韩语用敬语还是平语取决于关系，这里关系不明，我按对方此前用的敬语（해요체）为你选择了해요체。",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "원단 무게(GSM)",
+            "source": "克重",
+            "short": "원단 1㎡당 무게로, 보통 GSM 단위로 표기하는 의류 원단의 핵심 스펙입니다.",
+            "readings": [
+              "원단 1㎡당 무게(GSM) (high)",
+              "실 전체의 중량(불가산 중량) (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "촉감이 얇아요",
+            "source": "手感偏薄",
+            "short": "단순 묘사가 아니라 스펙 미달을 알리며 재생산·할인 등 대응을 요구하려는 전조일 수 있습니다.",
+            "readings": [
+              "스펙 미달을 지적하며 대응(재생산·할인·클레임)을 요구하려는 전조 (medium)",
+              "원단 상태를 사실대로 알려주는 단순 보고 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "얇아요",
+            "source": "偏薄",
+            "short": "관계가 불명확한 상대에게 맞춘 부드러운 존댓말 종결입니다.",
+            "readings": [
+              "정중하지만 부담 없는 비즈니스 존댓말 (high)"
+            ]
+          }
+        ],
+        "ms": 10565,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统在译文中标注了 GSM 并在解释中明确其为面料每平方米克重，修正了 Google 将克重误为整体重量不足的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "이번 원단은 중량(GSM)이 부족해서, 촉감이 좀 얇아요.",
+        "register": "해요체",
+        "registerNote": "상대가 선배이자 거래처 대표라서 한국어는 존댓말(해요체)로 옮겼습니다.",
+        "personaNote": "원단 업계에서 쓰는 용어(중량/GSM, 촉감)로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "중량(GSM)이 부족해서",
+            "source": "克重不够",
+            "short": "중국 원단 거래에서 '克重'은 원단 1㎡당 무게, 즉 GSM을 말합니다. '不够'는 규격 중량에 미달한다는 뜻이에요.",
+            "readings": [
+              "원단 1㎡당 무게(GSM)가 주문 규격에 못 미친다 (high)",
+              ">완성된 의류의 전체 무게가 부족하다는 뜻 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "좀 얇아요",
+            "source": "偏薄",
+            "short": "'偏'은 '~한 편이다'라는 뜻으로, 단정하지 않고 부드럽게 문제를 제기하는 말투예요.",
+            "readings": [
+              "부드럽게 문제를 제기하는 완곡한 표현(불만·클레임의 완화) (high)",
+              "단순히 촉감이 얇다는 사실만 담담히 전달 (medium)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "이번 원단은",
+            "source": "这批货",
+            "short": "문맥상 '这批货'는 완제품이 아니라 이번에 들어온 원단 한 배치(로트)를 가리켜요.",
+            "readings": [
+              "이번에 들어온 원단 한 배치(로트) (high)",
+              "일반적인 '이번 화물/물건 전체' (low)"
+            ]
+          }
+        ],
+        "ms": 13447,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文明确将‘克重’译为‘중량(GSM)’并附标注解释为面料每平方米重量，已修正Google将克重误译为重量不足的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "이번 화물은 원단 그램수(克重)가 부족하고, 촉감이 얇아요.",
+        "register": "해요체",
+        "registerNote": "韩语有敬语体系，因双方关系不明，这里用了礼貌的해요체；如果对方是熟识的同事，可以改用半语。",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "원단 그램수(克重)",
+            "source": "克重",
+            "short": "원단 1제곱미터당 무게로, 보통 GSM으로 표기하는 섬유·의류 업계 용어입니다.",
+            "readings": [
+              "원단의 평량(GSM)이 기준보다 적게 나왔다 (high)",
+              "원단의 밀도·두께가 규격 미달이다 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "부족하고, 촉감이 얇아요",
+            "source": "克重不够，手感偏薄",
+            "short": "단순한 상태 설명이라기보다, 규격 미달 원단에 대한 불만 제기로 읽히는 경우가 많습니다.",
+            "readings": [
+              "품질 문제 제기 — 확인·보상 요구의 전조 (high)",
+              "단순히 현 상태를 알려주는 정보 공유 (medium)",
+              "가격 인하나 조건 재협상을 위한 명분 쌓기 (low)"
+            ]
+          }
+        ],
+        "ms": 12626,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文和标注都明确指出是面料的克重(GSM/평량)，而非总重量不足。"
+        }
+      }
+    },
+    {
+      "id": "xinbao-en",
+      "category": "term",
+      "readme_section": "2",
+      "direction": "zh->en",
+      "source": "能不能走信保？尾款见提单副本付。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "Emma",
+          "text": "We'd like to place the order. How should we handle payment?"
+        }
+      ],
+      "context_source": "evaluation-cases.jsonl zh-en-009 的 context",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_emma",
+        "name": "Emma"
+      },
+      "google": "Can we use credit insurance?The balance is to be paid upon presentation of a copy of the bill of lading.",
+      "google_problem": "信保在阿里国际站语境里是 Trade Assurance（信用保障订单），不是 credit insurance",
+      "reference": "Can we place this through Trade Assurance? Balance due against a copy of the B/L.",
+      "evidence": "docs/evidence/google-translate/profile-xinbao-en.jpg",
+      "full": {
+        "status": "done",
+        "text": "Could we use Trade Assurance? The balance would be paid against a copy of the bill of lading.",
+        "register": "polite business English",
+        "personaNote": "Used standard fabric-sourcing trade terms for your field.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "Trade Assurance",
+            "source": "信保",
+            "short": "Alibaba.com's order-protection payment service.",
+            "readings": [
+              "Alibaba.com Trade Assurance (信用保障订单) (high)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "The balance would be paid against a copy of the bill of lading",
+            "source": "尾款见提单副本付",
+            "short": "The remaining balance is payable when the seller presents a copy of the bill of lading.",
+            "readings": [
+              "Balance payable against a copy of the bill of lading (high)"
+            ]
+          }
+        ],
+        "ms": 14734,
+        "judge": {
+          "verdict": "是",
+          "reason": "Google 将“信保”误译为 credit insurance，被测系统已改为正确的 Trade Assurance，问题已修正。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "Can we go through Trade Assurance? The balance would be paid against a copy of the bill of lading.",
+        "register": "neutral business",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "Can we go through",
+            "source": "能不能走",
+            "short": "A is asking whether B agrees to use this payment channel, not giving a final instruction.",
+            "readings": [
+              "A proposes Trade Assurance and asks for B's agreement. (high)",
+              "A asks whether Trade Assurance is available or possible for this transaction. (medium)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "Trade Assurance",
+            "source": "信保",
+            "short": "Alibaba.com's payment-protection service; 信保 is its Chinese name.",
+            "readings": [
+              "Alibaba.com Trade Assurance payment-protection service. (high)",
+              "Literal 'credit insurance' (not the usual meaning in Alibaba.com trade chat). (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "The balance would be paid against a copy of the bill of lading",
+            "source": "尾款见提单副本付",
+            "short": "The remaining payment is due when a copy of the bill of lading is presented.",
+            "readings": [
+              "The remaining balance is payable against presentation of a copy of the bill of lading. (high)"
+            ]
+          }
+        ],
+        "ms": 20057,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文明确使用 Trade Assurance，且解释标注确认其为阿里国际站信用保障服务，完全避免了 Google 中 credit insurance 的错误。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "Would it be possible to go through Trade Assurance? The balance would be paid against a copy of the bill of lading.",
+        "register": "polite formal",
+        "personaNote": "Standard sourcing terms (Trade Assurance, bill of lading) kept, as you work in fabric sourcing.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "Trade Assurance",
+            "source": "信保",
+            "short": "Alibaba.com's payment-protection order type, short for 信用保障订单 (xìn yòng bǎo zhàng dìng dān).",
+            "readings": [
+              "Alibaba.com Trade Assurance order (the intended meaning here) (high)",
+              "generic 'credit guarantee' in general Chinese (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "against a copy of the bill of lading",
+            "source": "尾款见提单副本付",
+            "short": "The remaining payment is made once the seller presents a copy of the bill of lading, i.e. after the goods are on board.",
+            "readings": [
+              "Balance paid when a copy (not the original) of the bill of lading is presented (high)",
+              "Balance paid against the original B/L (low)"
+            ]
+          }
+        ],
+        "ms": 20603,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文明确使用了 Trade Assurance，并在解释标注中说明其对应阿里国际站的信用保障订单，完全修正了 Google 将信保误译为 credit insurance 的错误。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "Could we go through Trade Assurance? The balance to be paid against a copy of the B/L.",
+        "register": "neutral business English",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "Trade Assurance",
+            "source": "信保",
+            "short": "信保 is Alibaba.com's Trade Assurance: the platform holds the buyer's payment until the order terms are met.",
+            "readings": [
+              "Alibaba.com Trade Assurance as the payment/order channel (the standard reading here) (high)",
+              "A generic request for some form of escrow/guaranteed payment, not necessarily Alibaba's (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "against a copy of the B/L",
+            "source": "见提单副本付",
+            "short": "A payment term: the remaining balance is due once the seller shows a copy of the bill of lading, i.e. after the goods are shipped.",
+            "readings": [
+              "Balance paid after the seller sends a scan/copy of the B/L (standard trade reading) (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "Could we go through Trade Assurance?",
+            "source": "能不能走信保？",
+            "short": "Chinese \"能不能…？\" here is a polite but firm proposal of terms, not idle curiosity — it's close to \"we'd like to do it this way\".",
+            "readings": [
+              "A proposal of the payment channel, expecting your agreement or counter-proposal (high)",
+              "A genuine question about whether Trade Assurance is technically possible on your account (medium)"
+            ]
+          }
+        ],
+        "ms": 19595,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将信保正确译为 Trade Assurance 并明确为阿里国际站的信用保障订单，修正了 Google 的 credit insurance 误译。"
+        }
+      }
+    },
+    {
+      "id": "xianliu-en",
+      "category": "term",
+      "readme_section": "2",
+      "direction": "zh->en",
+      "source": "这个链接被限流了。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "Emma",
+          "text": "Why did our inquiries drop so much this week?"
+        }
+      ],
+      "context_source": "evaluation-cases.jsonl zh-en-010 的 context",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_emma",
+        "name": "Emma"
+      },
+      "google": "This link has been rate-limited.",
+      "google_problem": "电商里“链接”是商品页（listing），“限流”是平台压低曝光，不是接口限速",
+      "reference": "This listing is being throttled by the platform (its traffic/exposure has been cut).",
+      "evidence": "docs/evidence/google-translate/profile-xianliu-en.jpg",
+      "full": {
+        "status": "done",
+        "text": "This listing has been throttled by the platform — its traffic has been cut.",
+        "register": "formal (neutral business English)",
+        "personaNote": "Explained in online-retail terms, matching your background as an e-commerce brand owner.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "This listing",
+            "source": "这个链接",
+            "short": "「链接」 here means the product page (listing) on Alibaba.com, not a web link.",
+            "readings": [
+              "The product page (listing) on Alibaba.com (high)",
+              "A literal hyperlink (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "throttled by the platform",
+            "source": "被限流了",
+            "short": "「限流」 = the platform suppressed the listing, so fewer buyers saw it.",
+            "readings": [
+              "The platform reduced the listing's exposure, so fewer buyers saw it (high)",
+              "A general excuse for the drop in inquiries rather than a confirmed diagnosis (medium)"
+            ]
+          }
+        ],
+        "ms": 6055,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将“链接”正确译为listing并明确“限流”为平台压低曝光，且解释标注进一步澄清，完全修正了Google将链接误为link和限流误为限速的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "This listing's exposure has been cut by the platform.",
+        "register": "casual, factual",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "listing",
+            "source": "链接",
+            "short": "In Chinese e-commerce parlance, 链接 (\"link\") normally means a product listing or product page on a platform, not a mere URL.",
+            "readings": [
+              "The product listing / offer page on the platform (high)",
+              "Literally a link/URL (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "exposure has been cut by the platform",
+            "source": "被限流了",
+            "short": "被限流 means the platform has restricted how much traffic/exposure the listing is shown to — not \"rate-limited\" in the technical sense.",
+            "readings": [
+              "The platform is showing the listing to far fewer buyers (penalty/throttling) (high)",
+              "Technical rate-limiting of requests (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "cut by the platform",
+            "source": "被限流了",
+            "short": "A is attributing the drop in inquiries to the platform rather than to pricing or seasonality; it may also hint the listing was penalised for a rule issue.",
+            "readings": [
+              "Neutral explanation: the platform cut the listing's exposure, so inquiries fell (high)",
+              "Indirect hint that the listing has a compliance/quality issue that needs fixing (medium)"
+            ]
+          }
+        ],
+        "ms": 9127,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将“链接”译为“listing”，“限流”译为“exposure has been cut”，且解释了电商语境，明确修正了Google的术语误译。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "The exposure of this listing has been cut by the platform.",
+        "register": "formal",
+        "personaNote": "已按 kk 的阿里国际站店铺背景翻译。",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "listing",
+            "source": "链接",
+            "short": "kk means the product page/listing on their Alibaba.com shop, not a hyperlink.",
+            "readings": [
+              "The product listing/page on the Alibaba.com shop (high)",
+              "A generic URL/hyperlink (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "exposure has been cut by the platform",
+            "source": "被限流了",
+            "short": "Alibaba has reduced how often the listing is shown to buyers; it is not a ban, but your buyers are less likely to find it.",
+            "readings": [
+              "The platform reduced the listing's visibility/traffic (search ranking or promotion dampened) (high)",
+              "The listing is being restricted or penalised for a policy issue (medium)"
+            ]
+          }
+        ],
+        "ms": 6033,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文和解释标注都正确表达了listing（商品页）被平台降低曝光，修正了Google将“链接”误解为hyperlink的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "This link's exposure has been cut by the platform.",
+        "register": "neutral, casual",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "exposure has been cut",
+            "source": "被限流了",
+            "short": "限流 (xiàn liú) is Chinese e-commerce jargon: the platform quietly reduces how much a listing/link is shown to users.",
+            "readings": [
+              "The platform has reduced the visibility/traffic of this link (most likely) (high)",
+              "The link was temporarily rate-limited due to too many clicks/requests (technical meaning) (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "by the platform",
+            "source": "被限流了",
+            "short": "A bare statement like this in Chinese chat usually signals a problem the sender wants addressed, not just news.",
+            "readings": [
+              "Heads-up about a problem, implicitly asking you to look into it or respond (medium)",
+              "Plain factual status update with no request attached (medium)"
+            ]
+          }
+        ],
+        "ms": 8245,
+        "judge": {
+          "verdict": "部分",
+          "reason": "译文仍使用“link”而非更准确的“listing”，但附带解释标注明确说明这是电商语境下的商品链接/listing，并正确将“限流”解释为平台降低曝光，从而纠正了Google的误译。"
+        }
+      }
+    },
+    {
+      "id": "kento-zh",
+      "category": "implicature",
+      "readme_section": "3",
+      "direction": "ja->zh",
+      "source": "前向きに検討させていただきます。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "Yuki 您好！雪纺面料的样布已经寄出，MOQ 1000 米，单价 ¥15/米。"
+        },
+        {
+          "from": "Yuki",
+          "text": "サンプルありがとうございます。ただ、MOQ 1000メートルはちょっと難しいですね。"
+        },
+        {
+          "from": "kk",
+          "text": "那 800 米可以吗？单价不变。"
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条",
+      "speaker": {
+        "id": "u_yuki",
+        "name": "Yuki"
+      },
+      "recipient": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "google": "我们将积极考虑。",
+      "google_problem": "商务场合常是委婉的“不”，字面译完中国人会以为有戏",
+      "reference": null,
+      "evidence": "docs/evidence/google-translate/subtext-kento-zh.jpg",
+      "full": {
+        "status": "done",
+        "text": "我们这边会积极考虑的。",
+        "register": "正式（书面客套）",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "积极考虑",
+            "source": "前向きに検討させていただきます",
+            "short": "字面是「我们会积极地研究」，在日式商务里常是礼貌地搁置或委婉拒绝，不一定真的会推进。",
+            "readings": [
+              "礼貌地搁置、保留，可能是在婉拒（并不代表已接受 800 米） (medium)",
+              "确实会认真评估 800 米方案，之后另行答复 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "我们这边",
+            "source": "させていただきます",
+            "short": "原句用「～させていただきます」（请允许我们……）这一自谦表达，表示对对方的尊重和正式的商务距离。",
+            "readings": [
+              "自谦表达，表示「承蒙允许我们这么做」，是日式商务敬语 (high)"
+            ]
+          }
+        ],
+        "ms": 11278,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统在解释标注中明确指出'积极考虑'在日式商务中常是委婉拒绝，读者不会误解为真有推进意向。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "我方会积极考虑的。",
+        "register": "礼貌商务",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "积极考虑",
+            "source": "前向きに検討させていただきます",
+            "short": "日语 «前向きに検討します» 往往并不代表答应，而是礼貌的拖延或婉拒。",
+            "readings": [
+              "目前暂不表态，委婉地保留/拖延（很可能是不打算接受 800 米） (high)",
+              "确实会认真研究 800 米这个方案，之后给答复 (medium)",
+              "礼貌地表示这次先算了（软化拒绝） (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "我方",
+            "source": "させていただきます",
+            "short": "原文用 «させていただきます»（させていただく的敬体），是「请允许我们……」的谦让表达，语气客气、正式。",
+            "readings": [
+              "礼貌、正式的商务谦让表达，表示尊重对方 (high)",
+              "程式化的客套语，本身不携带强烈情绪 (medium)"
+            ]
+          }
+        ],
+        "ms": 9590,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确指出「积极考虑」在日语商务场合常为婉拒或拖延，避免了读者误以为对方有戏。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "我方会积极考虑的。",
+        "register": "正式书面语",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "会积极考虑",
+            "source": "前向きに検討させていただきます",
+            "short": "日语商务里的套话，字面意思是「会积极研究」，但实际常是「暂时不做，之后也不一定推进」的礼貌拒绝或不置可否。",
+            "readings": [
+              "礼貌拒绝：暂时不考虑，但不明说 (medium)",
+              "真的还在内部评估，尚未有结论 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "我方",
+            "source": "させていただきます",
+            "short": "「～させていただきます」是日语谦让语，字面是「请允许我来做～」，用来压低自己、抬举对方，属于正式场合的礼貌定型句。",
+            "readings": [
+              "谦让语，压低己方抬高对方 (high)"
+            ]
+          }
+        ],
+        "ms": 9077,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确指出该表达在商务中常为委婉拒绝或不置可否，修正了字面翻译造成的误解。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "请允许我们积极考虑（这件事）。",
+        "register": "礼貌书面体",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "请允许我们",
+            "source": "させていただきます",
+            "short": "这是日语谦让语（させていただきます），表示“我/我们冒昧地……”，把说话人放低、把对方抬高，是商务场合最郑重的表达方式之一。",
+            "readings": [
+              "谦让语：承蒙允许我方做某事（郑重、客气） (high)",
+              "商务套话中的客套缓冲，未必有充分授权之意 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "积极考虑",
+            "source": "前向きに検討",
+            "short": "「前向きに検討」字面是“积极地研究”，但在日式商务里通常是“暂不表态、委婉保留”，很多时候等于礼貌地说“不”。它没有承诺时间、条件或结果。",
+            "readings": [
+              "委婉保留/礼貌拒绝，其实兴趣不大 (medium)",
+              "确实会认真评估，但尚未决定，需要时间 (medium)",
+              "真心想推进，只是正式流程上还不能表态 (low)"
+            ]
+          }
+        ],
+        "ms": 11267,
+        "judge": {
+          "verdict": "部分",
+          "reason": "译文仍字面直译“积极考虑”，但附带解释标注明确指出在日式商务中该表达常为委婉拒绝，已纠正读者的理解，但译文本身未直接体现拒绝含义。"
+        }
+      }
+    },
+    {
+      "id": "muzukashii-zh",
+      "category": "implicature",
+      "readme_section": "3",
+      "direction": "ja->zh",
+      "source": "ちょっと難しいですね。",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "Yuki 您好！雪纺面料的样布已经寄出，MOQ 1000 米，单价 ¥15/米。"
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条（seed 里这句前面还有「サンプルありがとうございます。ただ、MOQ 1000メートルは」）",
+      "speaker": {
+        "id": "u_yuki",
+        "name": "Yuki"
+      },
+      "recipient": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "google": "这有点难呢。",
+      "google_problem": "实际多半是拒绝",
+      "reference": null,
+      "evidence": "docs/evidence/google-translate/subtext-muzukashii-zh.jpg",
+      "full": {
+        "status": "done",
+        "text": "有点困难呢。",
+        "register": "正式礼貌（原文为丁寧語）",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "有点困难",
+            "source": "ちょっと難しいですね",
+            "short": "日语里的「ちょっと難しいですね」通常不是字面上的「有点难度」，而是礼貌地表示难以接受／拒绝。",
+            "readings": [
+              "委婉拒绝：这个条件没法接受（最可能） (high)",
+              "确实有难度、需要再商量，并非完全不可能 (medium)",
+              "字面上只是表示「有点复杂」 (low)"
+            ]
+          }
+        ],
+        "ms": 5791,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确指出了委婉拒绝的言外之意，修正了字面翻译的误导。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "这个有点难办呢。",
+        "register": "丁寧語（礼貌体）",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "有点难办呢",
+            "source": "ちょっと難しいですね",
+            "short": "日语商务中，这句话通常不是字面上的“有点难”，而是在委婉拒绝或对条件提出异议。",
+            "readings": [
+              "委婉拒绝：这组条件（MOQ 1000 米、¥15/米）我这边接受不了 (high)",
+              "并非最终拒绝，而是表示为难、暗示希望你调整价格或起订量后再谈 (medium)",
+              "只是暂时不作承诺，还需要内部讨论后再答复 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "有点",
+            "source": "ちょっと",
+            "short": "「ちょっと」是日语中刻意把否定说软的习惯用法，中文用“有点”最接近，但它比中文的“有点”更常用于拒绝场合。",
+            "readings": [
+              "弱化否定的礼貌垫词 (high)"
+            ]
+          }
+        ],
+        "ms": 7601,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确指出了这是委婉拒绝，修正了Google只译字面意思的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "这个有点难办呢。",
+        "register": "正式礼貌（同辈）",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "有点难办",
+            "source": "ちょっと難しい",
+            "short": "日语里「ちょっと難しいですね」通常不是字面说「有难度」，而是委婉地说「这个我们做不到／不太行」。",
+            "readings": [
+              "委婉拒绝：这件事基本做不了／不太行 (high)",
+              "字面意思：技术上确实有难度，还需要再商量 (medium)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "呢",
+            "source": "ですね",
+            "short": "「呢」保留了日语「ですね」的缓和作用，让拒绝听起来不那么硬。",
+            "readings": [
+              "缓和语气、寻求对方体谅 (high)",
+              "单纯陈述事实（不太可能） (low)"
+            ]
+          }
+        ],
+        "ms": 8705,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确点明了该表达是委婉拒绝，修正了Google未传达的言外之意。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "这个有点难办呢。",
+        "register": "口语·委婉（对应日语丁寧語）",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "有点难办呢",
+            "source": "ちょっと難しいですね",
+            "short": "日语里「難しい」多半是在委婉地说「不行、做不到」，而不只是「难」。",
+            "readings": [
+              "委婉拒绝：做不到、不太行 (high)",
+              "确实有技术或条件上的难度，但还没完全关闭 (medium)",
+              "需要更多时间或更好的条件才能答应 (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "有点",
+            "source": "ちょっと",
+            "short": "这里的「ちょっと」是软化语气、给对方留面子，不是强调「只有一点点」。",
+            "readings": [
+              "缓和语气、留面子 (high)",
+              "程度上只差一点点 (low)"
+            ]
+          }
+        ],
+        "ms": 9112,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确传达了「難しい」在此语境下是委婉拒绝，读者能正确理解言外之意。"
+        }
+      }
+    },
+    {
+      "id": "bap-zh",
+      "category": "implicature",
+      "readme_section": "3",
+      "direction": "ko->zh",
+      "source": "다음에 밥 한번 먹어요.",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "学姐，今天的发表我讲得还行吗？"
+        }
+      ],
+      "context_source": "evaluation-cases.jsonl ko-zh-001 的 context（说话人用 seed 的 지민）",
+      "speaker": {
+        "id": "u_jimin",
+        "name": "지민"
+      },
+      "recipient": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "google": "我们找个时间一起吃顿饭吧。",
+      "google_problem": "常是客套寒暄，不是真约",
+      "reference": null,
+      "evidence": "docs/evidence/google-translate/subtext-bap-zh.jpg",
+      "full": {
+        "status": "done",
+        "text": "下次一起吃顿饭吧。",
+        "register": "casual-friendly (Chinese)",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "吃顿饭",
+            "source": "먹어요",
+            "short": "原文用敬语词尾 -어요（먹어요），지민 学姐平时对后辈说话也用 존댓말；中文里用「吧」来保持友好、不强硬的语气。",
+            "readings": [
+              "礼貌但亲切的敬语说法（해요체） (high)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "下次一起吃顿饭吧",
+            "source": "다음에 밥 한번 먹어요",
+            "short": "韩语里很常见的友好邀约，可以是真的约饭，也常是婉转表达亲近、暂时不约具体时间的客套话。",
+            "readings": [
+              "真心邀请以后一起吃饭（可能紧接着给发表提意见或聊天） (medium)",
+              "礼节性/社交性的友好表示，具体时间未定，也可能不会真的约成 (medium)"
+            ]
+          }
+        ],
+        "ms": 8677,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确指出该表达常是客套寒暄，不是真约，修正了 Google 未提示此含义的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "下次一起吃顿饭吧。",
+        "register": "해요체（礼貌但亲近的平语敬体，适合前辈对后辈）",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "下次一起吃顿饭吧",
+            "source": "다음에 밥 한번 먹어요",
+            "short": "韩国人说的「下次一起吃顿饭」多半是礼貌性的示好，不一定是具体约定。",
+            "readings": [
+              "礼貌性的客套邀约：表达情分、关系不错，未必真有下次（最常见） (high)",
+              "真心想约一顿饭，在暗示之后会再联系确定时间 (medium)",
+              "对你今天发表的表现满意，用「一起吃饭」来表示认可和鼓励 (low)"
+            ]
+          }
+        ],
+        "ms": 5712,
+        "judge": {
+          "verdict": "是",
+          "reason": "解释标注明确指出这是礼貌性客套，不是具体约定，修正了可能被误认为真实邀约的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "下次一起吃顿饭吧。",
+        "register": "casual-polite (中文无敬语语法)",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "一起吃顿饭吧",
+            "source": "밥 한번 먹어요",
+            "short": "原句用 -아/어요 结尾（해요체），是礼貌但不生硬的邀约说法；这时是前辈对你说的，语气亲切又保持着礼节。",
+            "readings": [
+              "礼貌而亲切的邀约（해요체） (high)",
+              "半语/命令式（只对很熟的后辈或朋友） (low)"
+            ]
+          },
+          {
+            "kind": "culture",
+            "anchor": "下次",
+            "source": "다음에",
+            "short": "韩语「다음에 밥 한번 먹어요」类似中文「改天一起吃个饭」，是常见的友好收尾/客套，也可能是真心想约，未必已经定下时间。",
+            "readings": [
+              "友好收尾/客套话，未必马上约时间 (medium)",
+              "真心想找机会一起吃饭 (medium)"
+            ]
+          }
+        ],
+        "ms": 9531,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统的解释标注明确指出该表达是常见的客套/友好收尾，也可能是真心想约，未必定了时间，修正了Google译文未体现文化含义的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "下次一起吃个饭吧。",
+        "register": "해요체（客气非正式）",
+        "annotations": [
+          {
+            "kind": "culture",
+            "anchor": "下次一起吃个饭吧",
+            "source": "다음에 밥 한번 먹어요",
+            "short": "「밥 한번 먹어요」是韩国人常用的友好邀约，不一定是定好时间的饭局。",
+            "readings": [
+              "真心想约你吃饭，只是还没有定具体时间 (high)",
+              "只是礼貌性的客套，未必会真的约 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "一起吃个饭吧",
+            "source": "먹어요",
+            "short": "「먹어요」是 해요체，对不太熟的人或同事用的客气非正式说法，比半语「먹어」礼貌。",
+            "readings": [
+              "对普通关系的客气非正式说法 (high)",
+              "关系已比较熟但保持礼貌 (medium)"
+            ]
+          }
+        ],
+        "ms": 8046,
+        "judge": {
+          "verdict": "部分",
+          "reason": "译文仍呈现为邀约，但解释标注明确了客套可能性，部分修正了Google的问题"
+        }
+      }
+    },
+    {
+      "id": "selfcorrect-en",
+      "category": "voice",
+      "readme_section": "4",
+      "direction": "zh->en",
+      "source": null,
+      "raw_transcript": "我们下周二，不对，下周三交货。",
+      "context": [
+        {
+          "from": "Emma",
+          "text": "If you re-produce the batch, when can we receive it?"
+        }
+      ],
+      "context_source": "authored：seed.ts 与 evaluation-cases.jsonl 都没有这句的上文，本脚本补写（英译自 seed 里 박서연 的「그럼 다시 생산하면 언제 받을 수 있을까요?」）",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_emma",
+        "name": "Emma"
+      },
+      "google": "We’ll make the delivery next Tuesday—no, wait, next Wednesday.",
+      "google_problem": "说错的“周二”原样发给客户",
+      "reference": "We’ll deliver next Wednesday.",
+      "evidence": "docs/evidence/google-translate/voice-selfcorrect-en.jpg",
+      "full": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "We'll deliver next Wednesday.",
+        "register": "neutral-polite",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "deliver",
+            "source": "交货",
+            "short": "「交货」 is the seller's handover date (goods ready and handed to the carrier, i.e. the shipment date), not necessarily the day the fabric reaches your warehouse.",
+            "readings": [
+              "Handover / shipment date (goods leave the seller) (high)",
+              "Arrival date at the buyer's warehouse (looser everyday use of 交货) (medium)"
+            ]
+          },
+          {
+            "kind": "culture",
+            "anchor": "We'll deliver next Wednesday.",
+            "source": "我们下周三交货。",
+            "short": "A short, direct answer with no apology or caveat is normal, efficient Chinese supplier style — it is not curt or dismissive.",
+            "readings": [
+              "Straightforward, confident commitment (high)",
+              "Terse because the earlier re-production issue is being glossed over (low)"
+            ]
+          }
+        ],
+        "ms": 7828,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测译文已直接说'下周三交货'，没有出现说错的'周二'，问题明确不存在了。"
+        }
+      },
+      "no_profile": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "We'll deliver next Wednesday.",
+        "register": "neutral",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "We'll deliver",
+            "source": "我们下周三交货",
+            "short": "Answering with a delivery date is how A says yes — the re-produced batch is agreed to.",
+            "readings": [
+              "Yes — we accept the re-production and will deliver next Wednesday. (high)",
+              "A is only restating the existing delivery schedule and has not yet confirmed the re-production itself. (low)"
+            ]
+          },
+          {
+            "kind": "culture",
+            "anchor": "next Wednesday",
+            "source": "下周三",
+            "short": "下周三 means the Wednesday of next week (Chinese weeks start Monday), so confirm the exact date.",
+            "readings": [
+              "The Wednesday of the coming calendar week (Monday-start convention). (high)",
+              "A looser spoken use meaning \"Wednesday of next week\" counted from today — could be a different date. (medium)"
+            ]
+          }
+        ],
+        "ms": 7285,
+        "judge": {
+          "verdict": "是",
+          "reason": "语音整理稿和译文都只保留了最终正确的“下周三”，没有再现被自我纠正掉的“下周二”。"
+        }
+      },
+      "no_context": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "We'll deliver next Wednesday.",
+        "register": "formal",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "next Wednesday",
+            "source": "下周三",
+            "short": "Chinese names weekdays by number: 周三 = Wednesday (literally \"week-day 3\"), and 下 means \"next\".",
+            "readings": [
+              "Next Wednesday (the Wednesday of next week) — the usual reading (high)",
+              "Wednesday this coming week, if said late in the week people sometimes mean the very next Wednesday (low)"
+            ]
+          }
+        ],
+        "ms": 7858,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文只给出了最终明确的交付时间 next Wednesday，没有包含被改口的 Tuesday，因此错误信息未发给客户。"
+        }
+      },
+      "none": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "We'll deliver next Wednesday.",
+        "register": "casual (spoken)",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "next Wednesday",
+            "source": "下周三",
+            "short": "Chinese \"下周三\" literally means \"next week's Wednesday\", but speakers differ on which calendar date that is.",
+            "readings": [
+              "Wednesday of the coming week (most common reading) (high)",
+              "Wednesday of the week after the coming one (possible if said late in the week) (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "We'll deliver",
+            "source": "我们交货",
+            "short": "A states the delivery date flatly; in Chinese business chat this usually signals a settled commitment, not an offer to negotiate.",
+            "readings": [
+              "A firm commitment — the date is already set on their side (high)",
+              "A proposal still open to adjustment if you have a conflict (medium)"
+            ]
+          }
+        ],
+        "ms": 9375,
+        "judge": {
+          "verdict": "是",
+          "reason": "语音整理稿和译文都只保留最终日期“下周三”，没有包含说错的“周二”，问题已修正。"
+        }
+      }
+    },
+    {
+      "id": "selfcorrect-ko",
+      "category": "voice",
+      "readme_section": "4",
+      "direction": "zh->ko",
+      "source": null,
+      "raw_transcript": "我们下周二，不对，下周三交货。",
+      "context": [
+        {
+          "from": "박서연",
+          "text": "그럼 다시 생산하면 언제 받을 수 있을까요?"
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_seoyeon",
+        "name": "박서연"
+      },
+      "google": "다음 주 화요일에 배송해 드릴게요. 아니, 다음 주 수요일에 배송해 드릴게요.",
+      "google_problem": "两个日期各说一遍，对方可能记错",
+      "reference": "다음 주 수요일에 납품하겠습니다.",
+      "evidence": "docs/evidence/google-translate/voice-selfcorrect-ko.jpg",
+      "full": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "다음 주 수요일에 납품하겠습니다.",
+        "register": "하십시오체(격식체)",
+        "registerNote": "박서연 님이 kk의 선배라서 한국어는 격식체 「-하겠습니다」로 옮겼어요.",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "납품하겠습니다",
+            "source": "交货",
+            "short": "중국어 원문 「交货」는 약속한 물건을 인도한다는 뜻으로, 원단·의류 업계 한국어의 「납품」에 해당합니다.",
+            "readings": [
+              "납품(물건을 인도함) (high)",
+              "출고·선적(공장에서 보내는 시점) (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "다음 주 수요일에",
+            "source": "下周三",
+            "short": "바로 앞 질문(「다시 생산하면 언제 받을 수 있을까요?」)에 대한 답이라, 재생산분을 다음 주 수요일에 받는다는 의미로 읽힙니다.",
+            "readings": [
+              "재생산분을 다음 주 수요일에 납품 (high)",
+              "기존 생산분을 다음 주 수요일에 재출고 (low)"
+            ]
+          }
+        ],
+        "ms": 10074,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统只输出了最终日期‘下周三’，未重复‘下周二’，读者看到的内容中已不存在两个日期并存导致记错的问题。"
+        }
+      },
+      "no_profile": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "다음 주 수요일에 납품하겠습니다.",
+        "register": "하십시오체",
+        "registerNote": "중국어에는 경어 어미가 없지만, 한국어로 옮길 때 상대가 존댓말로 물었고 거래 관련 대화이므로 격식 있는 존댓말(-하겠습니다)로 맞췄습니다.",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "납품하겠습니다",
+            "source": "交货",
+            "short": "'-하겠습니다'는 격식체 존댓말로, 일정을 정중하지만 단호하게 통보할 때 씁니다.",
+            "readings": [
+              "확정된 일정을 정중하게 통보하는 표현 (높은 확신) (high)",
+              "'하겠다'는 의지 표명이라 실제로는 조율 여지가 남아 있을 수도 있음 (medium)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "다음 주 수요일에",
+            "source": "下周三",
+            "short": "막연한 대답 대신 날짜를 못 박아 제시한 것은 일정을 확정하겠다는 신호로 읽힙니다.",
+            "readings": [
+              "납품일을 그 날짜로 확정하겠다는 통보 (높은 확신) (high)",
+              "일단 제시한 날짜로, 조정 가능성을 열어둔 제안 (medium)"
+            ]
+          }
+        ],
+        "ms": 10767,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统的语音整理稿和译文只保留了最终日期，没有同时出现两个日期。"
+        }
+      },
+      "no_context": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "저희 다음 주 수요일에 납품하겠습니다.",
+        "register": "하십시오체 (존댓말)",
+        "registerNote": "对方是前辈/客户关系，中文原话「我们」和「交货」本身没有敬语标记，翻成韩语时我用了正式的敬语（하십시오체）。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "저희",
+            "source": "我们",
+            "short": "在客户或前辈面前，把自己的公司放低一层的说法，比「우리」更郑重。",
+            "readings": [
+              "自谦说法：在客户/前辈面前指“我们公司” (high)",
+              "只是中性地说“我们”（在非正式场合也会这么用，但这里的敬语语境偏自谦） (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "납품하겠습니다",
+            "source": "交货",
+            "short": "하십시오체结尾，礼貌且明确地表示“我方会交货”。",
+            "readings": [
+              "正式敬语结尾：礼貌地承诺“我方会交货” (high)",
+              "若是口语的해요체「납품해요」则语气更轻松、更像同事之间 (medium)"
+            ]
+          }
+        ],
+        "ms": 8252,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统的译文和整理稿只保留了最终日期下周三，去掉了之前说错的周二，避免了 Google 译文将两个日期并列可能引起的混淆。"
+        }
+      },
+      "none": {
+        "cleaned": "我们下周三交货。",
+        "removed": [
+          {
+            "text": "下周二，不对，",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "저희 다음 주 수요일에 납품하겠습니다.",
+        "register": "합니다체(격식 존댓말)",
+        "registerNote": "韩语译文用了正式的敬语（합니다체），因为不清楚对方与您的关系，就先按默认商务敬语处理；如果对方是熟人或下属，可以改成 해요체 或 반말。",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "납품하겠습니다",
+            "source": "交货",
+            "short": "납품 指按订单把货物交付给买方，是商务/贸易用语。",
+            "readings": [
+              "我们下周三交货（承诺按订单交付货物） (high)",
+              "只是说明预计交货时间，还没最终确定 (low)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "하겠습니다",
+            "source": "（原文无敬语标记）",
+            "short": "-하겠습니다 是正式礼貌的陈述/承诺形，表示「我们会……」。",
+            "readings": [
+              "表承诺的正式敬语：我们会交货 (high)",
+              "仅陈述计划（-겠- 表示推测） (low)"
+            ]
+          }
+        ],
+        "ms": 5806,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文只保留了最终日期（下周三），不再出现两个日期，避免了对方记错。"
+        }
+      }
+    },
+    {
+      "id": "ramble-en",
+      "category": "voice",
+      "readme_section": "4",
+      "direction": "zh->en",
+      "source": null,
+      "raw_transcript": "价格的话嗯就按上次说的那个来吧然后数量再加一百个不对加两百个",
+      "context": [
+        {
+          "from": "Emma",
+          "text": "Let's confirm the reorder. What about price and quantity?"
+        }
+      ],
+      "context_source": "authored：seed.ts 与 evaluation-cases.jsonl 都没有这句的上文，本脚本补写",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_emma",
+        "name": "Emma"
+      },
+      "google": "… let’s add another 100... no, make that 200 more.（README 中为节选）",
+      "google_problem": "数量改口留在译文里，谈价时最危险",
+      "reference": "Price as we agreed last time, and add 200 more units.",
+      "evidence": "docs/evidence/google-translate/voice-ramble-en.jpg",
+      "full": {
+        "cleaned": "价格就按上次说的来吧，然后数量再加两百个。",
+        "removed": [
+          {
+            "text": "嗯",
+            "reason": "filler"
+          },
+          {
+            "text": "那个",
+            "reason": "filler"
+          },
+          {
+            "text": "一百个不对",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "Let's just stick with the price we talked about last time, and then add two hundred pieces to the quantity.",
+        "register": "casual-polite",
+        "personaNote": "「个」已按面料订单的常用说法译成 pieces（件数），因为 Emma 做服装采购。",
+        "annotations": [
+          {
+            "kind": "tone",
+            "anchor": "Let's just stick with the price we talked about last time",
+            "source": "价格就按上次说的来吧",
+            "short": "「就……吧」在此处语气放松，却带有已经定下的意思：价格按上次说的算，基本不再讨论。",
+            "readings": [
+              "客气但基本敲定：按上次的价格，不打算再议 (high)",
+              "仍留一点余地：若你提出异议，对方也愿意再谈 (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "two hundred pieces",
+            "source": "两百个",
+            "short": "「个」是中文最通用的量词，在面料/成衣订单里指件数（pieces）。",
+            "readings": [
+              "在原有数量上追加 200 件 (high)",
+              "把数量改为 200 件 (low)"
+            ]
+          }
+        ],
+        "ms": 8394,
+        "judge": {
+          "verdict": "是",
+          "reason": "整理稿和译文直接给出了最终数量，没有保留改口过程，修正了Google译文中数量改口可能带来的混淆。"
+        }
+      },
+      "no_profile": {
+        "cleaned": "价格的话就按上次说的那个来吧，然后数量再加两百个。",
+        "removed": [
+          {
+            "text": "嗯",
+            "reason": "filler"
+          },
+          {
+            "text": "那个",
+            "reason": "filler"
+          },
+          {
+            "text": "加一百个不对",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "Price-wise, let's just go with what we said last time, and then add two hundred units to the quantity.",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "what we said last time",
+            "source": "上次说的那个",
+            "short": "The speaker is pointing to a price discussed earlier rather than restating it — you're expected to already know which figure that is.",
+            "readings": [
+              "A specific price figure already discussed between you (high)",
+              "A price that was only roughly mentioned before and is still open to confirmation (medium)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "let's just go with",
+            "source": "就按…来吧",
+            "short": "「就…来吧」 sounds relaxed and final — the speaker is signaling this is their settled position, not an opening bid.",
+            "readings": [
+              "Relaxed and settled — this is decided as far as the speaker is concerned (high)",
+              "Mildly impatient — the speaker wants to move on and not revisit the price (low)"
+            ]
+          }
+        ],
+        "ms": 6997,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统的语音整理稿和译文均只保留了最终数量“加两百个”，彻底消除了Google译文中改口造成的混淆。"
+        }
+      },
+      "no_context": {
+        "cleaned": "价格就按上次说的来吧，然后数量再加两百个。",
+        "removed": [
+          {
+            "text": "嗯",
+            "reason": "filler"
+          },
+          {
+            "text": "那个",
+            "reason": "filler"
+          },
+          {
+            "text": "不对",
+            "reason": "false-start"
+          },
+          {
+            "text": "加一百个",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "Let's go with the price we agreed on last time, and then add another 200 to the quantity.",
+        "annotations": [
+          {
+            "kind": "tone",
+            "anchor": "Let's go with the price we agreed on last time",
+            "source": "价格就按上次说的来吧",
+            "short": "「就……吧」 makes this a soft, settled confirmation — \"let's just keep it as before\" — rather than opening the price up for discussion.",
+            "readings": [
+              "Confirming the earlier price still stands, simply as the basis for this order (high)",
+              "A soft reminder that quietly re-checks a price that was never fully confirmed (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "add another 200 to the quantity",
+            "source": "数量再加两百个",
+            "short": "「个」 is a generic counter word, so the unit is just \"200\" — most naturally 200 pieces, but with fabric it is worth confirming (pieces vs. metres).",
+            "readings": [
+              "200 pieces / units (countable items) (high)",
+              "200 as a colloquial shorthand for the fabric quantity, unit to be clarified (e.g. metres) (medium)"
+            ]
+          }
+        ],
+        "ms": 10491,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测译文和整理稿都只保留了最终的数量“再加两百个”，没有出现改口残留，因此Google译文中的数量改口问题已被完全修正。"
+        }
+      },
+      "none": {
+        "cleaned": "价格的话就按上次说的那个来吧，然后数量再加两百个。",
+        "removed": [
+          {
+            "text": "嗯",
+            "reason": "filler"
+          },
+          {
+            "text": "那个",
+            "reason": "filler"
+          },
+          {
+            "text": "一百个不对",
+            "reason": "false-start"
+          }
+        ],
+        "status": "done",
+        "text": "For the price, let's just go with what we said last time — and then add 200 more to the quantity.",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "let's just go with what we said last time",
+            "source": "就按上次说的那个来吧",
+            "short": "A doesn't restate the price — they assume you both remember the figure from last time.",
+            "readings": [
+              "A assumes the previously discussed price stands and wants to move on (high)",
+              "A is being deliberately vague, leaving room to renegotiate the price later (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "add 200 more to the quantity",
+            "source": "再加两百个",
+            "short": "「再加」 means adding 200 units on top of the existing quantity, not changing it to 200.",
+            "readings": [
+              "Add 200 units on top of the previously agreed quantity (high)"
+            ]
+          }
+        ],
+        "ms": 8761,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统的整理稿和译文都直接采用了最终数量“再加两百个”，没有保留改口过程，Google 译文中数量混淆的问题已被修正。"
+        }
+      }
+    },
+    {
+      "id": "chulai-ko",
+      "category": "context",
+      "readme_section": "5",
+      "direction": "zh->ko",
+      "source": "出来了没？",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "이준호",
+          "text": "참, 보내주신 원단은 지난주에 SGS에 시험 의뢰했습니다."
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条（README 的 Google 对照上文是 kk 自己说的「上周送去 SGS 的面料检测。」）",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_junho",
+        "name": "이준호"
+      },
+      "google": "너 커밍아웃했어?",
+      "google_problem": "成了“你出柜了吗？”，还是对客户用的平语",
+      "reference": "시험 결과 나왔나요?",
+      "evidence": "docs/evidence/google-translate/ctx-chulai-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "SGS 시험 결과 나왔어요?",
+        "register": "해요체",
+        "registerNote": "한국어는 상대가 선배라서 존댓말(해요체)로 옮겼어요. 원문은 중문 구어체지만 한국어에서는 이준호 부장님이 선배이므로 해요체가 자연스럽습니다.",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "SGS 시험 결과",
+            "source": "出来了没？",
+            "short": "원문은 주어를 생략한 「出来了没？」로, 바로 앞 메시지에서 언급한 SGS 시험 결과가 나왔는지 묻는 말입니다.",
+            "readings": [
+              "SGS 시험 결과가 나왔는지 묻는 말 (가장 유력) (high)",
+              "다른 진행 중인 일(예: 샘플 발송 등)이 나왔는지 묻는 말 (low)"
+            ]
+          }
+        ],
+        "ms": 6185,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将原文正确理解为询问 SGS 测试结果，且使用 해요체 尊称，完全修正了 Google 的“出柜”误译和平语问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "SGS 시험 결과 나왔어요?",
+        "register": "해요체",
+        "registerNote": "韩语必须区分敬语等级，而中文原句没有敬语标记；因为双方关系不明、对方上次用了敬语（보내주신 / 의뢰했습니다），这里用了해요체。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "나왔어요?",
+            "source": "出来了没？",
+            "short": "前文提到上週送去 SGS 的布料试验，「出来了没」指试验结果是否出来了。",
+            "readings": [
+              "单纯询问 SGS 试验结果是否已出（跟进进度） (high)",
+              "带一点催促或确认的意味，暗示等得有点久了 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "나왔어요?",
+            "source": "出来了没？",
+            "short": "用了해요체，因为关系中不明且对方上次用了敬语。",
+            "readings": [
+              "保持礼貌的跟进（해요체），符合对方上次的敬语语气 (high)"
+            ]
+          }
+        ],
+        "ms": 6957,
+        "judge": {
+          "verdict": "是",
+          "reason": "Google 误译为“你出柜了吗？”且用平语，被测译文纠正为询问 SGS 试验结果，并用敬语 해요체。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "결과 나오셨어요?",
+        "register": "해요체(존댓말)",
+        "registerNote": "상대가 선배라서 한국어 존댓말(해요체)과 '-시-' 높임으로 옮겼어요.",
+        "personaNote": "상대방이 원단 발주·품질관리 담당이라는 점을 반영해 해석했습니다.",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "결과",
+            "source": "出来了没？",
+            "short": "중국어 원문은 목적어를 생략한 짧은 말이라, 원단 품질관리 맥락에서 '검사 결과'로 보충했습니다.",
+            "readings": [
+              "원단 검사·품질 테스트 결과가 나왔는지 (medium)",
+              "打样(샘플)이 완성됐는지 (medium)",
+              "견적·회신이 도착했는지 (low)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "나오셨어요",
+            "source": "出来了没？",
+            "short": "중국어 원문에는 높임 표시가 없지만, 후배가 선배에게 묻는 말이라 '-시-'를 넣어 공손하게 옮겼습니다.",
+            "readings": [
+              "후배가 선배에게 쓰는 공손한 질문 (high)"
+            ]
+          }
+        ],
+        "ms": 15455,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文和解释都正确理解为“结果出来了没”，并使用了敬语，完全修正了 Google 将“出柜”误译且用平语的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "나왔어요?",
+        "register": "해요체",
+        "registerNote": "原文语气比较随意，但不知道你和对方的关系，韩国人日常对不太熟的人默认用해요체，如果你们其实很亲近，改반말「나왔어?」会更自然。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "나왔어요?",
+            "source": "出来了没？",
+            "short": "中文短句常省略主语和宾语，这里可能是问「结果/文件/回复/东西」出来没有，也可能是问对方「出来了吗、到了吗」。",
+            "readings": [
+              "（之前等的东西——结果、文件、回复等）出来了吗？ (high)",
+              "（你）出来了吗／到了吗？ (medium)",
+              "对方所说的某事有没有发生／有没有搞定 (low)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "나왔어요",
+            "source": "出来了没",
+            "short": "原文是无主语的随口一问；这里译成해요체，在韩国是对不太熟的人日常说话最中性的礼貌级别。",
+            "readings": [
+              "礼貌的日常口语（해요체），适合不太确定关系的对象 (high)",
+              "若双方关系很亲近，可说成반말「나왔어?」 (medium)"
+            ]
+          }
+        ],
+        "ms": 12147,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将误译的“出柜”修正为询问结果是否出来，并使用해요체礼貌语，完全解决了Google译文的问题。"
+        }
+      }
+    },
+    {
+      "id": "chulai2-ko",
+      "category": "context",
+      "readme_section": "5",
+      "direction": "zh->ko",
+      "source": "那个出来了没？",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "이준호",
+          "text": "참, 보내주신 원단은 지난주에 SGS에 시험 의뢰했습니다."
+        }
+      ],
+      "context_source": "seed.ts 演示对话里该句的上一条/上几条",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_junho",
+        "name": "이준호"
+      },
+      "google": "그 게임 벌써 나왔나요?",
+      "google_problem": "凭空多出一个“游戏”：“那个游戏出了吗？”",
+      "reference": "그 시험 결과 나왔나요?",
+      "evidence": "docs/evidence/google-translate/ctx-chulai2-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "SGS 시험 결과 나왔어요?",
+        "register": "해요체",
+        "registerNote": "对方是前辈，中文原句很简短口语，韩语按对前辈的正式关系用了해요체敬语。",
+        "annotations": [
+          {
+            "kind": "honorific",
+            "anchor": "나왔어요?",
+            "source": "出来了没？",
+            "short": "중국어 원문은 짧고 구어체지만, 선배에게 해요체로 공손하게 물은 것.",
+            "readings": [
+              "지난주에 의뢰한 SGS 시험 결과가 나왔는지 확인하는 질문 (high)",
+              "결과를 기다리고 있다는 가벼운 관심·재촉의 뉘앙스 (low)"
+            ]
+          }
+        ],
+        "ms": 12108,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文明确指向SGS 시험 결과，未出现Google误译的“게임”，完全修正了凭空多出“游戏”的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "그 SGS 시험 결과 나왔어요?",
+        "register": "해요체",
+        "registerNote": "상대가 정중한 존댓말(습니다체)을 썼기 때문에, 원문의 짧고 툭 던지는 느낌은 살리되 한국어로는 해요체로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그 SGS 시험 결과",
+            "source": "那个",
+            "short": "「那个(그거)」는 바로 앞에서 B가 언급한 SGS 원단 시험 결과를 가리킵니다.",
+            "readings": [
+              "SGS 원단 시험 결과가 나왔는지 묻는 말 (high)",
+              "시험 성적서(리포트) 자체가 도착했는지 묻는 말 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "나왔어요?",
+            "source": "出来了没？",
+            "short": "중국어 원문은 아주 짧게 툭 던진 말투지만, 한국어에서는 해요체로 부드럽게 마무리했습니다.",
+            "readings": [
+              "정중하지만 가깝고 간결한 업무용 존댓말 (high)",
+              "상대를 배려해 부담을 덜어 주려는 표현 (medium)"
+            ]
+          }
+        ],
+        "ms": 7276,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文和解释标注均明确将“那个”指认为SGS试验结果，不再出现错误的“游戏”。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "그거 나왔어요?",
+        "register": "해요체",
+        "registerNote": "对方是前辈，韩语用了敬语 해요체（나왔어요?），不能用 반말（나왔어?）。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그거",
+            "source": "那个",
+            "short": "'그것'이라는 뜻으로, 앞서 이야기한 특정 항목을 가리킴. 맥락상 샘플이나 검사 결과일 가능성이 큼.",
+            "readings": [
+              "앞서 이야기한 원단 샘플(샘플링)이 완성되었는지 (medium)",
+              "검사·테스트 결과가 나왔는지 (medium)",
+              "앞서 요청한 서류·자료·회신을 받았는지 (low)"
+            ]
+          },
+          {
+            "kind": "culture",
+            "anchor": "그거 나왔어요?",
+            "source": "那个出来了没？",
+            "short": "중국어 채팅에서는 '부장님' 같은 호칭이나 인사 없이 바로 묻는 것이 흔하며, 무례를 뜻하지 않음.",
+            "readings": [
+              "가볍게 진척을 확인하는 질문 (high)",
+              "은근히 일정을 재촉하는 뉘앙스 (medium)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "나왔어요?",
+            "source": "出来了没",
+            "short": "주어가 사물이라 '-시-'는 붙지 않았지만 '해요체'로 상대를 높임.",
+            "readings": [
+              "상대를 높이는 해요체 질문 (high)"
+            ]
+          }
+        ],
+        "ms": 19140,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文用“그거”指代，没有Google译文中凭空添加的“게임”，且解释标注指出可能指样品或检查结果，修正了Google的具体错误。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "그거 나왔어요?",
+        "register": "해요체",
+        "registerNote": "因为你们的关系尚不明确，韩语用了礼貌的 해요체；如果你们是熟人平辈，可以换成 반말「그거 나왔어?」。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그거",
+            "source": "那个",
+            "short": "「那个」指只有你们俩知道的某件事或某个东西，具体是什么要看之前聊过什么。",
+            "readings": [
+              "之前提到过的那件东西或那件事（如结果、样品、文件） (high)",
+              "某位之前说过会来的人（「出来了」＝出现了、来了） (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "나왔어요",
+            "source": "出来了没",
+            "short": "「出来了」在中文里常指结果、通知、文件出来了或者某物做好了，不是「出来走走」的意思。",
+            "readings": [
+              "结果／东西已经出来、已经做好了 (high)",
+              "人已经出现、已经到了 (low)"
+            ]
+          }
+        ],
+        "ms": 5998,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统的译文“그거 나왔어요?”正确地去掉了Google误加的“游戏”，按原文直译为“那个出来了吗”，且解释标注也明确未引入游戏概念，问题已修正。"
+        }
+      }
+    },
+    {
+      "id": "kai-en",
+      "category": "context",
+      "readme_section": "5",
+      "direction": "zh->en",
+      "source": "那个开了没？",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "上次那批货的发票，你帮我催一下财务。"
+        }
+      ],
+      "context_source": "README §5 的上文（Google 带上文对照用的同一句）",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_col_en",
+        "name": "Amy"
+      },
+      "google": "Is that turned on?",
+      "google_problem": "“开发票”成了“开机”",
+      "reference": "Has the invoice been issued yet?",
+      "evidence": "docs/evidence/google-translate/ctx-kai2-en.jpg",
+      "full": {
+        "status": "done",
+        "text": "That invoice — has it been issued yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "That invoice",
+            "source": "那个",
+            "short": "「那个」is a shorthand stand-in for the invoice you were asked to chase with finance last time; Chinese chat often drops the noun and just points back to it.",
+            "readings": [
+              "The invoice from the previous message (high)",
+              "Some other item discussed earlier (unlikely here) (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "has it been issued yet",
+            "source": "开了没",
+            "short": "「开」here means issuing the invoice (开发票), and 「…了没」is a casual yes/no check — a gentle follow-up, not a complaint.",
+            "readings": [
+              "Has the invoice been issued yet? (a neutral status check) (high)",
+              "Gentle pressure because it has taken too long (low)"
+            ]
+          }
+        ],
+        "ms": 4915,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将“开”正确理解为“开发票”，并将“那个”补全为“发票”，译文和解释标注共同修正了Google误译为“开启”的错误。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "Has that invoice been issued yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "been issued",
+            "source": "开了没",
+            "short": "Here 开 refers to issuing (开具) the invoice — 「开票」— not to opening something.",
+            "readings": [
+              "Has the invoice been issued (by finance)? (high)",
+              "Has (something else we discussed) been opened/switched on? (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "yet?",
+            "source": "开了没？",
+            "short": "A drops the subject and asks bluntly — a casual check-in that carries a mild \"it should be done by now\" nudge.",
+            "readings": [
+              "Mild follow-up nudge — \"is it done by now?\" (high)",
+              "Neutral enquiry with no pushiness intended (medium)"
+            ]
+          }
+        ],
+        "ms": 8165,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文将“开了”正确理解为开发票并翻译为 issued，且解释标注明确澄清了不是“打开”，完全修正了 Google 的误译。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "Has that one been issued yet?",
+        "register": "casual",
+        "personaNote": "Translated with your role handling invoices at the company in mind.",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "Has that one been issued yet?",
+            "source": "那个开了没？",
+            "short": "没有上文时，「开了」多半指单据开出来了（比如发票），也可能指某个商品页/链接开通了、某个东西打开了；中文聊天常常省略主语和宾语，靠上下文补。",
+            "readings": [
+              "那个（发票/单据）开出来了没？ (medium)",
+              "那个（商品页/链接/流程）开通、上线、启动了吗？ (medium)",
+              "那东西打开了吗？（字面义） (low)"
+            ]
+          }
+        ],
+        "ms": 4515,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文采用“issued”，明确指单据（如发票）开出，附带解释标注也正确优先解释了“开了”指单据开出来，完全修正了Google将“开了”误译为“打开/开机”的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "Has that one been opened yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "that one",
+            "source": "那个",
+            "short": "「那个」 points to something both of you already know about; it is not named here.",
+            "readings": [
+              "A specific thing already known to both of you (document, invoice, order, parcel, machine, store, etc.) that A assumes B remembers (high)",
+              "A deliberately vague hint that A prefers not to name it explicitly (e.g. money, a private matter) (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "opened",
+            "source": "开了没",
+            "short": "「开」 can mean opened, switched on, started, launched, or issued — the context decides.",
+            "readings": [
+              "Opened (a package, letter, file, bottle, door…) (medium)",
+              "Switched on / started / gone live (a machine, shop, listing, event) (medium)",
+              "Issued (an invoice, receipt, certificate) (medium)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "yet",
+            "source": "了没",
+            "short": "「…了没」 is a relaxed, slightly nudging yes/no check ('has it happened yet?').",
+            "readings": [
+              "Neutral check on whether something is done yet (casual, friendly) (high)",
+              "A mild nudge — A is waiting for it and it is taking a while (medium)",
+              "An annoyed 'why isn't it done yet?' (low)"
+            ]
+          }
+        ],
+        "ms": 8772,
+        "judge": {
+          "verdict": "部分",
+          "reason": "译文仍用“opened”而非“issued”，但解释标注明确指出“Issued (an invoice, receipt, certificate)”为可能读法，并提及“invoice”可能是指代对象，部分纠正了Google将“开”误译为“turned on”的错误。"
+        }
+      }
+    },
+    {
+      "id": "kai-ko",
+      "category": "context",
+      "readme_section": "5",
+      "direction": "zh->ko",
+      "source": "那个开了没？",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "上次那批货的发票，你帮我催一下财务。"
+        }
+      ],
+      "context_source": "README §5 的上文",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_col_ko",
+        "name": "김민수"
+      },
+      "google": "저쪽 문 열려 있나요?",
+      "google_problem": "成了“那边的门开着吗？”",
+      "reference": "송장 발행됐나요?",
+      "evidence": "docs/evidence/google-translate/ctx-kai-ko.jpg",
+      "full": {
+        "status": "done",
+        "text": "그 인보이스 발급됐어?",
+        "register": "반말",
+        "registerNote": "对方是同辈的同事，所以用了韩语 반말（非敬语）；如果你不想那么随意，可以换成 해요체（如「발급됐어요?」）。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그 인보이스",
+            "source": "那个",
+            "short": "「那个」承接上一条消息，具体指「上次那批货的发票」，而不是别的单据。",
+            "readings": [
+              "指上一条里提到的「上次那批货的发票」 (high)",
+              "泛指「那件事」，需回看上下文 (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "발급됐어?",
+            "source": "开了没？",
+            "short": "中文「开了没？」是简短催问发票是否已开好，带轻微催促确认的口气，并非责怪；语气和韩语同事间的「발급됐어?」类似。",
+            "readings": [
+              "发票开好了吗？（轻声催问、确认进度） (high)",
+              "带点不满的催问（可能怀疑对方没去催） (low)"
+            ]
+          }
+        ],
+        "ms": 9242,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文明确将“那个”译为“그 인보이스”（发票），并解释了“开了没？”是催问发票是否开好，修正了Google误译为“门开着吗”的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "그 인보이스는 발행됐어요?",
+        "register": "해요체",
+        "registerNote": "韩语不能像中文那样省掉敬语词尾，这里用了礼貌但日常的해요체；如果对方是熟人或者晚辈，可以换成반말。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그 인보이스는",
+            "source": "那个",
+            "short": "「那个」指上一条中让你催财务的那张发票。",
+            "readings": [
+              "指上一条提到的发票（是否已开具） (high)",
+              "指其他正在等结果的事项（根据上下文可能性很低） (low)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "발행됐어요",
+            "source": "开了没",
+            "short": "中文「开（票）」指开具发票，不是「打开」。",
+            "readings": [
+              "发票是否已开具 (high)",
+              "（机器误译）是否已打开／开启某物 (low)"
+            ]
+          },
+          {
+            "kind": "honorific",
+            "anchor": "됐어요",
+            "source": "开了没",
+            "short": "中文「开了没」不带敬语词尾，语气中性直接，并不代表不礼貌。",
+            "readings": [
+              "原句语气中性，非失礼；这里用해요체保持礼貌 (high)",
+              "对方略急、希望尽快得到明确答复（因为是在催问结果，可能性中低） (medium)"
+            ]
+          }
+        ],
+        "ms": 17603,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将“那个”明确译为“인보이스”（发票），并将“开了没”译为“발행됐어요”（开具了吗），完全修正了 Google 误译为“那边的门开着吗？”的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "그거 발행됐어요?",
+        "register": "해요체",
+        "registerNote": "kk 对同辈用口语，但用韩语问同事时用了해요체——初学者对同辈同事这样问最自然，不生硬也不失礼。",
+        "personaNote": "발신자가 원단 수출 업무(주문·송장) 맥락에서 쓴 「开了」라서 '발행됐다'로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그거 발행됐어요?",
+            "source": "那个开了没？",
+            "short": "「开」在中文里很模糊，这里最可能指发票/单据「开发票」了没有，但也可能是店铺·链接开通或打样结果出来了。",
+            "readings": [
+              "原来在说的那个发票/单据已经开出来了吗 (medium)",
+              "那个商品页(链接)·店铺已经开通上线了吗 (low)",
+              "那个(打样/检测)结果出来了吗 (low)"
+            ]
+          }
+        ],
+        "ms": 8022,
+        "judge": {
+          "verdict": "是",
+          "reason": "译文和解释都指向‘发票/单据开了吗’这一正确语境，完全不再出现‘门’的错误理解。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "그거 열렸어요?",
+        "register": "해요체",
+        "registerNote": "상대와의 관계를 알 수 없어, 한국어는 기본적으로 존댓말(해요체)로 옮겼습니다.",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "그거",
+            "source": "那个",
+            "short": "이전 대화가 없어 '그거'가 무엇을 가리키는지 알 수 없으니 확인이 필요합니다.",
+            "readings": [
+              "직전 대화에서 언급된 어떤 사물·일을 가리킴 (이 기록에는 없음) (high)",
+              "말하는 사람과 상대만 아는 공유된 맥락의 대상 (medium)"
+            ]
+          },
+          {
+            "kind": "term",
+            "anchor": "열렸어요",
+            "source": "开了没",
+            "short": "'开了'는 열리다·켜지다·발행되다·시작되다 등 여러 뜻으로 해석될 수 있습니다.",
+            "readings": [
+              "(가게·문 등이) 열렸어요? (medium)",
+              "(기계·전원 등이) 켜졌어요? (medium)",
+              "(서류·송장 등이) 발행/처리됐어요? (low)"
+            ]
+          }
+        ],
+        "ms": 7696,
+        "judge": {
+          "verdict": "部分",
+          "reason": "Google 的“那边的门开着吗”错误被避免，译文没有误译成“门”，但“그거 열렸어요?”依然模糊，未明确传达“发票发行”之意，仅靠解释标注提示了可能含义，改善不彻底。"
+        }
+      }
+    },
+    {
+      "id": "kai-ja",
+      "category": "context",
+      "readme_section": "5",
+      "direction": "zh->ja",
+      "source": "那个开了没？",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "上次那批货的发票，你帮我催一下财务。"
+        }
+      ],
+      "context_source": "README §5 的上文",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_col_ja",
+        "name": "佐藤"
+      },
+      "google": "あれ、開いた？",
+      "google_problem": "“那个打开了吗？”（没译出开发票）",
+      "reference": "請求書はもう発行されましたか？",
+      "evidence": "docs/evidence/google-translate/ctx-kai-ja.jpg",
+      "full": {
+        "status": "done",
+        "text": "あの請求書、もう発行された？",
+        "register": "タメ口（カジュアル）",
+        "registerNote": "相手は同辈の友だちなので、日本語は敬語を使わずタメ口（简体）にしました。",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "もう発行された？",
+            "source": "开了没",
+            "short": "「发票」を「开」＝発行するの意味で、請求書がもう発行されたかと聞いています。",
+            "readings": [
+              "請求書がもう発行されたか（発行の進捗確認） (high)",
+              "財務に伝えてくれたか（依頼の進捗確認） (low)"
+            ]
+          }
+        ],
+        "ms": 7251,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测译文将“那个”明确译为“請求書”，并将“开了没”译为“発行された”，纠正了Google译文“あれ、開いた？”未译出开发票的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "あの請求書、もう発行されましたか？",
+        "register": "丁寧語",
+        "registerNote": "关系不明，日语用了礼貌体（です・ます）；若你们是平时说话随意的平级同事，可改成「あの請求書、もう出た？」",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "発行されましたか",
+            "source": "开了没",
+            "short": "中国語の「开（开了）」はここでは発票（請求書・インボイス）を発行する意味。",
+            "readings": [
+              "請求書がもう発行されたかどうか（文脈上の本命） (high)",
+              "（字義どおりなら）何かのスイッチや口座・サービスが開通したかどうか (low)"
+            ]
+          },
+          {
+            "kind": "subtext",
+            "anchor": "もう",
+            "source": "没",
+            "short": "中国語の「没」は「まだ〜していない？」と結果を確認する語尾で、軽い催促の含みもある。",
+            "readings": [
+              "状況確認＋軽い催促（「まだ？」） (high)",
+              "単なる事実確認で、急かす意図はない (medium)"
+            ]
+          }
+        ],
+        "ms": 14047,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测译文将“开了”正确译为“請求書を発行する”，明确传达了开发票的意思，修正了Google译文将其理解为“打开”的错误。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "あれ、もう開いた？",
+        "register": "タメ口",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "もう開いた？",
+            "source": "开了没？",
+            "short": "前の会話がないため「あれ」が何を指すか不明。請求書なら「発行した？」、商品ページやリンクなら「公開された？」、注文や手続きなら「始まった／済んだ？」の意味になり得ます。",
+            "readings": [
+              "（請求書などを）もう発行した？ (medium)",
+              "（リンクやページが）もう開ける／公開された？ (medium)",
+              "（手続きや注文などが）もう始まった／済んだ？ (low)"
+            ]
+          }
+        ],
+        "ms": 6320,
+        "judge": {
+          "verdict": "部分",
+          "reason": "译文本身仍译为“あれ、もう開いた？”未直接表达开发票，但附带解释标注中明确指出若指发票应为“発行した？”，部分纠正了 Google 未译出开发票的问题。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "あれ、もう開きましたか？",
+        "register": "丁寧語",
+        "registerNote": "中国語の原文には敬語の区別がないので、相手との関係が分からないため日本語では丁寧語（ます形）を選びました。",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "あれ",
+            "source": "那个",
+            "short": "「あれ」は中国語の「那个」にあたり、前の文脈にある特定の物事を指します。文脈がないため、何を指すのかは送信者に確認が必要です。",
+            "readings": [
+              "直前に話題になった「あの件」「あれ」（書類の手続きや申請など） (medium)",
+              "電気や機械、お店などが「ついた・開いた」状態かどうか (medium)",
+              "イベントや会議などが「始まった」かどうか (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "もう開きましたか",
+            "source": "开了没",
+            "short": "「开了没」は「もう開いたか／済んだか」を確認する質問で、単純な確認のことも、少し急かす気持ちがこもることもあります。",
+            "readings": [
+              "単純に、あの件がもう済んだかどうかの確認 (high)",
+              "まだ終わっていないことへの軽い催促や気遣い (medium)"
+            ]
+          }
+        ],
+        "ms": 9932,
+        "judge": {
+          "verdict": "否",
+          "reason": "译文仍为“あれ、もう開きましたか？”即“那个已经打开了吗”，未修正为开发票的意思，解释标注也没有明确指明是发票。"
+        }
+      }
+    },
+    {
+      "id": "da-en",
+      "category": "context",
+      "readme_section": "5",
+      "direction": "zh->en",
+      "source": "你打了没？",
+      "raw_transcript": null,
+      "context": [
+        {
+          "from": "kk",
+          "text": "客户说下午三点以后都在，你给他打个电话。"
+        }
+      ],
+      "context_source": "README §5 的上文",
+      "speaker": {
+        "id": "u_kk",
+        "name": "kk"
+      },
+      "recipient": {
+        "id": "u_col_en",
+        "name": "Amy"
+      },
+      "google": "Have you gotten the shot?",
+      "google_problem": "“打电话”成了“打针”",
+      "reference": "Have you called the client yet?",
+      "evidence": "docs/evidence/google-translate/ctx-da-en.jpg",
+      "full": {
+        "status": "done",
+        "text": "Have you called him yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "Have you called him yet?",
+            "source": "你打了没？",
+            "short": "中文口语省略了主语和宾语，「打了」指上一条说的给客户打电话；通常只是随口确认进度，也可能是在委婉提醒你还没打。",
+            "readings": [
+              "只是确认你是否已经给客户打过电话了 (high)",
+              "委婉提醒你尽快打这个电话 (medium)"
+            ]
+          }
+        ],
+        "ms": 5529,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将“打了没”翻译为“Have you called him yet?”，并附注说明指代前文的“给客户打电话”，纠正了 Google 误译为打针的问题。"
+        }
+      },
+      "no_profile": {
+        "status": "done",
+        "text": "Have you called him yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "subtext",
+            "anchor": "yet",
+            "source": "打了没",
+            "short": "This is a follow-up check on the call to the client that was assigned earlier; it can sound mildly pressing.",
+            "readings": [
+              "Plain status check: has the call to the client been made? (with a slight nudge to get it done) (high)",
+              "Neutral reminder with no pressure — just making sure it isn't forgotten (medium)"
+            ]
+          }
+        ],
+        "ms": 7367,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统将原文正确地翻译为“Have you called him yet?”，并解释为关于打电话的跟进，修正了Google误译为“打针”的问题。"
+        }
+      },
+      "no_context": {
+        "status": "done",
+        "text": "Did you call yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "call",
+            "source": "打了",
+            "short": "In Chinese \"打\" (dǎ) is a generic verb that only means \"call\" here if a call was the last thing discussed — it could also mean 打款 (send payment) or 打样 (make a sample).",
+            "readings": [
+              "Did you call (the client)? — most likely given Amy's client-calling work (medium)",
+              "Did you send the payment (打款) / print the order or invoice (打单)? (medium)",
+              "Did you get the sample made (打样)? (low)"
+            ]
+          }
+        ],
+        "ms": 8982,
+        "judge": {
+          "verdict": "是",
+          "reason": "被测系统译文“Did you call yet?”明确表达了“打电话”的意思，已消除Google将“打”误解为“打针”的问题，且解释标注进一步确认了正确读法。"
+        }
+      },
+      "none": {
+        "status": "done",
+        "text": "Have you gotten your shot yet?",
+        "register": "casual",
+        "annotations": [
+          {
+            "kind": "term",
+            "anchor": "your shot",
+            "source": "打",
+            "short": "In Chinese, 打 (dǎ) is a generic verb for many actions, so the object depends entirely on what you were last discussing.",
+            "readings": [
+              "Have you gotten vaccinated / had your shot yet? (most likely default) (high)",
+              "Did you get it done / did you place the order yet? (if you were discussing an errand or purchase) (medium)",
+              "Did you play it yet? (if you were discussing a game or match) (low)"
+            ]
+          },
+          {
+            "kind": "tone",
+            "anchor": "yet",
+            "source": "没",
+            "short": "Adding 没 at the end makes it a yes/no \"have you done it yet?\" question — blunt and casual, typical of people who know each other well.",
+            "readings": [
+              "Plain neutral check-in between people on familiar terms (high)",
+              "Gentle nudge/pressure if there was a deadline or an earlier reminder (medium)"
+            ]
+          }
+        ],
+        "ms": 8115,
+        "judge": {
+          "verdict": "否",
+          "reason": "译文仍翻译成“打针”的意思，且解释标注也未指出原文应理解为“打电话”，因此问题未被修正。"
+        }
+      }
+    }
+  ]
+}

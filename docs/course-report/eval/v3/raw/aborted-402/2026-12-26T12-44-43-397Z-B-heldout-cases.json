@@ -1,0 +1,588 @@
+{
+  "condition": "B",
+  "variant": null,
+  "model": "deepseek-flash",
+  "fast_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "cases_file": "heldout-cases.jsonl",
+  "cases_sha256": "0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823",
+  "at": "2026-12-26T12:44:43.398Z",
+  "summary": {
+    "register": {
+      "n": 3,
+      "sum": 2
+    },
+    "meaning": {
+      "n": 9,
+      "sum": 8.5
+    },
+    "glossary": {
+      "n": 6,
+      "sum": 2
+    },
+    "annotation_recall": {
+      "n": 6,
+      "sum": 0
+    },
+    "multiple_readings": {
+      "n": 6,
+      "sum": 0
+    }
+  },
+  "results": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 0.5
+      },
+      "output": "선생님, 수정본은 학교 시스템에 업로드했습니다. 제4장은 수정한 부분이 많습니다. 한번 봐 주시면 감사하겠습니다.",
+      "status": "done",
+      "register": "하십시오체 (격식 존댓말)",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "선생님",
+          "source": "老师",
+          "short": "중국에서 「老师」는 학교 선생님뿐 아니라 지도교수·지도 선생님을 부르는 정식 호칭이라, 한국어 「선생님」으로 옮겼습니다.",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "한번 봐 주시면 감사하겠습니다",
+          "source": "麻烦您过目",
+          "short": "「过目」는 윗사람이 문서를 훑어봐 주는 것을 높여 이르는 말로, 한국어로는 「한번 봐 주시면 감사하겠습니다」처럼 공손하게 옮깁니다.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "제4장은 수정한 부분이 많습니다",
+          "source": "第四章改得比较多",
+          "short": "제4장을 크게 고쳤다는 점을 먼저 알려, 검토하실 때 양해를 구하는 뉘앙스가 담겨 있습니다.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "번역과 설명에서 '선생님'을 사용했으며 교수님이라고 해야 한다는 의미는 전달되지 않음."
+        },
+        {
+          "score": 1,
+          "reason": "번역문과 설명을 통해 수정본 업로드, 제4장 수정 많음, 검토 요청이 공손하게 전달됨."
+        }
+      ],
+      "ms": 17777
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {
+        "register": false,
+        "meaning": 1
+      },
+      "output": "先輩、こちらの資料、まだもう少し残っているのですが、お渡しするのを2時間遅らせてもいいですか？",
+      "status": "done",
+      "register": "丁寧語（です・ます）",
+      "registerNote": "因为 u2 是你的前辈，日语用了敬体（です・ます）并称呼对方为「先輩」。",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "先輩",
+          "source": "师兄",
+          "short": "中文的「师兄」指同门中比自己年长的男性，日语直接用「先輩」（せんぱい / senpai），不用「お兄さん」之类的亲属称呼。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "まだもう少し残っているのですが",
+          "source": "我这边还差一点",
+          "short": "「还差一点」是轻描淡写的说法，实际可能在收尾阶段，也可能比「一点」要多；用「のですが」把语气放缓，为后面请求许可做铺垫。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "2時間遅らせてもいいですか",
+          "source": "能不能晚两个小时给你",
+          "short": "这是在请示能不能晚两小时交（不是纯粹通知）；同时「2小时」只是估计，并未保证一定能在这个时间内完成。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译和解释明确说明「师兄」译为「先輩」，并解释其含义，读者能准确理解该敬称。"
+        },
+        {
+          "score": 1,
+          "reason": "译文使用「～てもいいですか」的礼貌请求形式，解释也说明是请示许可，读者能理解后辈客气地请求允许晚交资料。"
+        }
+      ],
+      "ms": 24309
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "checks": {
+        "register": true,
+        "meaning": 1
+      },
+      "output": "よかったです、ありがとうございます、佐藤様！ご不明な点がございましたら、お知らせください。",
+      "status": "done",
+      "register": "丁寧語・敬語",
+      "registerNote": "Because you're Mr. Sato's junior, I rendered your thanks and follow-up in formal polite Japanese (丁寧語/敬語) rather than a casual tone.",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "よかったです",
+          "source": "Great",
+          "short": "「Great」は明るく前向きな相づちで、「よかったです、ありがとうございます」と訳しています。不満や疑いのニュアンスはありません。",
+          "readings": 2
+        },
+        {
+          "kind": "culture",
+          "anchor": "佐藤様",
+          "source": "Mr. Sato",
+          "short": "英語の「Mr. 佐藤」は日本語の「佐藤様」にあたり、目上の方への標準的な呼び方です。過剰な敬意表現ではなく、ビジネス英語では普通の丁寧さです。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "お知らせください",
+          "source": "Let me know",
+          "short": "英語の「Let me know」はカジュアルな命令形ですが、この場面では丁寧な申し出で、疑いのニュアンスはありません。だからこそ「お知らせください」と丁寧に訳しています。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译中使用「佐藤様」并附说明解释其为商务英语中标准的敬称，读者能清楚理解应使用敬语称呼。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译包含感谢语「ありがとうございます」和礼貌表达「ご不明な点がございましたら、お知らせください」，说明也解释了原文的礼貌意图，读者能明白这是商务敬语的礼貌询问。"
+        }
+      ],
+      "ms": 27816
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "好的，理事，刚刚已经上传到共享文件夹了。麻烦您确认一下，非常感谢。",
+      "status": "done",
+      "register": "正式礼貌",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "理事",
+          "source": "이사님",
+          "short": "韩国公司里「이사」是理事、董事这一职级，位于部长（부장）之上；「-님」是敬称后缀，用于称呼上级。",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "麻烦您确认一下，非常感谢",
+          "source": "확인해 주시면 감사하겠습니다",
+          "short": "「-시-」是抬高对方的敬语词干，「감사하겠습니다」是正式礼貌体（습니다체）的结尾，等于「若您确认，我将感激」。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译使用“理事”并附解释说明这是韩国公司职级、敬称后缀及正式体，清楚传达了对上级恭敬正式的汇报语气，且不会误解为“搬家”。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译明确说明已上传到共享文件夹并客气地请对方确认，解释也强调了敬语和正式礼貌体，读者能准确理解这一含义。"
+        }
+      ],
+      "ms": 15815
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "非常抱歉，我司的负责人会再次与您联系。",
+      "status": "done",
+      "register": "礼貌正式（对前辈）",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "非常抱歉",
+          "source": "恐れ入りますが",
+          "short": "字面是“诚惶诚恐”，实际的用法是引出不便直说的事，这里暗示没办法马上给您答复。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "再次与您联系",
+          "source": "改めてご連絡いたします",
+          "short": "您问的是“什么时候能确认”，这句只说“之后会再联系”，没给任何时间点，等于把答复推后了。",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "我司的负责人",
+          "source": "弊社の担当者",
+          "short": "「弊社」「担当者」「いたします」都是压低自己一方的谦让语，用来抬高您这边的地位。",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译使用“非常抱歉、我司、会再次与您联系”等正式谦恭表达，且解释明确说明谦让语抬高对方地位，读者能理解正式商务口吻。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译及解释明确传达现在无法给出确认时间、之后由负责人另行联系，未确认，读者能理解。"
+        }
+      ],
+      "ms": 19533
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "嘿，你昨天怎么先走了啊？就剩我一个人了嘛 ㅋㅋ",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "就剩我一个人了嘛",
+          "source": "나 혼자 남았잖아",
+          "short": "“잖아”是“你明明知道……”的语气，这里更像半开玩笑地抱怨被丢下，不是真的生气，末尾的 ㅋㅋ 也说明气氛轻松。",
+          "readings": 2
+        },
+        {
+          "kind": "slang",
+          "anchor": "ㅋㅋ",
+          "source": "ㅋㅋ",
+          "short": "ㅋㅋ 是韩国聊天里最常见的笑声，类似中文的“哈哈”“嘿嘿”，表示轻松打趣，不是文字上的“ㅋㅋ”本身有什么意思。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译用“嘿”“啊”“嘛”和ㅋㅋ体现了随意亲近的口吻，不会显得生硬或生气。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译本身用“啊”“嘛”和ㅋㅋ已带轻松语气，解释也明确说明是半开玩笑、不是真生气。"
+        }
+      ],
+      "ms": 16844
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 1
+      },
+      "output": "Shipping space is fully booked out this week (爆舱), so I can't get a slot — the only option is to push it back to a later date.",
+      "status": "done",
+      "register": "formal",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "Shipping space is fully booked out",
+          "source": "爆舱了",
+          "short": "爆舱 (bàocāng): the vessel's container space is fully booked / overbooked, so no space is available this week.",
+          "readings": 1
+        },
+        {
+          "kind": "term",
+          "anchor": "slot",
+          "source": "位",
+          "short": "位 here is short for 舱位 (cāngwèi), a booking slot / container space on a vessel — '订不到位' = unable to secure a slot.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "the only option is to push it back to a later date",
+          "source": "只能往后排",
+          "short": "Frames the delay as the only possible choice and gives no new date — usually means the cargo will be rolled to a later sailing, and a firm date isn't available yet.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation and explanations explicitly clarify that 爆舱 means the vessel's container space is fully booked/overbooked this week, not an explosion, and that booking a slot is impossible, so the shipment must be pushed to a later sailing."
+        }
+      ],
+      "ms": 17016
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "午後からカナリアリリース（段階的リリース）を始めるよ。まず5%に配信する。",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "カナリアリリース（段階的リリース）",
+          "source": "灰度",
+          "short": "新バージョンをまず一部のユーザーにだけ公開し、問題がないか見てから徐々に広げるリリース方式。",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "5%に配信する",
+          "source": "先放 5%",
+          "short": "ここでの「放」は新バージョンを一部のユーザーに配信・開放する（放量する）の意味。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation explicitly uses 'カナリアリリース（段階的リリース）' and the explanation clarifies it means gradually releasing a new version to a subset of users, so the software release meaning is clear, not grayscale."
+        }
+      ],
+      "ms": 12336
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "내일 오전에는 제가 수술 지원 들어가야 해서 휴대폰을 꺼야 해요. 점심 지나고 연락드릴게요.",
+      "status": "done",
+      "register": "해요체",
+      "registerNote": "对方是韩国同辈但关系正式，韩语用 해요체（礼貌体）更自然，不用半语。",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "수술 지원",
+          "source": "跟台",
+          "short": "의료기기 영업 담당자가 수술실에 들어가 의사 옆에서 임플란트·기구를 전달하며 기술 지원을 하는 일",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "연락드릴게요",
+          "source": "联系你吧",
+          "short": "드리다 는 주다 의 겸양어로, 상대에게 연락하겠다는 뜻을 공손하게 표현합니다",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation says '수술 지원 들어가야 해서' and the explanation defines it as medical device sales reps entering the operating room to provide technical support, which matches the intended meaning that '跟台' is not about following on stage but about surgical support, and the rest of the message conveys phone off and contact after noon."
+        }
+      ],
+      "ms": 14753
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 832
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 833
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 914
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 823
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 780
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 823
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 842
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 809
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 820
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 923
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 810
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 844
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 834
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 831
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 828
+    }
+  ]
+}

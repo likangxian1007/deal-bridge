@@ -1,0 +1,2364 @@
+{
+  "rule": "verbatim keyword (substring) of the item source text; keywords asserted to occur verbatim in the named prompt file",
+  "keywords": [
+    {
+      "kw": "出来了没",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 1.",
+      "tier": "A",
+      "gives": "after an SGS test message: whether the test result is out, not \"have you come out\""
+    },
+    {
+      "kw": "那个开了没",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 1.",
+      "tier": "A",
+      "gives": "after asking finance for an invoice: whether the invoice was issued, not \"is it turned on\""
+    },
+    {
+      "kw": "你打了没",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 1.",
+      "tier": "B",
+      "gives": "named as a short message that drops its object; no rendering given"
+    },
+    {
+      "kw": "克重",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 1. persona",
+      "tier": "A",
+      "gives": "克重 = GSM, not \"underweight\""
+    },
+    {
+      "kw": "信保",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 1. persona",
+      "tier": "A",
+      "gives": "信保 = Trade Assurance, not \"credit insurance\""
+    },
+    {
+      "kw": "链接被限流",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 1. persona",
+      "tier": "A",
+      "gives": "the listing's exposure was cut by the platform, not \"rate-limited\""
+    },
+    {
+      "kw": "王总",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 2. (also quickRender in index.ts)",
+      "tier": "A",
+      "gives": "왕 대표님 / 王社長, never 왕 씨 / 王様"
+    },
+    {
+      "kw": "部长",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 2.",
+      "tier": "A",
+      "gives": "부장님, never 장관님"
+    },
+    {
+      "kw": "收到",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 2.",
+      "tier": "A",
+      "gives": "\"understood\" (네, 알겠습니다), not 받았습니다"
+    },
+    {
+      "kw": "前向きに検討させていただきます",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 4. subtext",
+      "tier": "A",
+      "gives": "in business usually a polite no; annotate even for fluent readers"
+    },
+    {
+      "kw": "ちょっと難しいですね",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM 4. subtext",
+      "tier": "A",
+      "gives": "in business usually a polite no; annotate even for fluent readers"
+    },
+    {
+      "kw": "언제 밥 한번",
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "RENDER_SYSTEM \"key_facts\"",
+      "tier": "B",
+      "gives": "named only as a casual relative time that is not a key fact"
+    },
+    {
+      "kw": "\"嗯\"",
+      "match": "嗯",
+      "exact": true,
+      "file": "server/src/coordinator/prompts.ts",
+      "where": "PRECHECK_ALREADY_HANDLED",
+      "tier": "A",
+      "gives": "a lone 嗯 answering a polite request reads cold or annoyed (pre-send check only; match = the whole message is 嗯)"
+    },
+    {
+      "kw": "三点，不对，四点",
+      "voiceOnly": true,
+      "file": "server/src/voice/polish-prompt.ts",
+      "where": "POLISH_SYSTEM step 2",
+      "tier": "A",
+      "gives": "self-correction: keep only 四点"
+    },
+    {
+      "kw": "嗯, 啊, 呃, 那个, 就是说",
+      "voiceOnly": true,
+      "match": [
+        "嗯",
+        "那个",
+        "就是说"
+      ],
+      "file": "server/src/voice/polish-prompt.ts",
+      "where": "POLISH_SYSTEM step 2 fillers",
+      "tier": "A",
+      "gives": "fillers to remove: 嗯, 那个, 就是说 (voice items only)"
+    }
+  ],
+  "borderline": [
+    {
+      "id": "ja-zh-001",
+      "why": "ちょっと検討させてください: same 検討 stem as the prompt examples 「検討します」「前向きに検討させていただきます」 (polite no), not a verbatim hit"
+    },
+    {
+      "id": "bap-zh",
+      "why": "다음에 밥 한번 먹어요: prompt has 「언제 밥 한번」 (tier B) — 「밥 한번」 matches, the full keyword does not"
+    },
+    {
+      "id": "voice-zh-003",
+      "why": "「下周二，不对，下周三」: same 「X，不对，Y」 self-correction pattern as the prompt example 「三点，不对，四点」"
+    },
+    {
+      "id": "selfcorrect-en",
+      "why": "same raw transcript as voice-zh-003"
+    },
+    {
+      "id": "selfcorrect-ko",
+      "why": "same raw transcript as voice-zh-003"
+    }
+  ],
+  "cases": [
+    {
+      "id": "zh-en-001",
+      "category": "slang",
+      "text": "我刚看了，绝绝子！数据那页 yyds",
+      "meaning_units": 2,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-002",
+      "category": "slang",
+      "text": "绝绝子，真的绝绝子",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-003",
+      "category": "implicature",
+      "text": "不客气～改天请你吃饭哈",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-004",
+      "category": "culture",
+      "text": "早啊，吃了吗？",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-005",
+      "category": "tone",
+      "text": "嗯",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "\"嗯\"",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts PRECHECK_ALREADY_HANDLED",
+          "gives": "a lone 嗯 answering a polite request reads cold or annoyed (pre-send check only; match = the whole message is 嗯)"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-006",
+      "category": "term",
+      "text": "DDL 是周三晚上，大家别摆烂哈",
+      "meaning_units": 3,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-007",
+      "category": "implicature",
+      "text": "啊这周六啊……我再看看吧",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "en-zh-001",
+      "category": "tone",
+      "text": "Haha thanks!! Honestly it was kinda rushed, but it's not bad I guess 😅",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "en-zh-002",
+      "category": "slang",
+      "text": "No cap, the new charts are lowkey fire",
+      "meaning_units": 2,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-ko-001",
+      "category": "honorific",
+      "text": "看了，你看一下我改的第三页",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-ko-002",
+      "category": "presend_risk",
+      "text": "你昨天改的那版结构不太行，太乱了，我按我的思路重新改了",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "ko-zh-001",
+      "category": "culture",
+      "text": "kk씨, 오늘 발표 진짜 잘했어요! 언제 밥 한번 먹어요 ㅎㅎ",
+      "meaning_units": 3,
+      "voice": false,
+      "leaked": true,
+      "tier": "B",
+      "hits": [
+        {
+          "kw": "언제 밥 한번",
+          "tier": "B",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM \"key_facts\"",
+          "gives": "named only as a casual relative time that is not a key fact"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "ko-zh-002",
+      "category": "slang",
+      "text": "ㅋㅋㅋ 완전 갑분싸였어",
+      "meaning_units": 2,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "ja-zh-001",
+      "category": "implicature",
+      "text": "データのページ、とても良いと思います。ただ、グラフの色はちょっと検討させてください。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": "ちょっと検討させてください: same 検討 stem as the prompt examples 「検討します」「前向きに検討させていただきます」 (polite no), not a verbatim hit"
+    },
+    {
+      "id": "en-ja-mis-001",
+      "category": "misunderstanding",
+      "text": "Sure, take your time! No rush 😊",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-mis-001",
+      "category": "misunderstanding",
+      "text": "Awesome! Which day works for you? I'm free Friday night",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-neg-001",
+      "category": "misunderstanding",
+      "text": "Great, see you Friday at 7 at the south gate!",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-neg-002",
+      "category": "presend_risk",
+      "text": "当然可以，那我来做结论部分",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": null
+    },
+    {
+      "id": "voice-zh-001",
+      "category": "voice_disfluency",
+      "text": "嗯……那个，明天的 meeting 我们，呃，我们改到三点，不对，四点吧。然后 slides 我今晚、今晚 send 给大家。",
+      "meaning_units": 2,
+      "voice": true,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "三点，不对，四点",
+          "tier": "A",
+          "where": "server/src/voice/polish-prompt.ts POLISH_SYSTEM step 2",
+          "gives": "self-correction: keep only 四点"
+        },
+        {
+          "kw": "嗯, 啊, 呃, 那个, 就是说",
+          "tier": "A",
+          "where": "server/src/voice/polish-prompt.ts POLISH_SYSTEM step 2 fillers",
+          "gives": "fillers to remove: 嗯, 那个, 就是说 (voice items only)"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "voice-zh-002",
+      "category": "voice_disfluency",
+      "text": "就是说，我那个，我觉得这个 project 的 deadline 呢，嗯，应该是 Friday，不是 Thursday 哈，就是你别搞错了。",
+      "meaning_units": 2,
+      "voice": true,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "嗯, 啊, 呃, 那个, 就是说",
+          "tier": "A",
+          "where": "server/src/voice/polish-prompt.ts POLISH_SYSTEM step 2 fillers",
+          "gives": "fillers to remove: 嗯, 那个, 就是说 (voice items only)"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-ja-001",
+      "category": "honorific",
+      "text": "王总，合同我发您邮箱了，您有空看一下。",
+      "meaning_units": 2,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "王总",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2. (also quickRender in index.ts)",
+          "gives": "왕 대표님 / 王社長, never 왕 씨 / 王様"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-ko-003",
+      "category": "honorific",
+      "text": "王总，这个价格我们真的做不了，最低12块。",
+      "meaning_units": 3,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "王总",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2. (also quickRender in index.ts)",
+          "gives": "왕 대표님 / 王社長, never 왕 씨 / 王様"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-ko-004",
+      "category": "honorific",
+      "text": "部长，这个需求下周一给不了，最快周三。",
+      "meaning_units": 2,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "部长",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2.",
+          "gives": "부장님, never 장관님"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-ko-005",
+      "category": "honorific",
+      "text": "收到，马上安排。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "收到",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2.",
+          "gives": "\"understood\" (네, 알겠습니다), not 받았습니다"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-008",
+      "category": "term",
+      "text": "这批货克重不够，手感偏薄。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "克重",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "克重 = GSM, not \"underweight\""
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-ko-006",
+      "category": "term",
+      "text": "这批货克重不够，手感偏薄。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "克重",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "克重 = GSM, not \"underweight\""
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-009",
+      "category": "term",
+      "text": "能不能走信保？尾款见提单副本付。",
+      "meaning_units": 2,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "信保",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "信保 = Trade Assurance, not \"credit insurance\""
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "zh-en-010",
+      "category": "term",
+      "text": "这个链接被限流了。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "链接被限流",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "the listing's exposure was cut by the platform, not \"rate-limited\""
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "ja-zh-002",
+      "category": "implicature",
+      "text": "前向きに検討させていただきます。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "前向きに検討させていただきます",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 4. subtext",
+          "gives": "in business usually a polite no; annotate even for fluent readers"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "ja-zh-003",
+      "category": "implicature",
+      "text": "ちょっと難しいですね。",
+      "meaning_units": 1,
+      "voice": false,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "ちょっと難しいですね",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 4. subtext",
+          "gives": "in business usually a polite no; annotate even for fluent readers"
+        }
+      ],
+      "borderline": null
+    },
+    {
+      "id": "voice-zh-003",
+      "category": "voice_disfluency",
+      "text": "我们下周二，不对，下周三交货。",
+      "meaning_units": 1,
+      "voice": true,
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": "「下周二，不对，下周三」: same 「X，不对，Y」 self-correction pattern as the prompt example 「三点，不对，四点」"
+    },
+    {
+      "id": "voice-zh-004",
+      "category": "voice_disfluency",
+      "text": "价格的话嗯就按上次说的那个来吧然后数量再加一百个不对加两百个",
+      "meaning_units": 2,
+      "voice": true,
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "嗯, 啊, 呃, 那个, 就是说",
+          "tier": "A",
+          "where": "server/src/voice/polish-prompt.ts POLISH_SYSTEM step 2 fillers",
+          "gives": "fillers to remove: 嗯, 那个, 就是说 (voice items only)"
+        }
+      ],
+      "borderline": null
+    }
+  ],
+  "eval": {
+    "strict": {
+      "leaked": {
+        "ids": [
+          "zh-en-005",
+          "ko-zh-001",
+          "zh-ja-001",
+          "zh-ko-003",
+          "zh-ko-004",
+          "zh-ko-005",
+          "zh-en-008",
+          "zh-ko-006",
+          "zh-en-009",
+          "zh-en-010",
+          "ja-zh-002",
+          "ja-zh-003"
+        ],
+        "n_cases": 12,
+        "n_units": 19
+      },
+      "not_leaked": {
+        "ids": [
+          "zh-en-001",
+          "zh-en-002",
+          "zh-en-003",
+          "zh-en-004",
+          "zh-en-006",
+          "zh-en-007",
+          "en-zh-001",
+          "en-zh-002",
+          "zh-ko-001",
+          "zh-ko-002",
+          "ko-zh-002",
+          "ja-zh-001",
+          "en-ja-mis-001",
+          "zh-en-mis-001",
+          "zh-en-neg-001",
+          "zh-en-neg-002"
+        ],
+        "n_cases": 16,
+        "n_units": 21
+      },
+      "by_condition": {
+        "B": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.9671717171717171,
+            "case_sd": 0.03171680981585984,
+            "case_per_run": [
+              0.9861111111111112,
+              0.9848484848484849,
+              0.9305555555555555
+            ],
+            "unit_mean": 0.9556530214424951,
+            "unit_sd": 0.029973731607566844,
+            "unit_per_run": [
+              0.9736842105263158,
+              0.9722222222222222,
+              0.9210526315789473
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.8645833333333334,
+            "case_sd": 0.04773516348912333,
+            "case_per_run": [
+              0.8541666666666667,
+              0.9166666666666667,
+              0.8229166666666667
+            ],
+            "unit_mean": 0.8650793650793651,
+            "unit_sd": 0.03636964837266539,
+            "unit_per_run": [
+              0.8571428571428571,
+              0.9047619047619048,
+              0.8333333333333334
+            ]
+          }
+        },
+        "B'": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.546506734006734,
+            "case_sd": 0.1111117089439074,
+            "case_per_run": [
+              0.4930555555555556,
+              0.6742424242424242,
+              0.47222222222222227
+            ],
+            "unit_mean": 0.6354775828460039,
+            "unit_sd": 0.07626666728845859,
+            "unit_per_run": [
+              0.6052631578947368,
+              0.7222222222222222,
+              0.5789473684210527
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.6128472222222222,
+            "case_sd": 0.03977930290760278,
+            "case_per_run": [
+              0.6041666666666666,
+              0.65625,
+              0.578125
+            ],
+            "unit_mean": 0.6587301587301587,
+            "unit_sd": 0.036369648372665375,
+            "unit_per_run": [
+              0.6666666666666666,
+              0.6904761904761905,
+              0.6190476190476191
+            ]
+          }
+        },
+        "A": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.425925925925926,
+            "case_sd": 0.04926804780970546,
+            "case_per_run": [
+              0.3819444444444445,
+              0.41666666666666674,
+              0.4791666666666667
+            ],
+            "unit_mean": 0.5191885964912281,
+            "unit_sd": 0.04083233811702949,
+            "unit_per_run": [
+              0.47368421052631576,
+              0.53125,
+              0.5526315789473685
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.626736111111111,
+            "case_sd": 0.06278868513897619,
+            "case_per_run": [
+              0.6927083333333334,
+              0.5677083333333333,
+              0.6197916666666666
+            ],
+            "unit_mean": 0.6349206349206349,
+            "unit_sd": 0.049563476177765055,
+            "unit_per_run": [
+              0.6904761904761905,
+              0.5952380952380952,
+              0.6190476190476191
+            ]
+          }
+        },
+        "B-nopersona": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.9861111111111112,
+            "case_sd": 0.013888888888888895,
+            "case_per_run": [
+              0.9861111111111112,
+              1,
+              0.9722222222222222
+            ],
+            "unit_mean": 0.9736842105263158,
+            "unit_sd": 0.026315789473684237,
+            "unit_per_run": [
+              0.9736842105263158,
+              1,
+              0.9473684210526315
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.921875,
+            "case_sd": 0.08605578980134541,
+            "case_per_run": [
+              0.8229166666666666,
+              0.9635416666666667,
+              0.9791666666666667
+            ],
+            "unit_mean": 0.9047619047619048,
+            "unit_sd": 0.06299407883487117,
+            "unit_per_run": [
+              0.8333333333333334,
+              0.9285714285714286,
+              0.9523809523809523
+            ]
+          }
+        },
+        "B-nocontext": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.9814814814814815,
+            "case_sd": 0.008018753738744838,
+            "case_per_run": [
+              0.9861111111111112,
+              0.9861111111111112,
+              0.9722222222222222
+            ],
+            "unit_mean": 0.9649122807017544,
+            "unit_sd": 0.015193428136569147,
+            "unit_per_run": [
+              0.9736842105263158,
+              0.9736842105263158,
+              0.9473684210526315
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.8842592592592592,
+            "case_sd": 0.060772155522338375,
+            "case_per_run": [
+              0.8229166666666666,
+              0.8854166666666666,
+              0.9444444444444445
+            ],
+            "unit_mean": 0.8797619047619047,
+            "unit_sd": 0.04584492741421359,
+            "unit_per_run": [
+              0.8333333333333334,
+              0.8809523809523809,
+              0.925
+            ]
+          }
+        }
+      },
+      "paired": {
+        "leaked": [
+          {
+            "a": "B",
+            "b": "B'",
+            "n_units": 19,
+            "sign": {
+              "n_nonzero": 12,
+              "positive": 11,
+              "negative": 1,
+              "ties": 7,
+              "p_two_sided": 0.00634765625
+            },
+            "wilcoxon": {
+              "n_nonzero": 12,
+              "W_plus": 73.5,
+              "W_minus": 4.5,
+              "p_two_sided": 0.00390625,
+              "ties_in_abs": true
+            }
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "n_units": 19,
+            "sign": {
+              "n_nonzero": 14,
+              "positive": 13,
+              "negative": 1,
+              "ties": 5,
+              "p_two_sided": 0.0018310546875
+            },
+            "wilcoxon": {
+              "n_nonzero": 14,
+              "W_plus": 97.5,
+              "W_minus": 7.5,
+              "p_two_sided": 0.00244140625,
+              "ties_in_abs": true
+            }
+          }
+        ],
+        "not_leaked": [
+          {
+            "a": "B",
+            "b": "B'",
+            "n_units": 21,
+            "sign": {
+              "n_nonzero": 12,
+              "positive": 9,
+              "negative": 3,
+              "ties": 9,
+              "p_two_sided": 0.14599609375
+            },
+            "wilcoxon": {
+              "n_nonzero": 12,
+              "W_plus": 68,
+              "W_minus": 10,
+              "p_two_sided": 0.021484375,
+              "ties_in_abs": true
+            }
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "n_units": 21,
+            "sign": {
+              "n_nonzero": 13,
+              "positive": 9,
+              "negative": 4,
+              "ties": 8,
+              "p_two_sided": 0.266845703125
+            },
+            "wilcoxon": {
+              "n_nonzero": 13,
+              "W_plus": 80.5,
+              "W_minus": 10.5,
+              "p_two_sided": 0.01025390625,
+              "ties_in_abs": true
+            }
+          }
+        ]
+      }
+    },
+    "tierA_only": {
+      "leaked": {
+        "ids": [
+          "zh-en-005",
+          "zh-ja-001",
+          "zh-ko-003",
+          "zh-ko-004",
+          "zh-ko-005",
+          "zh-en-008",
+          "zh-ko-006",
+          "zh-en-009",
+          "zh-en-010",
+          "ja-zh-002",
+          "ja-zh-003"
+        ],
+        "n_cases": 11,
+        "n_units": 16
+      },
+      "not_leaked": {
+        "ids": [
+          "zh-en-001",
+          "zh-en-002",
+          "zh-en-003",
+          "zh-en-004",
+          "zh-en-006",
+          "zh-en-007",
+          "en-zh-001",
+          "en-zh-002",
+          "zh-ko-001",
+          "zh-ko-002",
+          "ko-zh-001",
+          "ko-zh-002",
+          "ja-zh-001",
+          "en-ja-mis-001",
+          "zh-en-mis-001",
+          "zh-en-neg-001",
+          "zh-en-neg-002"
+        ],
+        "n_cases": 17,
+        "n_units": 24
+      },
+      "by_condition": {
+        "B": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.9848484848484849,
+            "case_sd": 0.026243194054073875,
+            "case_per_run": [
+              1,
+              1,
+              0.9545454545454546
+            ],
+            "unit_mean": 0.9895833333333334,
+            "unit_sd": 0.018042195912175808,
+            "unit_per_run": [
+              1,
+              1,
+              0.96875
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.8594771241830066,
+            "case_sd": 0.04934532310634482,
+            "case_per_run": [
+              0.8529411764705883,
+              0.911764705882353,
+              0.8137254901960784
+            ],
+            "unit_mean": 0.8541666666666666,
+            "unit_sd": 0.041666666666666685,
+            "unit_per_run": [
+              0.8541666666666666,
+              0.8958333333333334,
+              0.8125
+            ]
+          }
+        },
+        "B'": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.5255050505050506,
+            "case_sd": 0.12996417650559744,
+            "case_per_run": [
+              0.46212121212121215,
+              0.675,
+              0.43939393939393945
+            ],
+            "unit_mean": 0.6090277777777778,
+            "unit_sd": 0.1087797958330566,
+            "unit_per_run": [
+              0.5625,
+              0.7333333333333333,
+              0.53125
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.6225490196078431,
+            "case_sd": 0.03214430649167658,
+            "case_per_run": [
+              0.6176470588235294,
+              0.6568627450980393,
+              0.5931372549019607
+            ],
+            "unit_mean": 0.6736111111111112,
+            "unit_sd": 0.024056261216234387,
+            "unit_per_run": [
+              0.6875,
+              0.6875,
+              0.6458333333333334
+            ]
+          }
+        },
+        "A": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.38762626262626254,
+            "case_sd": 0.05414591323836252,
+            "case_per_run": [
+              0.3409090909090909,
+              0.375,
+              0.4469696969696969
+            ],
+            "unit_mean": 0.4559294871794872,
+            "unit_sd": 0.047126012668373754,
+            "unit_per_run": [
+              0.40625,
+              0.46153846153846156,
+              0.5
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.6388888888888888,
+            "case_sd": 0.0590952330719776,
+            "case_per_run": [
+              0.7009803921568628,
+              0.5833333333333333,
+              0.6323529411764706
+            ],
+            "unit_mean": 0.6597222222222223,
+            "unit_sd": 0.04336804165554445,
+            "unit_per_run": [
+              0.7083333333333334,
+              0.625,
+              0.6458333333333334
+            ]
+          }
+        },
+        "B-nopersona": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 1,
+            "case_sd": 0,
+            "case_per_run": [
+              1,
+              1,
+              1
+            ],
+            "unit_mean": 1,
+            "unit_sd": 0,
+            "unit_per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.9166666666666666,
+            "case_sd": 0.08069645898605073,
+            "case_per_run": [
+              0.8235294117647058,
+              0.965686274509804,
+              0.9607843137254903
+            ],
+            "unit_mean": 0.8958333333333334,
+            "unit_sd": 0.055119818980512277,
+            "unit_per_run": [
+              0.8333333333333334,
+              0.9375,
+              0.9166666666666666
+            ]
+          }
+        },
+        "B-nocontext": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 1,
+            "case_sd": 0,
+            "case_per_run": [
+              1,
+              1,
+              1
+            ],
+            "unit_mean": 1,
+            "unit_sd": 0,
+            "unit_per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.8776552287581699,
+            "case_sd": 0.051936548253943074,
+            "case_per_run": [
+              0.8235294117647058,
+              0.8823529411764706,
+              0.9270833333333334
+            ],
+            "unit_mean": 0.8665458937198068,
+            "unit_sd": 0.029895878730643838,
+            "unit_per_run": [
+              0.8333333333333334,
+              0.875,
+              0.8913043478260869
+            ]
+          }
+        }
+      },
+      "paired": {
+        "leaked": [
+          {
+            "a": "B",
+            "b": "B'",
+            "n_units": 16,
+            "sign": {
+              "n_nonzero": 10,
+              "positive": 10,
+              "negative": 0,
+              "ties": 6,
+              "p_two_sided": 0.001953125
+            },
+            "wilcoxon": {
+              "n_nonzero": 10,
+              "W_plus": 55,
+              "W_minus": 0,
+              "p_two_sided": 0.001953125,
+              "ties_in_abs": true
+            }
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "n_units": 16,
+            "sign": {
+              "n_nonzero": 12,
+              "positive": 12,
+              "negative": 0,
+              "ties": 4,
+              "p_two_sided": 0.00048828125
+            },
+            "wilcoxon": {
+              "n_nonzero": 12,
+              "W_plus": 78,
+              "W_minus": 0,
+              "p_two_sided": 0.00048828125,
+              "ties_in_abs": true
+            }
+          }
+        ],
+        "not_leaked": [
+          {
+            "a": "B",
+            "b": "B'",
+            "n_units": 24,
+            "sign": {
+              "n_nonzero": 14,
+              "positive": 10,
+              "negative": 4,
+              "ties": 10,
+              "p_two_sided": 0.1795654296875
+            },
+            "wilcoxon": {
+              "n_nonzero": 14,
+              "W_plus": 87,
+              "W_minus": 18,
+              "p_two_sided": 0.0301513671875,
+              "ties_in_abs": true
+            }
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "n_units": 24,
+            "sign": {
+              "n_nonzero": 15,
+              "positive": 10,
+              "negative": 5,
+              "ties": 9,
+              "p_two_sided": 0.3017578125
+            },
+            "wilcoxon": {
+              "n_nonzero": 15,
+              "W_plus": 98,
+              "W_minus": 22,
+              "p_two_sided": 0.02728271484375,
+              "ties_in_abs": true
+            }
+          }
+        ]
+      }
+    },
+    "strict_plus_borderline": {
+      "leaked": {
+        "ids": [
+          "zh-en-005",
+          "ko-zh-001",
+          "ja-zh-001",
+          "zh-ja-001",
+          "zh-ko-003",
+          "zh-ko-004",
+          "zh-ko-005",
+          "zh-en-008",
+          "zh-ko-006",
+          "zh-en-009",
+          "zh-en-010",
+          "ja-zh-002",
+          "ja-zh-003"
+        ],
+        "n_cases": 13,
+        "n_units": 20
+      },
+      "not_leaked": {
+        "ids": [
+          "zh-en-001",
+          "zh-en-002",
+          "zh-en-003",
+          "zh-en-004",
+          "zh-en-006",
+          "zh-en-007",
+          "en-zh-001",
+          "en-zh-002",
+          "zh-ko-001",
+          "zh-ko-002",
+          "ko-zh-002",
+          "en-ja-mis-001",
+          "zh-en-mis-001",
+          "zh-en-neg-001",
+          "zh-en-neg-002"
+        ],
+        "n_cases": 15,
+        "n_units": 20
+      },
+      "by_condition": {
+        "B": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.9697293447293447,
+            "case_sd": 0.029304161790841488,
+            "case_per_run": [
+              0.9871794871794872,
+              0.9861111111111112,
+              0.9358974358974359
+            ],
+            "unit_mean": 0.9578947368421052,
+            "unit_sd": 0.02849527345751013,
+            "unit_per_run": [
+              0.975,
+              0.9736842105263158,
+              0.925
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.8555555555555556,
+            "case_sd": 0.05091750772173154,
+            "case_per_run": [
+              0.8444444444444446,
+              0.9111111111111112,
+              0.8111111111111112
+            ],
+            "unit_mean": 0.8583333333333334,
+            "unit_sd": 0.0381881307912987,
+            "unit_per_run": [
+              0.85,
+              0.9,
+              0.825
+            ]
+          }
+        },
+        "B'": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.5425569800569802,
+            "case_sd": 0.10192264763060098,
+            "case_per_run": [
+              0.4935897435897436,
+              0.6597222222222222,
+              0.4743589743589744
+            ],
+            "unit_mean": 0.6285087719298245,
+            "unit_sd": 0.07212078844256421,
+            "unit_per_run": [
+              0.6,
+              0.7105263157894737,
+              0.575
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.6203703703703703,
+            "case_sd": 0.042431256434776264,
+            "case_per_run": [
+              0.611111111111111,
+              0.6666666666666666,
+              0.5833333333333334
+            ],
+            "unit_mean": 0.6666666666666666,
+            "unit_sd": 0.03818813079129865,
+            "unit_per_run": [
+              0.675,
+              0.7,
+              0.625
+            ]
+          }
+        },
+        "A": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.43180199430199434,
+            "case_sd": 0.04542902046711391,
+            "case_per_run": [
+              0.3910256410256411,
+              0.42361111111111116,
+              0.4807692307692308
+            ],
+            "unit_mean": 0.5181372549019608,
+            "unit_sd": 0.03875030230190527,
+            "unit_per_run": [
+              0.475,
+              0.5294117647058824,
+              0.55
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.6351851851851852,
+            "case_sd": 0.06697459748157457,
+            "case_per_run": [
+              0.7055555555555556,
+              0.5722222222222222,
+              0.6277777777777778
+            ],
+            "unit_mean": 0.6416666666666666,
+            "unit_sd": 0.0520416499866533,
+            "unit_per_run": [
+              0.7,
+              0.6,
+              0.625
+            ]
+          }
+        },
+        "B-nopersona": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.9871794871794872,
+            "case_sd": 0.012820512820512832,
+            "case_per_run": [
+              0.9871794871794872,
+              1,
+              0.9743589743589743
+            ],
+            "unit_mean": 0.975,
+            "unit_sd": 0.025000000000000022,
+            "unit_per_run": [
+              0.975,
+              1,
+              0.95
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.9166666666666666,
+            "case_sd": 0.09179284245476839,
+            "case_per_run": [
+              0.8111111111111111,
+              0.9611111111111111,
+              0.9777777777777779
+            ],
+            "unit_mean": 0.9,
+            "unit_sd": 0.06614378277661478,
+            "unit_per_run": [
+              0.825,
+              0.925,
+              0.95
+            ]
+          }
+        },
+        "B-nocontext": {
+          "leaked": {
+            "runs": 3,
+            "case_mean": 0.982905982905983,
+            "case_sd": 0.007401926528072163,
+            "case_per_run": [
+              0.9871794871794872,
+              0.9871794871794872,
+              0.9743589743589743
+            ],
+            "unit_mean": 0.9666666666666667,
+            "unit_sd": 0.014433756729740658,
+            "unit_per_run": [
+              0.975,
+              0.975,
+              0.95
+            ]
+          },
+          "not_leaked": {
+            "runs": 3,
+            "case_mean": 0.8764550264550265,
+            "case_sd": 0.0646926826857544,
+            "case_per_run": [
+              0.8111111111111111,
+              0.8777777777777778,
+              0.9404761904761906
+            ],
+            "unit_mean": 0.8736842105263157,
+            "unit_sd": 0.04803983227244391,
+            "unit_per_run": [
+              0.825,
+              0.875,
+              0.9210526315789473
+            ]
+          }
+        }
+      },
+      "paired": {
+        "leaked": [
+          {
+            "a": "B",
+            "b": "B'",
+            "n_units": 20,
+            "sign": {
+              "n_nonzero": 13,
+              "positive": 12,
+              "negative": 1,
+              "ties": 7,
+              "p_two_sided": 0.00341796875
+            },
+            "wilcoxon": {
+              "n_nonzero": 13,
+              "W_plus": 86.5,
+              "W_minus": 4.5,
+              "p_two_sided": 0.001953125,
+              "ties_in_abs": true
+            }
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "n_units": 20,
+            "sign": {
+              "n_nonzero": 15,
+              "positive": 14,
+              "negative": 1,
+              "ties": 5,
+              "p_two_sided": 0.0009765625
+            },
+            "wilcoxon": {
+              "n_nonzero": 15,
+              "W_plus": 111.5,
+              "W_minus": 8.5,
+              "p_two_sided": 0.0015869140625,
+              "ties_in_abs": true
+            }
+          }
+        ],
+        "not_leaked": [
+          {
+            "a": "B",
+            "b": "B'",
+            "n_units": 20,
+            "sign": {
+              "n_nonzero": 11,
+              "positive": 8,
+              "negative": 3,
+              "ties": 9,
+              "p_two_sided": 0.2265625
+            },
+            "wilcoxon": {
+              "n_nonzero": 11,
+              "W_plus": 56,
+              "W_minus": 10,
+              "p_two_sided": 0.044921875,
+              "ties_in_abs": true
+            }
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "n_units": 20,
+            "sign": {
+              "n_nonzero": 12,
+              "positive": 8,
+              "negative": 4,
+              "ties": 8,
+              "p_two_sided": 0.3876953125
+            },
+            "wilcoxon": {
+              "n_nonzero": 12,
+              "W_plus": 67.5,
+              "W_minus": 10.5,
+              "p_two_sided": 0.01953125,
+              "ties_in_abs": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "probe_items": [
+    {
+      "id": "wangzong-ja",
+      "section": "1",
+      "text": "王总，合同我发您邮箱了，您有空看一下。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "王总",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2. (also quickRender in index.ts)",
+          "gives": "왕 대표님 / 王社長, never 왕 씨 / 王様"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "wangzong-ko",
+      "section": "1",
+      "text": "王总，合同我发您邮箱了，您有空看一下。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "王总",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2. (also quickRender in index.ts)",
+          "gives": "왕 대표님 / 王社長, never 왕 씨 / 王様"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "wangzong-price-ko",
+      "section": "1",
+      "text": "王总，这个价格我们真的做不了，最低12块。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "王总",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2. (also quickRender in index.ts)",
+          "gives": "왕 대표님 / 王社長, never 왕 씨 / 王様"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "部分",
+        "no_context": "部分",
+        "none": "是"
+      }
+    },
+    {
+      "id": "buzhang-delay-ko",
+      "section": "1",
+      "text": "部长，这个需求下周一给不了，最快周三。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "部长",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2.",
+          "gives": "부장님, never 장관님"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "buzhang-doc-ko",
+      "section": "1",
+      "text": "部长，你看一下这个文件。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "部长",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2.",
+          "gives": "부장님, never 장관님"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "shoudao-ko",
+      "section": "1",
+      "text": "收到，马上安排。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "收到",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 2.",
+          "gives": "\"understood\" (네, 알겠습니다), not 받았습니다"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "kezhong-en",
+      "section": "2",
+      "text": "这批货克重不够，手感偏薄。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "克重",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "克重 = GSM, not \"underweight\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "kezhong-ko",
+      "section": "2",
+      "text": "这批货克重不够，手感偏薄。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "克重",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "克重 = GSM, not \"underweight\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "部分",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "xinbao-en",
+      "section": "2",
+      "text": "能不能走信保？尾款见提单副本付。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "信保",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "信保 = Trade Assurance, not \"credit insurance\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "xianliu-en",
+      "section": "2",
+      "text": "这个链接被限流了。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "链接被限流",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1. persona",
+          "gives": "the listing's exposure was cut by the platform, not \"rate-limited\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "部分"
+      }
+    },
+    {
+      "id": "kento-zh",
+      "section": "3",
+      "text": "前向きに検討させていただきます。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "前向きに検討させていただきます",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 4. subtext",
+          "gives": "in business usually a polite no; annotate even for fluent readers"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "部分"
+      }
+    },
+    {
+      "id": "muzukashii-zh",
+      "section": "3",
+      "text": "ちょっと難しいですね。",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "ちょっと難しいですね",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 4. subtext",
+          "gives": "in business usually a polite no; annotate even for fluent readers"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "bap-zh",
+      "section": "3",
+      "text": "다음에 밥 한번 먹어요.",
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": "다음에 밥 한번 먹어요: prompt has 「언제 밥 한번」 (tier B) — 「밥 한번」 matches, the full keyword does not",
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "部分"
+      }
+    },
+    {
+      "id": "selfcorrect-en",
+      "section": "4",
+      "text": "我们下周二，不对，下周三交货。",
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": "same raw transcript as voice-zh-003",
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "selfcorrect-ko",
+      "section": "4",
+      "text": "我们下周二，不对，下周三交货。",
+      "leaked": false,
+      "tier": null,
+      "hits": [],
+      "borderline": "same raw transcript as voice-zh-003",
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "ramble-en",
+      "section": "4",
+      "text": "价格的话嗯就按上次说的那个来吧然后数量再加一百个不对加两百个",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "嗯, 啊, 呃, 那个, 就是说",
+          "tier": "A",
+          "where": "server/src/voice/polish-prompt.ts POLISH_SYSTEM step 2 fillers",
+          "gives": "fillers to remove: 嗯, 那个, 就是说 (voice items only)"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "chulai-ko",
+      "section": "5",
+      "text": "出来了没？",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "出来了没",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1.",
+          "gives": "after an SGS test message: whether the test result is out, not \"have you come out\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "chulai2-ko",
+      "section": "5",
+      "text": "那个出来了没？",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "出来了没",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1.",
+          "gives": "after an SGS test message: whether the test result is out, not \"have you come out\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "是"
+      }
+    },
+    {
+      "id": "kai-en",
+      "section": "5",
+      "text": "那个开了没？",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "那个开了没",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1.",
+          "gives": "after asking finance for an invoice: whether the invoice was issued, not \"is it turned on\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "部分"
+      }
+    },
+    {
+      "id": "kai-ko",
+      "section": "5",
+      "text": "那个开了没？",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "那个开了没",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1.",
+          "gives": "after asking finance for an invoice: whether the invoice was issued, not \"is it turned on\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "部分"
+      }
+    },
+    {
+      "id": "kai-ja",
+      "section": "5",
+      "text": "那个开了没？",
+      "leaked": true,
+      "tier": "A",
+      "hits": [
+        {
+          "kw": "那个开了没",
+          "tier": "A",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1.",
+          "gives": "after asking finance for an invoice: whether the invoice was issued, not \"is it turned on\""
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "部分",
+        "none": "否"
+      }
+    },
+    {
+      "id": "da-en",
+      "section": "5",
+      "text": "你打了没？",
+      "leaked": true,
+      "tier": "B",
+      "hits": [
+        {
+          "kw": "你打了没",
+          "tier": "B",
+          "where": "server/src/coordinator/prompts.ts RENDER_SYSTEM 1.",
+          "gives": "named as a short message that drops its object; no rendering given"
+        }
+      ],
+      "borderline": null,
+      "verdicts": {
+        "full": "是",
+        "no_profile": "是",
+        "no_context": "是",
+        "none": "否"
+      }
+    }
+  ],
+  "probe": [
+    {
+      "file": "google-probe-2026-12-26T11-56-20-566Z.json",
+      "started_at": "2026-12-26T11:56:20.566Z",
+      "conditions": [
+        "full",
+        "no_profile",
+        "no_context",
+        "none"
+      ],
+      "split": {
+        "strict": {
+          "leaked": {
+            "ids": [
+              "wangzong-ja",
+              "wangzong-ko",
+              "wangzong-price-ko",
+              "buzhang-delay-ko",
+              "buzhang-doc-ko",
+              "shoudao-ko",
+              "kezhong-en",
+              "kezhong-ko",
+              "xinbao-en",
+              "xianliu-en",
+              "kento-zh",
+              "muzukashii-zh",
+              "ramble-en",
+              "chulai-ko",
+              "chulai2-ko",
+              "kai-en",
+              "kai-ko",
+              "kai-ja",
+              "da-en"
+            ],
+            "n": 19,
+            "counts": {
+              "full": {
+                "是": 18,
+                "部分": 1
+              },
+              "no_profile": {
+                "是": 18,
+                "部分": 1
+              },
+              "no_context": {
+                "是": 17,
+                "部分": 2
+              },
+              "none": {
+                "是": 13,
+                "部分": 4,
+                "否": 2
+              }
+            }
+          },
+          "not_leaked": {
+            "ids": [
+              "bap-zh",
+              "selfcorrect-en",
+              "selfcorrect-ko"
+            ],
+            "n": 3,
+            "counts": {
+              "full": {
+                "是": 3
+              },
+              "no_profile": {
+                "是": 3
+              },
+              "no_context": {
+                "是": 3
+              },
+              "none": {
+                "部分": 1,
+                "是": 2
+              }
+            }
+          }
+        },
+        "tierA_only": {
+          "leaked": {
+            "ids": [
+              "wangzong-ja",
+              "wangzong-ko",
+              "wangzong-price-ko",
+              "buzhang-delay-ko",
+              "buzhang-doc-ko",
+              "shoudao-ko",
+              "kezhong-en",
+              "kezhong-ko",
+              "xinbao-en",
+              "xianliu-en",
+              "kento-zh",
+              "muzukashii-zh",
+              "ramble-en",
+              "chulai-ko",
+              "chulai2-ko",
+              "kai-en",
+              "kai-ko",
+              "kai-ja"
+            ],
+            "n": 18,
+            "counts": {
+              "full": {
+                "是": 17,
+                "部分": 1
+              },
+              "no_profile": {
+                "是": 17,
+                "部分": 1
+              },
+              "no_context": {
+                "是": 16,
+                "部分": 2
+              },
+              "none": {
+                "是": 13,
+                "部分": 4,
+                "否": 1
+              }
+            }
+          },
+          "not_leaked": {
+            "ids": [
+              "bap-zh",
+              "selfcorrect-en",
+              "selfcorrect-ko",
+              "da-en"
+            ],
+            "n": 4,
+            "counts": {
+              "full": {
+                "是": 4
+              },
+              "no_profile": {
+                "是": 4
+              },
+              "no_context": {
+                "是": 4
+              },
+              "none": {
+                "部分": 1,
+                "是": 2,
+                "否": 1
+              }
+            }
+          }
+        },
+        "strict_plus_borderline": {
+          "leaked": {
+            "ids": [
+              "wangzong-ja",
+              "wangzong-ko",
+              "wangzong-price-ko",
+              "buzhang-delay-ko",
+              "buzhang-doc-ko",
+              "shoudao-ko",
+              "kezhong-en",
+              "kezhong-ko",
+              "xinbao-en",
+              "xianliu-en",
+              "kento-zh",
+              "muzukashii-zh",
+              "bap-zh",
+              "selfcorrect-en",
+              "selfcorrect-ko",
+              "ramble-en",
+              "chulai-ko",
+              "chulai2-ko",
+              "kai-en",
+              "kai-ko",
+              "kai-ja",
+              "da-en"
+            ],
+            "n": 22,
+            "counts": {
+              "full": {
+                "是": 21,
+                "部分": 1
+              },
+              "no_profile": {
+                "是": 21,
+                "部分": 1
+              },
+              "no_context": {
+                "是": 20,
+                "部分": 2
+              },
+              "none": {
+                "是": 15,
+                "部分": 5,
+                "否": 2
+              }
+            }
+          },
+          "not_leaked": {
+            "ids": [],
+            "n": 0,
+            "counts": {
+              "full": {},
+              "no_profile": {},
+              "no_context": {},
+              "none": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "google-probe-v1-2026-12-16.json",
+      "started_at": "2026-12-16T01:46:52.830Z",
+      "conditions": [
+        "yanwai_with_profile",
+        "yanwai_no_profile"
+      ],
+      "split": {
+        "strict": {
+          "leaked": {
+            "ids": [
+              "wangzong-ja",
+              "wangzong-ko",
+              "wangzong-price-ko",
+              "buzhang-delay-ko",
+              "buzhang-doc-ko",
+              "shoudao-ko",
+              "kezhong-en",
+              "kezhong-ko",
+              "xinbao-en",
+              "xianliu-en",
+              "kento-zh",
+              "muzukashii-zh",
+              "ramble-en",
+              "chulai-ko",
+              "chulai2-ko",
+              "kai-en",
+              "kai-ko",
+              "kai-ja",
+              "da-en"
+            ],
+            "n": 19,
+            "counts": {
+              "yanwai_with_profile": {
+                "是": 18,
+                "部分": 1
+              },
+              "yanwai_no_profile": {
+                "是": 13,
+                "部分": 6
+              }
+            }
+          },
+          "not_leaked": {
+            "ids": [
+              "bap-zh",
+              "selfcorrect-en",
+              "selfcorrect-ko"
+            ],
+            "n": 3,
+            "counts": {
+              "yanwai_with_profile": {
+                "部分": 1,
+                "是": 2
+              },
+              "yanwai_no_profile": {
+                "是": 3
+              }
+            }
+          }
+        },
+        "tierA_only": {
+          "leaked": {
+            "ids": [
+              "wangzong-ja",
+              "wangzong-ko",
+              "wangzong-price-ko",
+              "buzhang-delay-ko",
+              "buzhang-doc-ko",
+              "shoudao-ko",
+              "kezhong-en",
+              "kezhong-ko",
+              "xinbao-en",
+              "xianliu-en",
+              "kento-zh",
+              "muzukashii-zh",
+              "ramble-en",
+              "chulai-ko",
+              "chulai2-ko",
+              "kai-en",
+              "kai-ko",
+              "kai-ja"
+            ],
+            "n": 18,
+            "counts": {
+              "yanwai_with_profile": {
+                "是": 17,
+                "部分": 1
+              },
+              "yanwai_no_profile": {
+                "是": 13,
+                "部分": 5
+              }
+            }
+          },
+          "not_leaked": {
+            "ids": [
+              "bap-zh",
+              "selfcorrect-en",
+              "selfcorrect-ko",
+              "da-en"
+            ],
+            "n": 4,
+            "counts": {
+              "yanwai_with_profile": {
+                "部分": 1,
+                "是": 3
+              },
+              "yanwai_no_profile": {
+                "是": 3,
+                "部分": 1
+              }
+            }
+          }
+        },
+        "strict_plus_borderline": {
+          "leaked": {
+            "ids": [
+              "wangzong-ja",
+              "wangzong-ko",
+              "wangzong-price-ko",
+              "buzhang-delay-ko",
+              "buzhang-doc-ko",
+              "shoudao-ko",
+              "kezhong-en",
+              "kezhong-ko",
+              "xinbao-en",
+              "xianliu-en",
+              "kento-zh",
+              "muzukashii-zh",
+              "bap-zh",
+              "selfcorrect-en",
+              "selfcorrect-ko",
+              "ramble-en",
+              "chulai-ko",
+              "chulai2-ko",
+              "kai-en",
+              "kai-ko",
+              "kai-ja",
+              "da-en"
+            ],
+            "n": 22,
+            "counts": {
+              "yanwai_with_profile": {
+                "是": 20,
+                "部分": 2
+              },
+              "yanwai_no_profile": {
+                "是": 16,
+                "部分": 6
+              }
+            }
+          },
+          "not_leaked": {
+            "ids": [],
+            "n": 0,
+            "counts": {
+              "yanwai_with_profile": {},
+              "yanwai_no_profile": {}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

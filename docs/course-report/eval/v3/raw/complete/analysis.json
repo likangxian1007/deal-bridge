@@ -1,0 +1,2344 @@
+{
+  "generated_at": "2026-12-26T12:46:50.393Z",
+  "runs": [
+    {
+      "file": "2026-12-26T12-41-39-763Z-A-heldout-cases.json",
+      "key": "A",
+      "at": "2026-12-26T12:41:39.765Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 24,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 221717,
+      "main3": 0.6527777777777778,
+      "all_meaning": 0.6770833333333334,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.8333333333333334
+          }
+        },
+        "term": {
+          "glossary": {
+            "n": 6,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.625
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 6,
+            "mean": 0
+          },
+          "multiple_readings": {
+            "n": 6,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.5
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n": 6,
+            "mean": 0.75
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n": 3,
+          "mean": 0.6666666666666666
+        },
+        "meaning": {
+          "n": 24,
+          "mean": 0.6770833333333334
+        },
+        "glossary": {
+          "n": 6,
+          "mean": 0
+        },
+        "annotation_recall": {
+          "n": 6,
+          "mean": 0
+        },
+        "multiple_readings": {
+          "n": 6,
+          "mean": 0
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-44-05-755Z-B-heldout-cases.json",
+      "key": "B",
+      "at": "2026-12-26T12:44:05.756Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 24,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 373919,
+      "main3": 0.9722222222222222,
+      "all_meaning": 0.9791666666666666,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 1
+          }
+        },
+        "term": {
+          "glossary": {
+            "n": 6,
+            "mean": 0.9166666666666666
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 1
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 6,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 6,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.9166666666666666
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n": 6,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n": 3,
+          "mean": 0.6666666666666666
+        },
+        "meaning": {
+          "n": 24,
+          "mean": 0.9791666666666666
+        },
+        "glossary": {
+          "n": 6,
+          "mean": 0.9166666666666666
+        },
+        "annotation_recall": {
+          "n": 6,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 6,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-44-38-518Z-B-nocontext-heldout-cases.json",
+      "key": "B-nocontext",
+      "at": "2026-12-26T12:44:38.520Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 24,
+      "errors": [],
+      "null_output": [],
+      "fallback": [
+        "ho-ell-05"
+      ],
+      "judge_missing": [],
+      "sum_case_ms": 394088,
+      "main3": 0.9305555555555555,
+      "all_meaning": 0.9479166666666666,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.875
+          }
+        },
+        "term": {
+          "glossary": {
+            "n": 6,
+            "mean": 0.8333333333333334
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 1
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 6,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 6,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.9166666666666666
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n": 6,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n": 3,
+          "mean": 0.6666666666666666
+        },
+        "meaning": {
+          "n": 24,
+          "mean": 0.9479166666666666
+        },
+        "glossary": {
+          "n": 6,
+          "mean": 0.8333333333333334
+        },
+        "annotation_recall": {
+          "n": 6,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 6,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-44-45-423Z-B-nopersona-heldout-cases.json",
+      "key": "B-nopersona",
+      "at": "2026-12-26T12:44:45.425Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 24,
+      "errors": [],
+      "null_output": [
+        "ho-ell-04",
+        "ho-ell-05",
+        "ho-ell-06"
+      ],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 404240,
+      "main3": 0.9583333333333334,
+      "all_meaning": 0.9642857142857143,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.9583333333333334
+          }
+        },
+        "term": {
+          "glossary": {
+            "n": 6,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 0.9166666666666666
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 6,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 6,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 6,
+            "mean": 1
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n": 3,
+          "mean": 0.6666666666666666
+        },
+        "meaning": {
+          "n": 21,
+          "mean": 0.9642857142857143
+        },
+        "glossary": {
+          "n": 6,
+          "mean": 1
+        },
+        "annotation_recall": {
+          "n": 6,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 6,
+          "mean": 1
+        }
+      }
+    }
+  ],
+  "groups": {
+    "B": {
+      "runs": 1,
+      "main3": {
+        "mean": 0.9722222222222222,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9722222222222222
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.9791666666666666,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9791666666666666
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "register": {
+            "n_cases": 3,
+            "runs": 1,
+            "mean": 0.6666666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.6666666666666666
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "term": {
+          "glossary": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.9166666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.9166666666666666
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.9166666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.9166666666666666
+            ]
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n_cases": 3,
+          "mean": 0.6666666666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.6666666666666666
+          ]
+        },
+        "meaning": {
+          "n_cases": 24,
+          "mean": 0.9791666666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.9791666666666666
+          ]
+        },
+        "glossary": {
+          "n_cases": 6,
+          "mean": 0.9166666666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.9166666666666666
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        }
+      }
+    },
+    "A": {
+      "runs": 1,
+      "main3": {
+        "mean": 0.6527777777777778,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.6527777777777778
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.6770833333333334,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.6770833333333334
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "register": {
+            "n_cases": 3,
+            "runs": 1,
+            "mean": 0.6666666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.6666666666666666
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.8333333333333334,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "term": {
+          "glossary": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.625,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.625
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.5,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.5
+            ]
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.75,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.75
+            ]
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n_cases": 3,
+          "mean": 0.6666666666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.6666666666666666
+          ]
+        },
+        "meaning": {
+          "n_cases": 24,
+          "mean": 0.6770833333333334,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.6770833333333334
+          ]
+        },
+        "glossary": {
+          "n_cases": 6,
+          "mean": 0,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 6,
+          "mean": 0,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 6,
+          "mean": 0,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0
+          ]
+        }
+      }
+    },
+    "B-nopersona": {
+      "runs": 1,
+      "main3": {
+        "mean": 0.9583333333333334,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9583333333333334
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.9642857142857143,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9642857142857143
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "register": {
+            "n_cases": 3,
+            "runs": 1,
+            "mean": 0.6666666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.6666666666666666
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.9583333333333334,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.9583333333333334
+            ]
+          }
+        },
+        "term": {
+          "glossary": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.9166666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.9166666666666666
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n_cases": 3,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n_cases": 3,
+          "mean": 0.6666666666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.6666666666666666
+          ]
+        },
+        "meaning": {
+          "n_cases": 21,
+          "mean": 0.9642857142857143,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.9642857142857143
+          ]
+        },
+        "glossary": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        }
+      }
+    },
+    "B-nocontext": {
+      "runs": 1,
+      "main3": {
+        "mean": 0.9305555555555555,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9305555555555555
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.9479166666666666,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9479166666666666
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "register": {
+            "n_cases": 3,
+            "runs": 1,
+            "mean": 0.6666666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.6666666666666666
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.875,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.875
+            ]
+          }
+        },
+        "term": {
+          "glossary": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.8333333333333334,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.8333333333333334
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 0.9166666666666666,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              0.9166666666666666
+            ]
+          }
+        },
+        "ellipsis": {
+          "meaning": {
+            "n_cases": 6,
+            "runs": 1,
+            "mean": 1,
+            "sd": null,
+            "range": 0,
+            "per_run": [
+              1
+            ]
+          }
+        },
+        "voice_disfluency": {},
+        "tone": {},
+        "presend_risk": {},
+        "misunderstanding": {},
+        "culture": {},
+        "slang": {}
+      },
+      "overall": {
+        "register": {
+          "n_cases": 3,
+          "mean": 0.6666666666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.6666666666666666
+          ]
+        },
+        "meaning": {
+          "n_cases": 24,
+          "mean": 0.9479166666666666,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.9479166666666666
+          ]
+        },
+        "glossary": {
+          "n_cases": 6,
+          "mean": 0.8333333333333334,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            0.8333333333333334
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 6,
+          "mean": 1,
+          "sd": null,
+          "range": 0,
+          "per_run": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "B",
+      "b": "A",
+      "units": {
+        "n": 31,
+        "mean_a": 0.9838709677419355,
+        "mean_b": 0.6935483870967742,
+        "sign": {
+          "n_nonzero": 13,
+          "positive": 13,
+          "negative": 0,
+          "ties": 18,
+          "p_two_sided": 0.000244140625
+        },
+        "wilcoxon": {
+          "n_nonzero": 13,
+          "W_plus": 91,
+          "W_minus": 0,
+          "p_two_sided": 0.000244140625,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 24,
+        "sign": {
+          "n_nonzero": 12,
+          "positive": 12,
+          "negative": 0,
+          "ties": 12,
+          "p_two_sided": 0.00048828125
+        },
+        "wilcoxon": {
+          "n_nonzero": 12,
+          "W_plus": 78,
+          "W_minus": 0,
+          "p_two_sided": 0.00048828125,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 25,
+        "sign": {
+          "n_nonzero": 11,
+          "positive": 11,
+          "negative": 0,
+          "ties": 14,
+          "p_two_sided": 0.0009765625
+        },
+        "wilcoxon": {
+          "n_nonzero": 11,
+          "W_plus": 66,
+          "W_minus": 0,
+          "p_two_sided": 0.0009765625,
+          "ties_in_abs": true
+        }
+      },
+      "by_category": {
+        "honorific": {
+          "n_units": 12,
+          "mean_a": 1,
+          "mean_b": 0.8333333333333334,
+          "units_sign": {
+            "n_nonzero": 3,
+            "positive": 3,
+            "negative": 0,
+            "ties": 9,
+            "p_two_sided": 0.25
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 3,
+            "W_plus": 6,
+            "W_minus": 0,
+            "p_two_sided": 0.25,
+            "ties_in_abs": true
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 3,
+            "positive": 3,
+            "negative": 0,
+            "ties": 3,
+            "p_two_sided": 0.25
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 3,
+            "W_plus": 6,
+            "W_minus": 0,
+            "p_two_sided": 0.25,
+            "ties_in_abs": true
+          }
+        },
+        "term": {
+          "n_units": 7,
+          "mean_a": 1,
+          "mean_b": 0.5714285714285714,
+          "units_sign": {
+            "n_nonzero": 4,
+            "positive": 4,
+            "negative": 0,
+            "ties": 3,
+            "p_two_sided": 0.125
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 4,
+            "W_plus": 10,
+            "W_minus": 0,
+            "p_two_sided": 0.125,
+            "ties_in_abs": true
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 3,
+            "positive": 3,
+            "negative": 0,
+            "ties": 3,
+            "p_two_sided": 0.25
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 3,
+            "W_plus": 6,
+            "W_minus": 0,
+            "p_two_sided": 0.25,
+            "ties_in_abs": false
+          }
+        },
+        "implicature": {
+          "n_units": 6,
+          "mean_a": 0.9166666666666666,
+          "mean_b": 0.5,
+          "units_sign": {
+            "n_nonzero": 4,
+            "positive": 4,
+            "negative": 0,
+            "ties": 2,
+            "p_two_sided": 0.125
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 4,
+            "W_plus": 10,
+            "W_minus": 0,
+            "p_two_sided": 0.125,
+            "ties_in_abs": true
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 4,
+            "positive": 4,
+            "negative": 0,
+            "ties": 2,
+            "p_two_sided": 0.125
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 4,
+            "W_plus": 10,
+            "W_minus": 0,
+            "p_two_sided": 0.125,
+            "ties_in_abs": true
+          }
+        },
+        "ellipsis": {
+          "n_units": 6,
+          "mean_a": 1,
+          "mean_b": 0.75,
+          "units_sign": {
+            "n_nonzero": 2,
+            "positive": 2,
+            "negative": 0,
+            "ties": 4,
+            "p_two_sided": 0.5
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 2,
+            "W_plus": 3,
+            "W_minus": 0,
+            "p_two_sided": 0.5,
+            "ties_in_abs": false
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 2,
+            "positive": 2,
+            "negative": 0,
+            "ties": 4,
+            "p_two_sided": 0.5
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 2,
+            "W_plus": 3,
+            "W_minus": 0,
+            "p_two_sided": 0.5,
+            "ties_in_abs": false
+          }
+        }
+      }
+    },
+    {
+      "a": "B",
+      "b": "B-nopersona",
+      "units": {
+        "n": 28,
+        "mean_a": 0.9821428571428571,
+        "mean_b": 0.9642857142857143,
+        "sign": {
+          "n_nonzero": 3,
+          "positive": 2,
+          "negative": 1,
+          "ties": 25,
+          "p_two_sided": 1
+        },
+        "wilcoxon": {
+          "n_nonzero": 3,
+          "W_plus": 4,
+          "W_minus": 2,
+          "p_two_sided": 1,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 21,
+        "sign": {
+          "n_nonzero": 3,
+          "positive": 2,
+          "negative": 1,
+          "ties": 18,
+          "p_two_sided": 1
+        },
+        "wilcoxon": {
+          "n_nonzero": 3,
+          "W_plus": 3.5,
+          "W_minus": 2.5,
+          "p_two_sided": 1,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 25,
+        "sign": {
+          "n_nonzero": 3,
+          "positive": 2,
+          "negative": 1,
+          "ties": 22,
+          "p_two_sided": 1
+        },
+        "wilcoxon": {
+          "n_nonzero": 3,
+          "W_plus": 4,
+          "W_minus": 2,
+          "p_two_sided": 1,
+          "ties_in_abs": true
+        }
+      },
+      "by_category": {
+        "honorific": {
+          "n_units": 12,
+          "mean_a": 1,
+          "mean_b": 0.9583333333333334,
+          "units_sign": {
+            "n_nonzero": 1,
+            "positive": 1,
+            "negative": 0,
+            "ties": 11,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 1,
+            "W_plus": 1,
+            "W_minus": 0,
+            "p_two_sided": 1,
+            "ties_in_abs": false
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 1,
+            "positive": 1,
+            "negative": 0,
+            "ties": 5,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 1,
+            "W_plus": 1,
+            "W_minus": 0,
+            "p_two_sided": 1,
+            "ties_in_abs": false
+          }
+        },
+        "term": {
+          "n_units": 7,
+          "mean_a": 1,
+          "mean_b": 0.9285714285714286,
+          "units_sign": {
+            "n_nonzero": 1,
+            "positive": 1,
+            "negative": 0,
+            "ties": 6,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 1,
+            "W_plus": 1,
+            "W_minus": 0,
+            "p_two_sided": 1,
+            "ties_in_abs": false
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 1,
+            "positive": 1,
+            "negative": 0,
+            "ties": 5,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 1,
+            "W_plus": 1,
+            "W_minus": 0,
+            "p_two_sided": 1,
+            "ties_in_abs": false
+          }
+        },
+        "implicature": {
+          "n_units": 6,
+          "mean_a": 0.9166666666666666,
+          "mean_b": 1,
+          "units_sign": {
+            "n_nonzero": 1,
+            "positive": 0,
+            "negative": 1,
+            "ties": 5,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 1,
+            "W_plus": 0,
+            "W_minus": 1,
+            "p_two_sided": 1,
+            "ties_in_abs": false
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 1,
+            "positive": 0,
+            "negative": 1,
+            "ties": 5,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 1,
+            "W_plus": 0,
+            "W_minus": 1,
+            "p_two_sided": 1,
+            "ties_in_abs": false
+          }
+        },
+        "ellipsis": {
+          "n_units": 3,
+          "mean_a": 1,
+          "mean_b": 1,
+          "units_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 3,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          },
+          "n_cases": 3,
+          "cases_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 3,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          }
+        }
+      }
+    },
+    {
+      "a": "B",
+      "b": "B-nocontext",
+      "units": {
+        "n": 31,
+        "mean_a": 0.9838709677419355,
+        "mean_b": 0.9354838709677419,
+        "sign": {
+          "n_nonzero": 2,
+          "positive": 2,
+          "negative": 0,
+          "ties": 29,
+          "p_two_sided": 0.5
+        },
+        "wilcoxon": {
+          "n_nonzero": 2,
+          "W_plus": 3,
+          "W_minus": 0,
+          "p_two_sided": 0.5,
+          "ties_in_abs": false
+        }
+      },
+      "cases": {
+        "n": 24,
+        "sign": {
+          "n_nonzero": 2,
+          "positive": 2,
+          "negative": 0,
+          "ties": 22,
+          "p_two_sided": 0.5
+        },
+        "wilcoxon": {
+          "n_nonzero": 2,
+          "W_plus": 3,
+          "W_minus": 0,
+          "p_two_sided": 0.5,
+          "ties_in_abs": false
+        }
+      },
+      "main_units": {
+        "n": 25,
+        "sign": {
+          "n_nonzero": 2,
+          "positive": 2,
+          "negative": 0,
+          "ties": 23,
+          "p_two_sided": 0.5
+        },
+        "wilcoxon": {
+          "n_nonzero": 2,
+          "W_plus": 3,
+          "W_minus": 0,
+          "p_two_sided": 0.5,
+          "ties_in_abs": false
+        }
+      },
+      "by_category": {
+        "honorific": {
+          "n_units": 12,
+          "mean_a": 1,
+          "mean_b": 0.875,
+          "units_sign": {
+            "n_nonzero": 2,
+            "positive": 2,
+            "negative": 0,
+            "ties": 10,
+            "p_two_sided": 0.5
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 2,
+            "W_plus": 3,
+            "W_minus": 0,
+            "p_two_sided": 0.5,
+            "ties_in_abs": false
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 2,
+            "positive": 2,
+            "negative": 0,
+            "ties": 4,
+            "p_two_sided": 0.5
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 2,
+            "W_plus": 3,
+            "W_minus": 0,
+            "p_two_sided": 0.5,
+            "ties_in_abs": false
+          }
+        },
+        "term": {
+          "n_units": 7,
+          "mean_a": 1,
+          "mean_b": 1,
+          "units_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 7,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 6,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          }
+        },
+        "implicature": {
+          "n_units": 6,
+          "mean_a": 0.9166666666666666,
+          "mean_b": 0.9166666666666666,
+          "units_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 6,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 6,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          }
+        },
+        "ellipsis": {
+          "n_units": 6,
+          "mean_a": 1,
+          "mean_b": 1,
+          "units_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 6,
+            "p_two_sided": 1
+          },
+          "units_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          },
+          "n_cases": 6,
+          "cases_sign": {
+            "n_nonzero": 0,
+            "positive": 0,
+            "negative": 0,
+            "ties": 6,
+            "p_two_sided": 1
+          },
+          "cases_wilcoxon": {
+            "n_nonzero": 0,
+            "W_plus": 0,
+            "W_minus": 0,
+            "p_two_sided": 1
+          }
+        }
+      }
+    }
+  ],
+  "subsets": {
+    "persona_cases": {
+      "ids": [
+        "ho-term-01",
+        "ho-term-02",
+        "ho-term-03",
+        "ho-term-04",
+        "ho-term-05",
+        "ho-term-06"
+      ],
+      "B": {
+        "n_cases": 6,
+        "mean": 1,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          1
+        ]
+      },
+      "A": {
+        "n_cases": 6,
+        "mean": 0.625,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.625
+        ]
+      },
+      "B-nopersona": {
+        "n_cases": 6,
+        "mean": 0.9166666666666666,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9166666666666666
+        ]
+      },
+      "B-nocontext": {
+        "n_cases": 6,
+        "mean": 1,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          1
+        ]
+      }
+    },
+    "context_cases": {
+      "ids": [
+        "ho-hon-01",
+        "ho-hon-02",
+        "ho-hon-03",
+        "ho-hon-04",
+        "ho-hon-05",
+        "ho-hon-06",
+        "ho-term-01",
+        "ho-term-02",
+        "ho-term-03",
+        "ho-term-04",
+        "ho-term-05",
+        "ho-term-06",
+        "ho-imp-01",
+        "ho-imp-02",
+        "ho-imp-03",
+        "ho-imp-04",
+        "ho-imp-05",
+        "ho-imp-06",
+        "ho-ell-01",
+        "ho-ell-02",
+        "ho-ell-03",
+        "ho-ell-04",
+        "ho-ell-05",
+        "ho-ell-06"
+      ],
+      "B": {
+        "n_cases": 24,
+        "mean": 0.9791666666666666,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9791666666666666
+        ]
+      },
+      "A": {
+        "n_cases": 24,
+        "mean": 0.6770833333333334,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.6770833333333334
+        ]
+      },
+      "B-nopersona": {
+        "n_cases": 24,
+        "mean": 0.9642857142857143,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9642857142857143
+        ]
+      },
+      "B-nocontext": {
+        "n_cases": 24,
+        "mean": 0.9479166666666666,
+        "sd": null,
+        "range": 0,
+        "per_run": [
+          0.9479166666666666
+        ]
+      }
+    }
+  },
+  "probes": [],
+  "judge_check": null,
+  "paired_unit_diffs": [
+    {
+      "a": "B",
+      "b": "A",
+      "unit_diffs": [
+        {
+          "key": "ho-hon-01#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-01#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-02#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-03#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-04#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-04#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-05#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-06#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-term-01#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-05#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-06#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-06#1",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "ho-imp-01#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-03#0",
+          "a": 0.5,
+          "b": 0.5,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-04#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-05#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-06#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-ell-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-05#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-06#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "ellipsis"
+        }
+      ]
+    },
+    {
+      "a": "B",
+      "b": "B-nopersona",
+      "unit_diffs": [
+        {
+          "key": "ho-hon-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-01#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-02#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-03#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-04#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-05#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-06#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-term-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-03#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-06#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-imp-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-03#0",
+          "a": 0.5,
+          "b": 1,
+          "d": -0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-ell-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        }
+      ]
+    },
+    {
+      "a": "B",
+      "b": "B-nocontext",
+      "unit_diffs": [
+        {
+          "key": "ho-hon-01#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-01#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-02#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-03#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-04#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-05#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-hon-06#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "ho-term-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-term-06#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ho-imp-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-03#0",
+          "a": 0.5,
+          "b": 0.5,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-imp-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ho-ell-01#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-02#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-03#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-04#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-05#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        },
+        {
+          "key": "ho-ell-06#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "ellipsis"
+        }
+      ]
+    }
+  ]
+}

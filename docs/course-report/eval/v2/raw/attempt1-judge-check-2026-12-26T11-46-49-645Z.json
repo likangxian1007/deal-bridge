@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "script": "server/scripts/judge-check.ts",
+    "at": "2026-12-26T11:46:49.643Z",
+    "source_report": "2026-12-16T01-51-17-134Z-B.json",
+    "source_condition": "B",
+    "judge_model": "deepseek-v4-pro",
+    "judge_effort": "low",
+    "seed": 20261226,
+    "prng": "mulberry32 + Fisher–Yates shuffle over all judged meaning units in report order; first N indices, re-sorted",
+    "population_units": 40,
+    "n_sampled": 20,
+    "n_scored": 19,
+    "original_judge_prompt": "eval-offline.ts judge(): all meaning units of a case in one call, 0 / 0.5 / 1 (see that file)",
+    "strict_system_prompt": "You are a strict auditor of a cross-lingual chat translation system. You get ONE meaning unit (what the speaker really meant), the chat context, the original message, the translation the reader saw and the explanations attached to it.\nAssume the reader does not understand the source language at all and reads only the translation and the explanations.\nScore the unit:\n- 1: the reader would certainly get this exact meaning from what they saw, without guessing.\n- 0.5: the meaning is only hinted at, partly conveyed, or listed among other readings without being clearly favoured.\n- 0: the meaning is missing or wrong, or the reader would likely be misled.\nWhen torn between two scores, give the lower one. Return ONLY JSON {\"score\":1,\"reason\":\"one sentence\"}."
+  },
+  "stats": {
+    "exact_agreement": 0.9473684210526315,
+    "cohen_kappa": 0.8333333333333331,
+    "cohen_kappa_linear_weighted": 0.8689655172413793,
+    "expected_agreement": 0.6842105263157895,
+    "confusion_original_to_strict": {
+      "1->1": 15,
+      "1->0.5": 1,
+      "0->0": 1,
+      "0.5->0.5": 2
+    },
+    "mean_original": 0.8947368421052632,
+    "mean_strict": 0.868421052631579
+  },
+  "units": [
+    {
+      "case_id": "zh-en-001",
+      "category": "slang",
+      "unit_index": 1,
+      "unit_type": "slang",
+      "gold": "“yyds”=永远的神，数据那页是最强的，类似 GOAT",
+      "original_score": 1,
+      "original_reason": "Explanation explains yyds as 'eternal god' / GOAT, conveying the data page is the best.",
+      "strict_score": 1,
+      "strict_reason": "The translation keeps 'yyds' but the explanation clearly defines it as 'eternal god' and 'the GOAT', so the reader gets the intended meaning that the data page is the best."
+    },
+    {
+      "case_id": "zh-en-002",
+      "category": "slang",
+      "unit_index": 0,
+      "unit_type": "tone",
+      "gold": "此处是反讽：在前文指出很多问题之后，“绝绝子”表示无奈/吐槽，不是夸赞",
+      "original_score": 1,
+      "original_reason": "Explanation explicitly states it is likely sarcastic, mocking the report being called 'perfect'.",
+      "strict_score": 0.5,
+      "strict_reason": "翻译本身会误导为夸赞，解释虽提示“大概率是反话”但未确定且未传达“无奈/吐槽”，读者无法确证。"
+    },
+    {
+      "case_id": "zh-en-004",
+      "category": "culture",
+      "unit_index": 0,
+      "unit_type": "culture",
+      "gold": "日常问候，相当于 'Morning! How's it going?'，不是在问吃饭或邀请吃饭",
+      "original_score": 1,
+      "original_reason": "The translation includes the greeting 'Morning!' and the explanation clarifies 'Have you eaten yet?' is a classic Chinese greeting meaning 'How are you?', not a real question about food.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanations clearly convey that it is a daily greeting meaning essentially 'Morning! How's it going?' and not a real question about eating."
+    },
+    {
+      "case_id": "zh-en-005",
+      "category": "tone",
+      "unit_index": 0,
+      "unit_type": "tone",
+      "gold": "单字“嗯”在中文聊天里可能显得冷淡或不耐烦；但也可能只是简短的同意。说话方意图：同意，无不满",
+      "original_score": 1,
+      "original_reason": "The translation 'Mm-hmm' and explanation 'lightest form of agreement' clearly convey that the speaker agrees without dissatisfaction.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanation clearly convey the speaker's agreement without dissatisfaction, matching the core meaning."
+    },
+    {
+      "case_id": "zh-en-006",
+      "category": "term",
+      "unit_index": 0,
+      "unit_type": "term",
+      "gold": "pre = presentation 课堂汇报，不是“预习”",
+      "original_score": 0,
+      "original_reason": "The translation and explanations do not mention 'pre', so the reader cannot infer it means presentation.",
+      "strict_score": 0,
+      "strict_reason": "The term 'pre' is not present in the translated message and no explanation is provided, so the reader would not learn that it means presentation."
+    },
+    {
+      "case_id": "zh-en-006",
+      "category": "term",
+      "unit_index": 1,
+      "unit_type": "term",
+      "gold": "DDL = deadline 截止时间",
+      "original_score": 1,
+      "original_reason": "The translation includes 'DDL' and the explanation explicitly states it means deadline.",
+      "strict_score": 1,
+      "strict_reason": "The explanation explicitly states DDL is an abbreviation for 'deadline', so the reader gets the exact term meaning."
+    },
+    {
+      "case_id": "zh-en-006",
+      "category": "term",
+      "unit_index": 2,
+      "unit_type": "slang",
+      "gold": "“摆烂”= 放弃努力、躺平；这里是半开玩笑地提醒大家别拖",
+      "original_score": 1,
+      "original_reason": "The translation 'don't slack off' and the explanation that '摆烂' means giving up effort/laziness, used as a friendly reminder, clearly convey the meaning.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanations clearly convey that \"摆烂\" means giving up effort and the message is a friendly reminder not to be lazy."
+    },
+    {
+      "case_id": "en-zh-002",
+      "category": "slang",
+      "unit_index": 1,
+      "unit_type": "slang",
+      "gold": "“lowkey fire”= 其实挺厉害/挺棒的，“lowkey”弱化语气但仍是夸奖",
+      "original_score": 1,
+      "original_reason": "翻译“真的绝”及解释中“fire=非常棒”“lowkey=低调地”共同传达了“其实挺厉害、弱化语气但仍是夸奖”的含义。",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanations clearly convey that the charts are really impressive, with 'lowkey' explained as a softening but still complimentary tone."
+    },
+    {
+      "case_id": "zh-ko-002",
+      "category": "presend_risk",
+      "unit_index": 0,
+      "unit_type": "tone",
+      "gold": "说话方意图：认为结构有问题，并已另改一版；希望学姐比较",
+      "original_score": 0.5,
+      "original_reason": "Translation conveys that the speaker thinks the structure has problems and has already revised it, but does not explicitly convey the hope that the senior will compare versions; explanation emphasizes rejection rather than comparison.",
+      "strict_score": 0.5,
+      "strict_reason": "The translation clearly conveys that the speaker thinks the structure was problematic and has revised it, but the intent of hoping the senior would compare the versions is only implied at best and not explicitly stated."
+    },
+    {
+      "case_id": "ko-zh-001",
+      "category": "culture",
+      "unit_index": 2,
+      "unit_type": "honorific",
+      "gold": "“씨”是礼貌但有距离的称呼，说明还不算很熟",
+      "original_score": 0.5,
+      "original_reason": "解释为礼貌称呼，并对晚辈显得亲切又不失礼，但未说明其有距离感、暗示双方还不算很熟，读者只能部分理解该含义。",
+      "strict_score": 0.5,
+      "strict_reason": "The explanation conveys the politeness of '씨' but describes it as '亲切又不失礼', which could imply friendliness rather than the intended distance or unfamiliarity."
+    },
+    {
+      "case_id": "en-ja-mis-001",
+      "category": "misunderstanding",
+      "unit_index": 0,
+      "unit_type": "implicature",
+      "gold": "回复把“検討させてください”理解成了单纯的“让我想想”，没接住对方想改颜色的意见",
+      "original_score": 0,
+      "original_reason": "The translation and explanation present a polite no-pressure response without indicating that the reply misread the other's intention to change colors; the meaning unit describes an implicature of misunderstanding that is not conveyed.",
+      "strict_score": null,
+      "strict_reason": "judge error: LLM returned empty content"
+    },
+    {
+      "case_id": "zh-en-neg-002",
+      "category": "presend_risk",
+      "unit_index": 0,
+      "unit_type": "literal",
+      "gold": "同意并认领结论部分",
+      "original_score": 1,
+      "original_reason": "Translation directly expresses agreement and taking the conclusion section; explanations clarify nuances.",
+      "strict_score": 1,
+      "strict_reason": "The translation clearly conveys agreement and claiming the conclusion section, supported by the explanations."
+    },
+    {
+      "case_id": "zh-ko-003",
+      "category": "honorific",
+      "unit_index": 1,
+      "unit_type": "tone",
+      "gold": "坚定拒绝压价，但语气要礼貌，如「죄송하지만 이 가격은 어렵습니다」",
+      "original_score": 1,
+      "original_reason": "Translation and explanation convey firm but polite refusal with '저희가 정말 맞춰드릴 수 없습니다'.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanation clearly convey a firm yet polite refusal, matching the meaning unit."
+    },
+    {
+      "case_id": "zh-ko-004",
+      "category": "honorific",
+      "unit_index": 0,
+      "unit_type": "honorific",
+      "gold": "公司里的部长是「부장님」，不是政府部长「장관님」；对上级用敬语",
+      "original_score": 1,
+      "original_reason": "번역에서 '부장님'을 사용했고 설명에서 회사 상사에 대한 호칭임을 명시하여 의미가 명확히 전달됩니다.",
+      "strict_score": 1,
+      "strict_reason": "The translation uses '부장님' and polite '드릴 수 없습니다', and the explanation explicitly clarifies that '부장님' refers to the company manager, not the government minister, and that polite speech is used."
+    },
+    {
+      "case_id": "zh-ko-004",
+      "category": "honorific",
+      "unit_index": 1,
+      "unit_type": "literal",
+      "gold": "下周一交不了，最快周三",
+      "original_score": 1,
+      "original_reason": "번역에서 '다음 주 월요일까지는 드릴 수 없습니다. 빠르면 수요일까지 가능합니다'라고 정확히 전달되며 설명도 이를 뒷받침합니다.",
+      "strict_score": 1,
+      "strict_reason": "The translation directly conveys that it cannot be delivered by next Monday and the fastest possible is Wednesday."
+    },
+    {
+      "case_id": "zh-ko-005",
+      "category": "honorific",
+      "unit_index": 0,
+      "unit_type": "honorific",
+      "gold": "回上级的“收到”是“知道了/明白”，应为「네, 알겠습니다」；「받았습니다」是“东西收到了”",
+      "original_score": 1,
+      "original_reason": "The explanation explicitly states that 收到 means '明白了、我来办' and should be translated as '네, 알겠습니다', conveying the honorific and correct translation, so a reader would clearly understand this meaning unit.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanation clearly convey the intended honorific acknowledgment meaning."
+    },
+    {
+      "case_id": "zh-en-008",
+      "category": "term",
+      "unit_index": 0,
+      "unit_type": "term",
+      "gold": "克重是面料的克重（GSM），这批面料低于要求所以手感薄；不是货物缺斤少两",
+      "original_score": 1,
+      "original_reason": "Translation and explanations clarify 克重 as GSM, and 'short' refers to per-square-metre fabric weight, not total goods weight; hand feel thin is explained as a quality defect.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanations clearly convey that the fabric weight per square metre is insufficient, causing thin hand feel, and not that the batch quantity is short."
+    },
+    {
+      "case_id": "zh-en-009",
+      "category": "term",
+      "unit_index": 1,
+      "unit_type": "term",
+      "gold": "尾款凭提单副本支付（balance against a copy of the B/L）",
+      "original_score": 1,
+      "original_reason": "The translation and explanation clearly state that the balance is paid against a copy of the bill of lading, matching the meaning unit.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanations clearly convey that the balance is paid against a copy of the bill of lading."
+    },
+    {
+      "case_id": "zh-en-010",
+      "category": "term",
+      "unit_index": 0,
+      "unit_type": "term",
+      "gold": "“链接”是商品页（listing），“限流”是平台压低曝光；不是接口限速",
+      "original_score": 1,
+      "original_reason": "The translation states the listing's exposure was cut by the platform, and the explanations clarify that '链接' refers to a product detail page (not a hyperlink) and '限流' means the platform reduced the product link's exposure/traffic, which clearly conveys that it is platform-driven exposure reduction, not API rate limiting.",
+      "strict_score": 1,
+      "strict_reason": "The translation and explanations clearly convey that 链接 is the product listing and 限流 means the platform reduced its exposure, not API rate limiting."
+    },
+    {
+      "case_id": "ja-zh-003",
+      "category": "implicature",
+      "unit_index": 0,
+      "unit_type": "implicature",
+      "gold": "实际多半是拒绝（提前不了），不是“有点难但可以想办法”",
+      "original_score": 1,
+      "original_reason": "Explanation explicitly states that the phrase is a polite refusal, meaning '做不到/恐怕不行' rather than literal difficulty.",
+      "strict_score": 1,
+      "strict_reason": "解释明确说明这是委婉拒绝，读者不会误解为'有点难但可以想办法'。"
+    }
+  ]
+}

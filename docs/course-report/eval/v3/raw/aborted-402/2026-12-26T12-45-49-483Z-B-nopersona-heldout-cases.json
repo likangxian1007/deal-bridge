@@ -1,0 +1,326 @@
+{
+  "condition": "B",
+  "variant": "nopersona",
+  "model": "deepseek-flash",
+  "fast_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "cases_file": "heldout-cases.jsonl",
+  "cases_sha256": "0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823",
+  "at": "2026-12-26T12:45:49.484Z",
+  "summary": {
+    "register": {
+      "n": 1,
+      "sum": 1
+    },
+    "glossary": {
+      "n": 6,
+      "sum": 0
+    },
+    "annotation_recall": {
+      "n": 6,
+      "sum": 0
+    },
+    "multiple_readings": {
+      "n": 6,
+      "sum": 0
+    }
+  },
+  "results": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true
+      },
+      "output": "교수님, 수정본은 이미 학교 시스템에 업로드했습니다. 제4장을 많이 수정했으니 한번 검토해 주시기 바랍니다.",
+      "status": "done",
+      "register": "하십시오체(격식체)",
+      "registerNote": "韩语里对老师/前辈必须用敬语，这里用了格式体（습니다체）；中文原句没有对应的敬语语法，你可能不习惯。",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "교수님",
+          "source": "老师",
+          "short": "중국 학생이 지도교수를 부를 때 쓰는 '老师'를 한국식 호칭 '교수님'으로 옮겼습니다.",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "검토해 주시기 바랍니다",
+          "source": "麻烦您过目",
+          "short": "'麻烦您'(번거롭게 해서 죄송하지만) + '过目'(한번 보아 주시다)라는 겸손한 부탁 표현입니다.",
+          "readings": 2
+        }
+      ],
+      "error": "LLM HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: b85408ad-0e8b-4c14-96fc-bf7929d5285e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+      "ms": 18107
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 1208
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 860
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 805
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 798
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 855
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 843
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 810
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 820
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 854
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 816
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 900
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 879
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 785
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 858
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 857
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 839
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 864
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 852
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 820
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 2715
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 868
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 930
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 853
+    }
+  ]
+}

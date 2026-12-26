@@ -1,0 +1,776 @@
+{
+  "file": "heldout-cases.jsonl",
+  "checked_at": "2026-12-26T12:47:12.451Z",
+  "sources": [
+    "server/src/coordinator/prompts.ts",
+    "server/src/coordinator/index.ts",
+    "server/src/voice/polish-prompt.ts",
+    "server/src/seed.ts"
+  ],
+  "keywords": [
+    "出来了没",
+    "那个开了没",
+    "你打了没",
+    "克重",
+    "信保",
+    "链接被限流",
+    "王总",
+    "部长",
+    "收到",
+    "前向きに検討させていただきます",
+    "ちょっと難しいですね",
+    "언제 밥 한번",
+    "\"嗯\"",
+    "三点，不对，四点",
+    "嗯, 啊, 呃, 那个, 就是说"
+  ],
+  "rows": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "target": "老师，修改稿已经上传到学校系统了，第四章改得比较多，麻烦您过目。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "已经"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "이번",
+              "보내"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "学校"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "target": "师兄，我这边还差一点，能不能晚两个小时给你？",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "能不能"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "能不能"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "target": "Great, thanks Mr. Sato! Let me know if anything's unclear.",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "しました"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "提案"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "target": "네 이사님, 방금 공유 폴더에 올려 두었습니다. 확인해 주시면 감사하겠습니다.",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "겠습니다"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "하겠습니다",
+              "공유"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "好了"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "target": "恐れ入りますが、弊社の担当者より改めてご連絡いたします。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "します",
+              "いた"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "ます",
+              "社の",
+              "担当",
+              "いた"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "你们",
+              "确认"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "我们",
+              "发的",
+              "确认"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "ます",
+          "いた"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "target": "야 너 어제 왜 먼저 갔어? 나 혼자 남았잖아 ㅋㅋ",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "먼저"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "어제"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "target": "这周爆舱了，订不到位，只能往后排。",
+      "keyword_hits": [],
+      "overlap": {
+        "persona": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "海运",
+              "客户",
+              "安排"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "这周"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "target": "下午开始灰度，先放 5%。",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "です"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "です"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "persona": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "公司",
+              "负责"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "target": "明天上午我要跟台，手机得关机，中午过后联系你吧。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "明天"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "明天"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "있을까요",
+              "내일",
+              "오전",
+              "전에"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "persona": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "销售"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "公司",
+              "代表"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "明天"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "target": "审稿意见到了，大修。",
+      "keyword_hits": [],
+      "overlap": {
+        "persona": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "博士生"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "社会",
+              "士生",
+              "正在"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "target": "这家店出品不太稳，下个月要重新培训。",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "した"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "persona": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "品牌",
+              "的运",
+              "负责"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "不太",
+          "重新"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "target": "这版还没过 LQA，先别提审。",
+      "keyword_hits": [],
+      "overlap": {
+        "persona": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "公司",
+              "负责"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "target": "なるほど、そういうご意見もあるかと思います。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "ます"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "います",
+              "うご"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "可以"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "可以"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "と思います"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "target": "아, 토요일은 좀 정신없을 것 같아서요…",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "요일"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "요일"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "target": "Quite brave, the week before Christmas.",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "我们"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "target": "这个方案嘛，我们领导估计会有想法。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "这个",
+              "我们"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "这个",
+          "方案",
+          "我们"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "target": "行吧，你们定就好。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "你们"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "ます"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "います"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "target": "As per my last email, it's Friday.",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "てい",
+              "した"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "てい"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "target": "约好了，周四上午过来。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "好了"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "周四"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "target": "被隔壁组占了，换成三楼那间了。",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "ました"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "target": "已经到楼下了，你下来拿一下。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "已经",
+              "一下"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "언제",
+              "해요"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "주문",
+              "언제",
+              "해요"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "下来",
+          "一下"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "target": "Still on if Jess can't make it?",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "上次"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "的那"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "target": "大丈夫です、もう業者に頼んであるので。",
+      "keyword_hits": [],
+      "overlap": {
+        "target": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "です"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "です"
+            ],
+            "en_trigrams": []
+          }
+        },
+        "context": {
+          "server/src/seed.ts": {
+            "cjk": [
+              "需要"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [
+          "です"
+        ],
+        "en_trigrams": []
+      }
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "target": "벌써요? 더 써도 되는데.",
+      "keyword_hits": [],
+      "overlap": {
+        "context": {
+          "server/src/coordinator/prompts.ts": {
+            "cjk": [
+              "来了"
+            ],
+            "en_trigrams": []
+          },
+          "server/src/seed.ts": {
+            "cjk": [
+              "来了"
+            ],
+            "en_trigrams": []
+          }
+        }
+      },
+      "vs_existing_testset": {
+        "cjk": [],
+        "en_trigrams": []
+      }
+    }
+  ]
+}

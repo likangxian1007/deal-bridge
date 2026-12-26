@@ -1,0 +1,338 @@
+{
+  "condition": "B",
+  "variant": null,
+  "model": "deepseek-flash",
+  "fast_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "cases_file": "heldout-cases.jsonl",
+  "cases_sha256": "0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823",
+  "at": "2026-12-26T12:45:29.912Z",
+  "summary": {
+    "glossary": {
+      "n": 6,
+      "sum": 0
+    },
+    "annotation_recall": {
+      "n": 6,
+      "sum": 1
+    },
+    "multiple_readings": {
+      "n": 6,
+      "sum": 1
+    },
+    "meaning": {
+      "n": 2,
+      "sum": 1.5
+    }
+  },
+  "results": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 936
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 861
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 816
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 806
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 881
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 899
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 858
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 849
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 811
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 896
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 813
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 982
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 809
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 1726
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 908
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "As for this plan, our leader will probably have some thoughts about it.",
+      "status": "done",
+      "fallback": true,
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation 'will probably have some thoughts' is ambiguous and does not clearly convey the subtext that the leader likely has objections or dissatisfaction."
+        }
+      ],
+      "ms": 3969
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "まあいいよ、そっちで決めてくれていいよ。",
+      "status": "done",
+      "register": "casual",
+      "registerNote": "对方原话用了丁寧語，但你们是友好的同辈，所以你这句话用了タメ口；如果想和对方保持同样的礼貌度，可以说「そちらで決めていただいて大丈夫です」。",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "まあいいよ",
+          "source": "行吧",
+          "short": "「まあいいよ」是「好吧、行吧」的口语说法，有轻度让步的感觉。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "そっちで",
+          "source": "你们",
+          "short": "中文「你们」是复数，但这里只有你们两人；它可能指对方本人，也可能指对方团队或公司。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译「まあいいよ、そっちで決めてくれていいよ」以及说明中「まあいいよ」表示轻度让步，能传达勉强同意、略带无奈、不是爽快赞成的含义。"
+        }
+      ],
+      "ms": 14422
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false
+      },
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "extra_annotations": 0,
+      "ms": 1310
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 1399
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 1259
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 1054
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 932
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 940
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "checks": {},
+      "output": null,
+      "status": "error",
+      "annotations": [],
+      "ms": 966
+    }
+  ]
+}

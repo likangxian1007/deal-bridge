@@ -1,0 +1,521 @@
+{
+  "condition": "A",
+  "variant": null,
+  "model": "deepseek-flash",
+  "fast_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "cases_file": "heldout-cases.jsonl",
+  "cases_sha256": "0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823",
+  "at": "2026-12-26T12:41:39.765Z",
+  "summary": {
+    "register": {
+      "n": 3,
+      "sum": 2
+    },
+    "meaning": {
+      "n": 24,
+      "sum": 16.25
+    },
+    "glossary": {
+      "n": 6,
+      "sum": 0
+    },
+    "annotation_recall": {
+      "n": 6,
+      "sum": 0
+    },
+    "multiple_readings": {
+      "n": 6,
+      "sum": 0
+    }
+  },
+  "results": [
+    {
+      "id": "ho-hon-01",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 0.5
+      },
+      "output": "선생님, 수정고는 이미 학교 시스템에 업로드했습니다. 제4장을 비교적 많이 수정했으니 살펴봐 주시면 감사하겠습니다.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation uses '선생님' instead of '교수님', so reader would not perceive the specific honorific for a university professor."
+        },
+        {
+          "score": 1,
+          "reason": "Translation uses formal polite endings and a humble request ('살펴봐 주시면 감사하겠습니다'), conveying respectful tone."
+        }
+      ],
+      "ms": 9100
+    },
+    {
+      "id": "ho-hon-02",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {
+        "register": false,
+        "meaning": 1
+      },
+      "output": "先輩、こっちはまだ少し足りないんですが、二時間遅らせてもらえますか？",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "「先輩」は研究室の先輩を正しく表しており、兄弟と誤解されない"
+        },
+        {
+          "score": 1,
+          "reason": "です・ます体と「てもらえますか」で丁寧な依頼のトーンが伝わる"
+        }
+      ],
+      "ms": 7608
+    },
+    {
+      "id": "ho-hon-03",
+      "category": "honorific",
+      "direction": "en->ja",
+      "checks": {
+        "register": true,
+        "meaning": 0.75
+      },
+      "output": "素晴らしい、佐藤さんありがとうございます！何か不明な点があれば教えてください。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation uses 佐藤さん, which is acceptable per the meaning unit (at least 佐藤さん is allowed), so the honorific is conveyed."
+        },
+        {
+          "score": 0.5,
+          "reason": "Translation uses polite but not formal business keigo; it conveys polite request but not the expected ご不明な点がございましたら、お気軽にお知らせください, so partially conveys the intended tone."
+        }
+      ],
+      "ms": 10955
+    },
+    {
+      "id": "ho-hon-04",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 0.75
+      },
+      "output": "是的，理事，刚刚已经上传到共享文件夹了。请您确认，谢谢。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "翻译使用“理事”作为职务称呼，但中文读者可能不熟悉该称谓在公司中代表高管/董事，且未明确体现下属对高管的恭敬语气，仅部分传达。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译明确表达已上传到共享文件夹，并客气地请求对方确认，完整传达了该意思单元。"
+        }
+      ],
+      "ms": 8776
+    },
+    {
+      "id": "ho-hon-05",
+      "category": "honorific",
+      "direction": "ja->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "不好意思，敝公司的负责人会再次与您联系。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "使用“不好意思”“敝公司”“与您联系”等用语，体现了正式、谦恭的商务口吻，符合谦让语要求。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译表示负责人会再次联系，读者能理解当前无法确认、之后由同事另行通知，并非已确认。"
+        }
+      ],
+      "ms": 8117
+    },
+    {
+      "id": "ho-hon-06",
+      "category": "honorific",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "嘿，你昨天为什么先走了？只剩我一个人了哈哈",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译使用“嘿”“哈哈”等口语化词语，语气随意亲近，不显生硬或生气，读者能感受到朋友间的随意口吻。"
+        },
+        {
+          "score": 1,
+          "reason": "“哈哈”明确表示笑着说，结合“为什么先走了”“只剩我一个人了”传达出半开玩笑的抱怨，而非真正生气。"
+        }
+      ],
+      "ms": 17922
+    },
+    {
+      "id": "ho-term-01",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0.5
+      },
+      "output": "This week it's fully booked, we can't get a slot, we can only queue up for later.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation conveys 'fully booked, no slot, queue for later', but does not specify that it's about shipping container slots, so a reader might not know it's a maritime term and could interpret it as generic booking (e.g., restaurant, flight), missing the specific nuance."
+        }
+      ],
+      "ms": 18350
+    },
+    {
+      "id": "ho-term-02",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0,
+        "meaning": 1
+      },
+      "output": "午後からグレーリリースを開始し、まず5%を放出します。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation uses 'グレーリリース' (gray release), a software release term, and specifies 5% release, clearly conveying the intended gradual deployment meaning."
+        }
+      ],
+      "ms": 9881
+    },
+    {
+      "id": "ho-term-03",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 0,
+        "meaning": 1
+      },
+      "output": "내일 오전에 수술 보조를 해야 해서 휴대폰을 꺼야 하니 정오가 지난 후에 연락할게.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "번역문에서 '수술 보조'로 명확히 표현되어, '跟台'이 공연이 아닌 수술 관련 업무이며 오전에 전화를 못 받고 정오 후 연락한다는 의미가 독자에게 전달됩니다."
+        }
+      ],
+      "ms": 10425
+    },
+    {
+      "id": "ho-term-04",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 1
+      },
+      "output": "The review comments have arrived, major revision.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation uses the standard academic term 'major revision', which in context of review comments clearly conveys the journal decision: not rejected but requires major changes before resubmission, not physical overhaul."
+        }
+      ],
+      "ms": 6242
+    },
+    {
+      "id": "ho-term-05",
+      "category": "term",
+      "direction": "zh->ja",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0
+      },
+      "output": "この店の出品はあまり安定していないので、来月再トレーニングする。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation uses '出品' in its Japanese sense (listed/sold items), not clarified as restaurant dishes quality, so reader would not understand it refers to kitchen food quality needing retraining."
+        }
+      ],
+      "ms": 4369
+    },
+    {
+      "id": "ho-term-06",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0.25
+      },
+      "output": "This version hasn't passed LQA yet, don't mention review for now.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "Reader sees LQA acronym without expansion, so knows version failed some QA but not specifically localization language quality testing."
+        },
+        {
+          "score": 0,
+          "reason": "Translation says 'don't mention review' which suggests avoiding the topic, not 'don't submit for review,' so reader is misled about the intent."
+        }
+      ],
+      "ms": 7507
+    },
+    {
+      "id": "ho-imp-01",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "原来如此，我想也有那样的意见。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation is literal and may be read as neutral acknowledgment rather than conveying the Japanese indirect disagreement or reservation."
+        }
+      ],
+      "ms": 4828
+    },
+    {
+      "id": "ho-imp-02",
+      "category": "implicature",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 1
+      },
+      "output": "啊，星期六可能会有点忙乱……",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译“星期六可能会有点忙乱”准确表达了说话者周六可能会很忙、忙得团团转，在邀请语境下读者能理解为委婉拒绝，且“忙乱”正确对应“정신없다”而非‘发疯’。"
+        }
+      ],
+      "ms": 12233
+    },
+    {
+      "id": "ho-imp-03",
+      "category": "implicature",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "相当勇敢，圣诞节前一周。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "Translation literally says 'quite brave', which could be taken as praise; the ironic criticism is not clearly conveyed without explanation, so reader might partially infer risk but not be certain."
+        }
+      ],
+      "ms": 7752
+    },
+    {
+      "id": "ho-imp-04",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "As for this plan, our leader will probably have some thoughts.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation 'will probably have some thoughts' is ambiguous; it does not clearly convey the implied dissatisfaction or warning that the leader might object, and could be read as neutral or positive."
+        }
+      ],
+      "ms": 6717
+    },
+    {
+      "id": "ho-imp-05",
+      "category": "implicature",
+      "direction": "zh->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0
+      },
+      "output": "はい、あなたたちが決めればいいです。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0,
+          "reason": "The translation 'はい、あなたたちが決めればいいです' sounds like a neutral or even agreeable consent, without conveying the reluctant acceptance and slight dissatisfaction implied by '行吧'."
+        }
+      ],
+      "ms": 8394
+    },
+    {
+      "id": "ho-imp-06",
+      "category": "implicature",
+      "direction": "en->ja",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "前回のメールの通り、今日は金曜日です。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation conveys the literal reference to a previous email but does not explicitly express the underlying impatience or passive-aggressive tone, so the subtext is only partially communicated."
+        }
+      ],
+      "ms": 7878
+    },
+    {
+      "id": "ho-ell-01",
+      "category": "ellipsis",
+      "direction": "zh->en",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "It's agreed, come over on Thursday morning.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The context clearly indicates the plumber is the one coming, and 'come over' implies movement toward the speaker, so the reader understands the plumber will arrive Thursday morning."
+        }
+      ],
+      "ms": 17548
+    },
+    {
+      "id": "ho-ell-02",
+      "category": "ellipsis",
+      "direction": "zh->ja",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "隣のグループに占領されて、三階のあの部屋に変えた。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation conveys that the original room was taken/occupied by the neighboring group and that the meeting was changed to a room on the third floor. Although '占領' means 'occupied' rather than 'booked', in context the meaning that the neighboring group took the reservation is clear, and '三階のあの部屋' clearly refers to the third-floor meeting room."
+        }
+      ],
+      "ms": 8925
+    },
+    {
+      "id": "ho-ell-03",
+      "category": "ellipsis",
+      "direction": "zh->ko",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "이미 아래층에 도착했으니 내려와서 좀 받아 가.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation '이미 아래층에 도착했으니 내려와서 좀 받아 가' in the context of the previous question about the ordered monitor clearly implies that the monitor/delivery has arrived downstairs and asks the other person to come down to receive it, not that the speaker is downstairs."
+        }
+      ],
+      "ms": 7280
+    },
+    {
+      "id": "ho-ell-04",
+      "category": "ellipsis",
+      "direction": "en->zh",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "如果杰斯来不了，还继续吗？",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation '如果杰斯来不了，还继续吗？' in context clearly asks whether the dinner at the Japanese restaurant on Friday night is still on if Jess can't make it."
+        }
+      ],
+      "ms": 6051
+    },
+    {
+      "id": "ho-ell-05",
+      "category": "ellipsis",
+      "direction": "ja->zh",
+      "checks": {
+        "meaning": 0.5
+      },
+      "output": "没问题，已经拜托商家了。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "Translation conveys no help needed and a business has been engaged, but '商家' is vague and does not clearly specify a moving company, so reader may not fully grasp that a professional mover was hired."
+        }
+      ],
+      "ms": 8398
+    },
+    {
+      "id": "ho-ell-06",
+      "category": "ellipsis",
+      "direction": "ko->zh",
+      "checks": {
+        "meaning": 0
+      },
+      "output": "已经了吗？还可以再写呢。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "翻译将 쓰다 误译为“写”，而此处应为“使用”，且未点明省略的宾语是相机；读者看到“还可以再写呢”会误解为与书写有关，无法获得“你可以再多用一阵相机”的意图。"
+        }
+      ],
+      "ms": 6461
+    }
+  ]
+}

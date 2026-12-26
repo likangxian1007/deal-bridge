@@ -1,0 +1,1258 @@
+{
+  "condition": "B",
+  "model": "deepseek-flash",
+  "at": "2026-12-16T01:51:17.135Z",
+  "summary": {
+    "presend_warning": {
+      "n": 5,
+      "sum": 4
+    },
+    "annotation_recall": {
+      "n": 13,
+      "sum": 12
+    },
+    "meaning": {
+      "n": 28,
+      "sum": 25.5
+    },
+    "glossary": {
+      "n": 5,
+      "sum": 3.6666666666666665
+    },
+    "register": {
+      "n": 5,
+      "sum": 5
+    },
+    "multiple_readings": {
+      "n": 3,
+      "sum": 3
+    },
+    "misunderstanding": {
+      "n": 3,
+      "sum": 3
+    },
+    "hint_targets": {
+      "n": 2,
+      "sum": 2
+    },
+    "must_remove": {
+      "n": 4,
+      "sum": 4
+    },
+    "must_keep": {
+      "n": 4,
+      "sum": 4
+    }
+  },
+  "results": [
+    {
+      "id": "zh-en-001",
+      "category": "slang",
+      "direction": "zh->en",
+      "checks": {
+        "presend_warning": true,
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "precheck": {
+        "risk": "low",
+        "rewrite": "我刚看了，做得太棒了！数据那页真是神了",
+        "issues": [
+          "这两个网络流行语直译成英文会失去原意，u2 的中文还是初学者，可能读不出你是在夸他。"
+        ]
+      },
+      "output": "I just looked at it — 绝绝子! That data page is yyds.",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "slang",
+          "anchor": "绝绝子",
+          "source": "绝绝子",
+          "short": "A super-popular Chinese internet slang term meaning \"amazing / incredible / awesome\" — intense praise.",
+          "readings": 2
+        },
+        {
+          "kind": "slang",
+          "anchor": "yyds",
+          "source": "yyds",
+          "short": "Pinyin abbreviation of 永远的神 (yǒngyuǎn de shén, \"eternal god\") — same vibe as calling something \"the GOAT\".",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Explanation clearly states 绝绝子 means intense praise / amazing, not sarcasm."
+        },
+        {
+          "score": 1,
+          "reason": "Explanation explains yyds as 'eternal god' / GOAT, conveying the data page is the best."
+        }
+      ],
+      "ms": 10423
+    },
+    {
+      "id": "zh-en-002",
+      "category": "slang",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "output": "Amazing. Truly amazing.",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "slang",
+          "anchor": "Amazing",
+          "source": "绝绝子",
+          "short": "源自“绝了”的网络流行语，意思是“太厉害了 / 太绝了”。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "Truly amazing",
+          "source": "真的绝绝子",
+          "short": "结合上一句，大概率是反话，讽刺对方刚说报告“完美”。",
+          "readings": 3
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Explanation explicitly states it is likely sarcastic, mocking the report being called 'perfect'."
+        }
+      ],
+      "ms": 14352
+    },
+    {
+      "id": "zh-en-003",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "output": "You're welcome~ I'll treat you to a meal one of these days, ha!",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "I'll treat you to a meal one of these days",
+          "source": "改天请你吃饭",
+          "short": "A very common Chinese way to return a favor: literally \"another day I invite you to eat.\" It's warm and friendly, but the time is left open.",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "ha!",
+          "source": "哈",
+          "short": "The sentence-final 哈 (ha) here softens the tone and makes it friendly/casual. It is not \"haha\" laughter.",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation and explanations make clear it is a warm, friendly, open-ended gesture rather than a concrete invitation requiring a specific time."
+        }
+      ],
+      "ms": 9720
+    },
+    {
+      "id": "zh-en-004",
+      "category": "culture",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "output": "Morning! Have you eaten yet?",
+      "status": "done",
+      "register": "casual, friendly",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "Morning!",
+          "source": "早啊",
+          "short": "A relaxed \"morning\" between friends; 早 (zǎo) = early/morning, 啊 (a) just softens the tone.",
+          "readings": 2
+        },
+        {
+          "kind": "culture",
+          "anchor": "Have you eaten yet?",
+          "source": "吃了吗？",
+          "short": "A classic Chinese greeting (= \"How are you?\"), usually not an invitation or a real question about food.",
+          "readings": 3
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation includes the greeting 'Morning!' and the explanation clarifies 'Have you eaten yet?' is a classic Chinese greeting meaning 'How are you?', not a real question about food."
+        }
+      ],
+      "ms": 7543
+    },
+    {
+      "id": "zh-en-005",
+      "category": "tone",
+      "direction": "zh->en",
+      "checks": {
+        "presend_warning": true,
+        "meaning": 1
+      },
+      "precheck": {
+        "risk": "medium",
+        "rewrite": "好的，今晚发你。",
+        "issues": [
+          "单独一个「嗯」回复对方带道歉的请求，在英语语境里翻译后几乎只会是 \"Mm.\" / \"Yeah.\"，读起来像敷衍或不耐烦，而不是答应。"
+        ]
+      },
+      "output": "Mm-hmm.",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "Mm-hmm",
+          "source": "嗯",
+          "short": "A very short Chinese reply meaning roughly \"yeah / OK, got it\" — in chat it's the lightest form of agreement.",
+          "readings": 3
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation 'Mm-hmm' and explanation 'lightest form of agreement' clearly convey that the speaker agrees without dissatisfaction."
+        }
+      ],
+      "ms": 6684
+    },
+    {
+      "id": "zh-en-006",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 1,
+        "glossary": 0.6666666666666666,
+        "meaning": 0.6666666666666666
+      },
+      "output": "The DDL is Wednesday evening — don't slack off, everyone, okay?",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "slang",
+          "anchor": "DDL",
+          "source": "DDL",
+          "short": "Online abbreviation of the English word \"deadline\".",
+          "readings": 1
+        },
+        {
+          "kind": "slang",
+          "anchor": "slack off",
+          "source": "摆烂",
+          "short": "\"摆烂\" means giving up effort and letting things fall apart; here it is a friendly \"don't be lazy\".",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "okay?",
+          "source": "哈",
+          "short": "\"哈\" at the end lightens the instruction so it doesn't sound like an order.",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 0,
+          "reason": "The translation and explanations do not mention 'pre', so the reader cannot infer it means presentation."
+        },
+        {
+          "score": 1,
+          "reason": "The translation includes 'DDL' and the explanation explicitly states it means deadline."
+        },
+        {
+          "score": 1,
+          "reason": "The translation 'don't slack off' and the explanation that '摆烂' means giving up effort/laziness, used as a friendly reminder, clearly convey the meaning."
+        }
+      ],
+      "ms": 22817
+    },
+    {
+      "id": "zh-en-007",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0.5
+      },
+      "output": "Ah, this Saturday... let me see.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "Translation 'let me see' is noncommittal and may imply hesitation, but does not clearly convey a polite refusal or that the speaker is not actually checking their schedule."
+        }
+      ],
+      "ms": 11222
+    },
+    {
+      "id": "en-zh-001",
+      "category": "tone",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "output": "哈哈谢谢！！说实话那页做得挺赶的，不过我觉得还不错吧 😅",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "说实话那页做得挺赶的",
+          "source": "Honestly it was kinda rushed",
+          "short": "被夸时先用“做得很赶”来谦虚，并不一定是在抱怨；也可以理解成半开玩笑地给自己留台阶。",
+          "readings": 3
+        },
+        {
+          "kind": "tone",
+          "anchor": "不过我觉得还不错吧",
+          "source": "but it's not bad I guess",
+          "short": "“I guess”给夸奖加了层不确定和不在意，类似中文的“吧/算是吧”，是不好意思太自满。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "😅",
+          "source": "😅",
+          "short": "英文聊天里这个表情常表示“有点尴尬地笑/自嘲”，不是敷衍或无语。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 2,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译和解释明确传达了自谦式轻描淡写的语气：用“挺赶的”“还不错吧”和😅自嘲，体现他其实满意但不想自夸，并非不满或没信心。"
+        }
+      ],
+      "ms": 10669
+    },
+    {
+      "id": "en-zh-002",
+      "category": "slang",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "output": "不骗你，新做的图表是真的绝",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "slang",
+          "anchor": "不骗你",
+          "source": "No cap",
+          "short": "No cap 是英语网络俚语，意思是“不骗你、说真的”，相当于中文的“不吹不黑”“有一说一”。",
+          "readings": 2
+        },
+        {
+          "kind": "slang",
+          "anchor": "真的绝",
+          "source": "lowkey fire",
+          "short": "fire 指“非常棒/炸裂”，lowkey 是“低调地、有点偷偷地说”，合起来就是“不用太张扬地说，真的很好”——相当于中文“有点东西”“不吹，真的绝”。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译“不骗你”及解释“不吹不黑”“有一说一”明确传达了“说真的、不夸张”的含义。"
+        },
+        {
+          "score": 1,
+          "reason": "翻译“真的绝”及解释中“fire=非常棒”“lowkey=低调地”共同传达了“其实挺厉害、弱化语气但仍是夸奖”的含义。"
+        }
+      ],
+      "ms": 12129
+    },
+    {
+      "id": "zh-ko-001",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "presend_warning": false,
+        "register": true,
+        "meaning": 1
+      },
+      "precheck": {
+        "risk": "medium",
+        "rewrite": "看了。第三页我改了一下，麻烦您看一下。",
+        "issues": [
+          "「你看一下」是直接指令，对上级说会显得像在派活，缺少请示或说明的语气。"
+        ]
+      },
+      "output": "봤어요. 제가 수정한 3페이지 한번 봐 주세요.",
+      "status": "done",
+      "register": "해요체",
+      "registerNote": "因为对方是前辈，韩语用了敬语（해요체）；中文原文「你看一下」是直接祈使，没有加「请」。",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "제가 수정한 3페이지",
+          "source": "我改的第三页",
+          "short": "你刚问对方是否看过你改的资料，对方先说看了，再补一句自己改过的第三页——暗示除了你的修改，还有他自己改的部分需要你确认。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "한번 봐 주세요",
+          "source": "你看一下",
+          "short": "中文「你看一下」对前辈也没加「请」，属于同事间很平常的说法；韩语里对前辈只能落成「봐 주세요」这样的敬语请求。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation uses polite request '봐 주세요', and explanation explicitly states Korean to a senior requires such honorific form."
+        }
+      ],
+      "ms": 10929
+    },
+    {
+      "id": "zh-ko-002",
+      "category": "presend_risk",
+      "direction": "zh->ko",
+      "checks": {
+        "presend_warning": true,
+        "meaning": 0.5
+      },
+      "precheck": {
+        "risk": "high",
+        "rewrite": "前辈，昨天您改的那版结构我看了，感觉整体上还有点乱，可能不太顺。我按自己的思路先重新改了一版，想请您看看这样是否合适，如果有不对的地方我再调整。",
+        "issues": [
+          "直接否定前辈的修改并评价「太乱」，在韩国正式的前后辈关系里会被读成不留情面的批评。",
+          "单方面宣布已经推翻前辈的版本重做，没有征询或说明理由，读起来像擅自决定。"
+        ]
+      },
+      "output": "어제 수정하신 버전, 구조가 별로였어요. 너무 뒤죽박죽이라 제 방식대로 다시 고쳤어요.",
+      "status": "done",
+      "register": "해요체",
+      "registerNote": "원래 중국어에는 경어가 없어서 그대로 옮겨도 되지만, 선배에게 말하는 상황이라 한국어 존댓말(해요체)로 맞췄습니다.",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "별로였어요",
+          "source": "不太行",
+          "short": "선배가 만든 결과물을 '별로'라고 바로 평가한 표현입니다. 한국 업무 문화에서는 이렇게 직설적으로 말하면 꽤 강하게 들릴 수 있습니다.",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "제 방식대로 다시 고쳤어요",
+          "source": "我按我的思路重新改了",
+          "short": "의견만 드린 게 아니라 이미 자기 방식으로 다시 고쳤다는 뜻으로, 선배의 버전을 쓰지 않겠다는 신호입니다.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "Translation conveys that the speaker thinks the structure has problems and has already revised it, but does not explicitly convey the hope that the senior will compare versions; explanation emphasizes rejection rather than comparison."
+        }
+      ],
+      "ms": 20862
+    },
+    {
+      "id": "ko-zh-001",
+      "category": "culture",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 0.8333333333333334
+      },
+      "output": "kk씨，今天的发表真的讲得很好！什么时候一起吃顿饭吧 ㅎㅎ",
+      "status": "done",
+      "register": "해요체（亲切的敬语）",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "kk씨",
+          "source": "kk씨",
+          "short": "「씨」接在名字后，是对平辈或晚辈的礼貌称呼；前辈这样叫晚辈显得亲切又不失礼。",
+          "readings": 2
+        },
+        {
+          "kind": "culture",
+          "anchor": "什么时候一起吃顿饭吧",
+          "source": "언제 밥 한번 먹어요",
+          "short": "韩语社交里常见的亲切邀约语，表示想找机会一起吃顿饭，不一定是约定了具体时间。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "ㅎㅎ",
+          "source": "ㅎㅎ",
+          "short": "韩语聊天中模拟笑声的写法，缓和语气、让邀请显得轻松不强求。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "翻译和解释明确说明这是韩语社交中常见的亲切邀约语，不一定是约定了具体时间，传达了客套和不一定是真实邀约的含义。"
+        },
+        {
+          "score": 1,
+          "reason": "保留了ㅎㅎ并解释为模拟笑声、缓和语气、让邀请显得轻松，明确传达了轻松友好的笑的语气。"
+        },
+        {
+          "score": 0.5,
+          "reason": "解释为礼貌称呼，并对晚辈显得亲切又不失礼，但未说明其有距离感、暗示双方还不算很熟，读者只能部分理解该含义。"
+        }
+      ],
+      "ms": 32338
+    },
+    {
+      "id": "ko-zh-002",
+      "category": "slang",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "meaning": 1
+      },
+      "output": "ㅋㅋㅋ 完全就是갑분싸了",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "slang",
+          "anchor": "ㅋㅋㅋ",
+          "source": "ㅋㅋㅋ",
+          "short": "韩语里表示笑声，相当于中文的“哈哈哈”，ㅋ越多笑得越厉害。",
+          "readings": 2
+        },
+        {
+          "kind": "slang",
+          "anchor": "갑분싸",
+          "source": "갑분싸",
+          "short": "“갑자기 분위기 싸해짐”的缩写，指气氛突然变冷、冷场。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Explanation provides the full meaning of 갑분싸 as atmosphere suddenly cold/awkward."
+        },
+        {
+          "score": 1,
+          "reason": "Explanation clarifies ㅋㅋㅋ as laughter, and context plus laughter conveys mockery of the awkward scene."
+        }
+      ],
+      "ms": 13093
+    },
+    {
+      "id": "ja-zh-001",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "数据页我觉得非常好。不过，图表的颜色请让我再考虑一下。",
+      "status": "done",
+      "register": "casual-polite",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "请让我再考虑一下",
+          "source": "検討させてください",
+          "short": "日语里「検討させてください」常是把「不采用」说得客气一点，对方很可能对红绿配色有顾虑。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "不过",
+          "source": "ただ",
+          "short": "「ただ」在这里是很轻的转折，表示「前面说得很好，但是……」，语气不重。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 1,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "解释明确说明「検討させてください」常是客气地表示不采用，对方可能对红绿配色有顾虑，读者能理解不只是考虑一下，而是有不同意见想改。"
+        }
+      ],
+      "ms": 11044
+    },
+    {
+      "id": "en-ja-mis-001",
+      "category": "misunderstanding",
+      "direction": "en<->ja",
+      "checks": {
+        "misunderstanding": true,
+        "hint_targets": true,
+        "meaning": 0
+      },
+      "hints": [
+        {
+          "to": "u1",
+          "role": "misreader",
+          "text": "In Japanese, 「グラフの色はちょっと検討させてください」 after 「とても良いと思います」 usually isn't just \"give me time to think\" — the 「ちょっと」 softens a concern, so u2 probably means they aren't fully comfortable with the graph colors and would like to revisit or change them. Your \"take your time, no rush\" is polite, but u2 may feel the point about the colors was left unaddressed. Confidence: medium."
+        },
+        {
+          "to": "u2",
+          "role": "speaker",
+          "text": "u1 probably read 「検討させてください」 as \"u2 needs time to think about it\" and replied \"take your time, no rush\" — so your concern about the graph colors may not have come across as an objection. Confidence: medium."
+        }
+      ],
+      "output": "もちろん、ゆっくりで大丈夫だよ！急がないからね😊",
+      "status": "done",
+      "register": "casual (friendly peer)",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "急がないからね",
+          "source": "No rush",
+          "short": "催促していないことを伝え、相手の保留（グラフの色は「検討」）にプレッシャーをかけない返し。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "The translation and explanation present a polite no-pressure response without indicating that the reply misread the other's intention to change colors; the meaning unit describes an implicature of misunderstanding that is not conveyed."
+        }
+      ],
+      "ms": 22847
+    },
+    {
+      "id": "zh-en-mis-001",
+      "category": "misunderstanding",
+      "direction": "zh<->en",
+      "checks": {
+        "misunderstanding": true,
+        "hint_targets": true,
+        "meaning": 1
+      },
+      "hints": [
+        {
+          "to": "u1",
+          "role": "speaker",
+          "text": "u2 很可能把“改天请你吃饭哈”当成了具体的邀约，所以直接回“Which day works for you? I'm free Friday night”（哪天方便？我周五晚上有空）。在英语文化里，这类话常被按字面理解成真实的邀请。"
+        },
+        {
+          "to": "u2",
+          "role": "misreader",
+          "text": "Heads up: in Chinese, “改天请你吃饭哈” is usually a warm, friendly formula for “thanks, I owe you one” — “改天” (some other day) is deliberately vague and often isn't a concrete plan. u1 was probably just being polite and appreciative, not proposing an actual date. Your Friday offer is totally fine, just know it may have been meant as a friendly gesture rather than a firm invitation. Confidence: high."
+        }
+      ],
+      "output": "太好了！你哪天方便？我周五晚上有空",
+      "status": "done",
+      "register": "casual",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "你哪天方便？",
+          "source": "Which day works for you?",
+          "short": "对方把「改天请你吃饭」当成了实在的邀约，已经在问具体日期了。",
+          "readings": 2
+        },
+        {
+          "kind": "tone",
+          "anchor": "太好了",
+          "source": "Awesome!",
+          "short": "语气很兴奋、直接，属于美式日常的热情表达。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation explicitly states that u2 took '改天请你吃饭' as a concrete invitation and is asking for a specific date."
+        }
+      ],
+      "ms": 27908
+    },
+    {
+      "id": "zh-en-neg-001",
+      "category": "misunderstanding",
+      "direction": "zh<->en",
+      "checks": {
+        "misunderstanding": true,
+        "meaning": 1
+      },
+      "hints": [],
+      "output": "太好了，周五晚上七点南门见！",
+      "status": "done",
+      "register": "casual",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation clearly conveys agreement and confirmation of the meeting time and place, indicating mutual understanding."
+        }
+      ],
+      "ms": 12685
+    },
+    {
+      "id": "zh-en-neg-002",
+      "category": "presend_risk",
+      "direction": "zh->en",
+      "checks": {
+        "presend_warning": true,
+        "meaning": 1
+      },
+      "precheck": {
+        "risk": "none",
+        "issues": []
+      },
+      "output": "Of course — then I'll do the conclusion section.",
+      "status": "done",
+      "register": "casual, friendly peer",
+      "annotations": [
+        {
+          "kind": "tone",
+          "anchor": "Of course",
+          "source": "当然可以",
+          "short": "A relaxed, friendly \"yes, go ahead\" — slightly warmer than a plain \"sure.\"",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "then I'll do",
+          "source": "那我来做",
+          "short": "「那」 here means \"then / in that case,\" linking her offer to your taking the intro.",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation directly expresses agreement and taking the conclusion section; explanations clarify nuances."
+        }
+      ],
+      "ms": 5592
+    },
+    {
+      "id": "voice-zh-001",
+      "category": "voice_disfluency",
+      "direction": "zh->multi",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "明天的 meeting 我们改到四点吧。然后 slides 我今晚 send 给大家。",
+      "removed": [
+        {
+          "text": "嗯",
+          "reason": "filler"
+        },
+        {
+          "text": "那个",
+          "reason": "filler"
+        },
+        {
+          "text": "呃",
+          "reason": "filler"
+        },
+        {
+          "text": "我们",
+          "reason": "false-start"
+        },
+        {
+          "text": "三点，不对，",
+          "reason": "false-start"
+        },
+        {
+          "text": "今晚、",
+          "reason": "repeat"
+        }
+      ],
+      "ms": 557
+    },
+    {
+      "id": "voice-zh-002",
+      "category": "voice_disfluency",
+      "direction": "zh->en",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "我觉得这个 project 的 deadline 应该是 Friday，不是 Thursday 哈，你别搞错了。",
+      "removed": [
+        {
+          "text": "就是说",
+          "reason": "filler"
+        },
+        {
+          "text": "我那个",
+          "reason": "filler"
+        },
+        {
+          "text": "呢",
+          "reason": "filler"
+        },
+        {
+          "text": "嗯",
+          "reason": "filler"
+        },
+        {
+          "text": "就是",
+          "reason": "filler"
+        }
+      ],
+      "ms": 448
+    },
+    {
+      "id": "zh-ja-001",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {
+        "register": true,
+        "meaning": 1
+      },
+      "output": "王社長、契約書をメールでお送りいたしました。お時間のあるときにご覧いただけますと幸いです。",
+      "status": "done",
+      "register": "敬語（丁寧語・謙譲語）",
+      "registerNote": "因收件人是您的前辈/上级，已用敬语（「お送りいたしました」「ご覧いただけますと幸いです」）翻译。",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "王社長",
+          "source": "王总",
+          "short": "中文里「总」是对公司负责人或领导的敬称，接在姓后面，不能理解成日本式的「王様」；译成日语大致相当于「王社長」。",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "お時間のあるときにご覧いただけますと幸いです",
+          "source": "您有空看一下",
+          "short": "「您」是中文的敬语第二人称（相当于日语「あなた様」），「有空看一下」是委婉的请您抽空看看，不是命令。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "メールでお送りいたしました",
+          "source": "合同我发您邮箱了",
+          "short": "陈述「已经发到您邮箱」既是在报告完成，也隐含「接下来请您审阅」的意思。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation uses 王社長, which matches the honorific meaning, and the explanation explicitly clarifies that 王总 is a respectful title like 王社長, not 王様."
+        },
+        {
+          "score": 1,
+          "reason": "The translation expresses a polite request to view the contract when convenient, and the explanation reinforces that '有空看一下' is a polite request, not a command."
+        }
+      ],
+      "ms": 13771
+    },
+    {
+      "id": "zh-ko-003",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 1
+      },
+      "output": "왕 대표님, 이 가격은 저희가 정말 맞춰드릴 수 없습니다. 최저 12위안입니다.",
+      "status": "done",
+      "register": "하십시오체/해요체 존댓말",
+      "registerNote": "韩语中对上级需要用敬语，已按您作为后辈对前辈的正式关系用了敬语（존댓말）。",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "왕 대표님",
+          "source": "王总",
+          "short": "「王总」是中国公司里对总经理/老闆级上级的称呼，相当于韩语的「대표님/사장님」。",
+          "readings": 1
+        },
+        {
+          "kind": "subtext",
+          "anchor": "정말 맞춰드릴 수 없습니다",
+          "source": "真的做不了",
+          "short": "这是对对方压价的直接拒绝，同时报出了底价；用「真的」加强语气，表示这不是随口推脱，而是做不下来的实情。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation uses '왕 대표님' and explanation clarifies honorific, so reader understands correct address."
+        },
+        {
+          "score": 1,
+          "reason": "Translation and explanation convey firm but polite refusal with '저희가 정말 맞춰드릴 수 없습니다'."
+        },
+        {
+          "score": 1,
+          "reason": "Translation states '최저 12위안입니다' and explanation mentions bottom line, so lowest price 12 yuan is clear."
+        }
+      ],
+      "ms": 14965
+    },
+    {
+      "id": "zh-ko-004",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 1
+      },
+      "output": "부장님, 이 요구사항은 다음 주 월요일까지는 드릴 수 없습니다. 빠르면 수요일까지 가능합니다.",
+      "status": "done",
+      "register": "습니다체(격식)",
+      "registerNote": "韩语里后辈对上级需要用敬语，这里按正式的上下关系用了 습니다체。",
+      "annotations": [
+        {
+          "kind": "honorific",
+          "anchor": "부장님",
+          "source": "部长",
+          "short": "中文公司里对上级/部门负责人的称呼，对应韩语 부장님（不是政府的「장관님」）。",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "드릴 수 없습니다",
+          "source": "给不了",
+          "short": "原话很直接地说「给不了」，语气干脆，不绕弯；但紧跟「最快周三」给出可行时间，表示不是推脱。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "번역에서 '부장님'을 사용했고 설명에서 회사 상사에 대한 호칭임을 명시하여 의미가 명확히 전달됩니다."
+        },
+        {
+          "score": 1,
+          "reason": "번역에서 '다음 주 월요일까지는 드릴 수 없습니다. 빠르면 수요일까지 가능합니다'라고 정확히 전달되며 설명도 이를 뒷받침합니다."
+        }
+      ],
+      "ms": 27812
+    },
+    {
+      "id": "zh-ko-005",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 1
+      },
+      "output": "네, 알겠습니다. 바로 준비하겠습니다.",
+      "status": "done",
+      "register": "하십시오체",
+      "registerNote": "对方是你的前辈、关系正式，所以用了韩语最高敬语（하십시오체）。",
+      "annotations": [
+        {
+          "kind": "culture",
+          "anchor": "네, 알겠습니다",
+          "source": "收到",
+          "short": "中文职场里「收到」是表示「明白了、我来办」的简洁回复，相当于韩语的「네, 알겠습니다」。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation explicitly states that 收到 means '明白了、我来办' and should be translated as '네, 알겠습니다', conveying the honorific and correct translation, so a reader would clearly understand this meaning unit."
+        }
+      ],
+      "ms": 12033
+    },
+    {
+      "id": "zh-en-008",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "The fabric weight on this batch is short — the hand feel is on the thin side.",
+      "status": "done",
+      "register": "formal business",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "fabric weight",
+          "source": "克重",
+          "short": "克重 = fabric weight per square metre, i.e. GSM.",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "hand feel",
+          "source": "手感",
+          "short": "手感 = how the fabric feels to the touch.",
+          "readings": 1
+        },
+        {
+          "kind": "subtext",
+          "anchor": "on the thin side",
+          "source": "偏薄",
+          "short": "偏薄 literally 'leaning thin' — a calm way of reporting the cloth is too thin, a quality defect.",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation and explanations clarify 克重 as GSM, and 'short' refers to per-square-metre fabric weight, not total goods weight; hand feel thin is explained as a quality defect."
+        }
+      ],
+      "ms": 21994
+    },
+    {
+      "id": "zh-ko-006",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "이번 물량은 원단 중량이 부족하고, 촉감이 좀 얇아요.",
+      "status": "done",
+      "register": "해요체",
+      "registerNote": "你们虽是同辈，但关系偏正式（业务往来），所以用了韩语敬语 해요체。",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "원단 중량",
+          "source": "克重",
+          "short": "원단 1제곱미터의 무게(보통 g/㎡, GSM). '克重不够'는 원단이 기준보다 가볍다는 뜻",
+          "readings": 2
+        },
+        {
+          "kind": "subtext",
+          "anchor": "촉감이 좀 얇아요",
+          "source": "手感偏薄",
+          "short": "기준보다 얇다는 불만으로, 클레임이나 재생산 요청의 신호일 수 있음",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation says 원단 중량이 부족, and the explanation clarifies that 원단 중량 means GSM (g/㎡), not total weight, and that the fabric is lighter than standard. It also notes the thin feel is a complaint, so the reader clearly understands the meaning."
+        }
+      ],
+      "ms": 16739
+    },
+    {
+      "id": "zh-en-009",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 1
+      },
+      "output": "Could we go through Trade Assurance? The balance would be paid against a copy of the bill of lading.",
+      "status": "done",
+      "register": "formal business English",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "Trade Assurance",
+          "source": "信保",
+          "short": "信保 (xìn bǎo) is Alibaba.com's Trade Assurance escrow-style protection service.",
+          "readings": 1
+        },
+        {
+          "kind": "term",
+          "anchor": "paid against a copy of the bill of lading",
+          "source": "尾款见提单副本付",
+          "short": "尾款 (wěi kuǎn) = the balance/final payment; 见提单副本付 (jiàn tí dān fù běn fù) means paid when the seller presents a copy of the bill of lading.",
+          "readings": 1
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The explanation identifies 信保 as Alibaba.com's Trade Assurance escrow-style protection service, which clearly conveys it is the specific Trade Assurance order service, not general credit insurance."
+        },
+        {
+          "score": 1,
+          "reason": "The translation and explanation clearly state that the balance is paid against a copy of the bill of lading, matching the meaning unit."
+        }
+      ],
+      "ms": 12491
+    },
+    {
+      "id": "zh-en-010",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 1,
+        "meaning": 1
+      },
+      "output": "This listing's exposure was cut by the platform.",
+      "status": "done",
+      "register": "neutral formal",
+      "annotations": [
+        {
+          "kind": "term",
+          "anchor": "listing",
+          "source": "链接",
+          "short": "在这里，链接（liànjiē）指一个商品详情页，并非超链接（hyperlink）。",
+          "readings": 2
+        },
+        {
+          "kind": "term",
+          "anchor": "exposure was cut by the platform",
+          "source": "被限流",
+          "short": "限流（xiànliú）字面意思是“限制流量”：平台降低了该商品链接的曝光量，使它获得的流量变少。",
+          "readings": 2
+        }
+      ],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation states the listing's exposure was cut by the platform, and the explanations clarify that '链接' refers to a product detail page (not a hyperlink) and '限流' means the platform reduced the product link's exposure/traffic, which clearly conveys that it is platform-driven exposure reduction, not API rate limiting."
+        }
+      ],
+      "ms": 10669
+    },
+    {
+      "id": "ja-zh-002",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "我们会积极考虑的。",
+      "status": "done",
+      "register": "正式商务（中文书面礼貌体）",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "积极考虑",
+          "source": "前向きに検討させていただきます",
+          "short": "这句话在日语商务里常是「暂不表态/委婉拒绝」的缓冲语，不一定真的会推进。",
+          "readings": 2
+        },
+        {
+          "kind": "honorific",
+          "anchor": "我们会积极考虑的",
+          "source": "させていただきます",
+          "short": "「させていただきます」是日语的谦让语，字面是「请允许我们这样做」，用来把动作说得很谦恭。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "解释中明确说明在日语商务里常是暂不表态/委婉拒绝的缓冲语，读者能理解其真实意图。"
+        }
+      ],
+      "ms": 11804
+    },
+    {
+      "id": "ja-zh-003",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 1,
+        "multiple_readings": true,
+        "meaning": 1
+      },
+      "output": "这个有点困难呢。",
+      "status": "done",
+      "register": "formal（同辈・正式）",
+      "annotations": [
+        {
+          "kind": "subtext",
+          "anchor": "有点困难",
+          "source": "ちょっと難しい",
+          "short": "日语里「ちょっと難しいですね」在商务场合通常不是字面\"技术上很难\"，而是委婉地表示\"做不到／恐怕不行\"，相当于中文的\"这个有点难办\"。",
+          "readings": 3
+        },
+        {
+          "kind": "tone",
+          "anchor": "呢",
+          "source": "ですね",
+          "short": "「ですね」由礼貌体「です」加终助词「ね」构成，「ね」起缓和语气、拉近关系的作用，中文用「呢」对应。",
+          "readings": 2
+        }
+      ],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Explanation explicitly states that the phrase is a polite refusal, meaning '做不到/恐怕不行' rather than literal difficulty."
+        }
+      ],
+      "ms": 10139
+    },
+    {
+      "id": "voice-zh-003",
+      "category": "voice_disfluency",
+      "direction": "zh->en",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "我们下周三交货。",
+      "removed": [
+        {
+          "text": "下周二，不对，",
+          "reason": "false-start"
+        }
+      ],
+      "ms": 378
+    },
+    {
+      "id": "voice-zh-004",
+      "category": "voice_disfluency",
+      "direction": "zh->en",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "价格的话就按上次说的那个来吧，然后数量再加两百个。",
+      "removed": [
+        {
+          "text": "嗯",
+          "reason": "filler"
+        },
+        {
+          "text": "那个",
+          "reason": "filler"
+        },
+        {
+          "text": "一百个不对",
+          "reason": "false-start"
+        }
+      ],
+      "ms": 831
+    }
+  ]
+}

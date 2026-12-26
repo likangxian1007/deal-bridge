@@ -1,0 +1,6843 @@
+{
+  "generated_at": "2026-12-26T12:10:49.585Z",
+  "runs": [
+    {
+      "file": "2026-12-16T01-47-33-739Z-A.json",
+      "key": "A",
+      "at": "2026-12-16T01:47:33.740Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro (v1 report: field not recorded; JUDGE_MODEL set on the command line)",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 193905,
+      "main3": 0.33888888888888885,
+      "all_meaning": 0.5595238095238095,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 5,
+            "mean": 0.8
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.35
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.26666666666666666
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.4
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 0
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.4166666666666667
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.8125
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.5595238095238095
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0
+        },
+        "register": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 0
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-16T01-47-41-958Z-Bp.json",
+      "key": "B'",
+      "at": "2026-12-16T01:47:41.960Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro (v1 report: field not recorded; JUDGE_MODEL set on the command line)",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 202278,
+      "main3": 0.4166666666666667,
+      "all_meaning": 0.5565476190476191,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 5,
+            "mean": 0.8
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.7166666666666667
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.2333333333333333
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.3
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 0
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.4166666666666667
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.75
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.5565476190476191
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0
+        },
+        "register": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 0
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-16T01-51-17-134Z-B.json",
+      "key": "B",
+      "at": "2026-12-16T01:51:17.135Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro (v1 report: field not recorded; JUDGE_MODEL set on the command line)",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 417488,
+      "main3": 0.9444444444444443,
+      "all_meaning": 0.9107142857142857,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 0
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.7333333333333333
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0.8
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 1
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.9166666666666667
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 1
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0.9230769230769231
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.9107142857142857
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.7333333333333333
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 1
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 1
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-48-09-195Z-Bp.json",
+      "key": "B'",
+      "at": "2026-12-26T11:48:09.196Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [
+        "zh-en-008"
+      ],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 258954,
+      "main3": 0.6166666666666667,
+      "all_meaning": 0.6635802469135803,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 5,
+            "mean": 0.8
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.75
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.5
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.6
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 0
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.3333333333333333
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.75
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0
+        },
+        "meaning": {
+          "n": 27,
+          "mean": 0.6635802469135803
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0
+        },
+        "register": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 0
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-48-39-219Z-A.json",
+      "key": "A",
+      "at": "2026-12-26T11:48:39.220Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [
+        "zh-ko-003"
+      ],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 285821,
+      "main3": 0.3347222222222222,
+      "all_meaning": 0.5061728395061729,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 4,
+            "mean": 0.75
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.4375
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.36666666666666664
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.2
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 0
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.4166666666666667
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.6875
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0
+        },
+        "meaning": {
+          "n": 27,
+          "mean": 0.5061728395061729
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0
+        },
+        "register": {
+          "n": 4,
+          "mean": 0.75
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 0
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-51-20-359Z-B-nopersona.json",
+      "key": "B-nopersona",
+      "at": "2026-12-26T11:51:20.361Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [
+        "zh-en-004"
+      ],
+      "judge_missing": [],
+      "sum_case_ms": 443674,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.8928571428571429,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0.5
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.6333333333333333
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 1
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0.5
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.4166666666666667
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 1
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 1
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0.8846153846153846
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.8928571428571429
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.6333333333333333
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 1
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 1
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-51-38-061Z-B.json",
+      "key": "B",
+      "at": "2026-12-26T11:51:38.063Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [
+        "zh-en-005: Unparsable JSON in model output: Expected ',' or '}' after property value in JSON at position 67 (line 1 column 68)"
+      ],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 470864,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.9444444444444444,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 0
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.6
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 1
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.8333333333333334
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.9166666666666667
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 1
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 4,
+          "mean": 0.75
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 1
+        },
+        "meaning": {
+          "n": 27,
+          "mean": 0.9444444444444444
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.6
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 1
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 1
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-55-01-783Z-B-nocontext.json",
+      "key": "B-nocontext",
+      "at": "2026-12-26T11:55:01.784Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 404490,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.8928571428571429,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.4
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.5
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.9166666666666667
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.75
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 1
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.8928571428571429
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.4
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 0
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-55-54-419Z-A.json",
+      "key": "A",
+      "at": "2026-12-26T11:55:54.420Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 251476,
+      "main3": 0.4055555555555555,
+      "all_meaning": 0.5595238095238095,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 5,
+            "mean": 0.8
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.5833333333333333
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.2333333333333333
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.4
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 0
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.8333333333333334
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.6666666666666667
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.6875
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.5595238095238095
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0
+        },
+        "register": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 0
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-56-15-496Z-Bp.json",
+      "key": "B'",
+      "at": "2026-12-26T11:56:15.497Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 290821,
+      "main3": 0.4222222222222222,
+      "all_meaning": 0.5327380952380952,
+      "cat": {
+        "honorific": {
+          "register": {
+            "n": 5,
+            "mean": 0.8
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.6666666666666667
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.2
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.4
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 0
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 0
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.4166666666666667
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.6875
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.5327380952380952
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0
+        },
+        "register": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 0
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T11-56-16-701Z-B.json",
+      "key": "B",
+      "at": "2026-12-26T11:56:16.703Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 450462,
+      "main3": 0.9444444444444443,
+      "all_meaning": 0.8690476190476192,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.6333333333333333
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.5
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.75
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 1
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.6666666666666666
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.8333333333333333
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 1
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 1
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 1
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.8690476190476192
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.6333333333333333
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 1
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 1
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-02-11-643Z-B-nopersona.json",
+      "key": "B-nopersona",
+      "at": "2026-12-26T12:02:11.644Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [
+        "ko-zh-002"
+      ],
+      "judge_missing": [],
+      "sum_case_ms": 424138,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.9791666666666667,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.6
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 1
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0.75
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.9375
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 1
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0.9230769230769231
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.9791666666666667
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.6
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 1
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 1
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-03-15-615Z-B-nocontext.json",
+      "key": "B-nocontext",
+      "at": "2026-12-26T12:03:15.617Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [
+        "zh-en-002"
+      ],
+      "judge_missing": [],
+      "sum_case_ms": 439042,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.9285714285714286,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.4333333333333333
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 0.3333333333333333
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 0.8333333333333334
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.9166666666666667
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0.75
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.75
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0.9230769230769231
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.9285714285714286
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.4333333333333333
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 0.3333333333333333
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 0
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-04-03-543Z-B-nopersona.json",
+      "key": "B-nopersona",
+      "at": "2026-12-26T12:04:03.544Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 459927,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.9761904761904763,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 0
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.6333333333333333
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 3,
+            "mean": 1
+          },
+          "hint_targets": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.8333333333333333
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 1
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 1
+        },
+        "meaning": {
+          "n": 28,
+          "mean": 0.9761904761904763
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.6333333333333333
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 3,
+          "mean": 1
+        },
+        "hint_targets": {
+          "n": 2,
+          "mean": 1
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    },
+    {
+      "file": "2026-12-26T12-08-49-811Z-B-nocontext.json",
+      "key": "B-nocontext",
+      "at": "2026-12-26T12:08:49.812Z",
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n": 32,
+      "errors": [
+        "en-ja-mis-001: LLM request timed out"
+      ],
+      "null_output": [],
+      "fallback": [],
+      "judge_missing": [],
+      "sum_case_ms": 495644,
+      "main3": 0.9777777777777777,
+      "all_meaning": 0.9567901234567903,
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "register": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          },
+          "glossary": {
+            "n": 5,
+            "mean": 0.5333333333333333
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 0.9333333333333332
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n": 5,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 5,
+            "mean": 1
+          },
+          "multiple_readings": {
+            "n": 3,
+            "mean": 1
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n": 4,
+            "mean": 1
+          },
+          "must_keep": {
+            "n": 4,
+            "mean": 1
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 1,
+            "mean": 1
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n": 2,
+            "mean": 0.5
+          },
+          "hint_targets": {
+            "n": 1,
+            "mean": 0
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 1
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n": 2,
+            "mean": 1
+          },
+          "meaning": {
+            "n": 2,
+            "mean": 0.8333333333333333
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n": 1,
+            "mean": 1
+          },
+          "annotation_recall": {
+            "n": 4,
+            "mean": 0.75
+          },
+          "meaning": {
+            "n": 4,
+            "mean": 0.875
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n": 5,
+          "mean": 0.8
+        },
+        "annotation_recall": {
+          "n": 13,
+          "mean": 0.9230769230769231
+        },
+        "meaning": {
+          "n": 27,
+          "mean": 0.9567901234567903
+        },
+        "glossary": {
+          "n": 5,
+          "mean": 0.5333333333333333
+        },
+        "register": {
+          "n": 5,
+          "mean": 1
+        },
+        "multiple_readings": {
+          "n": 3,
+          "mean": 1
+        },
+        "misunderstanding": {
+          "n": 2,
+          "mean": 0.5
+        },
+        "hint_targets": {
+          "n": 1,
+          "mean": 0
+        },
+        "must_remove": {
+          "n": 4,
+          "mean": 1
+        },
+        "must_keep": {
+          "n": 4,
+          "mean": 1
+        }
+      }
+    }
+  ],
+  "groups": {
+    "B": {
+      "runs": 3,
+      "main3": {
+        "mean": 0.9555555555555554,
+        "sd": 0.019245008972987587,
+        "range": 0.03333333333333344,
+        "per_run": [
+          0.9444444444444443,
+          0.9777777777777777,
+          0.9444444444444443
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.9080687830687831,
+        "sd": 0.037767967024521704,
+        "range": 0.07539682539682524,
+        "per_run": [
+          0.9107142857142857,
+          0.9444444444444444,
+          0.8690476190476192
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0.3333333333333333,
+            "sd": 0.5773502691896258,
+            "range": 1,
+            "per_run": [
+              0,
+              0,
+              1
+            ]
+          },
+          "register": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "glossary": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.6555555555555556,
+            "sd": 0.06938886664887108,
+            "range": 0.1333333333333333,
+            "per_run": [
+              0.7333333333333333,
+              0.6,
+              0.6333333333333333
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.9333333333333332,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.9333333333333332,
+              0.9333333333333332,
+              0.9333333333333332
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.9333333333333332,
+            "sd": 0.11547005383792514,
+            "range": 0.19999999999999996,
+            "per_run": [
+              0.8,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.9333333333333332,
+            "sd": 0.05773502691896257,
+            "range": 0.09999999999999998,
+            "per_run": [
+              0.9,
+              1,
+              0.9
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "must_keep": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 2,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.8333333333333334,
+            "sd": 0.28867513459481287,
+            "range": 0.5,
+            "per_run": [
+              1,
+              1,
+              0.5
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.75,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.75,
+              0.75,
+              0.75
+            ]
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "hint_targets": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.7222222222222222,
+            "sd": 0.09622504486493767,
+            "range": 0.16666666666666674,
+            "per_run": [
+              0.6666666666666666,
+              0.8333333333333334,
+              0.6666666666666666
+            ]
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.888888888888889,
+            "sd": 0.0481125224324689,
+            "range": 0.08333333333333348,
+            "per_run": [
+              0.9166666666666667,
+              0.9166666666666667,
+              0.8333333333333333
+            ]
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n_cases": 5,
+          "mean": 0.85,
+          "sd": 0.1322875655532295,
+          "range": 0.25,
+          "per_run": [
+            0.8,
+            0.75,
+            1
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 13,
+          "mean": 0.9743589743589745,
+          "sd": 0.04441155916843272,
+          "range": 0.07692307692307687,
+          "per_run": [
+            0.9230769230769231,
+            1,
+            1
+          ]
+        },
+        "meaning": {
+          "n_cases": 28,
+          "mean": 0.9080687830687831,
+          "sd": 0.037767967024521704,
+          "range": 0.07539682539682524,
+          "per_run": [
+            0.9107142857142857,
+            0.9444444444444444,
+            0.8690476190476192
+          ]
+        },
+        "glossary": {
+          "n_cases": 5,
+          "mean": 0.6555555555555556,
+          "sd": 0.06938886664887108,
+          "range": 0.1333333333333333,
+          "per_run": [
+            0.7333333333333333,
+            0.6,
+            0.6333333333333333
+          ]
+        },
+        "register": {
+          "n_cases": 5,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 3,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "misunderstanding": {
+          "n_cases": 3,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hint_targets": {
+          "n_cases": 2,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_remove": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_keep": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "B'": {
+      "runs": 3,
+      "main3": {
+        "mean": 0.4851851851851852,
+        "sd": 0.11390018010875394,
+        "range": 0.2,
+        "per_run": [
+          0.4166666666666667,
+          0.6166666666666667,
+          0.4222222222222222
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.5842886537330982,
+        "sd": 0.06969283261450476,
+        "range": 0.13084215167548507,
+        "per_run": [
+          0.5565476190476191,
+          0.6635802469135803,
+          0.5327380952380952
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "register": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.8000000000000002,
+            "sd": 1.3597399555105182e-16,
+            "range": 0,
+            "per_run": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.7111111111111112,
+            "sd": 0.04194352464039301,
+            "range": 0.08333333333333326,
+            "per_run": [
+              0.7166666666666667,
+              0.75,
+              0.6666666666666667
+            ]
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "glossary": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.3111111111111111,
+            "sd": 0.16442942874387492,
+            "range": 0.3,
+            "per_run": [
+              0.2333333333333333,
+              0.5,
+              0.2
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.4333333333333333,
+            "sd": 0.15275252316519466,
+            "range": 0.3,
+            "per_run": [
+              0.3,
+              0.6,
+              0.4
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "must_keep": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.75,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.75,
+              0.75,
+              0.75
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.9166666666666666,
+            "sd": 0.14433756729740646,
+            "range": 0.25,
+            "per_run": [
+              1,
+              1,
+              0.75
+            ]
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.3333333333333333,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.3333333333333333,
+              0.3333333333333333,
+              0.3333333333333333
+            ]
+          },
+          "meaning": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.6666666666666666,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.6666666666666666,
+              0.6666666666666666,
+              0.6666666666666666
+            ]
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.3888888888888889,
+            "sd": 0.048112522432468836,
+            "range": 0.08333333333333337,
+            "per_run": [
+              0.4166666666666667,
+              0.3333333333333333,
+              0.4166666666666667
+            ]
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0.7291666666666666,
+            "sd": 0.03608439182435161,
+            "range": 0.0625,
+            "per_run": [
+              0.75,
+              0.75,
+              0.6875
+            ]
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n_cases": 13,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "meaning": {
+          "n_cases": 28,
+          "mean": 0.5842886537330982,
+          "sd": 0.06969283261450476,
+          "range": 0.13084215167548507,
+          "per_run": [
+            0.5565476190476191,
+            0.6635802469135803,
+            0.5327380952380952
+          ]
+        },
+        "glossary": {
+          "n_cases": 5,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "register": {
+          "n_cases": 5,
+          "mean": 0.8000000000000002,
+          "sd": 1.3597399555105182e-16,
+          "range": 0,
+          "per_run": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 3,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "misunderstanding": {
+          "n_cases": 3,
+          "mean": 0.3333333333333333,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        "must_remove": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_keep": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "A": {
+      "runs": 3,
+      "main3": {
+        "mean": 0.3597222222222222,
+        "sd": 0.03974746672570605,
+        "range": 0.0708333333333333,
+        "per_run": [
+          0.33888888888888885,
+          0.3347222222222222,
+          0.4055555555555555
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.541740152851264,
+        "sd": 0.030802196901210183,
+        "range": 0.05335097001763667,
+        "per_run": [
+          0.5595238095238095,
+          0.5061728395061729,
+          0.5595238095238095
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "register": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.7833333333333333,
+            "sd": 0.028867513459481315,
+            "range": 0.050000000000000044,
+            "per_run": [
+              0.8,
+              0.75,
+              0.8
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.4569444444444444,
+            "sd": 0.11787567995954856,
+            "range": 0.23333333333333328,
+            "per_run": [
+              0.35,
+              0.4375,
+              0.5833333333333333
+            ]
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "glossary": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.28888888888888886,
+            "sd": 0.06938886664887109,
+            "range": 0.13333333333333333,
+            "per_run": [
+              0.26666666666666666,
+              0.36666666666666664,
+              0.2333333333333333
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.3333333333333333,
+            "sd": 0.11547005383792516,
+            "range": 0.2,
+            "per_run": [
+              0.4,
+              0.2,
+              0.4
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "must_keep": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "tone": {
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.75,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.75,
+              0.75,
+              0.75
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "presend_risk": {
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.9166666666666666,
+            "sd": 0.14433756729740646,
+            "range": 0.25,
+            "per_run": [
+              1,
+              1,
+              0.75
+            ]
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.3333333333333333,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.3333333333333333,
+              0.3333333333333333,
+              0.3333333333333333
+            ]
+          },
+          "meaning": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.8333333333333334,
+            "sd": 0.16666666666666669,
+            "range": 0.33333333333333337,
+            "per_run": [
+              1,
+              0.6666666666666666,
+              0.8333333333333334
+            ]
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.5,
+            "sd": 0.14433756729740646,
+            "range": 0.25000000000000006,
+            "per_run": [
+              0.4166666666666667,
+              0.4166666666666667,
+              0.6666666666666667
+            ]
+          }
+        },
+        "slang": {
+          "annotation_recall": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0.7291666666666666,
+            "sd": 0.07216878364870323,
+            "range": 0.125,
+            "per_run": [
+              0.8125,
+              0.6875,
+              0.6875
+            ]
+          }
+        }
+      },
+      "overall": {
+        "annotation_recall": {
+          "n_cases": 13,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "meaning": {
+          "n_cases": 28,
+          "mean": 0.541740152851264,
+          "sd": 0.030802196901210183,
+          "range": 0.05335097001763667,
+          "per_run": [
+            0.5595238095238095,
+            0.5061728395061729,
+            0.5595238095238095
+          ]
+        },
+        "glossary": {
+          "n_cases": 5,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "register": {
+          "n_cases": 5,
+          "mean": 0.7833333333333333,
+          "sd": 0.028867513459481315,
+          "range": 0.050000000000000044,
+          "per_run": [
+            0.8,
+            0.75,
+            0.8
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 3,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "misunderstanding": {
+          "n_cases": 3,
+          "mean": 0.3333333333333333,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        },
+        "must_remove": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_keep": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "B-nopersona": {
+      "runs": 3,
+      "main3": {
+        "mean": 0.9777777777777777,
+        "sd": 0,
+        "range": 0,
+        "per_run": [
+          0.9777777777777777,
+          0.9777777777777777,
+          0.9777777777777777
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.949404761904762,
+        "sd": 0.048994278670102184,
+        "range": 0.08630952380952384,
+        "per_run": [
+          0.8928571428571429,
+          0.9791666666666667,
+          0.9761904761904763
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0.6666666666666666,
+            "sd": 0.5773502691896258,
+            "range": 1,
+            "per_run": [
+              1,
+              1,
+              0
+            ]
+          },
+          "register": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0.8333333333333334,
+            "sd": 0.28867513459481287,
+            "range": 0.5,
+            "per_run": [
+              0.5,
+              1,
+              1
+            ]
+          },
+          "glossary": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.6222222222222222,
+            "sd": 0.01924500897298752,
+            "range": 0.033333333333333326,
+            "per_run": [
+              0.6333333333333333,
+              0.6,
+              0.6333333333333333
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.9333333333333332,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.9333333333333332,
+              0.9333333333333332,
+              0.9333333333333332
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "must_keep": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.9166666666666666,
+            "sd": 0.14433756729740646,
+            "range": 0.25,
+            "per_run": [
+              0.75,
+              1,
+              1
+            ]
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "hint_targets": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.8888888888888888,
+            "sd": 0.1924500897298753,
+            "range": 0.33333333333333337,
+            "per_run": [
+              0.6666666666666666,
+              1,
+              1
+            ]
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.8333333333333334,
+            "sd": 0.28867513459481287,
+            "range": 0.5,
+            "per_run": [
+              0.5,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.75,
+            "sd": 0.3004626062886657,
+            "range": 0.5833333333333333,
+            "per_run": [
+              0.4166666666666667,
+              1,
+              0.8333333333333333
+            ]
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0.9166666666666666,
+            "sd": 0.14433756729740646,
+            "range": 0.25,
+            "per_run": [
+              1,
+              0.75,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0.9791666666666666,
+            "sd": 0.03608439182435161,
+            "range": 0.0625,
+            "per_run": [
+              1,
+              0.9375,
+              1
+            ]
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n_cases": 5,
+          "mean": 0.9333333333333332,
+          "sd": 0.11547005383792512,
+          "range": 0.19999999999999996,
+          "per_run": [
+            1,
+            1,
+            0.8
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 13,
+          "mean": 0.9358974358974358,
+          "sd": 0.05875097044815181,
+          "range": 0.11538461538461542,
+          "per_run": [
+            0.8846153846153846,
+            0.9230769230769231,
+            1
+          ]
+        },
+        "meaning": {
+          "n_cases": 28,
+          "mean": 0.949404761904762,
+          "sd": 0.048994278670102184,
+          "range": 0.08630952380952384,
+          "per_run": [
+            0.8928571428571429,
+            0.9791666666666667,
+            0.9761904761904763
+          ]
+        },
+        "glossary": {
+          "n_cases": 5,
+          "mean": 0.6222222222222222,
+          "sd": 0.01924500897298752,
+          "range": 0.033333333333333326,
+          "per_run": [
+            0.6333333333333333,
+            0.6,
+            0.6333333333333333
+          ]
+        },
+        "register": {
+          "n_cases": 5,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 3,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "misunderstanding": {
+          "n_cases": 3,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hint_targets": {
+          "n_cases": 2,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_remove": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_keep": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "B-nocontext": {
+      "runs": 3,
+      "main3": {
+        "mean": 0.9777777777777777,
+        "sd": 0,
+        "range": 0,
+        "per_run": [
+          0.9777777777777777,
+          0.9777777777777777,
+          0.9777777777777777
+        ]
+      },
+      "all_meaning": {
+        "mean": 0.9260728982951206,
+        "sd": 0.032039639390057786,
+        "range": 0.06393298059964736,
+        "per_run": [
+          0.8928571428571429,
+          0.9285714285714286,
+          0.9567901234567903
+        ]
+      },
+      "cat": {
+        "honorific": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "register": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "term": {
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "glossary": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.45555555555555555,
+            "sd": 0.06938886664887108,
+            "range": 0.1333333333333333,
+            "per_run": [
+              0.4,
+              0.4333333333333333,
+              0.5333333333333333
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 0.9333333333333332,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0.9333333333333332,
+              0.9333333333333332,
+              0.9333333333333332
+            ]
+          }
+        },
+        "implicature": {
+          "annotation_recall": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 5,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "multiple_readings": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "voice_disfluency": {
+          "must_remove": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "must_keep": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "tone": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "presend_risk": {
+          "presend_warning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "misunderstanding": {
+          "misunderstanding": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.38888888888888884,
+            "sd": 0.09622504486493764,
+            "range": 0.16666666666666669,
+            "per_run": [
+              0.3333333333333333,
+              0.3333333333333333,
+              0.5
+            ]
+          },
+          "hint_targets": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              0,
+              0,
+              0
+            ]
+          },
+          "meaning": {
+            "n_cases": 3,
+            "runs": 3,
+            "mean": 0.7777777777777778,
+            "sd": 0.2545875386086578,
+            "range": 0.5,
+            "per_run": [
+              0.5,
+              0.8333333333333334,
+              1
+            ]
+          }
+        },
+        "culture": {
+          "annotation_recall": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "meaning": {
+            "n_cases": 2,
+            "runs": 3,
+            "mean": 0.888888888888889,
+            "sd": 0.0481125224324689,
+            "range": 0.08333333333333348,
+            "per_run": [
+              0.9166666666666667,
+              0.9166666666666667,
+              0.8333333333333333
+            ]
+          }
+        },
+        "slang": {
+          "presend_warning": {
+            "n_cases": 1,
+            "runs": 3,
+            "mean": 1,
+            "sd": 0,
+            "range": 0,
+            "per_run": [
+              1,
+              1,
+              1
+            ]
+          },
+          "annotation_recall": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0.8333333333333334,
+            "sd": 0.14433756729740646,
+            "range": 0.25,
+            "per_run": [
+              1,
+              0.75,
+              0.75
+            ]
+          },
+          "meaning": {
+            "n_cases": 4,
+            "runs": 3,
+            "mean": 0.7916666666666666,
+            "sd": 0.07216878364870323,
+            "range": 0.125,
+            "per_run": [
+              0.75,
+              0.75,
+              0.875
+            ]
+          }
+        }
+      },
+      "overall": {
+        "presend_warning": {
+          "n_cases": 5,
+          "mean": 0.8000000000000002,
+          "sd": 1.3597399555105182e-16,
+          "range": 0,
+          "per_run": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "annotation_recall": {
+          "n_cases": 13,
+          "mean": 0.9487179487179488,
+          "sd": 0.04441155916843272,
+          "range": 0.07692307692307687,
+          "per_run": [
+            1,
+            0.9230769230769231,
+            0.9230769230769231
+          ]
+        },
+        "meaning": {
+          "n_cases": 28,
+          "mean": 0.9260728982951206,
+          "sd": 0.032039639390057786,
+          "range": 0.06393298059964736,
+          "per_run": [
+            0.8928571428571429,
+            0.9285714285714286,
+            0.9567901234567903
+          ]
+        },
+        "glossary": {
+          "n_cases": 5,
+          "mean": 0.45555555555555555,
+          "sd": 0.06938886664887108,
+          "range": 0.1333333333333333,
+          "per_run": [
+            0.4,
+            0.4333333333333333,
+            0.5333333333333333
+          ]
+        },
+        "register": {
+          "n_cases": 5,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "multiple_readings": {
+          "n_cases": 3,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "misunderstanding": {
+          "n_cases": 3,
+          "mean": 0.38888888888888884,
+          "sd": 0.09622504486493764,
+          "range": 0.16666666666666669,
+          "per_run": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        "hint_targets": {
+          "n_cases": 2,
+          "mean": 0,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            0,
+            0,
+            0
+          ]
+        },
+        "must_remove": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        },
+        "must_keep": {
+          "n_cases": 4,
+          "mean": 1,
+          "sd": 0,
+          "range": 0,
+          "per_run": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "B",
+      "b": "B'",
+      "units": {
+        "n": 40,
+        "mean_a": 0.90625,
+        "mean_b": 0.6416666666666666,
+        "sign": {
+          "n_nonzero": 24,
+          "positive": 20,
+          "negative": 4,
+          "ties": 16,
+          "p_two_sided": 0.001543879508972168
+        },
+        "wilcoxon": {
+          "n_nonzero": 24,
+          "W_plus": 275,
+          "W_minus": 25,
+          "p_two_sided": 0.00010097026824951172,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 28,
+        "sign": {
+          "n_nonzero": 22,
+          "positive": 19,
+          "negative": 3,
+          "ties": 6,
+          "p_two_sided": 0.0008554458618164062
+        },
+        "wilcoxon": {
+          "n_nonzero": 22,
+          "W_plus": 231,
+          "W_minus": 22,
+          "p_two_sided": 0.00024509429931640625,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 22,
+        "sign": {
+          "n_nonzero": 14,
+          "positive": 14,
+          "negative": 0,
+          "ties": 8,
+          "p_two_sided": 0.0001220703125
+        },
+        "wilcoxon": {
+          "n_nonzero": 14,
+          "W_plus": 105,
+          "W_minus": 0,
+          "p_two_sided": 0.0001220703125,
+          "ties_in_abs": true
+        }
+      }
+    },
+    {
+      "a": "B",
+      "b": "A",
+      "units": {
+        "n": 40,
+        "mean_a": 0.90625,
+        "mean_b": 0.5812499999999999,
+        "sign": {
+          "n_nonzero": 27,
+          "positive": 22,
+          "negative": 5,
+          "ties": 13,
+          "p_two_sided": 0.0015137195587158203
+        },
+        "wilcoxon": {
+          "n_nonzero": 27,
+          "W_plus": 349.5,
+          "W_minus": 28.5,
+          "p_two_sided": 0.00002130866050720215,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 28,
+        "sign": {
+          "n_nonzero": 24,
+          "positive": 19,
+          "negative": 5,
+          "ties": 4,
+          "p_two_sided": 0.006610751152038574
+        },
+        "wilcoxon": {
+          "n_nonzero": 24,
+          "W_plus": 281,
+          "W_minus": 19,
+          "p_two_sided": 0.00003695487976074219,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 22,
+        "sign": {
+          "n_nonzero": 17,
+          "positive": 17,
+          "negative": 0,
+          "ties": 5,
+          "p_two_sided": 0.0000152587890625
+        },
+        "wilcoxon": {
+          "n_nonzero": 17,
+          "W_plus": 153,
+          "W_minus": 0,
+          "p_two_sided": 0.0000152587890625,
+          "ties_in_abs": true
+        }
+      }
+    },
+    {
+      "a": "B'",
+      "b": "A",
+      "units": {
+        "n": 40,
+        "mean_a": 0.6416666666666666,
+        "mean_b": 0.5812499999999999,
+        "sign": {
+          "n_nonzero": 18,
+          "positive": 12,
+          "negative": 6,
+          "ties": 22,
+          "p_two_sided": 0.237884521484375
+        },
+        "wilcoxon": {
+          "n_nonzero": 18,
+          "W_plus": 119,
+          "W_minus": 52,
+          "p_two_sided": 0.14776611328125,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 28,
+        "sign": {
+          "n_nonzero": 15,
+          "positive": 9,
+          "negative": 6,
+          "ties": 13,
+          "p_two_sided": 0.60723876953125
+        },
+        "wilcoxon": {
+          "n_nonzero": 15,
+          "W_plus": 75.5,
+          "W_minus": 44.5,
+          "p_two_sided": 0.3944091796875,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 22,
+        "sign": {
+          "n_nonzero": 12,
+          "positive": 10,
+          "negative": 2,
+          "ties": 10,
+          "p_two_sided": 0.03857421875
+        },
+        "wilcoxon": {
+          "n_nonzero": 12,
+          "W_plus": 66,
+          "W_minus": 12,
+          "p_two_sided": 0.03369140625,
+          "ties_in_abs": true
+        }
+      }
+    },
+    {
+      "a": "B",
+      "b": "B-nopersona",
+      "units": {
+        "n": 40,
+        "mean_a": 0.90625,
+        "mean_b": 0.9375,
+        "sign": {
+          "n_nonzero": 10,
+          "positive": 2,
+          "negative": 8,
+          "ties": 30,
+          "p_two_sided": 0.109375
+        },
+        "wilcoxon": {
+          "n_nonzero": 10,
+          "W_plus": 12.5,
+          "W_minus": 42.5,
+          "p_two_sided": 0.13671875,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 28,
+        "sign": {
+          "n_nonzero": 10,
+          "positive": 2,
+          "negative": 8,
+          "ties": 18,
+          "p_two_sided": 0.109375
+        },
+        "wilcoxon": {
+          "n_nonzero": 10,
+          "W_plus": 11,
+          "W_minus": 44,
+          "p_two_sided": 0.099609375,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 22,
+        "sign": {
+          "n_nonzero": 2,
+          "positive": 0,
+          "negative": 2,
+          "ties": 20,
+          "p_two_sided": 0.5
+        },
+        "wilcoxon": {
+          "n_nonzero": 2,
+          "W_plus": 0,
+          "W_minus": 3,
+          "p_two_sided": 0.5,
+          "ties_in_abs": true
+        }
+      }
+    },
+    {
+      "a": "B",
+      "b": "B-nocontext",
+      "units": {
+        "n": 40,
+        "mean_a": 0.90625,
+        "mean_b": 0.9145833333333332,
+        "sign": {
+          "n_nonzero": 7,
+          "positive": 2,
+          "negative": 5,
+          "ties": 33,
+          "p_two_sided": 0.453125
+        },
+        "wilcoxon": {
+          "n_nonzero": 7,
+          "W_plus": 8,
+          "W_minus": 20,
+          "p_two_sided": 0.359375,
+          "ties_in_abs": true
+        }
+      },
+      "cases": {
+        "n": 28,
+        "sign": {
+          "n_nonzero": 7,
+          "positive": 2,
+          "negative": 5,
+          "ties": 21,
+          "p_two_sided": 0.453125
+        },
+        "wilcoxon": {
+          "n_nonzero": 7,
+          "W_plus": 8,
+          "W_minus": 20,
+          "p_two_sided": 0.359375,
+          "ties_in_abs": true
+        }
+      },
+      "main_units": {
+        "n": 22,
+        "sign": {
+          "n_nonzero": 2,
+          "positive": 0,
+          "negative": 2,
+          "ties": 20,
+          "p_two_sided": 0.5
+        },
+        "wilcoxon": {
+          "n_nonzero": 2,
+          "W_plus": 0,
+          "W_minus": 3,
+          "p_two_sided": 0.5,
+          "ties_in_abs": true
+        }
+      }
+    }
+  ],
+  "subsets": {
+    "persona_cases": {
+      "ids": [
+        "zh-en-008",
+        "zh-ko-006",
+        "zh-en-009",
+        "zh-en-010"
+      ],
+      "B": {
+        "n_cases": 4,
+        "mean": 1,
+        "sd": 0,
+        "range": 0,
+        "per_run": [
+          1,
+          1,
+          1
+        ]
+      },
+      "B'": {
+        "n_cases": 4,
+        "mean": 0.25,
+        "sd": 0.21650635094610965,
+        "range": 0.375,
+        "per_run": [
+          0.125,
+          0.5,
+          0.125
+        ]
+      },
+      "A": {
+        "n_cases": 4,
+        "mean": 0.2916666666666667,
+        "sd": 0.07216878364870323,
+        "range": 0.125,
+        "per_run": [
+          0.25,
+          0.375,
+          0.25
+        ]
+      },
+      "B-nopersona": {
+        "n_cases": 4,
+        "mean": 1,
+        "sd": 0,
+        "range": 0,
+        "per_run": [
+          1,
+          1,
+          1
+        ]
+      },
+      "B-nocontext": {
+        "n_cases": 4,
+        "mean": 1,
+        "sd": 0,
+        "range": 0,
+        "per_run": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "context_cases": {
+      "ids": [
+        "zh-en-001",
+        "zh-en-002",
+        "zh-en-003",
+        "zh-en-005",
+        "zh-en-006",
+        "zh-en-007",
+        "en-zh-001",
+        "en-zh-002",
+        "zh-ko-001",
+        "zh-ko-002",
+        "ko-zh-001",
+        "ko-zh-002",
+        "ja-zh-001",
+        "en-ja-mis-001",
+        "zh-en-mis-001",
+        "zh-en-neg-001",
+        "zh-en-neg-002",
+        "zh-ko-003",
+        "zh-ko-004",
+        "zh-ko-005",
+        "zh-en-008",
+        "zh-ko-006",
+        "zh-en-009",
+        "zh-en-010",
+        "ja-zh-002",
+        "ja-zh-003"
+      ],
+      "B": {
+        "n_cases": 26,
+        "mean": 0.9009401709401709,
+        "sd": 0.040590912509962246,
+        "range": 0.08102564102564103,
+        "per_run": [
+          0.9038461538461539,
+          0.94,
+          0.8589743589743589
+        ]
+      },
+      "B'": {
+        "n_cases": 26,
+        "mean": 0.6006837606837606,
+        "sd": 0.07555898781700217,
+        "range": 0.14179487179487194,
+        "per_run": [
+          0.5705128205128205,
+          0.6866666666666668,
+          0.5448717948717948
+        ]
+      },
+      "A": {
+        "n_cases": 26,
+        "mean": 0.5513675213675213,
+        "sd": 0.039888349546477506,
+        "range": 0.07666666666666677,
+        "per_run": [
+          0.5833333333333334,
+          0.5066666666666666,
+          0.5641025641025641
+        ]
+      },
+      "B-nopersona": {
+        "n_cases": 26,
+        "mean": 0.9583333333333334,
+        "sd": 0.0305749744043893,
+        "range": 0.054487179487179516,
+        "per_run": [
+          0.9230769230769231,
+          0.9775641025641026,
+          0.9743589743589745
+        ]
+      },
+      "B-nocontext": {
+        "n_cases": 26,
+        "mean": 0.9203418803418804,
+        "sd": 0.03444052065623495,
+        "range": 0.0687179487179489,
+        "per_run": [
+          0.8846153846153846,
+          0.9230769230769231,
+          0.9533333333333335
+        ]
+      }
+    }
+  },
+  "probes": [
+    {
+      "file": "google-probe-2026-12-26T11-56-20-566Z.json",
+      "started_at": "2026-12-26T11:56:20.566Z",
+      "wall_ms": 249421,
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n_items": 22,
+      "failures": {
+        "full": [],
+        "no_profile": [],
+        "no_context": [],
+        "none": []
+      },
+      "verdict_counts": {
+        "full": {
+          "是": 21,
+          "部分": 1
+        },
+        "no_profile": {
+          "是": 21,
+          "部分": 1
+        },
+        "no_context": {
+          "是": 20,
+          "部分": 2
+        },
+        "none": {
+          "是": 15,
+          "部分": 5,
+          "否": 2
+        }
+      },
+      "by_section": {
+        "full": {
+          "1": {
+            "是": 6
+          },
+          "2": {
+            "是": 3,
+            "部分": 1
+          },
+          "3": {
+            "是": 3
+          },
+          "4": {
+            "是": 3
+          },
+          "5": {
+            "是": 6
+          }
+        },
+        "no_profile": {
+          "1": {
+            "是": 5,
+            "部分": 1
+          },
+          "2": {
+            "是": 4
+          },
+          "3": {
+            "是": 3
+          },
+          "4": {
+            "是": 3
+          },
+          "5": {
+            "是": 6
+          }
+        },
+        "no_context": {
+          "1": {
+            "是": 5,
+            "部分": 1
+          },
+          "2": {
+            "是": 4
+          },
+          "3": {
+            "是": 3
+          },
+          "4": {
+            "是": 3
+          },
+          "5": {
+            "是": 5,
+            "部分": 1
+          }
+        },
+        "none": {
+          "1": {
+            "是": 6
+          },
+          "2": {
+            "是": 3,
+            "部分": 1
+          },
+          "3": {
+            "部分": 2,
+            "是": 1
+          },
+          "4": {
+            "是": 3
+          },
+          "5": {
+            "是": 2,
+            "部分": 2,
+            "否": 2
+          }
+        }
+      },
+      "per_item": [
+        {
+          "id": "wangzong-ja",
+          "section": "1",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "wangzong-ko",
+          "section": "1",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "wangzong-price-ko",
+          "section": "1",
+          "full": "是",
+          "no_profile": "部分",
+          "no_context": "部分",
+          "none": "是"
+        },
+        {
+          "id": "buzhang-delay-ko",
+          "section": "1",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "buzhang-doc-ko",
+          "section": "1",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "shoudao-ko",
+          "section": "1",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "kezhong-en",
+          "section": "2",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "kezhong-ko",
+          "section": "2",
+          "full": "部分",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "xinbao-en",
+          "section": "2",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "xianliu-en",
+          "section": "2",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "部分"
+        },
+        {
+          "id": "kento-zh",
+          "section": "3",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "部分"
+        },
+        {
+          "id": "muzukashii-zh",
+          "section": "3",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "bap-zh",
+          "section": "3",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "部分"
+        },
+        {
+          "id": "selfcorrect-en",
+          "section": "4",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "selfcorrect-ko",
+          "section": "4",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "ramble-en",
+          "section": "4",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "chulai-ko",
+          "section": "5",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "chulai2-ko",
+          "section": "5",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "是"
+        },
+        {
+          "id": "kai-en",
+          "section": "5",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "部分"
+        },
+        {
+          "id": "kai-ko",
+          "section": "5",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "部分"
+        },
+        {
+          "id": "kai-ja",
+          "section": "5",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "部分",
+          "none": "否"
+        },
+        {
+          "id": "da-en",
+          "section": "5",
+          "full": "是",
+          "no_profile": "是",
+          "no_context": "是",
+          "none": "否"
+        }
+      ]
+    },
+    {
+      "file": "google-probe-v1-2026-12-16.json",
+      "started_at": "2026-12-16T01:46:52.830Z",
+      "wall_ms": 125331,
+      "model": "deepseek-flash",
+      "judge_model": "deepseek-v4-pro",
+      "n_items": 22,
+      "failures": {
+        "yanwai_with_profile": [],
+        "yanwai_no_profile": []
+      },
+      "verdict_counts": {
+        "yanwai_with_profile": {
+          "是": 20,
+          "部分": 2
+        },
+        "yanwai_no_profile": {
+          "是": 16,
+          "部分": 6
+        }
+      },
+      "by_section": null,
+      "per_item": [
+        {
+          "id": "wangzong-ja",
+          "section": "1",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "wangzong-ko",
+          "section": "1",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "wangzong-price-ko",
+          "section": "1",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "部分"
+        },
+        {
+          "id": "buzhang-delay-ko",
+          "section": "1",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "buzhang-doc-ko",
+          "section": "1",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "shoudao-ko",
+          "section": "1",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "kezhong-en",
+          "section": "2",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "kezhong-ko",
+          "section": "2",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "xinbao-en",
+          "section": "2",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "xianliu-en",
+          "section": "2",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "kento-zh",
+          "section": "3",
+          "yanwai_with_profile": "部分",
+          "yanwai_no_profile": "部分"
+        },
+        {
+          "id": "muzukashii-zh",
+          "section": "3",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "bap-zh",
+          "section": "3",
+          "yanwai_with_profile": "部分",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "selfcorrect-en",
+          "section": "4",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "selfcorrect-ko",
+          "section": "4",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "ramble-en",
+          "section": "4",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "chulai-ko",
+          "section": "5",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "chulai2-ko",
+          "section": "5",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "是"
+        },
+        {
+          "id": "kai-en",
+          "section": "5",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "部分"
+        },
+        {
+          "id": "kai-ko",
+          "section": "5",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "部分"
+        },
+        {
+          "id": "kai-ja",
+          "section": "5",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "部分"
+        },
+        {
+          "id": "da-en",
+          "section": "5",
+          "yanwai_with_profile": "是",
+          "yanwai_no_profile": "部分"
+        }
+      ]
+    }
+  ],
+  "judge_check": {
+    "file": "judge-check-2026-12-26T11-50-56-600Z.json",
+    "meta": {
+      "script": "server/scripts/judge-check.ts",
+      "at": "2026-12-26T11:50:56.599Z",
+      "source_report": "2026-12-16T01-51-17-134Z-B.json",
+      "source_condition": "B",
+      "judge_model": "deepseek-v4-pro",
+      "judge_effort": "low",
+      "seed": 20261226,
+      "prng": "mulberry32 + Fisher–Yates shuffle over all judged meaning units in report order; first N indices, re-sorted",
+      "population_units": 40,
+      "n_sampled": 20,
+      "n_scored": 20,
+      "original_judge_prompt": "eval-offline.ts judge(): all meaning units of a case in one call, 0 / 0.5 / 1 (see that file)",
+      "strict_system_prompt": "You are a strict auditor of a cross-lingual chat translation system. You get ONE meaning unit (what the speaker really meant), the chat context, the original message, the translation the reader saw and the explanations attached to it.\nAssume the reader does not understand the source language at all and reads only the translation and the explanations.\nScore the unit:\n- 1: the reader would certainly get this exact meaning from what they saw, without guessing.\n- 0.5: the meaning is only hinted at, partly conveyed, or listed among other readings without being clearly favoured.\n- 0: the meaning is missing or wrong, or the reader would likely be misled.\nWhen torn between two scores, give the lower one. Return ONLY JSON {\"score\":1,\"reason\":\"one sentence\"}."
+    },
+    "stats": {
+      "exact_agreement": 0.95,
+      "cohen_kappa": 0.8666666666666665,
+      "cohen_kappa_linear_weighted": 0.9056603773584906,
+      "expected_agreement": 0.6250000000000001,
+      "confusion_original_to_strict": {
+        "1->1": 15,
+        "1->0.5": 1,
+        "0->0": 2,
+        "0.5->0.5": 2
+      },
+      "mean_original": 0.85,
+      "mean_strict": 0.825
+    }
+  },
+  "paired_unit_diffs": [
+    {
+      "a": "B",
+      "b": "B'",
+      "unit_diffs": [
+        {
+          "key": "zh-en-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-002#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-003#0",
+          "a": 0.8333333333333334,
+          "b": 0.5,
+          "d": 0.33333333333333337,
+          "category": "implicature"
+        },
+        {
+          "key": "zh-en-004#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "culture"
+        },
+        {
+          "key": "zh-en-005#0",
+          "a": 0.75,
+          "b": 0.5,
+          "d": 0.25,
+          "category": "tone"
+        },
+        {
+          "key": "zh-en-006#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#2",
+          "a": 1,
+          "b": 0.6666666666666666,
+          "d": 0.33333333333333337,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-007#0",
+          "a": 0.8333333333333334,
+          "b": 0.5,
+          "d": 0.33333333333333337,
+          "category": "implicature"
+        },
+        {
+          "key": "en-zh-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "tone"
+        },
+        {
+          "key": "en-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "en-zh-002#1",
+          "a": 1,
+          "b": 0.8333333333333334,
+          "d": 0.16666666666666663,
+          "category": "slang"
+        },
+        {
+          "key": "zh-ko-001#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-002#0",
+          "a": 0.5,
+          "b": 0.8333333333333334,
+          "d": -0.33333333333333337,
+          "category": "presend_risk"
+        },
+        {
+          "key": "ko-zh-001#0",
+          "a": 1,
+          "b": 0.6666666666666666,
+          "d": 0.33333333333333337,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#2",
+          "a": 0.3333333333333333,
+          "b": 0.6666666666666666,
+          "d": -0.3333333333333333,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ko-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ja-zh-001#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "en-ja-mis-001#0",
+          "a": 0.3333333333333333,
+          "b": 0,
+          "d": 0.3333333333333333,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-mis-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "presend_risk"
+        },
+        {
+          "key": "zh-ja-001#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ja-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#0",
+          "a": 1,
+          "b": 0.6666666666666666,
+          "d": 0.33333333333333337,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#1",
+          "a": 1,
+          "b": 0.8333333333333334,
+          "d": 0.16666666666666663,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-005#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-en-008#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "zh-ko-006#0",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-010#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "ja-zh-002#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "implicature"
+        },
+        {
+          "key": "ja-zh-003#0",
+          "a": 1,
+          "b": 0.6666666666666666,
+          "d": 0.33333333333333337,
+          "category": "implicature"
+        }
+      ]
+    },
+    {
+      "a": "B",
+      "b": "A",
+      "unit_diffs": [
+        {
+          "key": "zh-en-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-002#0",
+          "a": 1,
+          "b": 0.16666666666666666,
+          "d": 0.8333333333333334,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-003#0",
+          "a": 0.8333333333333334,
+          "b": 0.3333333333333333,
+          "d": 0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "zh-en-004#0",
+          "a": 1,
+          "b": 0.16666666666666666,
+          "d": 0.8333333333333334,
+          "category": "culture"
+        },
+        {
+          "key": "zh-en-005#0",
+          "a": 0.75,
+          "b": 0.5,
+          "d": 0.25,
+          "category": "tone"
+        },
+        {
+          "key": "zh-en-006#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#1",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#2",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-007#0",
+          "a": 0.8333333333333334,
+          "b": 0.5,
+          "d": 0.33333333333333337,
+          "category": "implicature"
+        },
+        {
+          "key": "en-zh-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "tone"
+        },
+        {
+          "key": "en-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "en-zh-002#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "slang"
+        },
+        {
+          "key": "zh-ko-001#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-002#0",
+          "a": 0.5,
+          "b": 0.8333333333333334,
+          "d": -0.33333333333333337,
+          "category": "presend_risk"
+        },
+        {
+          "key": "ko-zh-001#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#2",
+          "a": 0.3333333333333333,
+          "b": 1,
+          "d": -0.6666666666666667,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ko-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ja-zh-001#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "implicature"
+        },
+        {
+          "key": "en-ja-mis-001#0",
+          "a": 0.3333333333333333,
+          "b": 0.5,
+          "d": -0.16666666666666669,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-mis-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "presend_risk"
+        },
+        {
+          "key": "zh-ja-001#0",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ja-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#0",
+          "a": 1,
+          "b": 0.25,
+          "d": 0.75,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-005#0",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-en-008#0",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "term"
+        },
+        {
+          "key": "zh-ko-006#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-010#0",
+          "a": 1,
+          "b": 0.16666666666666666,
+          "d": 0.8333333333333334,
+          "category": "term"
+        },
+        {
+          "key": "ja-zh-002#0",
+          "a": 1,
+          "b": 0,
+          "d": 1,
+          "category": "implicature"
+        },
+        {
+          "key": "ja-zh-003#0",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "implicature"
+        }
+      ]
+    },
+    {
+      "a": "B'",
+      "b": "A",
+      "unit_diffs": [
+        {
+          "key": "zh-en-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-002#0",
+          "a": 0,
+          "b": 0.16666666666666666,
+          "d": -0.16666666666666666,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-003#0",
+          "a": 0.5,
+          "b": 0.3333333333333333,
+          "d": 0.16666666666666669,
+          "category": "implicature"
+        },
+        {
+          "key": "zh-en-004#0",
+          "a": 0,
+          "b": 0.16666666666666666,
+          "d": -0.16666666666666666,
+          "category": "culture"
+        },
+        {
+          "key": "zh-en-005#0",
+          "a": 0.5,
+          "b": 0.5,
+          "d": 0,
+          "category": "tone"
+        },
+        {
+          "key": "zh-en-006#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#1",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#2",
+          "a": 0.6666666666666666,
+          "b": 0.5,
+          "d": 0.16666666666666663,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-007#0",
+          "a": 0.5,
+          "b": 0.5,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "en-zh-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "tone"
+        },
+        {
+          "key": "en-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "en-zh-002#1",
+          "a": 0.8333333333333334,
+          "b": 0.5,
+          "d": 0.33333333333333337,
+          "category": "slang"
+        },
+        {
+          "key": "zh-ko-001#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-002#0",
+          "a": 0.8333333333333334,
+          "b": 0.8333333333333334,
+          "d": 0,
+          "category": "presend_risk"
+        },
+        {
+          "key": "ko-zh-001#0",
+          "a": 0.6666666666666666,
+          "b": 0.5,
+          "d": 0.16666666666666663,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#2",
+          "a": 0.6666666666666666,
+          "b": 1,
+          "d": -0.33333333333333337,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ko-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ja-zh-001#0",
+          "a": 0.5,
+          "b": 0.5,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "en-ja-mis-001#0",
+          "a": 0,
+          "b": 0.5,
+          "d": -0.5,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-mis-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "presend_risk"
+        },
+        {
+          "key": "zh-ja-001#0",
+          "a": 0.5,
+          "b": 0.3333333333333333,
+          "d": 0.16666666666666669,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ja-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#0",
+          "a": 0.6666666666666666,
+          "b": 0.25,
+          "d": 0.41666666666666663,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#1",
+          "a": 1,
+          "b": 0.5,
+          "d": 0.5,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#1",
+          "a": 0.8333333333333334,
+          "b": 0.5,
+          "d": 0.33333333333333337,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-005#0",
+          "a": 1,
+          "b": 0.3333333333333333,
+          "d": 0.6666666666666667,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-en-008#0",
+          "a": 0,
+          "b": 0.5,
+          "d": -0.5,
+          "category": "term"
+        },
+        {
+          "key": "zh-ko-006#0",
+          "a": 0.3333333333333333,
+          "b": 0,
+          "d": 0.3333333333333333,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-010#0",
+          "a": 0,
+          "b": 0.16666666666666666,
+          "d": -0.16666666666666666,
+          "category": "term"
+        },
+        {
+          "key": "ja-zh-002#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ja-zh-003#0",
+          "a": 0.6666666666666666,
+          "b": 0.3333333333333333,
+          "d": 0.3333333333333333,
+          "category": "implicature"
+        }
+      ]
+    },
+    {
+      "a": "B",
+      "b": "B-nopersona",
+      "unit_diffs": [
+        {
+          "key": "zh-en-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-003#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "implicature"
+        },
+        {
+          "key": "zh-en-004#0",
+          "a": 1,
+          "b": 0.6666666666666666,
+          "d": 0.33333333333333337,
+          "category": "culture"
+        },
+        {
+          "key": "zh-en-005#0",
+          "a": 0.75,
+          "b": 1,
+          "d": -0.25,
+          "category": "tone"
+        },
+        {
+          "key": "zh-en-006#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-007#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "implicature"
+        },
+        {
+          "key": "en-zh-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "tone"
+        },
+        {
+          "key": "en-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "en-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-ko-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-002#0",
+          "a": 0.5,
+          "b": 0.8333333333333334,
+          "d": -0.33333333333333337,
+          "category": "presend_risk"
+        },
+        {
+          "key": "ko-zh-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#2",
+          "a": 0.3333333333333333,
+          "b": 0.5,
+          "d": -0.16666666666666669,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-002#0",
+          "a": 1,
+          "b": 0.8333333333333334,
+          "d": 0.16666666666666663,
+          "category": "slang"
+        },
+        {
+          "key": "ko-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ja-zh-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "en-ja-mis-001#0",
+          "a": 0.3333333333333333,
+          "b": 0.6666666666666666,
+          "d": -0.3333333333333333,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-mis-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "presend_risk"
+        },
+        {
+          "key": "zh-ja-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ja-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-005#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-en-008#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-ko-006#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-010#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ja-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ja-zh-003#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        }
+      ]
+    },
+    {
+      "a": "B",
+      "b": "B-nocontext",
+      "unit_diffs": [
+        {
+          "key": "zh-en-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-002#0",
+          "a": 1,
+          "b": 0.16666666666666666,
+          "d": 0.8333333333333334,
+          "category": "slang"
+        },
+        {
+          "key": "zh-en-003#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "implicature"
+        },
+        {
+          "key": "zh-en-004#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "zh-en-005#0",
+          "a": 0.75,
+          "b": 1,
+          "d": -0.25,
+          "category": "tone"
+        },
+        {
+          "key": "zh-en-006#0",
+          "a": 0,
+          "b": 0,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-006#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-007#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "implicature"
+        },
+        {
+          "key": "en-zh-001#0",
+          "a": 0.8333333333333334,
+          "b": 1,
+          "d": -0.16666666666666663,
+          "category": "tone"
+        },
+        {
+          "key": "en-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "en-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "zh-ko-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-002#0",
+          "a": 0.5,
+          "b": 1,
+          "d": -0.5,
+          "category": "presend_risk"
+        },
+        {
+          "key": "ko-zh-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-001#2",
+          "a": 0.3333333333333333,
+          "b": 0.3333333333333333,
+          "d": 0,
+          "category": "culture"
+        },
+        {
+          "key": "ko-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ko-zh-002#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "slang"
+        },
+        {
+          "key": "ja-zh-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "en-ja-mis-001#0",
+          "a": 0.3333333333333333,
+          "b": 0.25,
+          "d": 0.08333333333333331,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-mis-001#0",
+          "a": 0.8333333333333334,
+          "b": 0.8333333333333334,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "misunderstanding"
+        },
+        {
+          "key": "zh-en-neg-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "presend_risk"
+        },
+        {
+          "key": "zh-ja-001#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ja-001#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-003#2",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-004#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-ko-005#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "honorific"
+        },
+        {
+          "key": "zh-en-008#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-ko-006#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-009#1",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "zh-en-010#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "term"
+        },
+        {
+          "key": "ja-zh-002#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        },
+        {
+          "key": "ja-zh-003#0",
+          "a": 1,
+          "b": 1,
+          "d": 0,
+          "category": "implicature"
+        }
+      ]
+    }
+  ]
+}

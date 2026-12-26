@@ -1,0 +1,40 @@
+start 2026-12-26T19:47:14+08:00
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/judge-check.ts --report=../data/eval/v1/2026-12-16T01-51-17-134Z-B.json --n=20 --seed=20261226
+◇ injected env (4) from ..\.env
+zh-en-001       #1 orig=1 strict=1  The explanation clarifies that yyds means 'eternal god' / 'GOAT', so the reader understand
+zh-en-002       #0 orig=1 strict=1  Explanation explicitly says it is probably sarcasm mocking the previous claim, so reader g
+zh-en-004       #0 orig=1 strict=1  The explanation clarifies that it is a classic Chinese greeting meaning 'How are you?', no
+zh-en-005       #0 orig=1 strict=0.5  The translation and explanation clearly convey brief agreement without displeasure, but th
+zh-en-006       #0 orig=0 strict=0  The translation and explanations do not mention 'pre' or its intended meaning as presentat
+zh-en-006       #1 orig=1 strict=1  The explanation explicitly states DDL is an abbreviation of the English word 'deadline', c
+zh-en-006       #2 orig=1 strict=1  The explanation explicitly glosses 摆烂 as giving up effort and a friendly 'don't be lazy', 
+en-zh-002       #1 orig=1 strict=1  The explanation explicitly clarifies that lowkey means '低调地' and combined with fire gives 
+zh-ko-002       #0 orig=0.5 strict=0.5  The translation clearly conveys the speaker's criticism of the structure and that they mad
+ko-zh-001       #2 orig=0.5 strict=0.5  Explanation says '씨' is a polite but cordial address, implying some formality but also '亲切
+en-ja-mis-001   #0 orig=0 strict=0  The translation and explanation present the reply as a polite no-pressure response, but th
+zh-en-neg-002   #0 orig=1 strict=1  The translation and explanations clearly convey agreement and taking the conclusion sectio
+zh-ko-003       #1 orig=1 strict=1  The translation uses polite formal Korean (대표님, -습니다) and clearly states the firm refusal 
+zh-ko-004       #0 orig=1 strict=1  The translation uses 부장님 and the explanation explicitly clarifies it refers to the company
+zh-ko-004       #1 orig=1 strict=1  The translation clearly states that the request cannot be delivered by next Monday and the
+zh-ko-005       #0 orig=1 strict=1  The translation uses '네, 알겠습니다' and the explanation explicitly states that 收到 means unders
+zh-en-008       #0 orig=1 strict=1  The translation with explanations clearly conveys that the fabric weight (GSM) is insuffic
+zh-en-009       #1 orig=1 strict=1  The translation and explanations explicitly state that the balance is paid against a copy 
+zh-en-010       #0 orig=1 strict=1  The translation and explanations clearly convey that the product page exposure was reduced
+ja-zh-003       #0 orig=1 strict=1  The explanation explicitly states that the Japanese phrase is a euphemism for rejection/ca
+{
+  "exact_agreement": 0.95,
+  "cohen_kappa": 0.8666666666666665,
+  "cohen_kappa_linear_weighted": 0.9056603773584906,
+  "expected_agreement": 0.6250000000000001,
+  "confusion_original_to_strict": {
+    "1->1": 15,
+    "1->0.5": 1,
+    "0->0": 2,
+    "0.5->0.5": 2
+  },
+  "mean_original": 0.85,
+  "mean_strict": 0.825
+}
+Report: data\eval\judge-check-2026-12-26T11-50-56-600Z.json
+exit 0 end 2026-12-26T19:50:56+08:00 wall 222s
