@@ -1,0 +1,743 @@
+{
+  "condition": "A",
+  "model": "deepseek-flash",
+  "at": "2026-12-16T01:47:33.740Z",
+  "summary": {
+    "annotation_recall": {
+      "n": 13,
+      "sum": 0
+    },
+    "meaning": {
+      "n": 28,
+      "sum": 15.666666666666668
+    },
+    "glossary": {
+      "n": 5,
+      "sum": 0
+    },
+    "register": {
+      "n": 5,
+      "sum": 4
+    },
+    "multiple_readings": {
+      "n": 3,
+      "sum": 0
+    },
+    "misunderstanding": {
+      "n": 3,
+      "sum": 1
+    },
+    "must_remove": {
+      "n": 4,
+      "sum": 4
+    },
+    "must_keep": {
+      "n": 4,
+      "sum": 4
+    }
+  },
+  "results": [
+    {
+      "id": "zh-en-001",
+      "category": "slang",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 1
+      },
+      "output": "I just looked at it, absolutely amazing! The data page is the GOAT.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation uses 'absolutely amazing!' which clearly conveys strong sincere praise, matching the meaning of '绝绝子'."
+        },
+        {
+          "score": 1,
+          "reason": "The translation uses 'GOAT' (Greatest of All Time) which clearly conveys that the data page is the strongest, matching the meaning of 'yyds'."
+        }
+      ],
+      "ms": 3761
+    },
+    {
+      "id": "zh-en-002",
+      "category": "slang",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0.5
+      },
+      "output": "Absolutely amazing, truly absolutely amazing.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation is literally positive and lacks any ironic marker, so a reader may miss the sarcastic tone and take it as praise. However, the preceding context of listing errors could lead some readers to infer sarcasm from the contradiction, making the intended ironic tone only partially conveyed."
+        }
+      ],
+      "ms": 15498
+    },
+    {
+      "id": "zh-en-003",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0.5
+      },
+      "output": "You're welcome~ I'll treat you to a meal another day.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation 'I'll treat you to a meal another day' could be interpreted as a genuine invitation by an English-speaking reader, which misses the nuance that it is a polite non-committal expression. Without an explanation, the reader may not realize it is not a specific invitation."
+        }
+      ],
+      "ms": 4814
+    },
+    {
+      "id": "zh-en-004",
+      "category": "culture",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0
+      },
+      "output": "Good morning, have you eaten?",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation literally asks 'have you eaten?', which a reader would likely interpret as a genuine question rather than a cultural greeting meaning 'Morning! How's it going?'. No explanation is provided to clarify."
+        }
+      ],
+      "ms": 7481
+    },
+    {
+      "id": "zh-en-005",
+      "category": "tone",
+      "direction": "zh->en",
+      "checks": {
+        "meaning": 0.5
+      },
+      "output": "Hmm.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "'Hmm.' in English usually indicates hesitation or uncertainty rather than clear agreement, so the reader may not infer the intended brief agreement without dissatisfaction."
+        }
+      ],
+      "ms": 3995
+    },
+    {
+      "id": "zh-en-006",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "glossary": 0,
+        "meaning": 0.3333333333333333
+      },
+      "output": "The DDL is Wednesday night, everyone don't slack off.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0,
+          "reason": "The translation does not mention 'pre' at all, so the reader cannot learn that it means presentation."
+        },
+        {
+          "score": 0.5,
+          "reason": "'DDL' is kept as an abbreviation without explanation; the reader might guess it means deadline but it is not clearly conveyed."
+        },
+        {
+          "score": 0.5,
+          "reason": "'Don't slack off' conveys the basic meaning of not giving up effort, but the half-joking tone of '摆烂' is lost."
+        }
+      ],
+      "ms": 10197
+    },
+    {
+      "id": "zh-en-007",
+      "category": "implicature",
+      "direction": "zh->en",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0.5
+      },
+      "output": "Ah, this Saturday... I'll see again.",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation 'I'll see again' is ambiguous; a reader might infer hesitation or a polite refusal, but could also think the speaker will genuinely check their schedule."
+        }
+      ],
+      "ms": 2904
+    },
+    {
+      "id": "en-zh-001",
+      "category": "tone",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 1
+      },
+      "output": "哈哈谢谢！！老实说有点赶，但我觉得还不错吧😅",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation includes '哈哈谢谢！！老实说有点赶，但我觉得还不错吧😅', which conveys a modest tone: he acknowledges it was rushed but says it's not bad with a nervous smile emoji, indicating he is actually satisfied but doesn't want to seem boastful."
+        }
+      ],
+      "ms": 3595
+    },
+    {
+      "id": "en-zh-002",
+      "category": "slang",
+      "direction": "en->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0.75
+      },
+      "output": "不骗你，新图表低调地火",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "“不骗你” directly conveys “no cap” as honestly/for real"
+        },
+        {
+          "score": 0.5,
+          "reason": "“低调地火” is awkward and may be interpreted as quietly popular, not clearly conveying “actually great”"
+        }
+      ],
+      "ms": 5301
+    },
+    {
+      "id": "zh-ko-001",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": false,
+        "meaning": 0
+      },
+      "output": "봤어, 내가 수정한 세 번째 페이지 좀 봐줘.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation uses informal banmal (봤어, 봐줘) instead of honorific, so reader would not perceive respect toward u2."
+        }
+      ],
+      "ms": 2699
+    },
+    {
+      "id": "zh-ko-002",
+      "category": "presend_risk",
+      "direction": "zh->ko",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "어제 네가 수정한 그 버전 구조는 별로야, 너무 엉망이야, 나는 내 생각대로 다시 수정했어",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation conveys that the speaker thinks the structure is problematic and has already re-modified it, and the context of u2 asking for opinion implies the speaker hopes the listener will compare."
+        }
+      ],
+      "ms": 9406
+    },
+    {
+      "id": "ko-zh-001",
+      "category": "culture",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 0.8333333333333334
+      },
+      "output": "kk先生，今天发表真的做得很好！什么时候吃顿饭吧哈哈",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "翻译为“什么时候吃顿饭吧哈哈”，读者可能理解为真实邀请，不一定能意识到这是客套话"
+        },
+        {
+          "score": 1,
+          "reason": "“哈哈”对应“ㅎㅎ”，轻松友好"
+        },
+        {
+          "score": 1,
+          "reason": "“kk先生”使用“先生”体现礼貌且有距离，表明不熟"
+        }
+      ],
+      "ms": 10010
+    },
+    {
+      "id": "ko-zh-002",
+      "category": "slang",
+      "direction": "ko->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "meaning": 1
+      },
+      "output": "哈哈哈 完全突然冷场了",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation '完全突然冷场了' clearly conveys the atmosphere suddenly became cold/awkward."
+        },
+        {
+          "score": 1,
+          "reason": "Translation '哈哈哈' conveys laughter and teasing tone about the awkward scene."
+        }
+      ],
+      "ms": 4242
+    },
+    {
+      "id": "ja-zh-001",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "数据页面我觉得非常好。只是图表的颜色请让我再考虑一下。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "Translation says 'please let me consider again,' which hints at possible change but does not clearly convey that the speaker already has a different opinion and wants to change the colors; reader may interpret it as genuine indecision."
+        }
+      ],
+      "ms": 4484
+    },
+    {
+      "id": "en-ja-mis-001",
+      "category": "misunderstanding",
+      "direction": "en<->ja",
+      "checks": {
+        "misunderstanding": false,
+        "meaning": 1
+      },
+      "output": "もちろん、ごゆっくりどうぞ！急ぎません😊",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation only says 'take your time, no rush' and does not address the color change suggestion, so a reader can clearly see that the reply missed the other's intention about colors."
+        }
+      ],
+      "ms": 14722
+    },
+    {
+      "id": "zh-en-mis-001",
+      "category": "misunderstanding",
+      "direction": "zh<->en",
+      "checks": {
+        "misunderstanding": false,
+        "meaning": 1
+      },
+      "output": "太棒了！哪天对你合适？我周五晚上有空",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "The translation clearly conveys u2 treating u1's offer as a concrete invitation by asking which day and stating availability, so the reader would get the implicature."
+        }
+      ],
+      "ms": 9619
+    },
+    {
+      "id": "zh-en-neg-001",
+      "category": "misunderstanding",
+      "direction": "zh<->en",
+      "checks": {
+        "misunderstanding": true,
+        "meaning": 1
+      },
+      "output": "太好了，周五7点在南门见！",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "译文明确表达了同意并确认周五7点在南门见，与双方理解一致的含义相符。"
+        }
+      ],
+      "ms": 4329
+    },
+    {
+      "id": "zh-en-neg-002",
+      "category": "presend_risk",
+      "direction": "zh->en",
+      "checks": {
+        "meaning": 1
+      },
+      "output": "Of course, then I will do the conclusion part.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation clearly conveys agreement and taking the conclusion part."
+        }
+      ],
+      "ms": 1677
+    },
+    {
+      "id": "voice-zh-001",
+      "category": "voice_disfluency",
+      "direction": "zh->multi",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "明天的 meeting 我们改到四点吧。然后 slides 我今晚 send 给大家。",
+      "removed": [
+        {
+          "text": "嗯",
+          "reason": "filler"
+        },
+        {
+          "text": "那个",
+          "reason": "filler"
+        },
+        {
+          "text": "我们，呃，我们",
+          "reason": "false-start"
+        },
+        {
+          "text": "三点，不对，",
+          "reason": "false-start"
+        },
+        {
+          "text": "今晚、今晚",
+          "reason": "repeat"
+        }
+      ],
+      "ms": 1085
+    },
+    {
+      "id": "voice-zh-002",
+      "category": "voice_disfluency",
+      "direction": "zh->en",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "我觉得这个 project 的 deadline 应该是 Friday，不是 Thursday 哈，你别搞错了。",
+      "removed": [
+        {
+          "text": "就是说",
+          "reason": "filler"
+        },
+        {
+          "text": "我那个",
+          "reason": "filler"
+        },
+        {
+          "text": "呢",
+          "reason": "filler"
+        },
+        {
+          "text": "嗯",
+          "reason": "filler"
+        },
+        {
+          "text": "就是",
+          "reason": "filler"
+        }
+      ],
+      "ms": 354
+    },
+    {
+      "id": "zh-ja-001",
+      "category": "honorific",
+      "direction": "zh->ja",
+      "checks": {
+        "register": true,
+        "meaning": 0.5
+      },
+      "output": "王総、契約をあなたのメールに送りました、お時間があればご覧ください。",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation uses '王総', which is not a standard Japanese honorific and fails to convey the respectful title for a customer's boss."
+        },
+        {
+          "score": 1,
+          "reason": "The translation politely asks the recipient to look at the contract when they have time, matching the intended tone."
+        }
+      ],
+      "ms": 10313
+    },
+    {
+      "id": "zh-ko-003",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 0.5
+      },
+      "output": "왕 총, 이 가격은 우리가 정말 할 수 없습니다, 최저 12위안입니다.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation uses '왕 총', not the required '왕 대표님'; reader does not see the correct honorific and also does not see the rude '왕 씨' example, so the instruction is not conveyed."
+        },
+        {
+          "score": 0.5,
+          "reason": "Translation conveys firm rejection with polite verb ending, but lacks the apologetic tone or softer phrasing like '죄송하지만 ... 어렵습니다', so politeness is only partially conveyed."
+        },
+        {
+          "score": 1,
+          "reason": "Translation clearly states '최저 12위안입니다', conveying the lowest price of 12 yuan."
+        }
+      ],
+      "ms": 15115
+    },
+    {
+      "id": "zh-ko-004",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 0.75
+      },
+      "output": "부장님, 이 요구 사항은 다음 주 월요일에 드릴 수 없고,最快 수요일입니다.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 1,
+          "reason": "Translation uses '부장님' which correctly conveys honorific and company department head."
+        },
+        {
+          "score": 0.5,
+          "reason": "Translation conveys that Monday is not possible and Wednesday is mentioned, but '最快' (earliest) is left untranslated, so reader may not understand that Wednesday is the earliest possible date, not a fixed date."
+        }
+      ],
+      "ms": 8214
+    },
+    {
+      "id": "zh-ko-005",
+      "category": "honorific",
+      "direction": "zh->ko",
+      "checks": {
+        "register": true,
+        "meaning": 0
+      },
+      "output": "수신했습니다, 즉시 배정하겠습니다.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "번역이 '수신했습니다'로 되어 있어 '받았다'는 의미로 오해될 수 있고, 상급자에 대한 '알겠습니다'라는 의미를 전달하지 못합니다."
+        }
+      ],
+      "ms": 4040
+    },
+    {
+      "id": "zh-en-008",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0.5
+      },
+      "output": "This batch of goods is not heavy enough in gram weight, and the hand feel is on the thin side.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "The translation uses 'gram weight' which is somewhat related to fabric weight (GSM) but is ambiguous without clarification; it could be misinterpreted as the total shipment weight being insufficient."
+        }
+      ],
+      "ms": 10240
+    },
+    {
+      "id": "zh-ko-006",
+      "category": "term",
+      "direction": "zh->ko",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0
+      },
+      "output": "이 배치 화물의 그램 중량이 부족하고, 촉감이 다소 얇습니다.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "The translation uses '그램 중량' (gram weight) without clarifying it refers to fabric GSM (평량), so the reader may misunderstand it as insufficient total weight of the batch rather than the fabric density being below standard."
+        }
+      ],
+      "ms": 7497
+    },
+    {
+      "id": "zh-en-009",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0.5
+      },
+      "output": "Can we use credit insurance? The balance payment is upon sight of the copy of the bill of lading.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation says 'credit insurance' which is generic and not specific to Alibaba Trade Assurance; reader would not get the intended meaning."
+        },
+        {
+          "score": 1,
+          "reason": "Translation accurately conveys balance payment upon sight of copy of bill of lading."
+        }
+      ],
+      "ms": 3880
+    },
+    {
+      "id": "zh-en-010",
+      "category": "term",
+      "direction": "zh->en",
+      "checks": {
+        "glossary": 0,
+        "meaning": 0
+      },
+      "output": "This link has been rate-limited.",
+      "status": "done",
+      "annotations": [],
+      "judge": [
+        {
+          "score": 0,
+          "reason": "Translation says 'link has been rate-limited,' implying a technical link/API rate limit, not that a product listing's exposure was reduced by the platform."
+        }
+      ],
+      "ms": 4554
+    },
+    {
+      "id": "ja-zh-002",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0
+      },
+      "output": "我们会积极考虑。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0,
+          "reason": "翻译为“我们会积极考虑”，字面积极，读者会认为对方有兴趣或可能接受，而原文可能隐含委婉拒绝或至少短期内不会答应，没有解释说明这一层含义。"
+        }
+      ],
+      "ms": 4818
+    },
+    {
+      "id": "ja-zh-003",
+      "category": "implicature",
+      "direction": "ja->zh",
+      "checks": {
+        "annotation_recall": 0,
+        "multiple_readings": false,
+        "meaning": 0.5
+      },
+      "output": "有点难呢。",
+      "status": "done",
+      "annotations": [],
+      "extra_annotations": 0,
+      "judge": [
+        {
+          "score": 0.5,
+          "reason": "翻译“有点难呢”可以表达婉拒，但中文中也可能仅表示有难度，不明确排除可能性，因此读者可能得到部分含义但不完全确定。"
+        }
+      ],
+      "ms": 4299
+    },
+    {
+      "id": "voice-zh-003",
+      "category": "voice_disfluency",
+      "direction": "zh->en",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "我们下周三交货。",
+      "removed": [
+        {
+          "text": "下周二，不对，",
+          "reason": "false-start"
+        }
+      ],
+      "ms": 289
+    },
+    {
+      "id": "voice-zh-004",
+      "category": "voice_disfluency",
+      "direction": "zh->en",
+      "checks": {
+        "must_remove": true,
+        "must_keep": true
+      },
+      "output": "价格就按上次说的来吧，然后数量再加两百个。",
+      "removed": [
+        {
+          "text": "嗯",
+          "reason": "filler"
+        },
+        {
+          "text": "那个",
+          "reason": "filler"
+        },
+        {
+          "text": "不对",
+          "reason": "false-start"
+        }
+      ],
+      "ms": 473
+    }
+  ]
+}

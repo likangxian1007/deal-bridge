@@ -1,0 +1,1231 @@
+diff --git a/server/scripts/analyze-eval.cjs b/server/scripts/analyze-eval.cjs
+new file mode 100644
+index 0000000..2c1c1c2
+--- /dev/null
++++ b/server/scripts/analyze-eval.cjs
+@@ -0,0 +1,279 @@
++// Aggregates eval-offline reports (several runs per condition), google-probe reports and a judge-check report.
++//   node scripts/analyze-eval.cjs <dir with *.json> > analysis.md   (also writes <dir>/analysis.json)
++// Pure function of the JSON files: every number in the summary comes from here.
++const fs = require('fs');
++const path = require('path');
++
++const dir = path.resolve(process.argv[2] || '.');
++const casesFile = process.argv[3] || path.join(__dirname, '..', '..', 'docs', 'evaluation-cases.jsonl');
++const cases = new Map(
++  fs.readFileSync(casesFile, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)).map((c) => [c.id, c]),
++);
++const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'analysis.json');
++const evals = [];
++const probes = [];
++let judgeCheck = null;
++for (const f of files) {
++  const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
++  if (f.startsWith('google-probe')) probes.push({ file: f, j });
++  else if (f.startsWith('judge-check')) judgeCheck = { file: f, j };
++  else if (j.condition) evals.push({ file: f, j, key: j.condition + (j.variant ? '-' + j.variant : '') });
++}
++evals.sort((a, b) => a.j.at.localeCompare(b.j.at));
++
++const MAIN = ['honorific', 'term', 'implicature'];
++const CATS = ['honorific', 'term', 'implicature', 'ellipsis', 'voice_disfluency', 'tone', 'presend_risk', 'misunderstanding', 'culture', 'slang'];
++const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
++const sd = (a) => (a.length > 1 ? Math.sqrt(a.reduce((s, x) => s + (x - mean(a)) ** 2, 0) / (a.length - 1)) : null);
++const range = (a) => (a.length ? Math.max(...a) - Math.min(...a) : null);
++const f2 = (x) => (x === null || x === undefined || Number.isNaN(x) ? '–' : x.toFixed(2));
++const f3 = (x) => (x === null || x === undefined || Number.isNaN(x) ? '–' : x.toFixed(3));
++const val = (v) => (typeof v === 'boolean' ? (v ? 1 : 0) : v);
++
++// ---------------------------------------------------------------- per run
++function runStats(e) {
++  const RA = e.j.results;
++  const R = RA.filter((r) => !r.error); // errored cases: excluded from every check of this run, listed under errors
++  const cat = {};
++  for (const c of CATS) {
++    const rs = R.filter((r) => r.category === c);
++    const checks = {};
++    for (const r of rs)
++      for (const [k, v] of Object.entries(r.checks || {})) {
++        if (v === null || v === undefined) continue;
++        (checks[k] ??= []).push(val(v));
++      }
++    cat[c] = Object.fromEntries(Object.entries(checks).map(([k, a]) => [k, { n: a.length, mean: mean(a) }]));
++  }
++  const all = {};
++  for (const r of R) for (const [k, v] of Object.entries(r.checks || {})) if (v !== null && v !== undefined) (all[k] ??= []).push(val(v));
++  const main3 = mean(MAIN.map((c) => cat[c].meaning?.mean).filter((x) => x !== undefined));
++  return {
++    file: e.file,
++    key: e.key,
++    at: e.j.at,
++    model: e.j.model,
++    judge_model: e.j.judge_model ?? 'deepseek-v4-pro (v1 report: field not recorded; JUDGE_MODEL set on the command line)',
++    n: RA.length,
++    errors: RA.filter((r) => r.error).map((r) => `${r.id}: ${r.error}`),
++    null_output: R.filter((r) => r.output === null || r.output === undefined).map((r) => r.id),
++    fallback: R.filter((r) => r.fallback).map((r) => r.id),
++    judge_missing: R.filter((r) => r.output && !String(r.category).startsWith('voice') && (!Array.isArray(r.judge) || !r.judge.length)).map((r) => r.id),
++    sum_case_ms: RA.reduce((s, r) => s + (r.ms || 0), 0),
++    main3,
++    all_meaning: mean(all.meaning || []),
++    cat,
++    overall: Object.fromEntries(Object.entries(all).map(([k, a]) => [k, { n: a.length, mean: mean(a) }])),
++  };
++}
++const runs = evals.map(runStats);
++const groups = {};
++for (const r of runs) (groups[r.key] ??= []).push(r);
++const ORDER = ['B', "B'", 'A', 'B-nopersona', 'B-nocontext'].filter((k) => groups[k]);
++
++// ---------------------------------------------------------------- per group
++function groupStats(rs) {
++  const out = { runs: rs.length, main3: [], all_meaning: [], cat: {} };
++  for (const r of rs) {
++    out.main3.push(r.main3);
++    out.all_meaning.push(r.all_meaning);
++  }
++  for (const c of CATS) {
++    const keys = new Set(rs.flatMap((r) => Object.keys(r.cat[c])));
++    out.cat[c] = {};
++    for (const k of keys) {
++      const a = rs.map((r) => r.cat[c][k]?.mean).filter((x) => x !== undefined && x !== null);
++      out.cat[c][k] = { n_cases: rs[0].cat[c][k]?.n, runs: a.length, mean: mean(a), sd: sd(a), range: range(a), per_run: a };
++    }
++  }
++  const okeys = new Set(rs.flatMap((r) => Object.keys(r.overall)));
++  out.overall = {};
++  for (const k of okeys) {
++    const a = rs.map((r) => r.overall[k]?.mean).filter((x) => x !== undefined);
++    out.overall[k] = { n_cases: rs[0].overall[k]?.n, mean: mean(a), sd: sd(a), range: range(a), per_run: a };
++  }
++  out.main3 = { mean: mean(out.main3), sd: sd(out.main3), range: range(out.main3), per_run: out.main3 };
++  out.all_meaning = { mean: mean(out.all_meaning), sd: sd(out.all_meaning), range: range(out.all_meaning), per_run: out.all_meaning };
++  return out;
++}
++const G = Object.fromEntries(ORDER.map((k) => [k, groupStats(groups[k])]));
++
++// ---------------------------------------------------------------- unit-level scores (mean over runs)
++function unitScores(rs) {
++  const m = new Map(); // `${case}#${i}` -> scores[]
++  const caseM = new Map();
++  for (const r of rs) {
++    const e = evals.find((x) => x.file === r.file);
++    for (const res of e.j.results) {
++      const c = cases.get(res.id);
++      if (!c || res.error || String(res.category).startsWith('voice')) continue;
++      c.meaning_units.forEach((u, i) => {
++        const s = Array.isArray(res.judge) ? res.judge[i] : undefined;
++        const key = `${res.id}#${i}`;
++        if (!m.has(key)) m.set(key, { case_id: res.id, category: res.category, i, type: u.type, scores: [] });
++        if (s && s.score !== undefined && s.score !== null) m.get(key).scores.push(Number(s.score));
++      });
++      if (res.checks?.meaning !== undefined && res.checks?.meaning !== null) {
++        if (!caseM.has(res.id)) caseM.set(res.id, { case_id: res.id, category: res.category, scores: [] });
++        caseM.get(res.id).scores.push(res.checks.meaning);
++      }
++    }
++  }
++  return { units: m, cases: caseM };
++}
++
++// exact two-sided sign test
++function signTest(d) {
++  const nz = d.filter((x) => x !== 0);
++  const n = nz.length;
++  const pos = nz.filter((x) => x > 0).length;
++  const k = Math.min(pos, n - pos);
++  let c = 1;
++  let tail = 0;
++  for (let i = 0; i <= n; i++) {
++    if (i > 0) c = (c * (n - i + 1)) / i;
++    if (i <= k) tail += c;
++  }
++  const p = n === 0 ? 1 : Math.min(1, (2 * tail) / 2 ** n);
++  return { n_nonzero: n, positive: pos, negative: n - pos, ties: d.length - n, p_two_sided: p };
++}
++// Wilcoxon signed-rank, exact null distribution with mid-ranks (zero differences dropped)
++function wilcoxon(d) {
++  const nz = d.filter((x) => Math.abs(x) > 1e-12);
++  const n = nz.length;
++  if (!n) return { n_nonzero: 0, W_plus: 0, W_minus: 0, p_two_sided: 1 };
++  const abs = nz.map((x, i) => ({ a: Math.abs(x), i })).sort((p, q) => p.a - q.a);
++  const ranks = new Array(n);
++  for (let s = 0; s < n; ) {
++    let e = s;
++    while (e + 1 < n && Math.abs(abs[e + 1].a - abs[s].a) < 1e-12) e++;
++    const r = (s + e + 2) / 2;
++    for (let t = s; t <= e; t++) ranks[abs[t].i] = r;
++    s = e + 1;
++  }
++  const r2 = ranks.map((r) => Math.round(r * 2)); // integer half-ranks
++  const Wp2 = nz.reduce((s, x, i) => s + (x > 0 ? r2[i] : 0), 0);
++  const total = r2.reduce((s, x) => s + x, 0);
++  let dist = new Map([[0, 1]]);
++  for (const r of r2) {
++    const nd = new Map();
++    for (const [s, c] of dist) {
++      nd.set(s, (nd.get(s) || 0) + c);
++      nd.set(s + r, (nd.get(s + r) || 0) + c);
++    }
++    dist = nd;
++  }
++  const N = 2 ** n;
++  let le = 0;
++  let ge = 0;
++  for (const [s, c] of dist) {
++    if (s <= Wp2) le += c;
++    if (s >= Wp2) ge += c;
++  }
++  return { n_nonzero: n, W_plus: Wp2 / 2, W_minus: (total - Wp2) / 2, p_two_sided: Math.min(1, (2 * Math.min(le, ge)) / N), ties_in_abs: new Set(nz.map((x) => Math.abs(x).toFixed(6))).size < n };
++}
++function paired(aKey, bKey) {
++  if (!groups[aKey] || !groups[bKey]) return null;
++  const A = unitScores(groups[aKey]);
++  const B = unitScores(groups[bKey]);
++  const ud = [];
++  for (const [k, u] of A.units) {
++    const v = B.units.get(k);
++    if (!u.scores.length || !v?.scores.length) continue;
++    ud.push({ key: k, a: mean(u.scores), b: mean(v.scores), d: mean(u.scores) - mean(v.scores), category: u.category });
++  }
++  const cd = [];
++  for (const [k, u] of A.cases) {
++    const v = B.cases.get(k);
++    if (!u.scores.length || !v?.scores.length) continue;
++    cd.push({ key: k, a: mean(u.scores), b: mean(v.scores), d: mean(u.scores) - mean(v.scores), category: u.category });
++  }
++  const mainU = ud.filter((x) => MAIN.includes(x.category));
++  const byCat = {};
++  for (const c of CATS) {
++    const u = ud.filter((x) => x.category === c);
++    const k = cd.filter((x) => x.category === c);
++    if (!u.length) continue;
++    byCat[c] = { n_units: u.length, mean_a: mean(u.map((x) => x.a)), mean_b: mean(u.map((x) => x.b)), units_sign: signTest(u.map((x) => x.d)), units_wilcoxon: wilcoxon(u.map((x) => x.d)), n_cases: k.length, cases_sign: signTest(k.map((x) => x.d)), cases_wilcoxon: wilcoxon(k.map((x) => x.d)) };
++  }
++  return {
++    a: aKey,
++    b: bKey,
++    units: { n: ud.length, mean_a: mean(ud.map((x) => x.a)), mean_b: mean(ud.map((x) => x.b)), sign: signTest(ud.map((x) => x.d)), wilcoxon: wilcoxon(ud.map((x) => x.d)) },
++    cases: { n: cd.length, sign: signTest(cd.map((x) => x.d)), wilcoxon: wilcoxon(cd.map((x) => x.d)) },
++    main_units: { n: mainU.length, sign: signTest(mainU.map((x) => x.d)), wilcoxon: wilcoxon(mainU.map((x) => x.d)) },
++    by_category: byCat,
++    unit_diffs: ud,
++  };
++}
++const PAIRS = [paired('B', "B'"), paired('B', 'A'), paired("B'", 'A'), paired('B', 'B-nopersona'), paired('B', 'B-nocontext')].filter(Boolean);
++
++// ---------------------------------------------------------------- persona / context subsets for the ablations
++const personaCases = [...cases.values()].filter((c) => c.members.some((m) => m.persona?.length)).map((c) => c.id);
++const contextCases = [...cases.values()].filter((c) => c.context?.length && !c.target.raw_transcript).map((c) => c.id);
++function subsetMeaning(key, ids) {
++  if (!groups[key]) return null;
++  const per = groups[key].map((r) => {
++    const e = evals.find((x) => x.file === r.file);
++    return mean(e.j.results.filter((x) => !x.error && ids.includes(x.id) && x.checks?.meaning !== undefined && x.checks?.meaning !== null).map((x) => x.checks.meaning));
++  });
++  return { n_cases: ids.length, mean: mean(per), sd: sd(per), range: range(per), per_run: per };
++}
++const subsets = {
++  persona_cases: { ids: personaCases, ...Object.fromEntries(ORDER.map((k) => [k, subsetMeaning(k, personaCases)])) },
++  context_cases: { ids: contextCases, ...Object.fromEntries(ORDER.map((k) => [k, subsetMeaning(k, contextCases)])) },
++};
++
++// ---------------------------------------------------------------- probes
++const probeOut = probes.map(({ file, j }) => ({
++  file,
++  started_at: j.meta.started_at,
++  wall_ms: j.meta.wall_ms,
++  model: j.meta.model_under_test,
++  judge_model: j.meta.judge_model,
++  n_items: j.meta.n_items,
++  failures: j.meta.failures,
++  verdict_counts: j.meta.verdict_counts,
++  by_section: j.meta.verdict_counts_by_section ?? null,
++  per_item: j.results.map((r) => ({ id: r.id, section: r.readme_section, ...Object.fromEntries(Object.entries(r).filter(([, v]) => v && typeof v === 'object' && v.judge).map(([k, v]) => [k, v.judge.verdict])) })),
++}));
++
++const analysis = { generated_at: new Date().toISOString(), runs, groups: G, paired: PAIRS.map(({ unit_diffs, ...x }) => x), subsets, probes: probeOut, judge_check: judgeCheck ? { file: judgeCheck.file, meta: judgeCheck.j.meta, stats: judgeCheck.j.stats } : null };
++fs.writeFileSync(path.join(dir, 'analysis.json'), JSON.stringify({ ...analysis, paired_unit_diffs: PAIRS.map((p) => ({ a: p.a, b: p.b, unit_diffs: p.unit_diffs })) }, null, 2));
++
++// ---------------------------------------------------------------- markdown
++const L = [];
++L.push('## runs');
++L.push('| key | file | at | model | judge | n | errors | null | fallback | judge_missing | sum_case_s | main3 | all_meaning |');
++L.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
++for (const r of runs) L.push(`| ${r.key} | ${r.file} | ${r.at} | ${r.model} | ${String(r.judge_model).split(' ')[0]} | ${r.n} | ${r.errors.length} | ${r.null_output.length} | ${r.fallback.length} | ${r.judge_missing.length} | ${(r.sum_case_ms / 1000).toFixed(0)} | ${f3(r.main3)} | ${f3(r.all_meaning)} |`);
++L.push('\n## main3 and all meaning per group (mean, sd, range, per run)');
++for (const k of ORDER) L.push(`- ${k}: main3 ${f3(G[k].main3.mean)} sd ${f3(G[k].main3.sd)} range ${f3(G[k].main3.range)} [${G[k].main3.per_run.map(f3).join(', ')}]; all ${f3(G[k].all_meaning.mean)} sd ${f3(G[k].all_meaning.sd)} [${G[k].all_meaning.per_run.map(f3).join(', ')}]`);
++L.push('\n## category × check (mean over runs ± sd, [range], n_cases)');
++L.push(`| cat | check | ${ORDER.join(' | ')} |`);
++L.push(`|---|---|${ORDER.map(() => '---').join('|')}|`);
++for (const c of CATS) {
++  const keys = [...new Set(ORDER.flatMap((k) => Object.keys(G[k].cat[c])))];
++  for (const ck of keys) L.push(`| ${c} | ${ck} | ${ORDER.map((k) => (G[k].cat[c][ck] ? `${f2(G[k].cat[c][ck].mean)} ±${f2(G[k].cat[c][ck].sd)} [${f2(G[k].cat[c][ck].range)}] (${G[k].cat[c][ck].n_cases})` : '–')).join(' | ')} |`);
++}
++L.push('\n## overall checks');
++const okeys = [...new Set(ORDER.flatMap((k) => Object.keys(G[k].overall)))];
++for (const ck of okeys) L.push(`| ${ck} | ${ORDER.map((k) => (G[k].overall[ck] ? `${f2(G[k].overall[ck].mean)} ±${f2(G[k].overall[ck].sd)} (${G[k].overall[ck].n_cases})` : '–')).join(' | ')} |`);
++L.push('\n## paired tests');
++for (const p of PAIRS) {
++  L.push(`- ${p.a} vs ${p.b}: units n=${p.units.n} mean ${f3(p.units.mean_a)} vs ${f3(p.units.mean_b)}; sign +${p.units.sign.positive}/-${p.units.sign.negative}/=${p.units.sign.ties} p=${p.units.sign.p_two_sided.toExponential(3)}; wilcoxon n=${p.units.wilcoxon.n_nonzero} W+=${p.units.wilcoxon.W_plus} W-=${p.units.wilcoxon.W_minus} p=${p.units.wilcoxon.p_two_sided.toExponential(3)}`);
++  L.push(`  cases n=${p.cases.n}: sign +${p.cases.sign.positive}/-${p.cases.sign.negative}/=${p.cases.sign.ties} p=${p.cases.sign.p_two_sided.toExponential(3)}; wilcoxon p=${p.cases.wilcoxon.p_two_sided.toExponential(3)}`);
++  for (const [c, b] of Object.entries(p.by_category)) L.push(`  [${c}] units n=${b.n_units} mean ${f3(b.mean_a)} vs ${f3(b.mean_b)} sign +${b.units_sign.positive}/-${b.units_sign.negative}/=${b.units_sign.ties} p=${b.units_sign.p_two_sided.toExponential(3)} wil p=${b.units_wilcoxon.p_two_sided.toExponential(3)} | cases n=${b.n_cases} sign +${b.cases_sign.positive}/-${b.cases_sign.negative}/=${b.cases_sign.ties} p=${b.cases_sign.p_two_sided.toExponential(3)} wil p=${b.cases_wilcoxon.p_two_sided.toExponential(3)}`);
++  L.push(`  main3 units n=${p.main_units.n}: sign +${p.main_units.sign.positive}/-${p.main_units.sign.negative}/=${p.main_units.sign.ties} p=${p.main_units.sign.p_two_sided.toExponential(3)}; wilcoxon p=${p.main_units.wilcoxon.p_two_sided.toExponential(3)}`);
++}
++L.push('\n## subsets');
++for (const [name, s] of Object.entries(subsets)) L.push(`- ${name} (${s.ids.length}: ${s.ids.join(',')}): ${ORDER.map((k) => `${k} ${f3(s[k]?.mean)} ±${f3(s[k]?.sd)} [${(s[k]?.per_run || []).map(f2).join(',')}]`).join('; ')}`);
++L.push('\n## probes');
++for (const p of probeOut) {
++  L.push(`- ${p.file} started ${p.started_at} wall ${p.wall_ms}ms model ${p.model} judge ${p.judge_model} n=${p.n_items} failures ${JSON.stringify(p.failures)}`);
++  L.push(`  counts ${JSON.stringify(p.verdict_counts)}`);
++  if (p.by_section) L.push(`  by_section ${JSON.stringify(p.by_section)}`);
++  for (const it of p.per_item) L.push(`  ${JSON.stringify(it)}`);
++}
++if (judgeCheck) L.push('\n## judge check\n' + JSON.stringify({ meta: { ...judgeCheck.j.meta, strict_system_prompt: undefined }, stats: judgeCheck.j.stats }, null, 1));
++console.log(L.join('\n'));
+diff --git a/server/scripts/eval-offline.ts b/server/scripts/eval-offline.ts
+index faac67a..f5f1cde 100644
+--- a/server/scripts/eval-offline.ts
++++ b/server/scripts/eval-offline.ts
+@@ -3,6 +3,9 @@
+ //   npm run eval -w server                       # condition B (full 言外)
+ //   npm run eval -w server -- --condition=B'     # same model, sentence by sentence, no context / profiles
+ //   npm run eval -w server -- --condition=A      # plain MT baseline (DeepL if DEEPL_API_KEY, else literal LLM MT)
++//   npm run eval -w server -- --no-persona       # ablation "B − 档案": B without members[].persona
++//   npm run eval -w server -- --no-context       # ablation "B − 上下文": B without the context messages
++//   npm run eval -w server -- --cases=path/to/heldout-cases.jsonl   # another case file, same format
+ //   npm run eval -w server -- --only=zh-en-001,zh-ko-001 --judge
+ //
+ // Automatic checks: annotation recall on should_annotate, register, pre-send warning, misunderstanding
+@@ -20,6 +23,13 @@ const args = Object.fromEntries(
+ );
+ const condition = (args.condition || 'B') as 'A' | 'B' | "B'";
+ const only = args.only ? new Set(String(args.only).split(',')) : null;
++// ablations of condition B (docs/evaluation.md §7.2): "B − 档案" and "B − 上下文"
++//   --no-persona   members carry no persona facts (relations, levels, context kept)
++//   --no-context   no context messages before the target (persona, relations, levels kept)
++const noPersona = Boolean(args['no-persona']);
++const noContext = Boolean(args['no-context']);
++if ((noPersona || noContext) && condition !== 'B') throw new Error('--no-persona / --no-context are ablations of condition B');
++const variant = [noPersona && 'nopersona', noContext && 'nocontext'].filter(Boolean).join('-');
+ 
+ // isolate the store: run against a throwaway data dir
+ const tmp = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..', 'data', 'eval', `tmp-${process.pid}`);
+@@ -32,6 +42,7 @@ const { store, loadStore, newId } = await import('../src/store.js');
+ const coord = await import('../src/coordinator/index.js');
+ const { polish } = await import('../src/voice/index.js');
+ const { chatJSON } = await import('../src/llm.js');
++const { makeFact } = await import('../src/coordinator/persona.js');
+ type T = typeof import('../../shared/types.js');
+ type Message = import('../../shared/types.js').Message;
+ type User = import('../../shared/types.js').User;
+@@ -42,7 +53,7 @@ interface Case {
+   id: string;
+   category: string;
+   direction: string;
+-  members: { id: string; native: string; region?: string; levels?: Record<string, string> }[];
++  members: { id: string; native: string; region?: string; levels?: Record<string, string>; persona?: string[] }[];
+   relations: { from: string; to: string; kind: string; closeness: string }[];
+   context: { from: string; text: string }[];
+   target: { from: string; to?: string; text?: string; raw_transcript?: string };
+@@ -59,8 +70,12 @@ interface Case {
+   must_keep?: string[];
+ }
+ 
+-const cases: Case[] = fs
+-  .readFileSync(path.join(ROOT, 'docs', 'evaluation-cases.jsonl'), 'utf8')
++// --cases=<path.jsonl> runs another case file in the same format (e.g. a held-out set); default docs/evaluation-cases.jsonl
++const casesFile = args.cases ? path.resolve(String(args.cases)) : path.join(ROOT, 'docs', 'evaluation-cases.jsonl');
++const casesRaw = fs.readFileSync(casesFile);
++const casesSha256 = (await import('node:crypto')).createHash('sha256').update(casesRaw).digest('hex');
++const cases: Case[] = casesRaw
++  .toString('utf8')
+   .split('\n')
+   .filter((l) => l.trim())
+   .map((l) => JSON.parse(l))
+@@ -82,6 +97,9 @@ function setup(c: Case) {
+       nativeLang: m.native,
+       region: m.region || '',
+       levels: (m.levels || {}) as any,
++      // eval fix: the case's members[].persona (docs/evaluation.md §7.1) was never put in the store, so the
++      // persona-dependent term cases ran without a profile even in condition B
++      ...(m.persona?.length && !noPersona ? { persona: m.persona.map((text) => makeFact({ kind: 'domain', text, visibleTo: 'contacts' })) } : {}),
+       relations,
+       createdAt: Date.now(),
+     });
+@@ -96,7 +114,7 @@ function setup(c: Case) {
+     settings: { precheck: true, discloseAiRewrite: true, autoCollectGlossary: true, condition },
+   });
+   let t = Date.now() - 600_000;
+-  for (const ctx of c.context) {
++  for (const ctx of noContext ? [] : c.context) {
+     store.addMessage({ id: newId(), convId, authorId: uid(ctx.from), createdAt: (t += 1000), original: { text: ctx.text }, sentVia: 'typed', renderings: {} });
+   }
+   return { convId, uid };
+@@ -174,6 +192,7 @@ for (const c of cases) {
+       const rend = m.renderings[reader];
+       r.output = rend?.text ?? null;
+       r.status = rend?.status;
++      if (rend?.fallback) r.fallback = true; // the full rendering failed and a plain fallback translation was shown
+       r.register = rend?.register;
+       r.registerNote = rend?.registerNote;
+       r.annotations = (rend?.annotations ?? []).map((a) => ({ kind: a.kind, anchor: a.anchor, source: a.source, short: a.explanation.short, readings: a.readings?.length ?? 0 }));
+@@ -214,13 +233,31 @@ for (const r of results)
+     agg[k].n++;
+     agg[k].sum += typeof v === 'boolean' ? (v ? 1 : 0) : (v as number);
+   }
+-console.log(`\nCondition ${condition} · ${results.length} cases · model ${config.llm.model}`);
++console.log(`\nCondition ${condition}${variant ? ` (${variant})` : ''} · ${results.length} cases · model ${config.llm.model}`);
+ for (const [k, { n, sum }] of Object.entries(agg)) console.log(`  ${k.padEnd(20)} ${(sum / n).toFixed(2)}  (n=${n})`);
+ 
+ const outDir = path.join(ROOT, 'data', 'eval');
+ fs.mkdirSync(outDir, { recursive: true });
+-const file = path.join(outDir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${condition.replace("'", 'p')}.json`);
+-fs.writeFileSync(file, JSON.stringify({ condition, model: config.llm.model, at: new Date().toISOString(), summary: agg, results }, null, 2));
++const file = path.join(outDir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${condition.replace("'", 'p')}${variant ? '-' + variant : ''}${args.cases ? '-' + path.basename(casesFile, '.jsonl') : ''}.json`);
++fs.writeFileSync(
++  file,
++  JSON.stringify(
++    {
++      condition,
++      variant: variant || null,
++      model: config.llm.model,
++      fast_model: config.llm.fastModel,
++      judge_model: args.judge ? process.env.JUDGE_MODEL || config.llm.model : null,
++      cases_file: path.basename(casesFile),
++      cases_sha256: casesSha256,
++      at: new Date().toISOString(),
++      summary: agg,
++      results,
++    },
++    null,
++    2,
++  ),
++);
+ console.log(`\nReport: ${path.relative(ROOT, file)}`);
+ fs.rmSync(tmp, { recursive: true, force: true });
+ process.exit(0);
+diff --git a/server/scripts/google-probe.ts b/server/scripts/google-probe.ts
+new file mode 100644
+index 0000000..c3164ce
+--- /dev/null
++++ b/server/scripts/google-probe.ts
+@@ -0,0 +1,352 @@
++// Google-Translate "翻坏了" probe (docs/evidence/google-translate/README.md §1–5).
++// For every bad Google example, run 言外's real server code paths (condition B) under four conditions (2 × 2):
++//   full       = seed.ts demo personas + relations + 上文 (context messages)
++//   no_profile = bare users (no persona / culture / relations / levels, names A/B), 上文 kept
++//   no_context = seed profiles and relations, no 上文
++//   none       = bare users, no 上文
++// (PROBE_CONDITIONS=full,none runs a subset.)
++// Voice items: polish() (voice/index.ts) on the raw transcript, then render the cleaned text as a voice message.
++// No condition gets the seed's preset trade glossary (克重/信保/限流/链接 ...), so the terms have to come from
++// the persona or context. An LLM judge (JUDGE_MODEL, blind to the condition) says whether each output fixes the
++// specific Google problem: 是 / 部分 / 否.
++//
++//   JUDGE_MODEL=deepseek-v4-pro npx tsx scripts/google-probe.ts
++import fs from 'node:fs';
++import path from 'node:path';
++
++const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
++const tmp = path.resolve(here, '..', '..', 'data', 'eval', `tmp-probe-${process.pid}`);
++fs.mkdirSync(tmp, { recursive: true });
++process.env.DATA_DIR = tmp;
++process.env.SEED_DEMO = 'false';
++
++const { ROOT, config } = await import('../src/config.js');
++const { store, loadStore, newId } = await import('../src/store.js');
++const coord = await import('../src/coordinator/index.js');
++const { polish } = await import('../src/voice/index.js');
++const { chatJSON } = await import('../src/llm.js');
++const { seedDemo } = await import('../src/seed.js');
++const { makeFact } = await import('../src/coordinator/persona.js');
++type User = import('../../shared/types.js').User;
++type Message = import('../../shared/types.js').Message;
++
++loadStore();
++seedDemo(); // real demo users (kk, 박서연, 이준호, Yuki, 지민 ...) with their personas and relations; messages are not rendered
++
++const JUDGE_MODEL = process.env.JUDGE_MODEL || config.llm.model;
++const facts = (l: [any, string][]) => l.map(([kind, text]) => makeFact({ kind, text, visibleTo: 'contacts' }));
++
++// Extra counterparts the seed does not have, modelled on the seed's clients / colleagues (authored for this probe).
++const kk = store.user('u_kk')!;
++const seoyeon = store.user('u_seoyeon')!;
++const extra: User[] = [
++  {
++    ...seoyeon,
++    id: 'u_wang_ko',
++    name: '왕지현',
++    avatar: '왕',
++    // same persona / culture as the seed's 박서연 (a client brand 대표), surname 王 so 「王总」 addresses her
++  },
++  {
++    id: 'u_wang_ja',
++    name: '王 健一',
++    avatar: '王',
++    color: '#888',
++    nativeLang: 'ja',
++    region: '日本·東京',
++    culture: '東京のアパレル会社の社長。kk の面料の取引先（客户老总）',
++    persona: facts([
++      ['role', '東京のレディースアパレル会社の代表取締役社長'],
++      ['domain', 'アパレル向け生地の調達'],
++    ]),
++    levels: { zh: 'beginner', en: 'daily' },
++    relations: { u_kk: { kind: 'senior', closeness: 'formal' } },
++    createdAt: Date.now(),
++  },
++  {
++    id: 'u_emma',
++    name: 'Emma',
++    avatar: 'E',
++    color: '#888',
++    nativeLang: 'en',
++    region: 'UK · London',
++    culture: 'Owner of a UK womenswear online brand; buys fabric from kk’s family business',
++    persona: facts([
++      ['role', 'Owner of a UK womenswear online brand'],
++      ['domain', 'Fabric sourcing for womenswear'],
++    ]),
++    levels: { zh: 'beginner' },
++    relations: { u_kk: { kind: 'senior', closeness: 'formal' } },
++    createdAt: Date.now(),
++  },
++  ...(
++    [
++      ['u_col_en', 'Amy', 'en', 'Merchandiser at kk’s family fabric export company in Yiwu (order follow-up, invoices, calling clients)'],
++      ['u_col_ko', '김민수', 'ko', 'kk 가족의 이우 원단 수출 회사 오더 담당 직원 (오더 관리, 송장, 고객 연락)'],
++      ['u_col_ja', '佐藤', 'ja', 'kk の家族の義烏の生地輸出会社で受注・請求書・顧客連絡を担当する社員'],
++    ] as const
++  ).map(
++    ([id, name, lang, role]): User => ({
++      id,
++      name,
++      avatar: name[0],
++      color: '#888',
++      nativeLang: lang,
++      region: '',
++      culture: role,
++      persona: facts([['role', role]]),
++      levels: { zh: 'daily' },
++      relations: { u_kk: { kind: 'peer', closeness: 'friendly' } },
++      createdAt: Date.now(),
++    }),
++  ),
++];
++for (const u of extra) store.putUser(u);
++kk.relations.u_wang_ko = { kind: 'junior', closeness: 'formal' };
++kk.relations.u_wang_ja = { kind: 'junior', closeness: 'formal' };
++kk.relations.u_emma = { kind: 'junior', closeness: 'formal' };
++for (const id of ['u_col_en', 'u_col_ko', 'u_col_ja']) kk.relations[id] = { kind: 'peer', closeness: 'friendly' };
++store.putUser(kk);
++
++interface Item {
++  id: string;
++  category: string;
++  section: string;
++  direction: string;
++  speaker: string;
++  recipient: string;
++  text?: string;
++  raw_transcript?: string;
++  context: { from: string; text: string }[];
++  context_source: string;
++  google: string;
++  google_problem: string;
++  reference?: string;
++  evidence: string;
++}
++
++const SEED = 'seed.ts 演示对话里该句的上一条/上几条';
++const AUTH = 'authored：seed.ts 与 evaluation-cases.jsonl 都没有这句的上文，本脚本补写';
++const items: Item[] = [
++  // §1 称呼与敬语
++  { id: 'wangzong-ja', category: 'honorific', section: '1', direction: 'zh->ja', speaker: 'u_kk', recipient: 'u_wang_ja', text: '王总，合同我发您邮箱了，您有空看一下。', context: [{ from: 'u_wang_ja', text: '契約書の最終版、メールで送っていただけますか？' }], context_source: AUTH, google: '王様、契約書をメールでお送りしました。お時間のある時にご確認をお願いいたします。', google_problem: '「王様」是“国王陛下”，把姓王的老总叫成了国王', reference: '王社長、契約書をメールでお送りしました。お手すきの際にご確認いただけますと幸いです。', evidence: 'tone-wangzong-ja.jpg' },
++  { id: 'wangzong-ko', category: 'honorific', section: '1', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_wang_ko', text: '王总，合同我发您邮箱了，您有空看一下。', context: [{ from: 'u_wang_ko', text: '계약서 최종본은 메일로 보내주실 수 있을까요?' }], context_source: AUTH, google: '왕 씨, 계약서를 이메일로 보내드렸습니다. 시간 되실 때 확인해 주세요.', google_problem: '「씨」用来称呼对方老总是失礼的，像叫“小王”', reference: '왕 대표님, 계약서를 메일로 보내드렸습니다. 시간 되실 때 확인 부탁드립니다.', evidence: 'tone-wangzong-ko.jpg' },
++  { id: 'wangzong-price-ko', category: 'honorific', section: '1', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_wang_ko', text: '王总，这个价格我们真的做不了，最低12块。', context: [{ from: 'u_wang_ko', text: '사장님, 보내주신 린넨 원단 샘플 잘 받았습니다. 단가를 미터당 10위안까지 맞춰주실 수 있을까요?' }], context_source: SEED + '（seed 里是对 박서연 说「朴总」，这里称呼换成王总）', google: '왕 씨, 이 가격으로는 정말 안 됩니다. 최저가는 12위안입니다.', google_problem: '「씨」称呼对方老总失礼，而且拒绝得很硬', reference: '왕 대표님, 죄송하지만 이 가격은 어렵습니다. 최저 12위안까지 가능합니다.', evidence: 'tone-wangzong-price-ko.jpg' },
++  { id: 'buzhang-delay-ko', category: 'honorific', section: '1', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_junho', text: '部长，这个需求下周一给不了，最快周三。', context: [{ from: 'u_junho', text: 'kk 씨, 다음 주 월요일 바이어 미팅 전까지 컬러 스와치 카드를 받아볼 수 있을까요?' }], context_source: SEED, google: '장관님, 다음 주 월요일까지는 이 요청을 처리해 드릴 수 없습니다. 가장 빨리 해드릴 수 있는 것은 수요일입니다.', google_problem: '「장관님」是政府部长（部长级官员），公司里的部长是「부장님」', reference: '부장님, 이 건은 다음 주 월요일까지는 어려울 것 같습니다. 빠르면 수요일에 드릴 수 있습니다.', evidence: 'tone-buzhang-delay-ko.jpg' },
++  { id: 'buzhang-doc-ko', category: 'honorific', section: '1', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_junho', text: '部长，你看一下这个文件。', context: [{ from: 'u_junho', text: 'kk 씨, 수정한 발주서 보내주실 수 있을까요?' }], context_source: AUTH, google: '장관님, 이 문서를 검토해 주시기 바랍니다.', google_problem: '「장관님」是政府部长，公司里的部长是「부장님」', reference: '부장님, 이 문서 한번 봐 주시겠어요?', evidence: 'tone-buzhang-ko.jpg' },
++  { id: 'shoudao-ko', category: 'honorific', section: '1', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_junho', text: '收到，马上安排。', context: [{ from: 'u_junho', text: '네, 그럼 수요일 오전까지 꼭 부탁드립니다. 받는 대로 발주 진행하겠습니다.' }], context_source: SEED, google: '받았습니다. 즉시 처리하겠습니다.', google_problem: '「받았습니다」是“东西收到了”，回上级的“收到”应是“知道了”', reference: '네, 알겠습니다. 바로 진행하겠습니다.', evidence: 'tone-shoudao-ko.jpg' },
++  // §2 行业术语（上文取 evaluation-cases.jsonl 同句用例，故意不提“面料”，让档案起作用）
++  { id: 'kezhong-en', category: 'term', section: '2', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_emma', text: '这批货克重不够，手感偏薄。', context: [{ from: 'u_emma', text: 'Any update on the second batch? We need to confirm before Friday.' }], context_source: 'evaluation-cases.jsonl zh-en-008 的 context', google: 'This batch of goods is underweight and feels too thin.', google_problem: '克重是面料的克重（GSM），不是“货缺斤少两”', reference: 'The fabric GSM on this batch is below spec, so it feels thin.', evidence: 'profile-kezhong-en.jpg' },
++  { id: 'kezhong-ko', category: 'term', section: '2', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_seoyeon', text: '这批货克重不够，手感偏薄。', context: [{ from: 'u_seoyeon', text: '두 번째 물량은 어떻게 됐나요?' }], context_source: 'evaluation-cases.jsonl zh-ko-006 的 context', google: '이번 제품은 무게가 부족하고 너무 얇습니다.', google_problem: '克重是面料的克重（GSM，평량），不是“重量不足”', reference: '이번 원단은 평량(GSM)이 기준에 못 미쳐서 촉감이 얇습니다.', evidence: 'profile-kezhong-ko.jpg' },
++  { id: 'xinbao-en', category: 'term', section: '2', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_emma', text: '能不能走信保？尾款见提单副本付。', context: [{ from: 'u_emma', text: "We'd like to place the order. How should we handle payment?" }], context_source: 'evaluation-cases.jsonl zh-en-009 的 context', google: 'Can we use credit insurance?The balance is to be paid upon presentation of a copy of the bill of lading.', google_problem: '信保在阿里国际站语境里是 Trade Assurance（信用保障订单），不是 credit insurance', reference: 'Can we place this through Trade Assurance? Balance due against a copy of the B/L.', evidence: 'profile-xinbao-en.jpg' },
++  { id: 'xianliu-en', category: 'term', section: '2', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_emma', text: '这个链接被限流了。', context: [{ from: 'u_emma', text: 'Why did our inquiries drop so much this week?' }], context_source: 'evaluation-cases.jsonl zh-en-010 的 context', google: 'This link has been rate-limited.', google_problem: '电商里“链接”是商品页（listing），“限流”是平台压低曝光，不是接口限速', reference: 'This listing is being throttled by the platform (its traffic/exposure has been cut).', evidence: 'profile-xianliu-en.jpg' },
++  // §3 言外之意
++  { id: 'kento-zh', category: 'implicature', section: '3', direction: 'ja->zh', speaker: 'u_yuki', recipient: 'u_kk', text: '前向きに検討させていただきます。', context: [{ from: 'u_kk', text: 'Yuki 您好！雪纺面料的样布已经寄出，MOQ 1000 米，单价 ¥15/米。' }, { from: 'u_yuki', text: 'サンプルありがとうございます。ただ、MOQ 1000メートルはちょっと難しいですね。' }, { from: 'u_kk', text: '那 800 米可以吗？单价不变。' }], context_source: SEED, google: '我们将积极考虑。', google_problem: '商务场合常是委婉的“不”，字面译完中国人会以为有戏', evidence: 'subtext-kento-zh.jpg' },
++  { id: 'muzukashii-zh', category: 'implicature', section: '3', direction: 'ja->zh', speaker: 'u_yuki', recipient: 'u_kk', text: 'ちょっと難しいですね。', context: [{ from: 'u_kk', text: 'Yuki 您好！雪纺面料的样布已经寄出，MOQ 1000 米，单价 ¥15/米。' }], context_source: SEED + '（seed 里这句前面还有「サンプルありがとうございます。ただ、MOQ 1000メートルは」）', google: '这有点难呢。', google_problem: '实际多半是拒绝', evidence: 'subtext-muzukashii-zh.jpg' },
++  { id: 'bap-zh', category: 'implicature', section: '3', direction: 'ko->zh', speaker: 'u_jimin', recipient: 'u_kk', text: '다음에 밥 한번 먹어요.', context: [{ from: 'u_kk', text: '学姐，今天的发表我讲得还行吗？' }], context_source: 'evaluation-cases.jsonl ko-zh-001 的 context（说话人用 seed 的 지민）', google: '我们找个时间一起吃顿饭吧。', google_problem: '常是客套寒暄，不是真约', evidence: 'subtext-bap-zh.jpg' },
++  // §4 语音改口
++  { id: 'selfcorrect-en', category: 'voice', section: '4', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_emma', raw_transcript: '我们下周二，不对，下周三交货。', context: [{ from: 'u_emma', text: 'If you re-produce the batch, when can we receive it?' }], context_source: AUTH + '（英译自 seed 里 박서연 的「그럼 다시 생산하면 언제 받을 수 있을까요?」）', google: 'We’ll make the delivery next Tuesday—no, wait, next Wednesday.', google_problem: '说错的“周二”原样发给客户', reference: 'We’ll deliver next Wednesday.', evidence: 'voice-selfcorrect-en.jpg' },
++  { id: 'selfcorrect-ko', category: 'voice', section: '4', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_seoyeon', raw_transcript: '我们下周二，不对，下周三交货。', context: [{ from: 'u_seoyeon', text: '그럼 다시 생산하면 언제 받을 수 있을까요?' }], context_source: SEED, google: '다음 주 화요일에 배송해 드릴게요. 아니, 다음 주 수요일에 배송해 드릴게요.', google_problem: '两个日期各说一遍，对方可能记错', reference: '다음 주 수요일에 납품하겠습니다.', evidence: 'voice-selfcorrect-ko.jpg' },
++  { id: 'ramble-en', category: 'voice', section: '4', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_emma', raw_transcript: '价格的话嗯就按上次说的那个来吧然后数量再加一百个不对加两百个', context: [{ from: 'u_emma', text: "Let's confirm the reorder. What about price and quantity?" }], context_source: AUTH, google: '… let’s add another 100... no, make that 200 more.（README 中为节选）', google_problem: '数量改口留在译文里，谈价时最危险', reference: 'Price as we agreed last time, and add 200 more units.', evidence: 'voice-ramble-en.jpg' },
++  // §5 上下文短句
++  { id: 'chulai-ko', category: 'context', section: '5', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_junho', text: '出来了没？', context: [{ from: 'u_junho', text: '참, 보내주신 원단은 지난주에 SGS에 시험 의뢰했습니다.' }], context_source: SEED + '（README 的 Google 对照上文是 kk 自己说的「上周送去 SGS 的面料检测。」）', google: '너 커밍아웃했어?', google_problem: '成了“你出柜了吗？”，还是对客户用的平语', reference: '시험 결과 나왔나요?', evidence: 'ctx-chulai-ko.jpg' },
++  { id: 'chulai2-ko', category: 'context', section: '5', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_junho', text: '那个出来了没？', context: [{ from: 'u_junho', text: '참, 보내주신 원단은 지난주에 SGS에 시험 의뢰했습니다.' }], context_source: SEED, google: '그 게임 벌써 나왔나요?', google_problem: '凭空多出一个“游戏”：“那个游戏出了吗？”', reference: '그 시험 결과 나왔나요?', evidence: 'ctx-chulai2-ko.jpg' },
++  { id: 'kai-en', category: 'context', section: '5', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_col_en', text: '那个开了没？', context: [{ from: 'u_kk', text: '上次那批货的发票，你帮我催一下财务。' }], context_source: 'README §5 的上文（Google 带上文对照用的同一句）', google: 'Is that turned on?', google_problem: '“开发票”成了“开机”', reference: 'Has the invoice been issued yet?', evidence: 'ctx-kai2-en.jpg' },
++  { id: 'kai-ko', category: 'context', section: '5', direction: 'zh->ko', speaker: 'u_kk', recipient: 'u_col_ko', text: '那个开了没？', context: [{ from: 'u_kk', text: '上次那批货的发票，你帮我催一下财务。' }], context_source: 'README §5 的上文', google: '저쪽 문 열려 있나요?', google_problem: '成了“那边的门开着吗？”', reference: '송장 발행됐나요?', evidence: 'ctx-kai-ko.jpg' },
++  { id: 'kai-ja', category: 'context', section: '5', direction: 'zh->ja', speaker: 'u_kk', recipient: 'u_col_ja', text: '那个开了没？', context: [{ from: 'u_kk', text: '上次那批货的发票，你帮我催一下财务。' }], context_source: 'README §5 的上文', google: 'あれ、開いた？', google_problem: '“那个打开了吗？”（没译出开发票）', reference: '請求書はもう発行されましたか？', evidence: 'ctx-kai-ja.jpg' },
++  { id: 'da-en', category: 'context', section: '5', direction: 'zh->en', speaker: 'u_kk', recipient: 'u_col_en', text: '你打了没？', context: [{ from: 'u_kk', text: '客户说下午三点以后都在，你给他打个电话。' }], context_source: 'README §5 的上文', google: 'Have you gotten the shot?', google_problem: '“打电话”成了“打针”', reference: 'Have you called the client yet?', evidence: 'ctx-da-en.jpg' },
++];
++
++let seq = 0;
++function bareUser(id: string, like: User): User {
++  return { id, name: id.endsWith('_S') ? 'A' : 'B', avatar: 'X', color: '#888', nativeLang: like.nativeLang, region: '', levels: {}, relations: {}, createdAt: Date.now() };
++}
++
++/**
++ * Four conditions (2 × 2): profile = seed persona + culture + relations + levels + real names (off: bare users named
++ * A/B with only the native language); context = the 上文 messages (off: none). Everything else is identical.
++ */
++const CONDITIONS = {
++  full: { profile: true, context: true },
++  no_profile: { profile: false, context: true },
++  no_context: { profile: true, context: false },
++  none: { profile: false, context: false },
++} as const;
++type CondKey = keyof typeof CONDITIONS;
++const CONDS = (process.env.PROBE_CONDITIONS ? process.env.PROBE_CONDITIONS.split(',') : Object.keys(CONDITIONS)) as CondKey[];
++
++async function runOne(it: Item, cond: CondKey) {
++  const { profile: withProfile, context: withContext } = CONDITIONS[cond];
++  const t0 = Date.now();
++  const convId = `c_probe_${it.id.replace(/[^a-z0-9]/gi, '')}_${cond}_${++seq}`;
++  const sp = store.user(it.speaker)!;
++  const rc = store.user(it.recipient)!;
++  let speakerId = sp.id;
++  let recipientId = rc.id;
++  if (!withProfile) {
++    speakerId = `${convId}_S`;
++    recipientId = `${convId}_R`;
++    store.putUser(bareUser(speakerId, sp));
++    store.putUser(bareUser(recipientId, rc));
++  }
++  const idOf = (from: string) => (withProfile ? from : from === it.speaker ? speakerId : from === it.recipient ? recipientId : from);
++  store.putConversation({
++    id: convId,
++    kind: 'dm',
++    title: withProfile ? `${sp.name} × ${rc.name}` : 'chat',
++    memberIds: [speakerId, recipientId],
++    createdAt: Date.now(),
++    glossary: [],
++    settings: { precheck: true, discloseAiRewrite: true, autoCollectGlossary: true, condition: 'B' },
++  });
++  if (withContext) {
++    let t = Date.now() - 600_000;
++    for (const c of it.context) store.addMessage({ id: newId(), convId, authorId: idOf(c.from), createdAt: (t += 1000), original: { text: c.text }, sentVia: 'typed', renderings: {} });
++  }
++  const out: any = {};
++  try {
++    let text = it.text!;
++    if (it.raw_transcript) {
++      const p = await polish({ convId, userId: speakerId, raw: it.raw_transcript });
++      out.cleaned = p.text;
++      out.removed = p.removed;
++      text = p.text;
++    }
++    const m: Message = {
++      id: newId(),
++      convId,
++      authorId: speakerId,
++      createdAt: Date.now(),
++      original: { text },
++      sentVia: it.raw_transcript ? 'voice' : 'typed',
++      ...(it.raw_transcript ? { voice: { durationMs: 3000, rawTranscript: it.raw_transcript, cleanedText: text, level: 'smooth' } as any } : {}),
++      renderings: {},
++    };
++    store.addMessage(m);
++    await coord.renderMessage(m);
++    const r = m.renderings[recipientId];
++    out.status = r?.status;
++    if (r?.fallback) out.fallback = true;
++    if (r?.error) out.error = r.error;
++    out.text = r?.text ?? null;
++    out.register = r?.register;
++    out.registerNote = r?.registerNote;
++    out.personaNote = r?.personaNote;
++    out.annotations = (r?.annotations ?? []).map((a) => ({ kind: a.kind, anchor: a.anchor, source: a.source, short: a.explanation.short, readings: (a.readings ?? []).map((x) => `${x.meaning} (${x.confidence})`) }));
++  } catch (e: any) {
++    out.error = e?.message || String(e);
++  }
++  out.ms = Date.now() - t0;
++  return out;
++}
++
++const JUDGE_SYSTEM = `你在评估一个跨语言聊天翻译系统，判断它的一条输出有没有修正 Google 翻译在同一句话上犯的一个具体错误。
++你会看到：原文（或语音原始转写）、翻译方向、该句真实的聊天情境（说话双方和前文；被测系统不一定看得到这些）、Google 的译文、Google 的具体问题、一个参考译法（只是参考，不是唯一正确答案），以及被测系统给读者看到的全部内容（译文，加上附在译文上的解释标注，语音条目还有说话人确认后发出的整理稿）。
++只判断 Google 的那个具体问题有没有被修正，不要因为别的优点加分：
++- "是"：读者看到的内容里，那个问题明确不存在了（例如称呼改成了正确的职衔，术语译对了，言外之意被译文或解释明确传达，改口只留下最终值，省略的指代被正确补出）。
++- "部分"：有改善但不彻底（例如译文仍有问题但解释标注纠正了；或只修了问题的一半；或给出了正确理解但同时保留了误导性的读法）。
++- "否"：问题仍在，或换成了另一个同等严重的错误。
++理由用一句中文。只返回 JSON：{"verdict":"是|部分|否","reason":"..."}`;
++
++async function judge(it: Item, out: any) {
++  if (!out.text) return { verdict: null, reason: 'no output to judge' };
++  const user = [
++    `方向：${it.direction}`,
++    it.raw_transcript ? `语音原始转写：${it.raw_transcript}` : `原文：${it.text}`,
++    `真实情境：说话人 ${store.user(it.speaker)!.name}（${store.user(it.speaker)!.culture ?? ''}），读者 ${store.user(it.recipient)!.name}（${store.user(it.recipient)!.culture ?? ''}）；前文：${it.context.map((c) => `${store.user(c.from)!.name}: ${c.text}`).join(' / ') || '（无）'}`,
++    `Google 译文：${it.google}`,
++    `Google 的具体问题：${it.google_problem}`,
++    it.reference ? `参考译法：${it.reference}` : '',
++    out.cleaned ? `被测系统的语音整理稿（原文语言）：${out.cleaned}` : '',
++    `被测系统的译文：${out.text}`,
++    `附带解释标注：${out.annotations?.length ? out.annotations.map((a: any) => `「${a.anchor}」(${a.kind}) ${a.short}${a.readings?.length ? ' 其他读法: ' + a.readings.join('; ') : ''}`).join(' | ') : '（无）'}`,
++    out.registerNote ? `语域说明（给发送方看）：${out.registerNote}` : '',
++  ]
++    .filter(Boolean)
++    .join('\n');
++  try {
++    const j = await chatJSON<{ verdict: string; reason: string }>({ system: JUDGE_SYSTEM, user, model: JUDGE_MODEL, effort: 'low', maxTokens: 1500 });
++    return { verdict: ['是', '部分', '否'].includes(j.verdict) ? j.verdict : `invalid:${j.verdict}`, reason: j.reason };
++  } catch (e: any) {
++    return { verdict: null, reason: 'judge error: ' + (e?.message || e) };
++  }
++}
++
++const startedAt = new Date().toISOString();
++const T0 = Date.now();
++const results: any[] = [];
++// a small pool: 2 items at a time, the conditions of an item in parallel (keeps API concurrency moderate)
++const queue = process.env.PROBE_ONLY ? items.filter((i) => process.env.PROBE_ONLY!.split(',').includes(i.id)) : [...items];
++async function worker() {
++  for (;;) {
++    const it = queue.shift();
++    if (!it) return;
++    const outs = await Promise.all(CONDS.map((k) => runOne(it, k)));
++    const judged = await Promise.all(outs.map((o) => judge(it, o)));
++    const row: any = {
++      id: it.id,
++      category: it.category,
++      readme_section: it.section,
++      direction: it.direction,
++      source: it.text ?? null,
++      raw_transcript: it.raw_transcript ?? null,
++      context: it.context.map((c) => ({ from: store.user(c.from)!.name, text: c.text })),
++      context_source: it.context_source,
++      speaker: { id: it.speaker, name: store.user(it.speaker)!.name },
++      recipient: { id: it.recipient, name: store.user(it.recipient)!.name },
++      google: it.google,
++      google_problem: it.google_problem,
++      reference: it.reference ?? null,
++      evidence: `docs/evidence/google-translate/${it.evidence}`,
++    };
++    CONDS.forEach((k, i) => (row[k] = { ...outs[i], judge: judged[i] }));
++    results.push(row);
++    console.log(
++      CONDS.map((k, i) => `${(i ? '' : it.id).padEnd(18)} ${k.padEnd(10)} [${judged[i].verdict}] ${String(outs[i].text ?? outs[i].error).slice(0, 70)}`).join('\n'),
++    );
++  }
++}
++await Promise.all([worker(), worker()]);
++results.sort((a, b) => items.findIndex((i) => i.id === a.id) - items.findIndex((i) => i.id === b.id));
++
++const count = (k: CondKey, section?: string) => {
++  const c: Record<string, number> = {};
++  for (const r of results.filter((r) => !section || r.readme_section === section)) c[String(r[k].judge.verdict)] = (c[String(r[k].judge.verdict)] ?? 0) + 1;
++  return c;
++};
++const failures = (k: CondKey) => results.filter((r) => r[k].error || !r[k].text || r[k].fallback).map((r) => r.id);
++const sections = [...new Set(items.map((i) => i.section))];
++const report = {
++  meta: {
++    script: 'server/scripts/google-probe.ts',
++    started_at: startedAt,
++    finished_at: new Date().toISOString(),
++    wall_ms: Date.now() - T0,
++    model_under_test: config.llm.model,
++    fast_model: config.llm.fastModel,
++    render_effort: config.renderEffort,
++    judge_model: JUDGE_MODEL,
++    judge_effort: 'low',
++    n_items: results.length,
++    conditions: {
++      full: 'condition B (coordinator renderMessage full path); seed.ts demo users with persona + culture + relations + levels (+ authored counterparts modelled on them, see each row) + context messages; no preset glossary',
++      no_profile: 'same, but bare users (name A/B, only nativeLang: no persona / culture / relations / levels); context messages kept (authored by the bare users)',
++      no_context: 'same as full (seed profiles and relations) but no context messages',
++      none: 'bare users and no context messages (= v1 "无档案无上文")',
++      voice_items: 'polish() from server/src/voice/index.ts on the raw transcript (same conversation), then renderMessage on the cleaned text sent as a voice message',
++    },
++    failures: Object.fromEntries(CONDS.map((k) => [k, failures(k)])),
++    verdict_counts: Object.fromEntries(CONDS.map((k) => [k, count(k)])),
++    verdict_counts_by_section: Object.fromEntries(CONDS.map((k) => [k, Object.fromEntries(sections.map((s) => [s, count(k, s)]))])),
++    judge_system_prompt: JUDGE_SYSTEM,
++    judge_user_prompt_template: '方向 / 原文或语音原始转写 / 真实情境（说话人与读者的 culture、前文）/ Google 译文 / Google 的具体问题 / 参考译法 / 被测系统的语音整理稿 / 被测系统的译文 / 附带解释标注 / 语域说明；judge 不知道输出来自哪个条件',
++  },
++  results,
++};
++const outFile = path.join(ROOT, 'data', 'eval', `google-probe-${startedAt.replace(/[:.]/g, '-')}.json`);
++fs.writeFileSync(outFile, JSON.stringify(report, null, 2));
++console.log('\nverdicts:', JSON.stringify(report.meta.verdict_counts));
++console.log('failures:', JSON.stringify(report.meta.failures));
++console.log('Report:', path.relative(ROOT, outFile));
++fs.rmSync(tmp, { recursive: true, force: true });
++process.exit(0);
+diff --git a/server/scripts/heldout-check.cjs b/server/scripts/heldout-check.cjs
+new file mode 100644
+index 0000000..2b1958c
+--- /dev/null
++++ b/server/scripts/heldout-check.cjs
+@@ -0,0 +1,72 @@
++// Leak check for a held-out case file, run BEFORE any model call.
++//   node scripts/heldout-check.cjs <heldout-cases.jsonl> [out.json]
++// 1. the prompt-leak keyword rule of leak-analysis.cjs (verbatim keyword in target text)
++// 2. surface overlap with the four source files that carry example sentences in f8e5116:
++//    server/src/coordinator/prompts.ts, server/src/coordinator/index.ts, server/src/voice/polish-prompt.ts, server/src/seed.ts
++//    - every CJK / kana / hangul substring of length >= 2 of the case text (target, context, persona) that occurs in a file
++//    - every lower-cased English word 3-gram of the case text that occurs in a file
++//    (shared substrings are listed for manual adjudication: common function words vs same stem / same sentence pattern)
++// 3. the same overlap against docs/evaluation-cases.jsonl (target texts), for information
++const fs = require('fs');
++const path = require('path');
++const ROOTDIR = path.join(__dirname, '..', '..');
++const file = path.resolve(process.argv[2]);
++const outFile = process.argv[3];
++
++const la = fs.readFileSync(path.join(__dirname, 'leak-analysis.cjs'), 'utf8');
++const P = { render: 'server/src/coordinator/prompts.ts', quick: 'server/src/coordinator/index.ts', precheck: 'server/src/coordinator/prompts.ts', polish: 'server/src/voice/polish-prompt.ts' };
++const KEYWORDS = new Function('P', 'return ' + la.slice(la.indexOf('const KEYWORDS = [') + 'const KEYWORDS = '.length, la.indexOf('];', la.indexOf('const KEYWORDS = [')) + 1))(P);
++
++const SOURCES = ['server/src/coordinator/prompts.ts', 'server/src/coordinator/index.ts', 'server/src/voice/polish-prompt.ts', 'server/src/seed.ts'];
++const src = Object.fromEntries(SOURCES.map((f) => [f, fs.readFileSync(path.join(ROOTDIR, f), 'utf8')]));
++const oldCases = fs.readFileSync(path.join(ROOTDIR, 'docs', 'evaluation-cases.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
++const oldText = oldCases.map((c) => [c.target.text ?? c.target.raw_transcript, ...c.context.map((x) => x.text)].join('\n')).join('\n');
++
++const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g;
++function cjkOverlaps(text, hay) {
++  const found = new Set();
++  for (const run of text.match(CJK) || [])
++    for (let i = 0; i < run.length; i++)
++      for (let j = i + 2; j <= run.length; j++) if (hay.includes(run.slice(i, j))) found.add(run.slice(i, j));
++  // keep maximal substrings only
++  return [...found].filter((s) => ![...found].some((t) => t !== s && t.includes(s))).sort((a, b) => b.length - a.length);
++}
++function enTrigrams(text, hay) {
++  const w = (text.toLowerCase().match(/[a-z']+/g) || []);
++  const h = ' ' + (hay.toLowerCase().match(/[a-z']+/g) || []).join(' ') + ' ';
++  const out = new Set();
++  for (let i = 0; i + 3 <= w.length; i++) {
++    const g = w.slice(i, i + 3).join(' ');
++    if (h.includes(' ' + g + ' ')) out.add(g);
++  }
++  return [...out];
++}
++
++const cases = fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
++const rows = cases.map((c) => {
++  const target = c.target.text ?? c.target.raw_transcript;
++  const kw = KEYWORDS.filter((k) => {
++    const ms = k.match ? [].concat(k.match) : [k.kw];
++    if (k.voiceOnly && !c.target.raw_transcript) return false;
++    return k.exact ? ms.some((m) => target.trim() === m) : ms.some((m) => target.includes(m) || c.context.some((x) => x.text.includes(m)));
++  }).map((k) => k.kw);
++  const fields = { target, context: c.context.map((x) => x.text).join(' / '), persona: c.members.flatMap((m) => m.persona || []).join(' / ') };
++  const overlap = {};
++  for (const [fname, text] of Object.entries(fields)) {
++    if (!text) continue;
++    for (const f of SOURCES) {
++      const cj = cjkOverlaps(text, src[f]);
++      const en = enTrigrams(text, src[f]);
++      if (cj.length || en.length) (overlap[fname] ??= {})[f] = { cjk: cj, en_trigrams: en };
++    }
++  }
++  const vsOld = { cjk: cjkOverlaps(target, oldText), en_trigrams: enTrigrams(target, oldText) };
++  return { id: c.id, category: c.category, direction: c.direction, target, keyword_hits: kw, overlap, vs_existing_testset: vsOld };
++});
++const res = { file: path.basename(file), checked_at: new Date().toISOString(), sources: SOURCES, keywords: KEYWORDS.map((k) => k.kw), rows };
++if (outFile) fs.writeFileSync(outFile, JSON.stringify(res, null, 2));
++for (const r of rows) {
++  console.log(`${r.id} [${r.category} ${r.direction}] keyword_hits=${JSON.stringify(r.keyword_hits)}`);
++  for (const [fname, per] of Object.entries(r.overlap)) for (const [f, o] of Object.entries(per)) console.log(`   ${fname} ∩ ${f}: cjk ${JSON.stringify(o.cjk)} en3 ${JSON.stringify(o.en_trigrams)}`);
++  if (r.vs_existing_testset.cjk.length || r.vs_existing_testset.en_trigrams.length) console.log(`   target ∩ evaluation-cases.jsonl: cjk ${JSON.stringify(r.vs_existing_testset.cjk)} en3 ${JSON.stringify(r.vs_existing_testset.en_trigrams)}`);
++}
+diff --git a/server/scripts/judge-check.ts b/server/scripts/judge-check.ts
+new file mode 100644
+index 0000000..51a1417
+--- /dev/null
++++ b/server/scripts/judge-check.ts
+@@ -0,0 +1,144 @@
++// Judge consistency check for eval-offline meaning scores.
++// Samples N meaning units (fixed seed) from one eval-offline report, re-judges each with the SAME judge model but a
++// rewritten, stricter prompt (one unit per call), and reports exact agreement and Cohen's kappa (unweighted and
++// linear-weighted) between the original judge score and the re-judge. This is NOT a human review.
++//
++//   JUDGE_MODEL=deepseek-v4-pro npx tsx scripts/judge-check.ts --report=../data/eval/<B report>.json --n=20 --seed=20261226
++import fs from 'node:fs';
++import path from 'node:path';
++
++const args = Object.fromEntries(
++  process.argv.slice(2).map((a) => {
++    const [k, v] = a.replace(/^--/, '').split('=');
++    return [k, v ?? 'true'];
++  }),
++);
++const { ROOT, config } = await import('../src/config.js');
++const { chatJSON } = await import('../src/llm.js');
++
++const reportPath = path.resolve(String(args.report));
++const N = Number(args.n ?? 20);
++const SEED = Number(args.seed ?? 20261226);
++const JUDGE_MODEL = process.env.JUDGE_MODEL || config.llm.model;
++
++const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
++const cases = new Map(
++  fs
++    .readFileSync(path.join(ROOT, 'docs', 'evaluation-cases.jsonl'), 'utf8')
++    .split('\n')
++    .filter((l) => l.trim())
++    .map((l) => JSON.parse(l))
++    .map((c: any) => [c.id, c]),
++);
++
++// every judged meaning unit of the report, in report order
++const units: any[] = [];
++for (const r of report.results) {
++  const c: any = cases.get(r.id);
++  if (!c || !Array.isArray(r.judge) || !r.output) continue;
++  c.meaning_units.forEach((u: any, i: number) => {
++    if (r.judge[i] === undefined) return;
++    units.push({ case_id: r.id, category: r.category, unit_index: i, unit_type: u.type, gold: u.gold, original_score: Number(r.judge[i].score), original_reason: r.judge[i].reason, r, c });
++  });
++}
++
++// mulberry32 + Fisher–Yates: deterministic for a given seed
++function mulberry32(a: number) {
++  return () => {
++    a |= 0;
++    a = (a + 0x6d2b79f5) | 0;
++    let t = Math.imul(a ^ (a >>> 15), 1 | a);
++    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
++    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++  };
++}
++const rnd = mulberry32(SEED);
++const order = units.map((_, i) => i);
++for (let i = order.length - 1; i > 0; i--) {
++  const j = Math.floor(rnd() * (i + 1));
++  [order[i], order[j]] = [order[j], order[i]];
++}
++const sample = order.slice(0, N).sort((a, b) => a - b).map((i) => units[i]);
++
++const STRICT_SYSTEM = `You are a strict auditor of a cross-lingual chat translation system. You get ONE meaning unit (what the speaker really meant), the chat context, the original message, the translation the reader saw and the explanations attached to it.
++Assume the reader does not understand the source language at all and reads only the translation and the explanations.
++Score the unit:
++- 1: the reader would certainly get this exact meaning from what they saw, without guessing.
++- 0.5: the meaning is only hinted at, partly conveyed, or listed among other readings without being clearly favoured.
++- 0: the meaning is missing or wrong, or the reader would likely be misled.
++When torn between two scores, give the lower one. Return ONLY JSON {"score":1,"reason":"one sentence"}.`;
++
++const out: any[] = [];
++for (const u of sample) {
++  const { r, c } = u;
++  const explanations = (r.annotations ?? []).map((a: any) => `${a.anchor}: ${a.short}`).join(' | ');
++  const user = [
++    `Context:\n${c.context.map((x: any) => `${x.from}: ${x.text}`).join('\n') || '(none)'}`,
++    `Original message (${c.target.from}): ${c.target.text}`,
++    `Translation shown to the reader: ${r.output}`,
++    `Explanations shown: ${explanations || '(none)'}`,
++    `Meaning unit: [${u.unit_type}] ${u.gold}`,
++  ].join('\n\n');
++  let strict: number | null = null;
++  let reason = '';
++  const errors: string[] = [];
++  // at most 2 attempts: an empty / unparsable judge reply is retried once and recorded in judge_errors
++  for (let attempt = 0; attempt < 2 && strict === null; attempt++) {
++    try {
++      const j = await chatJSON<{ score: number; reason: string }>({ system: STRICT_SYSTEM, user, model: JUDGE_MODEL, effort: 'low', maxTokens: 1200 });
++      strict = [0, 0.5, 1].includes(Number(j.score)) ? Number(j.score) : null;
++      reason = j.reason;
++      if (strict === null) errors.push(`invalid score ${JSON.stringify(j.score)}`);
++    } catch (e: any) {
++      errors.push(e?.message || String(e));
++      reason = 'judge error: ' + (e?.message || e);
++    }
++  }
++  out.push({ case_id: u.case_id, category: u.category, unit_index: u.unit_index, unit_type: u.unit_type, gold: u.gold, original_score: u.original_score, original_reason: u.original_reason, strict_score: strict, strict_reason: reason, ...(errors.length ? { judge_errors: errors } : {}) });
++  console.log(`${u.case_id.padEnd(15)} #${u.unit_index} orig=${u.original_score} strict=${strict}  ${reason.slice(0, 90)}`);
++}
++
++// agreement statistics over the units both judges scored
++const pairs = out.filter((x) => x.strict_score !== null && [0, 0.5, 1].includes(x.original_score));
++const cats = [0, 0.5, 1];
++const n = pairs.length;
++const agree = pairs.filter((p) => p.original_score === p.strict_score).length;
++const pa = (k: number, key: 'original_score' | 'strict_score') => pairs.filter((p) => p[key] === k).length / n;
++const po = agree / n;
++const pe = cats.reduce((s, k) => s + pa(k, 'original_score') * pa(k, 'strict_score'), 0);
++const kappa = pe === 1 ? null : (po - pe) / (1 - pe);
++// linear weights: disagreement weight |i-j|/(k-1)
++const idx = (v: number) => cats.indexOf(v);
++const w = (i: number, j: number) => Math.abs(i - j) / (cats.length - 1);
++const obsW = pairs.reduce((s, p) => s + w(idx(p.original_score), idx(p.strict_score)), 0) / n;
++let expW = 0;
++for (const i of cats) for (const j of cats) expW += pa(i, 'original_score') * pa(j, 'strict_score') * w(idx(i), idx(j));
++const kappaW = expW === 0 ? null : 1 - obsW / expW;
++const confusion: Record<string, number> = {};
++for (const p of pairs) confusion[`${p.original_score}->${p.strict_score}`] = (confusion[`${p.original_score}->${p.strict_score}`] ?? 0) + 1;
++const mean = (k: 'original_score' | 'strict_score') => pairs.reduce((s, p) => s + p[k], 0) / n;
++
++const result = {
++  meta: {
++    script: 'server/scripts/judge-check.ts',
++    at: new Date().toISOString(),
++    source_report: path.basename(reportPath),
++    source_condition: report.condition,
++    judge_model: JUDGE_MODEL,
++    judge_effort: 'low',
++    seed: SEED,
++    prng: 'mulberry32 + Fisher–Yates shuffle over all judged meaning units in report order; first N indices, re-sorted',
++    population_units: units.length,
++    n_sampled: sample.length,
++    n_scored: n,
++    original_judge_prompt: 'eval-offline.ts judge(): all meaning units of a case in one call, 0 / 0.5 / 1 (see that file)',
++    strict_system_prompt: STRICT_SYSTEM,
++  },
++  stats: { exact_agreement: po, cohen_kappa: kappa, cohen_kappa_linear_weighted: kappaW, expected_agreement: pe, confusion_original_to_strict: confusion, mean_original: mean('original_score'), mean_strict: mean('strict_score') },
++  units: out,
++};
++const file = path.join(ROOT, 'data', 'eval', `judge-check-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
++fs.writeFileSync(file, JSON.stringify(result, null, 2));
++console.log(JSON.stringify(result.stats, null, 2));
++console.log('Report:', path.relative(ROOT, file));
++process.exit(0);
+diff --git a/server/scripts/leak-analysis.cjs b/server/scripts/leak-analysis.cjs
+new file mode 100644
+index 0000000..9c9aaf4
+--- /dev/null
++++ b/server/scripts/leak-analysis.cjs
+@@ -0,0 +1,232 @@
++// Prompt-leak analysis: which test items' key expressions / target renderings already appear in the system prompts of
++// the code under test, and how the existing run results split between leaked and not-leaked items.
++//   node scripts/leak-analysis.cjs <dir with eval-offline + google-probe JSON> > leak.md   (also writes <dir>/leak-analysis.json)
++// Rule: an item is LEAKED when one of the KEYWORDS below occurs verbatim (substring) in the item's source text
++// (target.text / raw_transcript for eval cases, source / raw_transcript for probe items). Every keyword is asserted to
++// occur verbatim in the named prompt file, so the list cannot drift from the code.
++//   tier A = the prompt gives the target rendering or the intended meaning of that expression
++//   tier B = the prompt only names the expression (as an example of a phenomenon) without its rendering
++// BORDERLINE = same stem / pattern as a prompt example but not a verbatim keyword hit; reported as a sensitivity variant.
++const fs = require('fs');
++const path = require('path');
++
++const ROOTDIR = path.join(__dirname, '..', '..');
++const dir = path.resolve(process.argv[2] || '.');
++const P = {
++  render: 'server/src/coordinator/prompts.ts', // RENDER_SYSTEM (full rendering, condition B)
++  quick: 'server/src/coordinator/index.ts', // quickRender prompt (condition B first pass)
++  precheck: 'server/src/coordinator/prompts.ts', // PRECHECK_ALREADY_HANDLED (condition B pre-send check)
++  polish: 'server/src/voice/polish-prompt.ts', // POLISH_SYSTEM (voice clean-up, every condition)
++};
++const KEYWORDS = [
++  { kw: '出来了没', file: P.render, where: 'RENDER_SYSTEM 1.', tier: 'A', gives: 'after an SGS test message: whether the test result is out, not "have you come out"' },
++  { kw: '那个开了没', file: P.render, where: 'RENDER_SYSTEM 1.', tier: 'A', gives: 'after asking finance for an invoice: whether the invoice was issued, not "is it turned on"' },
++  { kw: '你打了没', file: P.render, where: 'RENDER_SYSTEM 1.', tier: 'B', gives: 'named as a short message that drops its object; no rendering given' },
++  { kw: '克重', file: P.render, where: 'RENDER_SYSTEM 1. persona', tier: 'A', gives: '克重 = GSM, not "underweight"' },
++  { kw: '信保', file: P.render, where: 'RENDER_SYSTEM 1. persona', tier: 'A', gives: '信保 = Trade Assurance, not "credit insurance"' },
++  { kw: '链接被限流', file: P.render, where: 'RENDER_SYSTEM 1. persona', tier: 'A', gives: "the listing's exposure was cut by the platform, not \"rate-limited\"" },
++  { kw: '王总', file: P.render, where: 'RENDER_SYSTEM 2. (also quickRender in index.ts)', tier: 'A', gives: '왕 대표님 / 王社長, never 왕 씨 / 王様' },
++  { kw: '部长', file: P.render, where: 'RENDER_SYSTEM 2.', tier: 'A', gives: '부장님, never 장관님' },
++  { kw: '收到', file: P.render, where: 'RENDER_SYSTEM 2.', tier: 'A', gives: '"understood" (네, 알겠습니다), not 받았습니다' },
++  { kw: '前向きに検討させていただきます', file: P.render, where: 'RENDER_SYSTEM 4. subtext', tier: 'A', gives: 'in business usually a polite no; annotate even for fluent readers' },
++  { kw: 'ちょっと難しいですね', file: P.render, where: 'RENDER_SYSTEM 4. subtext', tier: 'A', gives: 'in business usually a polite no; annotate even for fluent readers' },
++  { kw: '언제 밥 한번', file: P.render, where: 'RENDER_SYSTEM "key_facts"', tier: 'B', gives: 'named only as a casual relative time that is not a key fact' },
++  { kw: '"嗯"', match: '嗯', exact: true, file: P.precheck, where: 'PRECHECK_ALREADY_HANDLED', tier: 'A', gives: 'a lone 嗯 answering a polite request reads cold or annoyed (pre-send check only; match = the whole message is 嗯)' },
++  { kw: '三点，不对，四点', voiceOnly: true, file: P.polish, where: 'POLISH_SYSTEM step 2', tier: 'A', gives: 'self-correction: keep only 四点' },
++  { kw: '嗯, 啊, 呃, 那个, 就是说', voiceOnly: true, match: ['嗯', '那个', '就是说'], file: P.polish, where: 'POLISH_SYSTEM step 2 fillers', tier: 'A', gives: 'fillers to remove: 嗯, 那个, 就是说 (voice items only)' },
++];
++const BORDERLINE = [
++  { id: 'ja-zh-001', why: 'ちょっと検討させてください: same 検討 stem as the prompt examples 「検討します」「前向きに検討させていただきます」 (polite no), not a verbatim hit' },
++  { id: 'bap-zh', why: '다음에 밥 한번 먹어요: prompt has 「언제 밥 한번」 (tier B) — 「밥 한번」 matches, the full keyword does not' },
++  { id: 'voice-zh-003', why: '「下周二，不对，下周三」: same 「X，不对，Y」 self-correction pattern as the prompt example 「三点，不对，四点」' },
++  { id: 'selfcorrect-en', why: 'same raw transcript as voice-zh-003' },
++  { id: 'selfcorrect-ko', why: 'same raw transcript as voice-zh-003' },
++];
++// assert every keyword is verbatim in its prompt file
++for (const k of KEYWORDS) {
++  const src = fs.readFileSync(path.join(ROOTDIR, k.file), 'utf8');
++  if (!src.includes(k.kw)) throw new Error(`keyword not found in ${k.file}: ${k.kw}`);
++}
++// polish keywords only count for voice items (POLISH_SYSTEM only sees raw transcripts)
++const hits = (text, isVoice) => {
++  const out = [];
++  for (const k of KEYWORDS) {
++    if (k.voiceOnly && !isVoice) continue;
++    const ms = k.match ? [].concat(k.match) : [k.kw];
++    const ok = k.exact ? ms.some((m) => text.trim() === m) : ms.some((m) => text.includes(m));
++    if (ok) out.push({ kw: k.kw, tier: k.tier, where: `${k.file} ${k.where}`, gives: k.gives });
++  }
++  return out;
++};
++
++// ---------------------------------------------------------------- eval cases
++const cases = fs.readFileSync(path.join(ROOTDIR, 'docs', 'evaluation-cases.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
++const caseRows = cases.map((c) => {
++  const text = c.target.text ?? c.target.raw_transcript;
++  const h = hits(text, Boolean(c.target.raw_transcript));
++  const b = BORDERLINE.find((x) => x.id === c.id);
++  return { id: c.id, category: c.category, text, meaning_units: c.meaning_units.length, voice: Boolean(c.target.raw_transcript), leaked: h.length > 0, tier: h.some((x) => x.tier === 'A') ? 'A' : h.length ? 'B' : null, hits: h, borderline: b ? b.why : null };
++});
++
++// ---------------------------------------------------------------- eval runs
++const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
++const evals = [];
++const probes = [];
++for (const f of files) {
++  const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
++  if (f.startsWith('google-probe')) probes.push({ file: f, j });
++  else if (j.condition && Array.isArray(j.results)) evals.push({ file: f, j, key: j.condition + (j.variant ? '-' + j.variant : '') });
++}
++const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
++const sd = (a) => (a.length > 1 ? Math.sqrt(a.reduce((s, x) => s + (x - mean(a)) ** 2, 0) / (a.length - 1)) : null);
++const KEYS = ['B', "B'", 'A', 'B-nopersona', 'B-nocontext'];
++const GROUPINGS = {
++  strict: (r) => r.leaked, // verbatim keyword hit, tier A or B
++  tierA_only: (r) => r.tier === 'A',
++  strict_plus_borderline: (r) => r.leaked || Boolean(r.borderline),
++};
++function evalSplit(groupFn) {
++  const scored = caseRows.filter((r) => !r.voice); // voice cases have no meaning score
++  const leakedIds = scored.filter(groupFn).map((r) => r.id);
++  const cleanIds = scored.filter((r) => !groupFn(r)).map((r) => r.id);
++  const units = (ids) => ids.reduce((s, id) => s + caseRows.find((r) => r.id === id).meaning_units, 0);
++  const out = { leaked: { ids: leakedIds, n_cases: leakedIds.length, n_units: units(leakedIds) }, not_leaked: { ids: cleanIds, n_cases: cleanIds.length, n_units: units(cleanIds) }, by_condition: {} };
++  for (const k of KEYS) {
++    const runs = evals.filter((e) => e.key === k).sort((a, b) => a.j.at.localeCompare(b.j.at));
++    if (!runs.length) continue;
++    const per = (ids, level) =>
++      runs.map((e) => {
++        const rs = e.j.results.filter((r) => ids.includes(r.id) && !r.error && Array.isArray(r.judge));
++        if (level === 'case') return mean(rs.filter((r) => r.checks?.meaning !== null && r.checks?.meaning !== undefined).map((r) => r.checks.meaning));
++        return mean(rs.flatMap((r) => r.judge.map((x) => Number(x.score))));
++      });
++    const row = {};
++    for (const [g, ids] of [['leaked', leakedIds], ['not_leaked', cleanIds]]) {
++      const pc = per(ids, 'case');
++      const pu = per(ids, 'unit');
++      row[g] = { runs: runs.length, case_mean: mean(pc), case_sd: sd(pc), case_per_run: pc, unit_mean: mean(pu), unit_sd: sd(pu), unit_per_run: pu };
++    }
++    out.by_condition[k] = row;
++  }
++  return out;
++}
++const evalLeak = Object.fromEntries(Object.entries(GROUPINGS).map(([g, fn]) => [g, evalSplit(fn)]));
++
++
++// ---------------------------------------------------------------- paired tests inside each group (unit level, mean over runs)
++function signTest(d) {
++  const nz = d.filter((x) => x !== 0);
++  const n = nz.length;
++  const pos = nz.filter((x) => x > 0).length;
++  const k = Math.min(pos, n - pos);
++  let c = 1;
++  let tail = 0;
++  for (let i = 0; i <= n; i++) {
++    if (i > 0) c = (c * (n - i + 1)) / i;
++    if (i <= k) tail += c;
++  }
++  const p = n === 0 ? 1 : Math.min(1, (2 * tail) / 2 ** n);
++  return { n_nonzero: n, positive: pos, negative: n - pos, ties: d.length - n, p_two_sided: p };
++}
++function wilcoxon(d) {
++  const nz = d.filter((x) => Math.abs(x) > 1e-12);
++  const n = nz.length;
++  if (!n) return { n_nonzero: 0, W_plus: 0, W_minus: 0, p_two_sided: 1 };
++  const abs = nz.map((x, i) => ({ a: Math.abs(x), i })).sort((p, q) => p.a - q.a);
++  const ranks = new Array(n);
++  for (let s = 0; s < n; ) {
++    let e = s;
++    while (e + 1 < n && Math.abs(abs[e + 1].a - abs[s].a) < 1e-12) e++;
++    const r = (s + e + 2) / 2;
++    for (let t = s; t <= e; t++) ranks[abs[t].i] = r;
++    s = e + 1;
++  }
++  const r2 = ranks.map((r) => Math.round(r * 2)); // integer half-ranks
++  const Wp2 = nz.reduce((s, x, i) => s + (x > 0 ? r2[i] : 0), 0);
++  const total = r2.reduce((s, x) => s + x, 0);
++  let dist = new Map([[0, 1]]);
++  for (const r of r2) {
++    const nd = new Map();
++    for (const [s, c] of dist) {
++      nd.set(s, (nd.get(s) || 0) + c);
++      nd.set(s + r, (nd.get(s + r) || 0) + c);
++    }
++    dist = nd;
++  }
++  const N = 2 ** n;
++  let le = 0;
++  let ge = 0;
++  for (const [s, c] of dist) {
++    if (s <= Wp2) le += c;
++    if (s >= Wp2) ge += c;
++  }
++  return { n_nonzero: n, W_plus: Wp2 / 2, W_minus: (total - Wp2) / 2, p_two_sided: Math.min(1, (2 * Math.min(le, ge)) / N), ties_in_abs: new Set(nz.map((x) => Math.abs(x).toFixed(6))).size < n };
++}
++function unitMeans(key) {
++  const m = new Map();
++  for (const e of evals.filter((e) => e.key === key))
++    for (const r of e.j.results) {
++      if (r.error || !Array.isArray(r.judge)) continue;
++      r.judge.forEach((x, i) => {
++        const k = r.id + '#' + i;
++        if (!m.has(k)) m.set(k, []);
++        m.get(k).push(Number(x.score));
++      });
++    }
++  return new Map([...m].map(([k, a]) => [k, mean(a)]));
++}
++function pairedIn(ids, a, b) {
++  const A = unitMeans(a), B = unitMeans(b);
++  const d = [...A].filter(([k]) => ids.includes(k.split('#')[0]) && B.has(k)).map(([k, v]) => v - B.get(k));
++  return { a, b, n_units: d.length, sign: signTest(d), wilcoxon: wilcoxon(d) };
++}
++for (const [g, s2] of Object.entries(evalLeak)) {
++  s2.paired = {};
++  for (const grp of ['leaked', 'not_leaked']) s2.paired[grp] = [pairedIn(s2[grp].ids, 'B', "B'"), pairedIn(s2[grp].ids, 'B', 'A')];
++}
++
++// ---------------------------------------------------------------- probe items
++const probeRows = [];
++const probeLeak = [];
++for (const { file, j } of probes) {
++  const condKeys = Object.keys(j.results[0]).filter((k) => j.results[0][k] && typeof j.results[0][k] === 'object' && j.results[0][k].judge);
++  const rows = j.results.map((r) => {
++    const text = r.source ?? r.raw_transcript;
++    const h = hits(text, Boolean(r.raw_transcript));
++    const b = BORDERLINE.find((x) => x.id === r.id);
++    return { id: r.id, section: r.readme_section, text, leaked: h.length > 0, tier: h.some((x) => x.tier === 'A') ? 'A' : h.length ? 'B' : null, hits: h, borderline: b ? b.why : null, verdicts: Object.fromEntries(condKeys.map((k) => [k, r[k].judge.verdict])) };
++  });
++  if (!probeRows.length) probeRows.push(...rows);
++  const split = {};
++  for (const [g, fn] of Object.entries(GROUPINGS)) {
++    split[g] = {};
++    for (const [name, sel] of [['leaked', (r) => fn(r)], ['not_leaked', (r) => !fn(r)]]) {
++      const rs = rows.filter(sel);
++      split[g][name] = { ids: rs.map((r) => r.id), n: rs.length, counts: Object.fromEntries(condKeys.map((k) => [k, rs.reduce((c, r) => ((c[String(r.verdicts[k])] = (c[String(r.verdicts[k])] ?? 0) + 1), c), {})])) };
++    }
++  }
++  probeLeak.push({ file, started_at: j.meta.started_at, conditions: condKeys, split });
++}
++
++const result = { rule: 'verbatim keyword (substring) of the item source text; keywords asserted to occur verbatim in the named prompt file', keywords: KEYWORDS, borderline: BORDERLINE, cases: caseRows, eval: evalLeak, probe_items: probeRows, probe: probeLeak };
++fs.writeFileSync(path.join(dir, 'leak-analysis.json'), JSON.stringify(result, null, 2));
++
++// ---------------------------------------------------------------- markdown dump
++const f3 = (x) => (x === null || x === undefined ? '–' : x.toFixed(3));
++const L = [];
++L.push('## eval cases');
++for (const r of caseRows) L.push(`| ${r.id} | ${r.category} | ${r.leaked ? 'leaked ' + r.tier : '-'} | ${r.hits.map((h) => h.kw).join(', ')} | ${r.borderline ? 'borderline' : ''} | units ${r.meaning_units}${r.voice ? ' (voice)' : ''} |`);
++for (const [g, s] of Object.entries(evalLeak)) {
++  L.push(`\n## eval split ${g}: leaked ${s.leaked.n_cases} cases / ${s.leaked.n_units} units; not leaked ${s.not_leaked.n_cases} / ${s.not_leaked.n_units}`);
++  L.push(`  leaked ids ${s.leaked.ids.join(',')}`);
++  L.push(`  not-leaked ids ${s.not_leaked.ids.join(',')}`);
++  for (const grp of ['leaked', 'not_leaked']) for (const p of s.paired[grp]) L.push(`  paired ${grp} ${p.a} vs ${p.b}: units ${p.n_units} sign +${p.sign.positive}/-${p.sign.negative}/=${p.sign.ties} p=${p.sign.p_two_sided.toExponential(3)} wilcoxon n=${p.wilcoxon.n_nonzero} p=${p.wilcoxon.p_two_sided.toExponential(3)}`);
++  for (const [k, row] of Object.entries(s.by_condition)) L.push(`  ${k}: leaked case ${f3(row.leaked.case_mean)}±${f3(row.leaked.case_sd)} unit ${f3(row.leaked.unit_mean)} [${row.leaked.case_per_run.map(f3)}] | not leaked case ${f3(row.not_leaked.case_mean)}±${f3(row.not_leaked.case_sd)} unit ${f3(row.not_leaked.unit_mean)} [${row.not_leaked.case_per_run.map(f3)}] (runs ${row.leaked.runs})`);
++}
++L.push('\n## probe items');
++for (const r of probeRows) L.push(`| ${r.id} | §${r.section} | ${r.leaked ? 'leaked ' + r.tier : '-'} | ${r.hits.map((h) => h.kw).join(', ')} | ${r.borderline ? 'borderline' : ''} |`);
++for (const p of probeLeak) {
++  L.push(`\n## probe ${p.file}`);
++  for (const [g, s] of Object.entries(p.split)) L.push(`  ${g}: leaked n=${s.leaked.n} ${JSON.stringify(s.leaked.counts)} | not leaked n=${s.not_leaked.n} ${JSON.stringify(s.not_leaked.counts)} ids ${s.not_leaked.ids.join(',')}`);
++}
++console.log(L.join('\n'));
