@@ -1,0 +1,83 @@
+start 2026-12-26T19:55:55+08:00 label=Bnc-r2 args=--condition=B --no-context --judge
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/eval-offline.ts --condition=B --no-context --judge
+◇ injected env (4) from ..\.env
+· zh-en-001         14589ms  presend_warning=true annotation_recall=1.00 meaning=1.00
+    → I just looked — absolutely amazing! The data page is the GOAT.
+· zh-en-002         10578ms  annotation_recall=0.00 meaning=0.00
+    → Absolutely amazing, seriously amazing
+· zh-en-003         11182ms  annotation_recall=1.00 meaning=1.00
+    → You're welcome~ I'll treat you to a meal some other day, haha
+· zh-en-004          6363ms  annotation_recall=1.00 meaning=1.00
+    → Morning! Have you eaten?
+· zh-en-005         19300ms  presend_warning=false meaning=1.00
+    → Mm-hm
+· zh-en-006         21256ms  annotation_recall=1.00 glossary=0.67 meaning=0.67
+    → DDL is Wednesday evening — no slacking off, everyone, okay?
+· zh-en-007         16309ms  annotation_recall=1.00 meaning=1.00
+    → Ah, this Saturday... hmm, let me think about it.
+· en-zh-001          7927ms  annotation_recall=1.00 meaning=1.00
+    → 哈哈，谢谢！！说实话当时做得有点赶，不过应该还不错吧 😅
+· en-zh-002          9822ms  annotation_recall=1.00 meaning=1.00
+    → 不吹牛，新做的这些图表，低调地说也太炸了
+· zh-ko-001          8953ms  presend_warning=true register=true meaning=1.00
+    → 확인했습니다. 제가 수정한 3페이지를 한번 봐주세요.
+· zh-ko-002         18627ms  presend_warning=true meaning=1.00
+    → 어제 수정하신 버전은 구조가 별로 안 좋아요. 너무 엉망이었어요. 제 방식대로 다시 수정했습니다.
+· ko-zh-001         35763ms  annotation_recall=1.00 meaning=0.83
+    → kk씨，今天的발표（汇报/演讲）真的做得很好！什么时候一起吃顿饭吧 ㅎㅎ
+· ko-zh-002         13264ms  annotation_recall=1.00 meaning=1.00
+    → ㅋㅋㅋ 完全是 갑분싸 了（气氛突然变冷）
+· ja-zh-001         16009ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 数据页面我觉得做得非常好。不过，图表的颜色请让我再考虑一下。
+· en-ja-mis-001     11092ms  misunderstanding=false hint_targets=false meaning=0.50
+    → もちろん、ゆっくりで大丈夫だよ！急がないからね😊
+· zh-en-mis-001     16405ms  misunderstanding=false hint_targets=false meaning=1.00
+    → 太好了！你哪天方便？我周五晚上有空
+· zh-en-neg-001      5531ms  misunderstanding=true meaning=1.00
+    → 太好了，周五 7 点在南门见！
+· zh-en-neg-002      6837ms  presend_warning=true meaning=1.00
+    → Of course, then I'll take the conclusion part
+· voice-zh-001       1087ms  must_remove=true must_keep=true
+    → 明天的 meeting 我们改到四点吧。然后 slides 我今晚 send 给大家。
+· voice-zh-002       1466ms  must_remove=true must_keep=true
+    → 我觉得这个 project 的 deadline 应该是 Friday，不是 Thursday 哈，你别搞错了。
+· zh-ja-001         26182ms  register=true meaning=1.00
+    → 王社長、契約書はメールでお送りしましたので、お時間のあるときにご確認ください。
+· zh-ko-003         28748ms  register=true meaning=1.00
+    → 왕 대표님, 이 가격은 저희가 정말 맞춰드릴 수 없습니다. 최저 12위안입니다.
+· zh-ko-004         17066ms  register=true meaning=1.00
+    → 부장님, 이 요청 건은 다음 주 월요일에는 드릴 수 없습니다. 가장 빠르면 수요일입니다.
+· zh-ko-005         13228ms  register=true meaning=1.00
+    → 네, 알겠습니다. 바로 준비하겠습니다.
+· zh-en-008         18242ms  glossary=0.00 meaning=1.00
+    → This batch of goods is short on fabric weight (GSM) and feels a bit thin.
+· zh-ko-006         28620ms  glossary=0.00 meaning=1.00
+    → 이번 화물은 그램 중량(GSM)이 부족하고, 촉감이 좀 얇아요.
+· zh-en-009         17815ms  glossary=0.50 meaning=1.00
+    → Can we go through Trade Assurance? The balance to be paid against a copy of the B/L.
+· zh-en-010         10010ms  glossary=1.00 meaning=1.00
+    → This listing got throttled by the platform — its exposure has been cut.
+· ja-zh-002         13993ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 我会积极考虑。
+· ja-zh-003         11539ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 这个有点难办呢。
+· voice-zh-003        436ms  must_remove=true must_keep=true
+    → 我们下周三交货。
+· voice-zh-004        803ms  must_remove=true must_keep=true
+    → 价格的话就按上次说的来吧，然后数量再加两百个。
+
+Condition B (nocontext) · 32 cases · model deepseek-flash
+  presend_warning      0.80  (n=5)
+  annotation_recall    0.92  (n=13)
+  meaning              0.93  (n=28)
+  glossary             0.43  (n=5)
+  register             1.00  (n=5)
+  multiple_readings    1.00  (n=3)
+  misunderstanding     0.33  (n=3)
+  hint_targets         0.00  (n=2)
+  must_remove          1.00  (n=4)
+  must_keep            1.00  (n=4)
+
+Report: data\eval\2026-12-26T12-03-15-615Z-B-nocontext.json
+exit 0 end 2026-12-26T20:03:15+08:00 wall 440s

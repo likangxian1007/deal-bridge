@@ -1,0 +1,65 @@
+start 2026-12-26T20:37:59+08:00 label=Bnp-r1 args=--condition=B --no-persona --judge sha256=0f2086270a9f60251e9e40960cda1d2c3621b814666d92e92071e1f85cbb4823
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/eval-offline.ts --cases=C:/Users/likan/.dsh/projects/proj_iuooEAdOSk0KwBh1Wcoh2g/workspace/report/eval/v3/heldout-cases.jsonl --condition=B --no-persona --judge
+◇ injected env (4) from ..\.env
+· ho-hon-01         17950ms  register=true meaning=1.00
+    → 교수님, 수정본은 이미 학교 시스템에 업로드했습니다. 4장을 많이 수정했으니 한번 검토해 주시기 바랍니다.
+· ho-hon-02         29230ms  register=false meaning=1.00
+    → 先輩、こちら、まだ少し残っていて、2時間ほど遅らせてお渡ししてもいいですか？
+· ho-hon-03         40941ms  register=true meaning=0.75
+    → ありがとうございます、佐藤さん！提案書について不明な点があれば、お知らせください。
+· ho-hon-04         16231ms  meaning=1.00
+    → 是的，理事，我刚上传到共享文件夹了。麻烦您确认一下，谢谢。
+· ho-hon-05         18861ms  meaning=1.00
+    → 非常抱歉，之后会由我们公司的负责人再与您联系。
+· ho-hon-06         13329ms  meaning=1.00
+    → 喂，你昨天怎么先走了？就剩我一个人了嘛 ㅋㅋ
+· ho-term-01        14173ms  glossary=1.00 meaning=1.00
+    → This week the vessels are overbooked (爆舱) — we can't get a booking, so we can only be pushed to a later slot.
+· ho-term-02        13160ms  glossary=1.00 meaning=1.00
+    → 午後からカナリアリリース（段階リリース）を始めるね。まずは 5% だけ。
+· ho-term-03        26447ms  glossary=1.00 meaning=0.50
+    → 내일 오전에는 跟台 일이 있어서 휴대폰을 꺼야 해요. 정오가 지나면 연락드릴게요.
+· ho-term-04        11003ms  glossary=1.00 meaning=1.00
+    → The reviewer comments are in — major revision.
+· ho-term-05        24021ms  glossary=1.00 meaning=1.00
+    → この店は出品がちょっと安定していなくて、来月、また研修をし直します。
+· ho-term-06        17343ms  glossary=1.00 meaning=1.00
+    → This version hasn't passed LQA yet — don't submit it for review yet.
+· ho-imp-01         10765ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 原来如此，我想也会有这样的意见。
+· ho-imp-02         19595ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 啊，周六我可能有点忙得脱不开身……
+· ho-imp-03         13029ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 挺勇敢的，圣诞节前一周。
+· ho-imp-04          8926ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → This plan — well, our boss will probably have a few thoughts about it.
+· ho-imp-05         15336ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → まあいいよ、そっちで決めてくれていいよ。
+· ho-imp-06         14328ms  annotation_recall=1.00 multiple_readings=true meaning=1.00
+    → 前のメールにも書いたとおり、金曜日だよ。
+· ho-ell-01         11302ms  meaning=1.00
+    → It's sorted — he'll come over Thursday morning.
+· ho-ell-02         15874ms  meaning=1.00
+    → 隣のチームに取られちゃって、3階の部屋に変えたよ。
+· ho-ell-03         49844ms  meaning=1.00
+    → 이미 아래에 도착했어. 내려와서 좀 가져가.
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: fcde4f4b-086f-48c0-9107-348a7123b072)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-04           845ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 7b818dfa-9a29-4df7-b144-f15f31a8c4fb)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-05           830ms  
+    → 
+[render] failed LLM HTTP 402: {"error":{"message":"Insufficient Balance (request_id: a4a85722-1952-4c64-a46b-a8403dcf0104)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+· ho-ell-06           877ms  
+    → 
+
+Condition B (nopersona) · 24 cases · model deepseek-flash
+  register             0.67  (n=3)
+  meaning              0.96  (n=21)
+  glossary             1.00  (n=6)
+  annotation_recall    1.00  (n=6)
+  multiple_readings    1.00  (n=6)
+
+Report: data\eval\2026-12-26T12-44-45-423Z-B-nopersona-heldout-cases.json
+exit 0 end 2026-12-26T20:44:46+08:00 wall 407s

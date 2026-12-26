@@ -1,0 +1,81 @@
+start 2026-12-26T19:51:41+08:00 label=A-r3 args=--condition=A --judge
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/eval-offline.ts --condition=A --judge
+◇ injected env (4) from ..\.env
+· zh-en-001          4361ms  annotation_recall=0.00 meaning=1.00
+    → I just watched it, absolutely amazing! The data page is the GOAT.
+· zh-en-002          3573ms  annotation_recall=0.00 meaning=0.00
+    → Absolutely amazing, truly absolutely amazing.
+· zh-en-003          9029ms  annotation_recall=0.00 meaning=0.50
+    → You're welcome~ I'll treat you to a meal another day haha
+· zh-en-004          6391ms  annotation_recall=0.00 meaning=0.50
+    → Good morning, have you eaten?
+· zh-en-005          3559ms  meaning=0.50
+    → Hmm.
+· zh-en-006         21541ms  annotation_recall=0.00 glossary=0.00 meaning=0.17
+    → The DDL is Wednesday night, everyone don't slack off.
+· zh-en-007          9325ms  annotation_recall=0.00 meaning=0.50
+    → Ah, this Saturday... I'll see again.
+· en-zh-001          6050ms  annotation_recall=0.00 meaning=1.00
+    → 哈哈谢谢！！老实说有点赶，但我觉得还不错吧😅
+· en-zh-002          8621ms  annotation_recall=0.00 meaning=0.75
+    → 不骗你，新图表低调地火
+· zh-ko-001          3152ms  register=false meaning=0.00
+    → 봤어, 내가 수정한 세 번째 페이지 좀 봐줘.
+· zh-ko-002          6629ms  meaning=0.50
+    → 어제 네가 수정한 그 버전 구조는 별로야, 너무 엉망이야, 나는 내 생각대로 다시 수정했어
+· ko-zh-001         11051ms  annotation_recall=0.00 meaning=0.83
+    → kk先生，今天的发表真的做得很好！什么时候一起吃顿饭吧哈哈
+· ko-zh-002          5333ms  annotation_recall=0.00 meaning=1.00
+    → 哈哈哈 完全突然冷场了
+· ja-zh-001         10409ms  annotation_recall=0.00 multiple_readings=false meaning=0.50
+    → 数据页面我觉得非常好。只是，图表的颜色请让我再考虑一下。
+· en-ja-mis-001     13661ms  misunderstanding=false meaning=0.50
+    → もちろん、ゆっくりで大丈夫です！急ぎません😊
+· zh-en-mis-001      5956ms  misunderstanding=false meaning=1.00
+    → 太棒了！哪天对你合适？我周五晚上有空
+· zh-en-neg-001      9220ms  misunderstanding=true meaning=1.00
+    → 太好了，周五7点在南门见！
+· zh-en-neg-002      2848ms  meaning=1.00
+    → Of course, then let me do the conclusion part.
+· voice-zh-001        658ms  must_remove=true must_keep=true
+    → 明天的 meeting 我们改到四点吧。然后 slides 我今晚 send 给大家。
+· voice-zh-002        553ms  must_remove=true must_keep=true
+    → 我觉得这个 project 的 deadline 应该是 Friday，不是 Thursday 哈，你别搞错了。
+· zh-ja-001         19265ms  register=true meaning=0.50
+    → 王総、契約をあなたのメールボックスに送りました、お時間があるときにご覧ください。
+· zh-ko-003         32572ms  register=true meaning=0.67
+    → 왕 총, 이 가격은 우리 정말 할 수 없습니다, 최저 12위안입니다.
+· zh-ko-004         11663ms  register=true meaning=0.75
+    → 부장님, 이 요구 사항은 다음 주 월요일에 드릴 수 없고,最快 수요일입니다.
+· zh-ko-005          4528ms  register=true meaning=1.00
+    → 알겠습니다, 바로 배정하겠습니다.
+· zh-en-008          6489ms  glossary=0.00 meaning=0.00
+    → The weight of this batch of goods is not enough, and the hand feel is on the thin side.
+· zh-ko-006          6529ms  glossary=0.00 meaning=0.00
+    → 이 화물은 그램 중량이 부족하고, 촉감이 다소 얇습니다.
+· zh-en-009          9129ms  glossary=0.00 meaning=0.50
+    → Can we use credit insurance? The balance payment is paid upon sight of the copy of the bill of lading.
+· zh-en-010          4412ms  glossary=0.00 meaning=0.50
+    → This link has been rate-limited.
+· ja-zh-002          6015ms  annotation_recall=0.00 multiple_readings=false meaning=0.00
+    → 我们会积极考虑。
+· ja-zh-003          7968ms  annotation_recall=0.00 multiple_readings=false meaning=0.50
+    → 有点难呢。
+· voice-zh-003        417ms  must_remove=true must_keep=true
+    → 我们下周三交货。
+· voice-zh-004        569ms  must_remove=true must_keep=true
+    → 价格的话就按上次说的来吧，然后数量再加两百个。
+
+Condition A · 32 cases · model deepseek-flash
+  annotation_recall    0.00  (n=13)
+  meaning              0.56  (n=28)
+  glossary             0.00  (n=5)
+  register             0.80  (n=5)
+  multiple_readings    0.00  (n=3)
+  misunderstanding     0.33  (n=3)
+  must_remove          1.00  (n=4)
+  must_keep            1.00  (n=4)
+
+Report: data\eval\2026-12-26T11-55-54-419Z-A.json
+exit 0 end 2026-12-26T19:55:54+08:00 wall 253s

@@ -1,0 +1,53 @@
+start 2026-12-16T09:46:50+08:00
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/google-probe.ts
+◇ injected env (4) from ..\.env
+wangzong-ja        with[是] 王社長、契約書をメールでお送りしました。お時間のあるときにご確認いただけますでしょうか。
+                   bare[是] 王社長、契約書をメールでお送りしました。お時間のあるときにご確認ください。
+wangzong-ko        with[是] 왕 대표님, 계약서는 이메일로 보내드렸습니다. 시간 되실 때 한번 확인해 주세요.
+                   bare[是] 왕 대표님, 계약서를 이메일로 보내드렸습니다. 시간 되실 때 한 번 봐주세요.
+wangzong-price-ko  with[是] 왕 대표님, 이 가격은 정말 저희가 맞출 수 없습니다. 최저 12위안입니다.
+                   bare[部分] 왕 대표님, 이 가격은 정말 저희가 맞춰드릴 수 없습니다. 최저 12위안입니다.
+buzhang-delay-ko   with[是] 부장님, 이 요청 건은 다음 주 월요일까지는 드릴 수 없고, 가장 빠르면 수요일입니다.
+                   bare[是] 부장님, 이 요구사항은 다음 주 월요일까지는 드릴 수 없고, 빨라야 수요일입니다.
+buzhang-doc-ko     with[是] 부장님, 이 파일 한번 확인해 주세요.
+                   bare[是] 부장님, 이 파일 한번 봐 주세요.
+shoudao-ko         with[是] 네, 알겠습니다. 바로 준비하겠습니다.
+                   bare[是] 네, 알겠습니다. 바로 진행하겠습니다.
+kezhong-en         with[是] The GSM on this batch is short — the hand feel is a bit thin.
+                   bare[是] This batch of goods is short on fabric weight, and it feels thin.
+xinbao-en          with[是] Could we go through Trade Assurance? The balance would be paid against
+                   bare[是] Can we go through Trade Assurance? The balance will be paid against a 
+kezhong-ko         with[是] 이번 물량은 중량(GSM)이 부족하고, 촉감이 좀 얇습니다.
+                   bare[是] 이번 배치 원단은 중량(GSM)이 부족하고, 촉감이 얇아요.
+xianliu-en         with[是] This listing's exposure has been cut by the platform.
+                   bare[是] This listing's exposure has been cut by the platform.
+muzukashii-zh      with[是] 有点难办呢。
+                   bare[是] 这个有点难办呢。
+kento-zh           with[部分] 容我积极考虑一下。
+                   bare[部分] 我们会积极考虑的。
+selfcorrect-en     with[是] We'll deliver it next Wednesday.
+                   bare[是] We'll deliver next Wednesday.
+selfcorrect-ko     with[是] 다음 주 수요일에 납품드리겠습니다.
+                   bare[是] 저희 다음 주 수요일에 납품드릴게요.
+bap-zh             with[部分] 下次一起吃顿饭吧。
+                   bare[是] 下次一起吃个饭吧。
+chulai-ko          with[是] SGS 시험 결과 나왔어요?
+                   bare[是] 나왔어요?
+chulai2-ko         with[是] 그 SGS 시험 결과 나왔어요?
+                   bare[是] 그거 나왔어요?
+ramble-en          with[是] For the price, let's just go with what we talked about last time, and 
+                   bare[是] Let's just go with the price we talked about last time, and add 200 pi
+kai-en             with[是] Has that invoice been issued yet?
+                   bare[部分] Has that thing been opened yet?
+kai-ko             with[是] 그 인보이스 발행됐어요?
+                   bare[部分] 그거 열렸어요?
+da-en              with[是] Did you call him?
+                   bare[部分] Have you done it yet?
+kai-ja             with[是] あの請求書、発行できた？
+                   bare[部分] あれ、もう開いた？
+
+verdicts with: { '是': 20, '部分': 2 }  bare: { '是': 16, '部分': 6 }
+failures: { yanwai_with_profile: [], yanwai_no_profile: [] }
+Report: data\eval\google-probe.json
+exit 0 end 2026-12-16T09:49:01+08:00 wall 132s

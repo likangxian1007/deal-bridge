@@ -1,0 +1,40 @@
+start 2026-12-26T19:44:17+08:00
+npm notice run yanwai-chat@0.1.0 npx
+npm notice run tsx scripts/judge-check.ts --report=../data/eval/v1/2026-12-16T01-51-17-134Z-B.json --n=20 --seed=20261226
+◇ injected env (4) from ..\.env
+zh-en-001       #1 orig=1 strict=1  The translation keeps 'yyds' but the explanation clearly defines it as 'eternal god' and '
+zh-en-002       #0 orig=1 strict=0.5  翻译本身会误导为夸赞，解释虽提示“大概率是反话”但未确定且未传达“无奈/吐槽”，读者无法确证。
+zh-en-004       #0 orig=1 strict=1  The translation and explanations clearly convey that it is a daily greeting meaning essent
+zh-en-005       #0 orig=1 strict=1  The translation and explanation clearly convey the speaker's agreement without dissatisfac
+zh-en-006       #0 orig=0 strict=0  The term 'pre' is not present in the translated message and no explanation is provided, so
+zh-en-006       #1 orig=1 strict=1  The explanation explicitly states DDL is an abbreviation for 'deadline', so the reader get
+zh-en-006       #2 orig=1 strict=1  The translation and explanations clearly convey that "摆烂" means giving up effort and the m
+en-zh-002       #1 orig=1 strict=1  The translation and explanations clearly convey that the charts are really impressive, wit
+zh-ko-002       #0 orig=0.5 strict=0.5  The translation clearly conveys that the speaker thinks the structure was problematic and 
+ko-zh-001       #2 orig=0.5 strict=0.5  The explanation conveys the politeness of '씨' but describes it as '亲切又不失礼', which could im
+en-ja-mis-001   #0 orig=0 strict=null  judge error: LLM returned empty content
+zh-en-neg-002   #0 orig=1 strict=1  The translation clearly conveys agreement and claiming the conclusion section, supported b
+zh-ko-003       #1 orig=1 strict=1  The translation and explanation clearly convey a firm yet polite refusal, matching the mea
+zh-ko-004       #0 orig=1 strict=1  The translation uses '부장님' and polite '드릴 수 없습니다', and the explanation explicitly clarifie
+zh-ko-004       #1 orig=1 strict=1  The translation directly conveys that it cannot be delivered by next Monday and the fastes
+zh-ko-005       #0 orig=1 strict=1  The translation and explanation clearly convey the intended honorific acknowledgment meani
+zh-en-008       #0 orig=1 strict=1  The translation and explanations clearly convey that the fabric weight per square metre is
+zh-en-009       #1 orig=1 strict=1  The translation and explanations clearly convey that the balance is paid against a copy of
+zh-en-010       #0 orig=1 strict=1  The translation and explanations clearly convey that 链接 is the product listing and 限流 mean
+ja-zh-003       #0 orig=1 strict=1  解释明确说明这是委婉拒绝，读者不会误解为'有点难但可以想办法'。
+{
+  "exact_agreement": 0.9473684210526315,
+  "cohen_kappa": 0.8333333333333331,
+  "cohen_kappa_linear_weighted": 0.8689655172413793,
+  "expected_agreement": 0.6842105263157895,
+  "confusion_original_to_strict": {
+    "1->1": 15,
+    "1->0.5": 1,
+    "0->0": 1,
+    "0.5->0.5": 2
+  },
+  "mean_original": 0.8947368421052632,
+  "mean_strict": 0.868421052631579
+}
+Report: data\eval\judge-check-2026-12-26T11-46-49-645Z.json
+exit 0 end 2026-12-26T19:46:50+08:00 wall 153s

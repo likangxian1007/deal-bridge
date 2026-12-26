@@ -1,0 +1,17 @@
+queue start 2026-12-26T20:37:49+08:00
+launch 2026-12-26T20:37:49+08:00 B-r1 --condition=B --judge
+launch 2026-12-26T20:37:53+08:00 Bp-r1 --condition=B' --judge
+launch 2026-12-26T20:37:56+08:00 A-r1 --condition=A --judge
+launch 2026-12-26T20:37:59+08:00 Bnp-r1 --condition=B --no-persona --judge
+launch 2026-12-26T20:38:02+08:00 Bnc-r1 --condition=B --no-context --judge
+launch 2026-12-26T20:41:42+08:00 B-r2 --condition=B --judge
+launch 2026-12-26T20:44:09+08:00 Bp-r2 --condition=B' --judge
+launch 2026-12-26T20:44:12+08:00 A-r2 --condition=A --judge
+launch 2026-12-26T20:44:41+08:00 Bnp-r2 --condition=B --no-persona --judge
+launch 2026-12-26T20:44:44+08:00 Bnc-r2 --condition=B --no-context --judge
+launch 2026-12-26T20:44:48+08:00 B-r3 --condition=B --judge
+launch 2026-12-26T20:44:51+08:00 Bp-r3 --condition=B' --judge
+launch 2026-12-26T20:44:54+08:00 A-r3 --condition=A --judge
+launch 2026-12-26T20:45:08+08:00 Bnp-r3 --condition=B --no-persona --judge
+launch 2026-12-26T20:45:26+08:00 Bnc-r3 --condition=B --no-context --judge
+queue end 2026-12-26T20:45:49+08:00
